@@ -204,7 +204,7 @@ const goldRows: { id: string; beg: number; rec: number; end: number }[] = [];
       for (let left = 1; left <= ob.hunts; left++) for (let r = 0; r < 100; r++) {
         let g = 0, t = 1, l = 0;
         for (const o of (r >= ob.minibossFrom ? hot : cold)) {
-          const gain = (ob.gain as Record<string, number>)[o.imp.tier] ?? 0;
+          const gain0 = (ob.gain as Record<string, number>)[o.imp.tier] ?? 0; const gain = gain0 > 0 ? Math.max(1, Math.round(gain0 * (baitRole === 'push' ? 1 : (ob.budgetGainMult ?? 1)))) : 0;
           const outcomes: [number, number, number][] = [[o.c, Math.min(100, r + gain), o.imp.gold * (ob.catchGoldMult ?? 1)], [1 - o.c, Math.max(0, r - ((ob.loss as Record<string, number>)[o.imp.id] ?? 0)), -thief]];
           for (const [pr, r2, gold] of outcomes) {
             const w = o.p * pr;
@@ -243,11 +243,21 @@ const goldRows: { id: string; beg: number; rec: number; end: number }[] = [];
       rows.push([label, fmt(r.s), r.off.toFixed(0), r.on.toFixed(0), `${(r.on - r.off >= 0 ? '+' : '')}${(((r.on / r.off) - 1) * 100).toFixed(0)}%`, r.hunts.toFixed(1), `${(r.launches * 100).toFixed(0)}%`, `${(r.off - r.price).toFixed(0)} / ${(r.on - r.price).toFixed(0)}`]);
     }
     table(['Gear', 'Setup used', 'Gold / hunt, ride off', 'Gold / hunt, ride on (after thief)', 'On vs off', 'Hunts per run', 'Runs that launch', 'Net per hunt after bait (off / on)'], rows);
-    if (R) {
-      const rs = (R.traps as string[]).flatMap((trap) => (R.bases as string[]).map((base) => ({ trap, base, charm: null as string | null })));
-      const best = pick(rs, loc.rank);
-      const per = shop.filter((b) => b.rank <= loc.rank && baitWorksHere(loc, b.id)).map((b) => { const r = run(best.s, b.id, b.price as number); return `${b.id} ${(r.on - r.price).toFixed(0)}`; });
-      out.push(`Net per hunt on a run by bait, Recommended gear (${fmt(best.s)}): ${per.join(', ')}.`, '');
+    {
+      // Cost per launch by bait: net gold lost per hunt on a run, times hunts per run, divided by launches per run (negative net = a cost).
+      const crow: string[][] = [];
+      for (const [label, sets, mr] of tiers.slice(1)) {
+        if (!sets.length) continue;
+        for (const b of shop.filter((x) => x.rank <= mr && baitWorksHere(loc, x.id))) {
+          // The gear that suits this bait best (most net gold per hunt on a run).
+          let best = sets[0]!, r = run(best, b.id, b.price as number);
+          for (const s2 of sets) { const r2 = run(s2, b.id, b.price as number); if (r2.on > r.on) { best = s2; r = r2; } }
+          const net = r.on - r.price;
+          crow.push([label, b.id, fmt(best), net.toFixed(0), r.hunts.toFixed(1), `${(r.launches * 100).toFixed(0)}%`, r.launches > 0.005 ? (-net * r.hunts / r.launches).toFixed(0) : 'never launches']);
+        }
+      }
+      out.push('**Cost per launch by bait.** Net per hunt on a run, the hunts a run lasts, and the gold lost per launch (negative net per hunt x hunts per run / launches per run; launch payouts are already in the net). The bait with the lower cost per launch is the better run bait.', '');
+      table(['Gear', 'Bait', 'Setup', 'Net per hunt on a run', 'Hunts per run', 'Runs that launch', 'Gold lost per launch'], crow);
     }
   }
 }

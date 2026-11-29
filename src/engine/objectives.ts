@@ -1,5 +1,6 @@
 import { powerTypes, type Content, type Imp, type Location, type PowerType } from '../content/schema.js';
 import { addItem, bump, type ActionResult, type PlayerState } from './player.js';
+import { gameData, itemOfKind } from './data.js';
 import type { Rng } from './rng.js';
 
 /** Saved progress on a location's own loop. The bait ladder needs none: it lives in the inventory. */
@@ -146,7 +147,12 @@ export function afterHunt(
     if (!s.active) return undefined;
     const before = s.readiness;
     s.left -= 1;
-    if (imp && caught) s.readiness = Math.min(100, s.readiness + (o.gain[imp.tier] ?? 0));
+    // Budget bait (Hay Biscuit) only draws the small fry: a catch moves the sleigh only a share as far as on premium bait.
+    if (imp && caught) {
+      const base = o.gain[imp.tier] ?? 0;
+      const budget = itemOfKind(gameData(content), p.setup.bait, 'bait')?.role !== 'push';
+      s.readiness = Math.min(100, s.readiness + (base > 0 && budget ? Math.max(1, Math.round(base * o.budgetGainMult)) : base));
+    }
     if (imp && !caught) s.readiness = Math.max(0, s.readiness - (o.loss[imp.id] ?? 0));
     if (s.readiness !== before) out.notes.push(`Readiness ${before} → ${s.readiness}`);
     if (s.readiness >= 100) {
