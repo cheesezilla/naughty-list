@@ -125,9 +125,9 @@ describe('Reindeer Stables sleigh run', () => {
     let p = start({ ...at('reindeer_stables'), gold: 5000 });
     const gold = p.gold;
     const r = ok(hunt(content, p, scripted(0.999)));
-    expect(r.entry.thief).toBe(800);
-    expect(r.entry.pillage?.gold).toBe(800);
-    expect(r.player.gold).toBe(gold - 800);
+    expect(r.entry.thief).toBe(4000);
+    expect(r.entry.pillage?.gold).toBe(4000);
+    expect(r.player.gold).toBe(gold - 4000);
     // a catch is never robbed, and neither is a run hunted with premium bait
     expect(ok(hunt(content, p, scripted(0, 0, 0, 0.99))).entry.thief).toBeUndefined();
     const hot = start({ ...at('reindeer_stables', { bait: 'hot_cocoa' }, { hot_cocoa: 10 }), gold: 5000 });

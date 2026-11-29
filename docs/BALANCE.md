@@ -131,13 +131,13 @@ Net gold per hunt = expected gold from catches (encounter weight x catch rate x 
 
 ### 1d. Reindeer Stables: gold per hunt with the sleigh run off and on
 
-**Off** = hunting without starting a run (the 1c numbers). **On** = back-to-back sleigh runs: each run lasts up to 40 hunts, catches add Readiness (common +5, rare +12, miniboss +20), escapes from Bell Thief and Harness Snipper take some away, and from 50 Readiness Antler Ripper comes at weight 6. While a run is on, hunting with a budget bait lets the sleigh thief take 800 gold on every escape (premium bait is safe), and catches pay 100% of their gold. A launch (100 Readiness) pays 8000 gold; a run that times out pays 30 gold per Readiness. Solved exactly over every Readiness and hunts-left state, with the cheapest-net bait (the same as 1c, so the bait cost is small). Left out: the launch item (silver_sleighbell), the forced Cinderhoof fight after 2 launches, pillage.
+**Off** = hunting without starting a run (the 1c numbers). **On** = back-to-back sleigh runs: each run lasts up to 40 hunts, catches add Readiness (common +5, rare +12, miniboss +20), escapes from Bell Thief and Harness Snipper take some away, and from 50 Readiness Antler Ripper comes at weight 6. While a run is on, hunting with a budget bait lets the sleigh thief take 4000 gold on every escape (premium bait is safe), and catches pay 100% of their gold. A launch (100 Readiness) pays 8000 gold; a run that times out pays 30 gold per Readiness. Solved exactly over every Readiness and hunts-left state, with the cheapest-net bait (the same as 1c, so the bait cost is small). Left out: the launch item (silver_sleighbell), the forced Cinderhoof fight after 2 launches, pillage.
 
 | Gear | Setup used | Gold / hunt, ride off | Gold / hunt, ride on (after thief) | On vs off | Hunts per run | Runs that launch | Net per hunt after bait (off / on) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1. Beginner | Snow Globe Prison + Yule Log Base | 1193 | 914 | -23% | 39.0 | 15% | 743 / 464 |
-| 2. Recommended | Sleigh-Bell Snapper + Gingerbread Cottage | 1369 | 1202 | -12% | 37.1 | 40% | 919 / 752 |
-| 3. Endgame | Sleigh-Bell Snapper + Gingerbread Cottage | 1369 | 1202 | -12% | 37.1 | 40% | 919 / 752 |
+| 1. Beginner | Snow Globe Prison + Yule Log Base | 1250 | 1335 | +7% | 38.6 | 20% | -750 / -665 |
+| 2. Recommended | Sleigh-Bell Snapper + Gingerbread Cottage | 1369 | 17 | -99% | 37.1 | 40% | 919 / -433 |
+| 3. Endgame | Sleigh-Bell Snapper + Gingerbread Cottage | 1369 | 17 | -99% | 37.1 | 40% | 919 / -433 |
 
 ### 1e. Farm and push: the loop in every area
 
@@ -276,7 +276,7 @@ Written for eddy. Findings and recommendations first, numbers second. Report 1 u
 
 ### Report 19: sleigh run catches pay full gold (200 players, seed 1, Cheer and events on)
 
-eddy: catches during a sleigh run pay 100% gold, not 25% (`catchGoldMult` 0.25 to 1). Follow-up the same day: Hot Cocoa 1,500 to 2,000. Only checks 1c to 1e move.
+eddy: catches during a sleigh run pay 100% gold, not 25% (`catchGoldMult` 0.25 to 1). Follow-ups the same day: Hot Cocoa 1,500 to 2,000 and the sleigh thief 800 to 4,000 gold. Only checks 1c to 1e move.
 
 | Metric | Before | After |
 | --- | --- | --- |
@@ -287,7 +287,7 @@ eddy: catches during a sleigh run pay 100% gold, not 25% (`catchGoldMult` 0.25 t
 | Runs that launch | 40% | 40% |
 | Balance flags | 9 | 9 (unchanged) |
 
-Hot Cocoa runs (Recommended gear): gold per hunt about 1,541 to 1,557 on, so net about +41 to +57 at 1,500 and about -460 at 2,000. Hay Biscuit runs still net +752 per hunt (check 1d, which picks the best bait), so the budget-bait run is the better deal; the thief would need to take about 4,000 per escape to close that. Final sim: median 1,704 hunts to rank 5 (197 of 200), median 1,721 to catch every elf.
+Hot Cocoa runs (Recommended gear): gold per hunt about 1,541 to 1,557 on, so net about +41 to +57 at 1,500 and about -460 at 2,000. Hay Biscuit runs netted +752 per hunt (check 1d picks the best bait), so the budget-bait run was the better deal. eddy: raise the thief. `thiefGold` 800 to 4,000: Hay Biscuit runs now net about -433 per hunt, Hot Cocoa runs about -440 (1d now reports -433 for the Recommended gear; Beginner picks Hot Cocoa). Flags unchanged at 9. Final sim: median 1,693 hunts to rank 5 (197 of 200), median 1,727 to catch every elf.
 
 The run is no longer a gold sink: it earns about 18% less than hunting with the run off. Cinderhoof's two launches still cost 2,000 gold and a Silver Sleighbell each.
 
