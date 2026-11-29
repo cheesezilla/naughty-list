@@ -51,7 +51,7 @@ Original review copy: https://claude.ai/artifact/VRKBh16CBkcZuN8FiqeWn9 (this fi
 | Daily branch cleanup: keeps the 10 most recently merged PR branches, deletes older merged ones (`cleanup-branches.yml`) | Done | this PR |
 | Versioned releases: semver in `package.json`, `CHANGELOG.md`, merging a new version into `main` publishes version-tagged Docker images, a `vX.Y.Z` tag and a GitHub Release, plus in-game release notes (`content/releases.json`, What's new popup and More screen); first release 1.0.0 (integration promoted to main); see [Deployment](#deployment) and [RELEASING.md](#releasing) | Done | this PR |
 | Quick bait restock card on the Hunt screen when shop bait runs out | Done | this PR |
-| Hunt screen stat help: the "Catch" bar is now called Effectiveness, and Power, Luck, Allure and Effectiveness each have a small ? (hover or focus on desktop, tap on phones) with a one-line explanation | Done | this PR |
+| Hunt screen stat help: the "Catch" bar is now called Effectiveness, and Power, Luck, Allure and Effectiveness each have a small ? (click or tap to open, click again to close; white text) with a one-line explanation | Done | this PR |
 | Cinderhoof's rare drop, the Steam Pearl (40% on a catch), and the Tidepool Pail, a sealed trap of the new water type Tide that players can craft from 3 pearls but not use until the rank 5 Tide area is built | Done | this PR |
 
 The server runs every hunt and saves each player in SQLite. To play locally, follow "Run it locally" below.
@@ -1768,6 +1768,7 @@ To stay on a version or roll back, set the image line to `ghcr.io/cheesezilla/na
 | 2026-11-28 | UI wording | Hide farm and push terms from players (Budget/Premium bait labels, neutral location text), stage card and Gold this session card admin-only, red bold "Won't work in the ..." warning on the bait sheet, Bait Ladder hints per tab (faceoff advice only on the top tab) |
 | 2026-11-29 | UI fixes | Removed the "While the run is on ..." line from the Reindeer Stables sleigh run box (rules unchanged). The Emporium Bait shelf is grouped by location in area order, with a header per area |
 | 2026-11-29 | UI help tips | Hunt screen "Catch" bar renamed Effectiveness; small ? tips next to Power, Luck, Allure and Effectiveness (hover/focus on desktop, tap on phones). No rules or numbers changed |
+| 2026-11-29 | UI polish | Stat ? tips now open and close on click or tap only (no hover) with white text; the sleigh thief log line ("The elf pillaged you for an extra N gold looking for Hot Cocoa") is red, Hot Cocoa bold red. No rules or numbers changed |
 | 2026-11-25 | #3 | NAS deploy: compose file with optional Cloudflare Tunnel, DEPLOY.md guide, entrypoint that fixes save-folder ownership, image smoke test in CI |
 | 2026-11-25 | #2 | Milestone 3: accounts (first one is admin), invite codes, server-side hunts with rate limit, SQLite saves, login screen and Invites tab; local run steps |
 | 2026-11-25 | #1 | Plan added to the repo; milestones 1 and 2 built; first simulator run recorded |
