@@ -25,7 +25,7 @@ const TIPS = {
   effectiveness: 'How likely you are to catch an elf once it comes. It rises with power and with a trap type the elf is weak to.',
 };
 
-/** A small "?" that explains a stat: hover or keyboard focus on desktop, tap on phones. */
+/** A small "?" that explains a stat: click or tap to open, click again to close. */
 export function StatTip({ text }: { text: string }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
