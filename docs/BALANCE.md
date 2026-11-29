@@ -131,13 +131,13 @@ Net gold per hunt = expected gold from catches (encounter weight x catch rate x 
 
 ### 1d. Reindeer Stables: gold per hunt with the sleigh run off and on
 
-**Off** = hunting without starting a run (the 1c numbers). **On** = back-to-back sleigh runs: each run lasts up to 40 hunts, catches add Readiness (common +5, rare +12, miniboss +20), escapes from Bell Thief and Harness Snipper take some away, and from 50 Readiness Antler Ripper comes at weight 6. While a run is on, hunting with a budget bait lets the sleigh thief take 800 gold on every escape (premium bait is safe), and catches pay 25% of their gold. A launch (100 Readiness) pays 8000 gold; a run that times out pays 30 gold per Readiness. Solved exactly over every Readiness and hunts-left state, with the cheapest-net bait (the same as 1c, so the bait cost is small). Left out: the launch item (silver_sleighbell), the forced Cinderhoof fight after 2 launches, pillage.
+**Off** = hunting without starting a run (the 1c numbers). **On** = back-to-back sleigh runs: each run lasts up to 40 hunts, catches add Readiness (common +5, rare +12, miniboss +20), escapes from Bell Thief and Harness Snipper take some away, and from 50 Readiness Antler Ripper comes at weight 6. While a run is on, hunting with a budget bait lets the sleigh thief take 800 gold on every escape (premium bait is safe), and catches pay 100% of their gold. A launch (100 Readiness) pays 8000 gold; a run that times out pays 30 gold per Readiness. Solved exactly over every Readiness and hunts-left state, with the cheapest-net bait (the same as 1c, so the bait cost is small). Left out: the launch item (silver_sleighbell), the forced Cinderhoof fight after 2 launches, pillage.
 
 | Gear | Setup used | Gold / hunt, ride off | Gold / hunt, ride on (after thief) | On vs off | Hunts per run | Runs that launch | Net per hunt after bait (off / on) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1. Beginner | Snow Globe Prison + Yule Log Base | 1193 | 13 | -99% | 39.0 | 15% | 743 / -437 |
-| 2. Recommended | Sleigh-Bell Snapper + Gingerbread Cottage | 1369 | 166 | -88% | 37.1 | 40% | 919 / -284 |
-| 3. Endgame | Sleigh-Bell Snapper + Gingerbread Cottage | 1369 | 166 | -88% | 37.1 | 40% | 919 / -284 |
+| 1. Beginner | Snow Globe Prison + Yule Log Base | 1193 | 914 | -23% | 39.0 | 15% | 743 / 464 |
+| 2. Recommended | Sleigh-Bell Snapper + Gingerbread Cottage | 1369 | 1202 | -12% | 37.1 | 40% | 919 / 752 |
+| 3. Endgame | Sleigh-Bell Snapper + Gingerbread Cottage | 1369 | 1202 | -12% | 37.1 | 40% | 919 / 752 |
 
 ### 1e. Farm and push: the loop in every area
 
@@ -273,6 +273,21 @@ Attraction and Cheer charms (Jingle Bell, Cheer charms) do not change catch chan
 Written for eddy. Findings and recommendations first, numbers second. Report 1 used `npm run simulate -- --players 1000 --seeds 5` (5,000 virtual hunters). Report 2 uses 1,000 players, seed 1 per scenario (eddy asked to cut the run time); the baseline there is 1,286 against 1,291 above, so the two agree within 0.5%. Tuning is a separate task: nothing in `content/` changed.
 
 **Standard game-length metrics (eddy, 27 Nov): every report states both.** (1) Median hunts to rank 5. (2) Hunts to catch every elf, 100% of the Naughty List portraits, Carol Loft and bosses included. The simulator prints both at the top of every run, with the mean, p10, p90 and the share of players who finish (cap 20,000 hunts, `--max-collect-hunts`).
+
+### Report 19: sleigh run catches pay full gold (200 players, seed 1, Cheer and events on)
+
+eddy: catches during a sleigh run pay 100% gold, not 25% (`catchGoldMult` 0.25 to 1). Only check 1d moves.
+
+| Metric | Before | After |
+| --- | --- | --- |
+| Hunts to rank 5 | median 1,698 (197 of 200 reach it) | median 1,701 (197 of 200) |
+| Hunts to catch every elf | median 1,706 | median 1,706 |
+| Run on, Recommended gear: gold per hunt | 166 (-88% vs off) | 1,202 (-12% vs off) |
+| Run on, net per hunt after bait | -284 | +752 (off +919) |
+| Runs that launch | 40% | 40% |
+| Balance flags | 9 | 9 (unchanged) |
+
+The run is no longer a gold sink: it earns about 18% less than hunting with the run off. Cinderhoof's two launches still cost 2,000 gold and a Silver Sleighbell each.
 
 ### Report 18: the loop bot wears charms on pushes; walkthrough prices refreshed (200 players, seed 1, Cheer and events on)
 

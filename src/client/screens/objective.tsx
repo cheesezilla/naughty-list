@@ -203,7 +203,7 @@ function SleighPanel({ o, s, location }: { o: Sleigh; s?: Extract<ObjectiveState
       </div>
       <p class="panel-line"><b>Readiness {s.readiness}</b> / 100 · {s.readiness >= o.minibossFrom ? `${name(o.miniboss)} is about (${o.minibossFrom}+)` : `${name(o.miniboss)} comes at ${o.minibossFrom}`}</p>
       {last && <p class="panel-line small">Last: {last}</p>}
-      {(o.thiefGold > 0 || o.catchGoldMult < 1) && <p class="panel-line small muted">While the run is on, catches pay {Math.round(o.catchGoldMult * 100)}% gold{o.thiefGold > 0 && <>, and with a budget bait every escape costs you {o.thiefGold} gold to the thief (premium bait is safe)</>}.</p>}
+      {(o.thiefGold > 0 || o.catchGoldMult < 1) && <p class="panel-line small muted">While the run is on, {o.catchGoldMult < 1 ? <>catches pay {Math.round(o.catchGoldMult * 100)}% gold{o.thiefGold > 0 && ', and '}</> : null}{o.thiefGold > 0 && <>with a budget bait every escape costs you {o.thiefGold} gold to the thief (premium bait is safe)</>}.</p>}
       <button class="primary-btn wide" onClick={() => { if (!sure) { setSure(true); return; } setSure(false); act('/api/objective', { action: 'abandon_run' }, 'Sleigh run abandoned.'); }}>
         {sure ? 'Tap again to abandon (Readiness resets to 0)' : 'Abandon run and restart'}
       </button>
