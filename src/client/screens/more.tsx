@@ -466,6 +466,11 @@ export function AdminScreen() {
         <div class="card toggles">
           <Toggle label="Show exact attraction and catch rates" hint="Adds the real percentages next to the tier bars and on item cards (bait, charms, traps, shop). Admins only, this device only." checked={prefs.exactOdds} onChange={(v) => setPref('exactOdds', v)} />
         </div>
+        <h2 class="list-head">Hunt screen dev cards</h2>
+        <div class="card toggles">
+          <Toggle label="Show Gold this session card" hint="Earned, spent and net gold since the page opened. This device only." checked={prefs.showGoldSession} onChange={(v) => setPref('showGoldSession', v)} />
+          <Toggle label="Show farm / sink stage card" hint="Says whether the area is a farm or a sink and which bait suits it. This device only." checked={prefs.showStageCard} onChange={(v) => setPref('showStageCard', v)} />
+        </div>
         <SpeedRun />
         <h2 class="list-head">Player feedback ({feedback.data?.feedback.length ?? '…'})</h2>
         <div class="card list-card">

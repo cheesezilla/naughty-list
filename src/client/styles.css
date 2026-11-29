@@ -187,7 +187,7 @@ body.pillaged .hunt-btn { animation: pillage-shake 0.45s ease-in-out; }
 .hunt-dock { position: sticky; bottom: 0; padding: 8px 0 2px; margin: 0 -14px; padding-left: 14px; padding-right: 14px; background: linear-gradient(to bottom, rgba(15, 61, 46, 0), var(--pine) 40%); }
 
 /* ---------- sheet and dialogs ---------- */
-.sheet-backdrop, .overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); z-index: 20; display: flex; }
+.sheet-backdrop, .overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); z-index: 26; display: flex; }
 .sheet-backdrop { align-items: flex-end; justify-content: center; }
 .sheet { background: var(--cream); color: var(--ink); width: 100%; max-width: 560px; max-height: 85%; overflow-y: auto; border-radius: 22px 22px 0 0; padding: 14px 14px calc(14px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; animation: up 0.2s ease-out; }
 @keyframes up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
