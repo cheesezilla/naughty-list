@@ -15,8 +15,10 @@ export interface Prefs {
   showGoldSession: boolean;
   /** Admins only: show the farm/sink stage card on the hunt screen. */
   showStageCard: boolean;
+  /** Show baits that don't work in the current area (Emporium and bait pickers). */
+  showAllBaits: boolean;
 }
-const DEFAULTS: Prefs = { sound: false, vibrate: true, confirmRareBait: true, clock24: false, spaceHunts: true, newCatchPopups: true, exactOdds: false, showGoldSession: true, showStageCard: true };
+const DEFAULTS: Prefs = { sound: false, vibrate: true, confirmRareBait: true, clock24: false, spaceHunts: true, newCatchPopups: true, exactOdds: false, showGoldSession: true, showStageCard: true, showAllBaits: false };
 const KEY = 'nl_prefs';
 const listeners = new Set<(p: Prefs) => void>();
 

@@ -5,6 +5,7 @@ import { num } from './lib/format.js';
 import { back, go } from './lib/route.js';
 import { useGame } from './game.js';
 import { GoldCoin } from './lib/medal.js';
+import { setPref, usePrefs } from './lib/prefs.js';
 
 export type Tab = 'hunt' | 'list' | 'emporium' | 'workshop' | 'more';
 const TABS: { id: Tab; label: string; icon: string; path: string }[] = [
@@ -162,4 +163,12 @@ export function useAsync<T>(fn: () => Promise<T>, deps: unknown[] = []): { data?
     return () => { live = false; };
   }, [...deps, tick]);
   return { ...state, reload: () => setTick((t) => t + 1) };
+}
+
+/** Checkbox that reveals baits which don't work in the player's current area. Remembered on this device. */
+export function ShowAllBaits() {
+  const prefs = usePrefs();
+  return (
+    <label class="check"><input type="checkbox" checked={prefs.showAllBaits} onChange={(e) => setPref('showAllBaits', (e.target as HTMLInputElement).checked)} /> Show baits for other areas</label>
+  );
 }
