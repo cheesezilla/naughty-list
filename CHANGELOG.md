@@ -7,7 +7,8 @@ Each version's section is also the text of its GitHub Release, so write it for p
 ## [Unreleased]
 
 ### Balance
-- The sleigh run no longer charges gold every hunt. Hot Cocoa now costs 1,500, and hunting a run with Hay Biscuit lets the sleigh thief take 800 gold whenever an elf escapes.
+- Catches during a sleigh run pay full gold again, not a quarter.
+- The sleigh run no longer charges gold every hunt. Hot Cocoa now costs 2,000, and hunting a run with Hay Biscuit lets the sleigh thief take 4,000 gold whenever an elf escapes.
 - Saved gold and points are capped once by the update, to match the new farm and sink economy. Your rank, gear, items, catches and badges are kept, and nobody drops a rank.
 
 ### Art

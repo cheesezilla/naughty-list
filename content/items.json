@@ -33,7 +33,7 @@
     { "id": "fruitcake", "name": "Fruitcake", "attraction": 0.85, "rareMultiplier": 2, "rank": 2, "price": null, "role": "push" },
     { "id": "ribbon_candy", "name": "Ribbon Candy", "attraction": 0.82, "rank": 2, "price": null, "role": "push" },
     { "id": "golden_bow_bonbon", "name": "Golden Bow Bonbon", "attraction": 0.86, "rank": 2, "price": null, "role": "push" },
-    { "id": "hot_cocoa", "name": "Hot Cocoa", "attraction": 0.92, "rareMultiplier": 1.5, "rank": 4, "price": 1500, "role": "push" },
+    { "id": "hot_cocoa", "name": "Hot Cocoa", "attraction": 0.92, "rareMultiplier": 1.5, "rank": 4, "price": 2000, "role": "push" },
     { "id": "pantry_crumbs", "name": "Pantry Crumbs", "attraction": 0.55, "rank": 1, "price": null, "role": "floor" },
     { "id": "gingersnap", "name": "Gingersnap", "attraction": 0.78, "rank": 3, "price": 150, "role": "farm" },
     { "id": "hay_biscuit", "name": "Hay Biscuit", "attraction": 0.78, "rank": 4, "price": 450, "role": "farm" },

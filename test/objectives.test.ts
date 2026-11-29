@@ -117,17 +117,17 @@ describe('Reindeer Stables sleigh run', () => {
     const gold = p.gold;
     const last = ok(hunt(content, p, scripted(0, 0, 0, 0.99)));
     expect(last.player.objectives?.reindeer_stables).toMatchObject({ active: false, readiness: 5 });
-    // the catch pays 25% of 1,643 gold while the run is on, plus 150 for the work done
-    expect(last.player.gold - gold).toBe(411 + 150);
+    // the catch pays its full 1,643 gold while the run is on, plus 150 for the work done
+    expect(last.player.gold - gold).toBe(1643 + 150);
   });
 
   it('a budget bait on a run draws the thief on every escape, premium bait does not, and a run can be abandoned', () => {
     let p = start({ ...at('reindeer_stables'), gold: 5000 });
     const gold = p.gold;
     const r = ok(hunt(content, p, scripted(0.999)));
-    expect(r.entry.thief).toBe(800);
-    expect(r.entry.pillage?.gold).toBe(800);
-    expect(r.player.gold).toBe(gold - 800);
+    expect(r.entry.thief).toBe(4000);
+    expect(r.entry.pillage?.gold).toBe(4000);
+    expect(r.player.gold).toBe(gold - 4000);
     // a catch is never robbed, and neither is a run hunted with premium bait
     expect(ok(hunt(content, p, scripted(0, 0, 0, 0.99))).entry.thief).toBeUndefined();
     const hot = start({ ...at('reindeer_stables', { bait: 'hot_cocoa' }, { hot_cocoa: 10 }), gold: 5000 });

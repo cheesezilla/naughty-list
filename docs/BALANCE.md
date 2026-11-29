@@ -131,13 +131,13 @@ Net gold per hunt = expected gold from catches (encounter weight x catch rate x 
 
 ### 1d. Reindeer Stables: gold per hunt with the sleigh run off and on
 
-**Off** = hunting without starting a run (the 1c numbers). **On** = back-to-back sleigh runs: each run lasts up to 40 hunts, catches add Readiness (common +5, rare +12, miniboss +20), escapes from Bell Thief and Harness Snipper take some away, and from 50 Readiness Antler Ripper comes at weight 6. While a run is on, hunting with a budget bait lets the sleigh thief take 800 gold on every escape (premium bait is safe), and catches pay 25% of their gold. A launch (100 Readiness) pays 8000 gold; a run that times out pays 30 gold per Readiness. Solved exactly over every Readiness and hunts-left state, with the cheapest-net bait (the same as 1c, so the bait cost is small). Left out: the launch item (silver_sleighbell), the forced Cinderhoof fight after 2 launches, pillage.
+**Off** = hunting without starting a run (the 1c numbers). **On** = back-to-back sleigh runs: each run lasts up to 40 hunts, catches add Readiness (common +5, rare +12, miniboss +20), escapes from Bell Thief and Harness Snipper take some away, and from 50 Readiness Antler Ripper comes at weight 6. While a run is on, hunting with a budget bait lets the sleigh thief take 4000 gold on every escape (premium bait is safe), and catches pay 100% of their gold. A launch (100 Readiness) pays 8000 gold; a run that times out pays 30 gold per Readiness. Solved exactly over every Readiness and hunts-left state, with the cheapest-net bait (the same as 1c, so the bait cost is small). Left out: the launch item (silver_sleighbell), the forced Cinderhoof fight after 2 launches, pillage.
 
 | Gear | Setup used | Gold / hunt, ride off | Gold / hunt, ride on (after thief) | On vs off | Hunts per run | Runs that launch | Net per hunt after bait (off / on) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1. Beginner | Snow Globe Prison + Yule Log Base | 1193 | 13 | -99% | 39.0 | 15% | 743 / -437 |
-| 2. Recommended | Sleigh-Bell Snapper + Gingerbread Cottage | 1369 | 166 | -88% | 37.1 | 40% | 919 / -284 |
-| 3. Endgame | Sleigh-Bell Snapper + Gingerbread Cottage | 1369 | 166 | -88% | 37.1 | 40% | 919 / -284 |
+| 1. Beginner | Snow Globe Prison + Yule Log Base | 1250 | 1335 | +7% | 38.6 | 20% | -750 / -665 |
+| 2. Recommended | Sleigh-Bell Snapper + Gingerbread Cottage | 1369 | 17 | -99% | 37.1 | 40% | 919 / -433 |
+| 3. Endgame | Sleigh-Bell Snapper + Gingerbread Cottage | 1369 | 17 | -99% | 37.1 | 40% | 919 / -433 |
 
 ### 1e. Farm and push: the loop in every area
 
@@ -148,7 +148,7 @@ The loop (eddy, 28 Nov): **farm** a stage with its cheap bait to earn gold, **pu
 | Cookie Pantry | farm | 18 | 10 (Stale Cookie 8) | -1 (Sugar Cookie 20) | - | - | - | - | - |
 | Wrapping Room | sink | 107 | 83 (Glitter Gumdrop 24) | 73 (Golden Bow Bonbon 100) | 18 (Cookie Pantry) | 1.3x | 66 | 16 (gross 40) | 1.6x |
 | Toy Workshop | farm | 351 | 201 (Gingersnap 150) | -145 (Peppermint Bark 450) | 107 (Wrapping Room) | 1.4x | 84 | 143 (gross 293) | 1.7x |
-| Reindeer Stables | sink | 1369 | 919 (Hay Biscuit 450) | -90 (Hot Cocoa 1500) | 351 (Toy Workshop) | 1.3x | 71 | 437 (gross 887) | 2.2x |
+| Reindeer Stables | sink | 1369 | 919 (Hay Biscuit 450) | -590 (Hot Cocoa 2000) | 351 (Toy Workshop) | 1.3x | 71 | 437 (gross 887) | 2.2x |
 | Carol Loft | farm | 82 | 58 (Honey Lozenge 24) | 1 (Spiced Honey Drop 75) | 18 (Cookie Pantry) | 1.3x | 66 | 23 (gross 47) | 2.3x |
 
 **Jackpot elves** (`jackpot: true`): rare elves with a low encounter weight (more with push bait) that pay far more gold than the area's usual catch, enough to feel like a leap forward or to buy part of the next area's gear. Recommended gear, best set per bait. **Share of income** = jackpot gold per hunt over the area's gross gold per hunt.
@@ -273,6 +273,23 @@ Attraction and Cheer charms (Jingle Bell, Cheer charms) do not change catch chan
 Written for eddy. Findings and recommendations first, numbers second. Report 1 used `npm run simulate -- --players 1000 --seeds 5` (5,000 virtual hunters). Report 2 uses 1,000 players, seed 1 per scenario (eddy asked to cut the run time); the baseline there is 1,286 against 1,291 above, so the two agree within 0.5%. Tuning is a separate task: nothing in `content/` changed.
 
 **Standard game-length metrics (eddy, 27 Nov): every report states both.** (1) Median hunts to rank 5. (2) Hunts to catch every elf, 100% of the Naughty List portraits, Carol Loft and bosses included. The simulator prints both at the top of every run, with the mean, p10, p90 and the share of players who finish (cap 20,000 hunts, `--max-collect-hunts`).
+
+### Report 19: sleigh run catches pay full gold (200 players, seed 1, Cheer and events on)
+
+eddy: catches during a sleigh run pay 100% gold, not 25% (`catchGoldMult` 0.25 to 1). Follow-ups the same day: Hot Cocoa 1,500 to 2,000 and the sleigh thief 800 to 4,000 gold. Only checks 1c to 1e move.
+
+| Metric | Before | After |
+| --- | --- | --- |
+| Hunts to rank 5 | median 1,698 (197 of 200 reach it) | median 1,701 (197 of 200) |
+| Hunts to catch every elf | median 1,706 | median 1,706 |
+| Run on, Recommended gear: gold per hunt | 166 (-88% vs off) | 1,202 (-12% vs off) |
+| Run on, net per hunt after bait | -284 | +752 (off +919) |
+| Runs that launch | 40% | 40% |
+| Balance flags | 9 | 9 (unchanged) |
+
+Hot Cocoa runs (Recommended gear): gold per hunt about 1,541 to 1,557 on, so net about +41 to +57 at 1,500 and about -460 at 2,000. Hay Biscuit runs netted +752 per hunt (check 1d picks the best bait), so the budget-bait run was the better deal. eddy: raise the thief. `thiefGold` 800 to 4,000: Hay Biscuit runs now net about -433 per hunt, Hot Cocoa runs about -440 (1d now reports -433 for the Recommended gear; Beginner picks Hot Cocoa). Flags unchanged at 9. Final sim: median 1,693 hunts to rank 5 (197 of 200), median 1,727 to catch every elf.
+
+The run is no longer a gold sink: it earns about 18% less than hunting with the run off. Cinderhoof's two launches still cost 2,000 gold and a Silver Sleighbell each.
 
 ### Report 18: the loop bot wears charms on pushes; walkthrough prices refreshed (200 players, seed 1, Cheer and events on)
 
