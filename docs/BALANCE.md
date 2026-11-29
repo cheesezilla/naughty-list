@@ -138,6 +138,8 @@ Net gold per hunt = expected gold from catches (encounter weight x catch rate x 
 | 1. Beginner | Snow Globe Prison + Yule Log Base | 1250 | 1335 | +7% | 38.6 | 20% | -750 / -665 |
 | 2. Recommended | Snow Globe Prison + Gingerbread Cottage | 1410 | 1560 | +11% | 36.2 | 47% | -590 / -440 |
 | 3. Endgame | Snow Globe Prison + Gingerbread Cottage | 1410 | 1560 | +11% | 36.2 | 47% | -590 / -440 |
+Net per hunt on a run by bait, Recommended gear (Snow Globe Prison + Gingerbread Cottage): hot_cocoa -440, hay_biscuit -1170.
+
 
 ### 1e. Farm and push: the loop in every area
 
@@ -276,7 +278,7 @@ Written for eddy. Findings and recommendations first, numbers second. Report 1 u
 
 ### Report 20: sleigh thief 4,000 to 6,000 (200 players, seed 1, Cheer and events on)
 
-eddy: make the pillage more, so Hay Biscuit is clearly the worse bait on a run. `thiefGold` 4,000 to 6,000 (a round number that is easy to read). Each escape on Hay Biscuit now costs 6,000 gold (capped at gold held), so a Hay Biscuit run nets about -1,100 gold per hunt with Recommended gear (about -433 at 4,000, estimated from the 1d gold per hunt), against -440 on Hot Cocoa; check 1d now picks Hot Cocoa for the Recommended and Endgame tiers (net on -440). Flags unchanged at 9. Sim: median 1,686 hunts to rank 5, median 1,737 hunts to catch every elf (197 of 200 catch all).
+eddy: make the pillage more, so Hay Biscuit is clearly the worse bait on a run. `thiefGold` 4,000 to 6,000 (a round number that is easy to read). Each escape on Hay Biscuit now costs 6,000 gold (capped at gold held), so a Hay Biscuit run nets about -1,170 gold per hunt with Recommended gear (was about -433 at 4,000; 1d now prints net by bait), against -440 on Hot Cocoa; check 1d now picks Hot Cocoa for the Recommended and Endgame tiers (net on -440). Flags unchanged at 9. Sim: median 1,686 hunts to rank 5, median 1,737 hunts to catch every elf (197 of 200 catch all).
 
 ### Report 19: sleigh run catches pay full gold (200 players, seed 1, Cheer and events on)
 

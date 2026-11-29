@@ -243,6 +243,12 @@ const goldRows: { id: string; beg: number; rec: number; end: number }[] = [];
       rows.push([label, fmt(r.s), r.off.toFixed(0), r.on.toFixed(0), `${(r.on - r.off >= 0 ? '+' : '')}${(((r.on / r.off) - 1) * 100).toFixed(0)}%`, r.hunts.toFixed(1), `${(r.launches * 100).toFixed(0)}%`, `${(r.off - r.price).toFixed(0)} / ${(r.on - r.price).toFixed(0)}`]);
     }
     table(['Gear', 'Setup used', 'Gold / hunt, ride off', 'Gold / hunt, ride on (after thief)', 'On vs off', 'Hunts per run', 'Runs that launch', 'Net per hunt after bait (off / on)'], rows);
+    if (R) {
+      const rs = (R.traps as string[]).flatMap((trap) => (R.bases as string[]).map((base) => ({ trap, base, charm: null as string | null })));
+      const best = pick(rs, loc.rank);
+      const per = shop.filter((b) => b.rank <= loc.rank && baitWorksHere(loc, b.id)).map((b) => { const r = run(best.s, b.id, b.price as number); return `${b.id} ${(r.on - r.price).toFixed(0)}`; });
+      out.push(`Net per hunt on a run by bait, Recommended gear (${fmt(best.s)}): ${per.join(', ')}.`, '');
+    }
   }
 }
 
