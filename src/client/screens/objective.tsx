@@ -186,7 +186,7 @@ function SleighPanel({ o, s, location }: { o: Sleigh; s?: Extract<ObjectiveState
     return (
       <>
         <h3><Art slot="materials" id="silver_sleighbell" class="panel-icon" alt="" />Sleigh Run {s?.launches ? <small>{s.launches} launched</small> : null}</h3>
-        <p class="panel-line">Get the sleigh 100% ready within {o.hunts} hunts. Catches build Readiness; escaped thieves take it away. Launch it and {name(o.boss)} attacks.{(o.thiefGold > 0 || o.catchGoldMult < 1) && <> Catches pay {Math.round(o.catchGoldMult * 100)}% gold while a run is on.{o.thiefGold > 0 && <> Hunt with a budget bait and the sleigh thief robs you of {o.thiefGold} gold every time an elf escapes; premium bait keeps him away.</>}</>}</p>
+        <p class="panel-line">Prepare Santa's sleigh for launch within {o.hunts} hunts! Every catch brings it closer to readiness, but escaped thieves will set it back. {name(o.boss)} strikes after {o.bossAfterLaunches} launch{o.bossAfterLaunches === 1 ? '' : 'es'}!{o.thiefGold > 0 && <> Choose your bait wisely: budget bait lets escaping elves steal an extra {o.thiefGold} gold, while premium bait keeps your pockets safe.</>}</p>
         <button class="primary-btn wide" onClick={() => act('/api/objective', { action: 'start_run' }, `Sleigh run started: ${o.hunts} hunts.`)}>Start sleigh run</button>
       </>
     );
