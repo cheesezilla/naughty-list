@@ -18,7 +18,7 @@
 import { writeFileSync } from 'node:fs';
 import { loadContent } from '../src/content/load.js';
 import type { Content } from '../src/content/schema.js';
-import { baitGoldValue, gameData, priceOf } from '../src/engine/data.js';
+import { baitGoldValue, gameData, itemOfKind, priceOf } from '../src/engine/data.js';
 import { hunt } from '../src/engine/hunt.js';
 import { cheerAction, eventAction, isPushing } from '../src/engine/index.js';
 import { checkAchievements } from '../src/engine/achievements.js';
@@ -569,7 +569,7 @@ function playObjective(p: PlayerState, rng: Rng, log: Log): PlayerState {
     // ride-off hunts until then), and abandons a run it can no longer pay for.
     const ownsRunTrap = (q: PlayerState) => ['snow_globe_prison', 'sleigh_bell_snapper'].some((t) => count(q, t) > 0);
     const ob = loc.objective;
-    const perHunt = ob.upkeep + baitPrice(p.setup.bait ?? '');
+    const perHunt = baitPrice(p.setup.bait ?? '') + (itemOfKind(data, p.setup.bait ?? '', 'bait')?.role === 'push' ? 0 : Math.round(ob.thiefGold * 0.4));
     // The loop bot also wants a reason (an uncaught Stables mini boss or boss) and fair odds of a launch with what it has armed.
     const reason = !LOOP || loc.imps.some((i) => (i.tier === 'miniboss' || i.tier === 'boss') && (p.catches[i.id] ?? 0) === 0);
     if ((!s || (s.type === 'sleigh_run' && !s.active && !s.forced)) && p.gold >= ob.hunts * perHunt && ownsRunTrap(p) && reason && (!LOOP || worthRun(p))) {
@@ -722,12 +722,12 @@ function play(rng: Rng, playerNo: number): Log {
       const st = log.stage[stageNow];
       st.hunts++;
       st.bait += r.entry.baitUsed * baitPrice(baitBefore ?? '');
-      st.upkeep += r.entry.upkeep ?? 0;
+      st.upkeep += r.entry.thief ?? 0;
       if (r.entry.outcome === 'catch') { st.caught++; st.gold += r.entry.gold; st.points += r.entry.points; if (r.entry.imp && data.imps.get(r.entry.imp)?.jackpot) st.jackpotGold += r.entry.gold; }
       if (r.entry.firstCatch) { st.firstCatches++; brain.replan = true; }
       if (r.entry.cheer?.full || r.entry.events?.length) { if (r.entry.events?.length) st.events += r.entry.events.length; }
       if (underBoon) st.eventHunts++;
-      log.upkeepSpent += r.entry.upkeep ?? 0;
+      log.upkeepSpent += r.entry.thief ?? 0;
       if (r.entry.floorBait) log.floorHunts++;
     }
     if (r.entry.pillage) {
@@ -965,7 +965,7 @@ console.log('\nGold flow, players who reached the end (per player, median)');
 console.log(`  Jackpot elves: ${fmt(sumOf((l) => l.jackpotCatches) / TOTAL)} caught per player, worth ${fmt(sumOf((l) => l.jackpotGold) / TOTAL)} gold per player (${pct(sumOf((l) => l.jackpotGold) / sumOf((l) => l.goldIn))} of gold from catches)`);
 console.log(`  Earned from catches ${fmt(quant(done.map((l) => l.goldIn), 0.5))}, bait used ${fmt(quant(done.map((l) => l.baitSpent), 0.5))} (${pct(sumOf((l) => l.baitSpent) / sumOf((l) => l.goldIn))} of gold earned), lost to pillage ${fmt(quant(done.map((l) => l.pillageLost), 0.5))}`);
 console.log('  Gold in hand at rank-up (median): ' + content.ranks.slice(1).map((r) => `R${r.rank} ${fmt(quant(logs.map((l) => l.goldAtRank[r.rank]).filter((x): x is number => x !== undefined), 0.5))}`).join(', '));
-console.log(`  Sleigh upkeep paid ${fmt(quant(done.map((l) => l.upkeepSpent), 0.5))} (median)`);
+console.log(`  Sleigh thief gold lost ${fmt(quant(done.map((l) => l.upkeepSpent), 0.5))} (median)`);
 console.log(`  Hunts that dropped loot: ${pct(sumOf((l) => l.lootHunts) / sumOf((l) => l.hunts))}`);
 
 // ---------- Farm and push stages ----------

@@ -187,12 +187,14 @@ const goldRows: { id: string; beg: number; rec: number; end: number }[] = [];
   const f = loc ? T.fresh[loc.id] : undefined;
   if (loc && ob && f) {
     h(`### 1d. ${loc.name}: gold per hunt with the sleigh run off and on`);
-    out.push(`**Off** = hunting without starting a run (the 1c numbers). **On** = back-to-back sleigh runs: each run lasts up to ${ob.hunts} hunts, catches add Readiness (${Object.entries(ob.gain).map(([k, v]) => `${k} +${v}`).join(', ')}), escapes from ${Object.keys(ob.loss).map((id) => impName(id)).join(' and ')} take some away, and from ${ob.minibossFrom} Readiness ${impName(ob.miniboss)} comes at weight ${ob.minibossWeight}. While a run is on, each hunt costs ${ob.upkeep ?? 0} gold of upkeep and catches pay ${Math.round((ob.catchGoldMult ?? 1) * 100)}% of their gold. A launch (100 Readiness) pays ${ob.launchGold} gold; a run that times out pays ${ob.failGoldPerReadiness} gold per Readiness. Solved exactly over every Readiness and hunts-left state, with the cheapest-net bait (the same as 1c, so the bait cost is small). Left out: the launch item (${Object.keys(ob.launchItems).join(', ')}), the forced ${impName(ob.boss)} fight after ${ob.bossAfterLaunches} launches, pillage.`, '');
+    out.push(`**Off** = hunting without starting a run (the 1c numbers). **On** = back-to-back sleigh runs: each run lasts up to ${ob.hunts} hunts, catches add Readiness (${Object.entries(ob.gain).map(([k, v]) => `${k} +${v}`).join(', ')}), escapes from ${Object.keys(ob.loss).map((id) => impName(id)).join(' and ')} take some away, and from ${ob.minibossFrom} Readiness ${impName(ob.miniboss)} comes at weight ${ob.minibossWeight}. While a run is on, hunting with a budget bait lets the sleigh thief take ${ob.thiefGold ?? 0} gold on every escape (premium bait is safe), and catches pay ${Math.round((ob.catchGoldMult ?? 1) * 100)}% of their gold. A launch (100 Readiness) pays ${ob.launchGold} gold; a run that times out pays ${ob.failGoldPerReadiness} gold per Readiness. Solved exactly over every Readiness and hunts-left state, with the cheapest-net bait (the same as 1c, so the bait cost is small). Left out: the launch item (${Object.keys(ob.launchItems).join(', ')}), the forced ${impName(ob.boss)} fight after ${ob.bossAfterLaunches} launches, pillage.`, '');
     const shop = I.baits.filter((b) => b.price !== null && b.price !== undefined);
     const allSets: Setup[] = allTraps.flatMap((trap) => allBases.map((base) => ({ trap, base, charm: null })));
     const run = (s: Setup, baitId: string, price: number) => {
       const stats = setupStats(content, { ...s, bait: baitId }, loc);
       const ws = impWeights(data, loc, baitId, allureFactor(content.constants, stats.attraction));
+      const baitRole = shop.find((x) => x.id === baitId)?.role;
+      const thief = baitRole === 'push' ? 0 : (ob.thiefGold ?? 0);
       const wsHot = ws.map((w, j) => (loc.imps[j]!.id === ob.miniboss ? ob.minibossWeight : w));
       const dist = (w: number[]) => { const t = w.reduce((a, b) => a + b, 0) || 1; return loc.imps.map((imp, j) => ({ imp, p: w[j]! / t, c: catchChance(stats, imp, content.constants.catchCap, luckFactor(content.constants, imp)) })); };
       const cold = dist(ws), hot = dist(wsHot);
@@ -200,10 +202,10 @@ const goldRows: { id: string; beg: number; rec: number; end: number }[] = [];
       const G: number[][] = [], Tm: number[][] = [], L: number[][] = [];
       for (let left = 0; left <= ob.hunts; left++) { G.push(new Array(101).fill(0)); Tm.push(new Array(101).fill(0)); L.push(new Array(101).fill(0)); }
       for (let left = 1; left <= ob.hunts; left++) for (let r = 0; r < 100; r++) {
-        let g = -(ob.upkeep ?? 0), t = 1, l = 0;
+        let g = 0, t = 1, l = 0;
         for (const o of (r >= ob.minibossFrom ? hot : cold)) {
           const gain = (ob.gain as Record<string, number>)[o.imp.tier] ?? 0;
-          const outcomes: [number, number, number][] = [[o.c, Math.min(100, r + gain), o.imp.gold * (ob.catchGoldMult ?? 1)], [1 - o.c, Math.max(0, r - ((ob.loss as Record<string, number>)[o.imp.id] ?? 0)), 0]];
+          const outcomes: [number, number, number][] = [[o.c, Math.min(100, r + gain), o.imp.gold * (ob.catchGoldMult ?? 1)], [1 - o.c, Math.max(0, r - ((ob.loss as Record<string, number>)[o.imp.id] ?? 0)), -thief]];
           for (const [pr, r2, gold] of outcomes) {
             const w = o.p * pr;
             if (w === 0) continue;
@@ -240,7 +242,7 @@ const goldRows: { id: string; beg: number; rec: number; end: number }[] = [];
       const r = pick(sets, mr);
       rows.push([label, fmt(r.s), r.off.toFixed(0), r.on.toFixed(0), `${(r.on - r.off >= 0 ? '+' : '')}${(((r.on / r.off) - 1) * 100).toFixed(0)}%`, r.hunts.toFixed(1), `${(r.launches * 100).toFixed(0)}%`, `${(r.off - r.price).toFixed(0)} / ${(r.on - r.price).toFixed(0)}`]);
     }
-    table(['Gear', 'Setup used', 'Gold / hunt, ride off', 'Gold / hunt, ride on (after upkeep)', 'On vs off', 'Hunts per run', 'Runs that launch', 'Net per hunt after bait (off / on)'], rows);
+    table(['Gear', 'Setup used', 'Gold / hunt, ride off', 'Gold / hunt, ride on (after thief)', 'On vs off', 'Hunts per run', 'Runs that launch', 'Net per hunt after bait (off / on)'], rows);
   }
 }
 

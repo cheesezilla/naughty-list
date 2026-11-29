@@ -238,7 +238,7 @@ function StageCard() {
   );
 }
 
-/** Admin-only dev card. Gold this session: earned, spent on bait, upkeep and pillage, net, and net per hunt. */
+/** Admin-only dev card. Gold this session: earned, spent on bait and pillage, net, and net per hunt. */
 function SessionCard() {
   const { session, resetSession, user } = useGame();
   const prefs = usePrefs();
@@ -249,7 +249,7 @@ function SessionCard() {
   return (
     <div class="card session-card" aria-label="Gold this session">
       <div class="row-head"><b>Gold this session</b><span class={`pill ${net >= 0 ? 'green' : 'red'}`}>{sign(net)}</span></div>
-      <small class="muted">Earned {num(session.earned)} · spent {num(session.spent)} (bait, upkeep, pillage) · {sign(per)} per hunt over {plural(session.hunts, 'hunt')}</small>
+      <small class="muted">Earned {num(session.earned)} · spent {num(session.spent)} (bait, pillage) · {sign(per)} per hunt over {plural(session.hunts, 'hunt')}</small>
       <button class="text-btn" onClick={resetSession}>Reset</button>
     </div>
   );

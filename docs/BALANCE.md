@@ -131,13 +131,13 @@ Net gold per hunt = expected gold from catches (encounter weight x catch rate x 
 
 ### 1d. Reindeer Stables: gold per hunt with the sleigh run off and on
 
-**Off** = hunting without starting a run (the 1c numbers). **On** = back-to-back sleigh runs: each run lasts up to 40 hunts, catches add Readiness (common +5, rare +12, miniboss +20), escapes from Bell Thief and Harness Snipper take some away, and from 50 Readiness Antler Ripper comes at weight 6. While a run is on, each hunt costs 300 gold of upkeep and catches pay 25% of their gold. A launch (100 Readiness) pays 8000 gold; a run that times out pays 30 gold per Readiness. Solved exactly over every Readiness and hunts-left state, with the cheapest-net bait (the same as 1c, so the bait cost is small). Left out: the launch item (silver_sleighbell), the forced Cinderhoof fight after 2 launches, pillage.
+**Off** = hunting without starting a run (the 1c numbers). **On** = back-to-back sleigh runs: each run lasts up to 40 hunts, catches add Readiness (common +5, rare +12, miniboss +20), escapes from Bell Thief and Harness Snipper take some away, and from 50 Readiness Antler Ripper comes at weight 6. While a run is on, hunting with a budget bait lets the sleigh thief take 800 gold on every escape (premium bait is safe), and catches pay 25% of their gold. A launch (100 Readiness) pays 8000 gold; a run that times out pays 30 gold per Readiness. Solved exactly over every Readiness and hunts-left state, with the cheapest-net bait (the same as 1c, so the bait cost is small). Left out: the launch item (silver_sleighbell), the forced Cinderhoof fight after 2 launches, pillage.
 
-| Gear | Setup used | Gold / hunt, ride off | Gold / hunt, ride on (after upkeep) | On vs off | Hunts per run | Runs that launch | Net per hunt after bait (off / on) |
+| Gear | Setup used | Gold / hunt, ride off | Gold / hunt, ride on (after thief) | On vs off | Hunts per run | Runs that launch | Net per hunt after bait (off / on) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1. Beginner | Snow Globe Prison + Yule Log Base | 1193 | 64 | -95% | 39.0 | 15% | 743 / -386 |
-| 2. Recommended | Sleigh-Bell Snapper + Gingerbread Cottage | 1369 | 162 | -88% | 37.1 | 40% | 919 / -288 |
-| 3. Endgame | Sleigh-Bell Snapper + Gingerbread Cottage | 1369 | 162 | -88% | 37.1 | 40% | 919 / -288 |
+| 1. Beginner | Snow Globe Prison + Yule Log Base | 1193 | 13 | -99% | 39.0 | 15% | 743 / -437 |
+| 2. Recommended | Sleigh-Bell Snapper + Gingerbread Cottage | 1369 | 166 | -88% | 37.1 | 40% | 919 / -284 |
+| 3. Endgame | Sleigh-Bell Snapper + Gingerbread Cottage | 1369 | 166 | -88% | 37.1 | 40% | 919 / -284 |
 
 ### 1e. Farm and push: the loop in every area
 
@@ -148,7 +148,7 @@ The loop (eddy, 28 Nov): **farm** a stage with its cheap bait to earn gold, **pu
 | Cookie Pantry | farm | 18 | 10 (Stale Cookie 8) | -1 (Sugar Cookie 20) | - | - | - | - | - |
 | Wrapping Room | sink | 107 | 83 (Glitter Gumdrop 24) | 73 (Golden Bow Bonbon 100) | 18 (Cookie Pantry) | 1.3x | 66 | 16 (gross 40) | 1.6x |
 | Toy Workshop | farm | 351 | 201 (Gingersnap 150) | -145 (Peppermint Bark 450) | 107 (Wrapping Room) | 1.4x | 84 | 143 (gross 293) | 1.7x |
-| Reindeer Stables | sink | 1369 | 919 (Hay Biscuit 450) | 210 (Hot Cocoa 1200) | 351 (Toy Workshop) | 1.3x | 71 | 437 (gross 887) | 2.2x |
+| Reindeer Stables | sink | 1369 | 919 (Hay Biscuit 450) | -90 (Hot Cocoa 1500) | 351 (Toy Workshop) | 1.3x | 71 | 437 (gross 887) | 2.2x |
 | Carol Loft | farm | 82 | 58 (Honey Lozenge 24) | 1 (Spiced Honey Drop 75) | 18 (Cookie Pantry) | 1.3x | 66 | 23 (gross 47) | 2.3x |
 
 **Jackpot elves** (`jackpot: true`): rare elves with a low encounter weight (more with push bait) that pay far more gold than the area's usual catch, enough to feel like a leap forward or to buy part of the next area's gear. Recommended gear, best set per bait. **Share of income** = jackpot gold per hunt over the area's gross gold per hunt.
@@ -345,6 +345,10 @@ Pace is now back to or faster than before Report 15, because boons are drawn mor
 ### Report 14: pacing targets for ranks 3 and 4 raised (200 players, seed 1, Cheer and events on)
 
 Targets only, no content or gameplay change (eddy, 28 Nov: pacing is fine). The loop bot takes a median 496 hunts in rank 3 and 742 in rank 4, so the simulator targets move from 400 to 500 (rank 3) and from 600 to 750 (rank 4). Ranks 1 and 2 stay at 150 and 250. All four ranks now read ok (143, 268, 496, 742). Rank 5 median stays 1,679 hunts.
+
+### Report 14: sleigh toll folded into bait (200 players, seed 42, Cheer and events on)
+
+Per-hunt gold upkeep (300) removed; Hot Cocoa 1,200 to 1,500; a run hunted on budget bait loses 800 gold to the thief on every escape. Balance 1d, recommended gear: net per hunt on a run -284 (was -288); beginner -437 (was -386). Simulated: median 1,692 hunts to rank 5, 1,783 to catch every elf (197 of 200 reach rank 5, 195 catch all). The bot runs on Hot Cocoa so it never meets the thief. No balance flag changed.
 
 ### Report 13: simulator plays the farm and push loop (200 players, seed 1, Cheer and events on)
 
