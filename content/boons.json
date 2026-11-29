@@ -3,7 +3,7 @@
   { "id": "free_bait", "name": "Free Bait", "rarity": "common", "hunts": 6, "text": "Your armed bait is not used up. Its Allure still counts.", "effect": { "freeBait": true } },
   { "id": "steady_hands", "name": "Steady Hands", "rarity": "common", "hunts": 5, "text": "+30% trap power.", "effect": { "powerMult": 1.3 } },
   { "id": "lucky_stocking", "name": "Lucky Stocking", "rarity": "common", "hunts": 5, "text": "+6 luck.", "effect": { "luckAdd": 6 } },
-  { "id": "sweet_tooth", "name": "Sweet Tooth", "rarity": "common", "hunts": 6, "text": "+25% Allure, so rarer elves show up more.", "effect": { "attractionBonus": 0.25 } },
+  { "id": "sweet_tooth", "name": "Sweet Tooth", "rarity": "common", "hunts": 6, "text": "+25% Allure, so rarer elves show up more.", "effect": { "allureBonus": 0.25 } },
   { "id": "cosy_mittens", "name": "Cosy Mittens", "rarity": "common", "hunts": 8, "text": "No pillage on an escape: nothing is stolen.", "effect": { "noPillage": true } },
   { "id": "starfall", "name": "Starfall", "rarity": "rare", "hunts": 4, "text": "Rare elves, mini bosses and bosses are twice as likely to show up.", "effect": { "rareMult": 2 } },
   { "id": "full_sack", "name": "Full Sack", "rarity": "rare", "hunts": 4, "text": "Loot drops x2 and every catch drops at least one material.", "effect": { "lootMult": 2, "minLoot": 1 } },

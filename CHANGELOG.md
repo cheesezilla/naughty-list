@@ -6,6 +6,10 @@ Each version's section is also the text of its GitHub Release, so write it for p
 
 ## [Unreleased]
 
+### Allure
+- "Attraction" is now **Allure** everywhere. Item cards show an Allure rating (1.00 is neutral); standard gear tops out at 1.2.
+- The **Jingle Bell Charm** now adds +0.5 Allure on top, so rare elves, mini bosses and bosses visit about half again as often with any bait. Crafted baits (Fruitcake, Golden Bow Bonbon, Gilded Cocoa) have higher Allure than the shop baits.
+
 ### Balance
 - Catches during a sleigh run pay full gold again, not a quarter.
 - The sleigh run no longer charges gold every hunt. Hot Cocoa now costs 2,000, and hunting a run with Hay Biscuit lets the sleigh thief take 4,000 gold whenever an elf escapes, and Hay Biscuit catches add 10% less readiness.

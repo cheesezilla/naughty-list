@@ -3,7 +3,7 @@ import { hunt, rollPillage } from '../src/engine/hunt.js';
 import { newPlayer, buy, sell, craft, equip, travel, grantKeys, keyNeeded, type PlayerState } from '../src/engine/player.js';
 import { seededRng } from '../src/engine/rng.js';
 import { catchChance, effectiveness, huntOdds, luckFactor } from '../src/engine/odds.js';
-import { content, scripted, withConstants } from './helpers.js';
+import { content, scripted, withAllure, withConstants } from './helpers.js';
 
 const fresh = () => newPlayer(content);
 const fresh300 = () => ({ ...fresh(), gold: 300 });
@@ -27,12 +27,11 @@ describe('hunt', () => {
     expect(r.player.stats.hunts).toBe(1);
   });
 
-  it('allure scales rare, mini boss and boss odds by attraction / baseline, and leaves commons alone', () => {
+  it('allure scales rare, mini boss and boss odds by the allure rating, and leaves commons alone', () => {
     const setup = { trap: 'starlit_stocking', base: 'cardboard_box', bait: 'stale_cookie', charm: null };
     const loc = 'cookie_pantry';
-    const a = huntOdds(content, setup, loc).stats.attraction;
-    const neutral = huntOdds(withConstants({ allure: { baseline: a } }), setup, loc);
-    const strong = huntOdds(withConstants({ allure: { baseline: a / 2 } }), setup, loc);
+    const neutral = huntOdds(withAllure(1), setup, loc);
+    const strong = huntOdds(withAllure(2), setup, loc);
     const rare = (o: typeof neutral) => o.imps.find((i) => i.imp.tier === 'rare')!.encounter;
     const common = (o: typeof neutral) => o.imps.find((i) => i.imp.tier === 'common')!.encounter;
     expect(rare(strong)).toBeGreaterThan(rare(neutral));
@@ -367,8 +366,8 @@ describe('carol loft and luck', () => {
   });
 
   it('gives luck more say against commons than bosses, and power more against bosses', () => {
-    const luckBuild = { power: 1500, luck: 12, attraction: 1, type: 'carol' };
-    const powerBuild = { power: 1800, luck: 8, attraction: 1, type: 'carol' };
+    const luckBuild = { power: 1500, luck: 12, allure: 1, type: 'carol' };
+    const powerBuild = { power: 1800, luck: 8, allure: 1, type: 'carol' };
     const all = content.locations.flatMap((l) => l.imps);
     const get = (id: string) => all.find((i) => i.id === id)!;
     const chance = (s: typeof luckBuild, id: string) => catchChance(s, get(id), 0.98, luckFactor(content.constants, get(id)));

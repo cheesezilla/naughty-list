@@ -1,6 +1,6 @@
 import type { Content, Imp, PillageKind } from '../content/schema.js';
 import { baitGoldValue, gameData, itemOfKind } from './data.js';
-import { allureFactor, baitWorksHere, catchChance, effectiveness, impWeights, luckFactor, setupStats } from './odds.js';
+import { baitWorksHere, catchChance, effectiveness, impWeights, luckFactor, setupStats } from './odds.js';
 import { addItem, bump, count, rankFor, type PlayerState } from './player.js';
 import { pickWeighted, type Rng } from './rng.js';
 import { afterHunt, objectiveState, objectiveWeights, type ObjectiveResult } from './objectives.js';
@@ -122,7 +122,7 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
 
   p.stats.hunts += 1;
   const mods = modsOf(content, p);
-  const baseStats = setupStats(content, p.setup, location, mods.attractionBonus);
+  const baseStats = setupStats(content, p.setup, location, mods.allureBonus);
   const stats = { ...baseStats, power: baseStats.power * mods.powerMult, luck: (baseStats.luck + mods.luckAdd) * mods.luckMult };
   const entry: JournalEntry = { outcome: 'quiet', location: location.id, gold: 0, points: 0, loot: [], baitUsed: 0, charmUsed: false };
   if (rescued) entry.rescued = true;
@@ -145,7 +145,7 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
   };
 
   p.stats.attracted += 1;
-  const idx = pickWeighted(objectiveWeights(p, location, impWeights(data, location, p.setup.bait, boost?.odds ? 1 : allureFactor(c, stats.attraction) * mods.allureMult)), rng);
+  const idx = pickWeighted(objectiveWeights(p, location, impWeights(data, location, p.setup.bait, boost?.odds ? 1 : stats.allure * mods.allureMult)), rng);
   // Boss Bell: this hunt meets the area's boss, or its strongest mini boss.
   const bellImp = mods.bossBell
     ? location.imps.find((i) => i.tier === 'boss') ?? location.imps.filter((i) => i.tier === 'miniboss').sort((a, b) => b.power - a.power)[0]

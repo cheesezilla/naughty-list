@@ -459,7 +459,7 @@ function planLoop(p: PlayerState, log: Log, huntNo: number): PlayerState {
     // Out of the run's bait and no way to restock it: arm the best bait left that works here.
     if (!p.setup.bait || count(p, p.setup.bait) === 0) {
       const here = data.locations.get(p.location)!;
-      const any = content.items.baits.filter((b) => count(p, b.id) > 0 && baitWorksHere(here, b.id)).sort((a, b) => (b.attraction - a.attraction))[0];
+      const any = content.items.baits.filter((b) => count(p, b.id) > 0 && baitWorksHere(here, b.id)).sort((a, b) => (b.allure - a.allure))[0];
       if (any) p = apply(p, equip(content, p, 'bait', any.id));
     }
     return p;

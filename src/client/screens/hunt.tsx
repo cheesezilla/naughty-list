@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { baitWorksHere, count, huntOdds, priceOf, type Setup } from '../../engine/index.js';
+import { allureRate, baitWorksHere, count, huntOdds, priceOf, type Setup } from '../../engine/index.js';
 import { useGame } from '../game.js';
 import { Art, Icon } from '../lib/art.js';
 import { num, pct, plural } from '../lib/format.js';
@@ -35,7 +35,7 @@ export function RateBars({ setup }: { setup: Setup }) {
   const odds = huntOdds(content, setup, player.location);
   return (
     <div class="rate-bars">
-      <div><span>Allure</span><PowerBar rate={odds.stats.attraction} /></div>
+      <div><span>Allure</span><PowerBar rate={allureRate(odds.stats.allure)} /></div>
       <div class="catch"><span>Catch</span><PowerBar rate={catchIfAttracted(odds)} /></div>
     </div>
   );
@@ -315,8 +315,8 @@ function BaitSheet({ initial, onClose }: { initial: 'bait' | 'charm'; onClose: (
   };
   const describe = (i: (typeof list)[number]) => {
     const it = data.items.get(i.id)!;
-    if (it.kind === 'bait') return [it.role && ROLE_NAME[it.role], exact && pct(it.attraction), it.rareMultiplier && `rares ×${it.rareMultiplier}`].filter(Boolean).join(', ');
-    if (it.kind === 'charm') return [it.luck && `+${it.luck} luck`, exact && it.attraction && `+${pct(it.attraction)} attr.`, it.powerBonus && `+${pct(it.powerBonus)} power`].filter(Boolean).join(', ');
+    if (it.kind === 'bait') return [it.role && ROLE_NAME[it.role], `allure ${it.allure.toFixed(2)}`, it.rareMultiplier && `rares ×${it.rareMultiplier}`].filter(Boolean).join(', ');
+    if (it.kind === 'charm') return [it.luck && `+${it.luck} luck`, it.allure && `+${it.allure.toFixed(2)} allure`, it.powerBonus && `+${pct(it.powerBonus)} power`].filter(Boolean).join(', ');
     return '';
   };
   const exact = useExactOdds();
@@ -350,7 +350,7 @@ function BaitSheet({ initial, onClose }: { initial: 'bait' | 'charm'; onClose: (
           {wrongHere(chosen ?? null) && <p class="warn-text"><b>Wrong bait for the {here!.name}.</b> Every hunt here would use it up and the catch always fails. Use {goodNames}.</p>}
           {item?.kind === 'bait' && item.role && <p class="small"><b>{ROLE_NAME[item.role]}:</b> {ROLE_HELP[item.role]}.</p>}
           {item?.flavour && <p><b>{item.name}:</b> {item.flavour.description}</p>}
-          <p class="small">Catch chance {change(catchIfAttracted(before), catchIfAttracted(after), rateText)}; allure {change(before.stats.attraction, after.stats.attraction, rateText)}; power {change(before.stats.power, after.stats.power, num)}; luck {change(before.stats.luck, after.stats.luck, num)}</p>
+          <p class="small">Catch chance {change(catchIfAttracted(before), catchIfAttracted(after), rateText)}; allure {change(allureRate(before.stats.allure), allureRate(after.stats.allure), rateText)}; power {change(before.stats.power, after.stats.power, num)}; luck {change(before.stats.luck, after.stats.luck, num)}</p>
           <button class="primary-btn wide" onClick={use}>
             {confirming ? `Yes, use ${item?.name}` : wrongHere(chosen ?? null) ? `Use ${item?.name} anyway` : chosen ? `Use ${item?.name}` : 'Take off charm'}
           </button>

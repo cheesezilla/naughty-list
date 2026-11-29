@@ -1,4 +1,4 @@
-import { count, huntOdds, priceOf, sellValue, type AnyItem, type Setup } from '../../engine/index.js';
+import { allureRate, count, huntOdds, priceOf, sellValue, type AnyItem, type Setup } from '../../engine/index.js';
 import { useGame } from '../game.js';
 import { Art, itemSlot } from '../lib/art.js';
 import { num, pct, TYPE_NAME } from '../lib/format.js';
@@ -22,45 +22,48 @@ function sealedOr(item: AnyItem, value: string): string {
   return (item as { sealed?: boolean }).sealed ? '???' : value;
 }
 
+/** Allure ratings are shown as plain numbers (1.00 is neutral). */
+const al = (n: number) => n.toFixed(2);
+
 export function itemStats(item: AnyItem, exact: boolean): string {
   const bits: string[] = [];
   if (item.kind === 'trap' || item.kind === 'base') {
     bits.push(`Power ${sealedOr(item, num(item.power))}`, `Luck ${sealedOr(item, String(item.luck))}`);
-    if (exact && item.attraction) bits.push(`+${pct(item.attraction)} attraction`);
+    if (item.allure) bits.push(`+${al(item.allure)} allure`);
     if (item.kind === 'base' && item.goodFor) bits.push(item.goodFor);
     if (item.kind === 'base' && item.affinity) bits.push(`+${pct(item.affinity.powerBonus)} power with ${item.affinity.types.map((t) => TYPE_NAME[t]).join(' or ')} traps`);
   } else if (item.kind === 'bait') {
-    if (exact) bits.push(`${pct(item.attraction)} attraction`);
+    bits.push(`Allure ${al(item.allure)}`);
     if (item.rareMultiplier) bits.push(`rares ×${item.rareMultiplier}`);
   } else if (item.kind === 'charm') {
     if (item.luck) bits.push(`+${item.luck} luck`);
     if (item.power) bits.push(`+${item.power} power`);
     if (item.powerBonus) bits.push(`+${pct(item.powerBonus)} power`);
     if (item.kind === 'charm' && item.cheer) bits.push(cheerText(item.cheer));
-    if (item.attraction) bits.push(exact ? `+${pct(item.attraction)} attraction` : 'Attracts more elves');
+    if (item.allure) bits.push(`+${al(item.allure)} allure`);
   } else {
     bits.push(`Sells for ${num(item.sellPrice)} gold`);
   }
   return bits.join(' · ');
 }
 
-/** Labelled stat rows, the same order everywhere: Power, Luck, Attraction, Rare bonus, Good for, Affinity. */
+/** Labelled stat rows, the same order everywhere: Power, Luck, Allure, Rare bonus, Good for, Affinity. */
 export function itemStatRows(item: AnyItem, exact: boolean): [string, string][] {
   const rows: [string, string][] = [];
   if (item.kind === 'trap' || item.kind === 'base') {
     rows.push(['Power', sealedOr(item, num(item.power))], ['Luck', sealedOr(item, String(item.luck))]);
-    if (exact && item.attraction) rows.push(['Attraction', `+${pct(item.attraction)}`]);
+    if (item.allure) rows.push(['Allure', `+${al(item.allure)}`]);
     if (item.kind === 'base' && item.goodFor) rows.push(['Good for', item.goodFor]);
     if (item.kind === 'base' && item.affinity) rows.push(['Affinity', `+${pct(item.affinity.powerBonus)} power with ${item.affinity.types.map((t) => TYPE_NAME[t]).join(' or ')} traps`]);
   } else if (item.kind === 'bait') {
-    if (exact) rows.push(['Attraction', pct(item.attraction)]);
+    rows.push(['Allure', al(item.allure)]);
     if (item.rareMultiplier) rows.push(['Rares', `×${item.rareMultiplier}`]);
   } else if (item.kind === 'charm') {
     if (item.luck) rows.push(['Luck', `+${item.luck}`]);
     if (item.power) rows.push(['Power', `+${item.power}`]);
     if (item.powerBonus) rows.push(['Power', `+${pct(item.powerBonus)}`]);
     if (item.kind === 'charm' && item.cheer) rows.push(['Cheer', cheerText(item.cheer)]);
-    if (item.attraction) rows.push(['Attraction', exact ? `+${pct(item.attraction)}` : 'Boost']);
+    if (item.allure) rows.push(['Allure', `+${al(item.allure)}`]);
   }
   return rows;
 }
@@ -101,7 +104,7 @@ function Compare({ setup }: { setup: Setup }) {
     <div class="compare">
       {line('Power', a.stats.power, b.stats.power, num)}
       {line('Luck', a.stats.luck, b.stats.luck, num)}
-      {line('Allure', a.stats.attraction, b.stats.attraction, rateText)}
+      {line('Allure', allureRate(a.stats.allure), allureRate(b.stats.allure), rateText)}
       {line('Catch', catchIfAttracted(a), catchIfAttracted(b), rateText)}
     </div>
   );
@@ -209,9 +212,9 @@ export function ItemScreen({ id }: { id: string }) {
       <div class="pad stack">
         <p class="muted">You own {num(own)} · {where}</p>
         <div class="stat-row light">
-          {(item.kind === 'trap' || item.kind === 'base') && <>{big('Power', sealedOr(item, num(item.power)))}{big('Luck', sealedOr(item, String(item.luck)))}{exact && big('Attraction', `+${pct(item.attraction ?? 0)}`)}</>}
-          {item.kind === 'bait' && <>{exact && big('Attraction', pct(item.attraction))}{big('Rare elves', `×${item.rareMultiplier ?? 1}`)}{big('Rank', String(item.rank))}</>}
-          {item.kind === 'charm' && <>{big('Luck', `+${item.luck ?? 0}`)}{big('Power', item.powerBonus ? `+${pct(item.powerBonus)}` : `+${item.power ?? 0}`)}{exact && big('Attraction', `+${pct(item.attraction ?? 0)}`)}</>}
+          {(item.kind === 'trap' || item.kind === 'base') && <>{big('Power', sealedOr(item, num(item.power)))}{big('Luck', sealedOr(item, String(item.luck)))}{!!item.allure && big('Allure', `+${al(item.allure)}`)}</>}
+          {item.kind === 'bait' && <>{big('Allure', al(item.allure))}{big('Rare elves', `×${item.rareMultiplier ?? 1}`)}{big('Rank', String(item.rank))}</>}
+          {item.kind === 'charm' && <>{big('Luck', `+${item.luck ?? 0}`)}{big('Power', item.powerBonus ? `+${pct(item.powerBonus)}` : `+${item.power ?? 0}`)}{!!item.allure && big('Allure', `+${al(item.allure)}`)}</>}
           {item.kind === 'material' && <>{big('Sells for', `${num(sellValue(data, item))}`)}{big('Used in', String(usedIn.length))}</>}
         </div>
         {item.kind === 'base' && item.goodFor && <p class="small"><strong>Good for:</strong> {item.goodFor}{item.affinity && ` (+${pct(item.affinity.powerBonus)} power with ${item.affinity.types.map((t) => TYPE_NAME[t]).join(' or ')} traps)`}</p>}
