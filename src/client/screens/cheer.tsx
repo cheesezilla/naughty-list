@@ -56,14 +56,14 @@ export function HuntDock({ busy, onHunt }: { busy: boolean; onHunt: () => void }
         <div class={`hunt-wrap ${c.enabled ? 'metered' : ''}`}>
           <button class="hunt-btn" disabled={busy} onClick={onHunt}>Hunt</button>
           {c.enabled && (
-            <button class={`meter-tap ${full ? 'full' : ''} ${held ? 'held' : ''}`} onClick={() => setDetails(true)} aria-label={`${label}. Open Cheer details`}>
-              <small>{label}</small>
+            <div class={`meter-tap ${full ? 'full' : ''} ${held ? 'held' : ''}`}>
+              <button class="meter-label" onClick={() => setDetails(true)} aria-label={`${label}. Open Cheer details`}>{label} <span aria-hidden="true">ⓘ</span></button>
               <span class="segs" role="img" aria-label={`Cheer ${pips} of ${c.full}`}>
                 {Array.from({ length: segments }, (_, i) => (
                   <i class={`seg ${i < pips ? 'on' : ''} ${i >= c.full ? 'over' : ''} ${i >= prevPips && i < pips ? 'pop' : ''} ${i >= pips && i < prevPips ? 'drop' : ''}`} />
                 ))}
               </span>
-            </button>
+            </div>
           )}
         </div>
         {full && <button class="cash-btn" onClick={cashIn}>{draw ? <>Pick a<br />boon</> : <>Cash in</>}</button>}
