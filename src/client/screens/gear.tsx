@@ -3,7 +3,8 @@ import { useGame } from '../game.js';
 import { Art, itemSlot } from '../lib/art.js';
 import { num, pct, TYPE_NAME } from '../lib/format.js';
 import { go } from '../lib/route.js';
-import { BackRow, FullScreen, Tabs } from '../ui.js';
+import { BackRow, FullScreen, ShowAllBaits, Tabs } from '../ui.js';
+import { usePrefs } from '../lib/prefs.js';
 import { TypeMedal } from '../lib/medal.js';
 import { useExactOdds, useRateText } from '../lib/effectiveness.js';
 import { catchIfAttracted, TrapOnBase } from './hunt.js';
@@ -110,10 +111,14 @@ function Compare({ setup }: { setup: Setup }) {
 export function ArsenalScreen({ slot, previewId }: { slot: Slot; previewId?: string }) {
   const { content, data, player, act } = useGame();
   const exact = useExactOdds();
-  const list = [...data.items.values()].filter((i) => i.kind === slot);
+  const prefs = usePrefs();
+  const here = data.locations.get(player.location);
+  const current = player.setup[slot];
+  // Bait only matters if it works in this area; the equipped or previewed one always stays listed.
+  const shown = (i: AnyItem) => slot !== 'bait' || prefs.showAllBaits || !here?.baits || here.baits.includes(i.id) || i.id === current || i.id === previewId;
+  const list = [...data.items.values()].filter((i) => i.kind === slot && shown(i));
   const owned = list.filter((i) => count(player, i.id) > 0);
   const forSale = list.filter((i) => count(player, i.id) === 0 && priceOf(i) !== null);
-  const current = player.setup[slot];
   const previewing = previewId ?? current ?? owned[0]?.id;
   const item = previewing ? data.items.get(previewing) : undefined;
   const ownsPreview = !!item && count(player, item.id) > 0;
@@ -134,6 +139,7 @@ export function ArsenalScreen({ slot, previewId }: { slot: Slot; previewId?: str
             <p class="small muted">{previewing === current ? 'Your current setup.' : `Your setup with ${item.name} in place of your ${slot}.`}</p>
           </div>
         )}
+        {slot === 'bait' && <ShowAllBaits />}
         <h2 class="list-head">Your {noun} ({owned.length})</h2>
         <div class="item-list">
           {owned.map((i) => (

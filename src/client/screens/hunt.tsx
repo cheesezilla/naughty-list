@@ -5,7 +5,7 @@ import { Art, Icon } from '../lib/art.js';
 import { num, pct, plural } from '../lib/format.js';
 import { usePrefs } from '../lib/prefs.js';
 import { go } from '../lib/route.js';
-import { BottomNav, Sheet, Tabs, TopHeader } from '../ui.js';
+import { BottomNav, Sheet, ShowAllBaits, Tabs, TopHeader } from '../ui.js';
 import { PowerBar, useExactOdds, useRateText } from '../lib/effectiveness.js';
 import { LogRow } from './log.js';
 import { HintSheet, ObjectivePanel } from './objective.js';
@@ -298,14 +298,16 @@ function BaitSheet({ initial, onClose }: { initial: 'bait' | 'charm'; onClose: (
   const [tab, setTab] = useState<'bait' | 'charm'>(initial);
   const [pick, setPick] = useState<string | null | undefined>(undefined);
   const [confirming, setConfirming] = useState(false);
-  const list = (tab === 'bait' ? content.items.baits : content.items.charms).filter((i) => count(player, i.id) > 0);
   const current = player.setup[tab];
+  const here = data.locations.get(player.location);
+  // Bait that can't work in this area is hidden unless asked for; the equipped one always stays listed.
+  const list = (tab === 'bait' ? content.items.baits : content.items.charms)
+    .filter((i) => count(player, i.id) > 0 && (tab !== 'bait' || prefs.showAllBaits || !here?.baits || here.baits.includes(i.id) || i.id === current));
   const chosen = pick === undefined ? current : pick;
   const item = chosen ? data.items.get(chosen) : undefined;
   const before = huntOdds(content, player.setup, player.location);
   const after = huntOdds(content, { ...player.setup, [tab]: chosen }, player.location);
   const rare = item?.kind === 'bait' && item.price === null;
-  const here = data.locations.get(player.location);
   const wrongHere = (id: string | null) => tab === 'bait' && !!here?.baits && !(id && here.baits.includes(id));
   const goodNames = here?.baits?.map((id) => data.items.get(id)?.name ?? id).join(' or ');
 
@@ -344,6 +346,7 @@ function BaitSheet({ initial, onClose }: { initial: 'bait' | 'charm'; onClose: (
           </button>
         ))}
       </div>
+      {tab === 'bait' && <ShowAllBaits />}
       {list.length === 0 && <p class="muted">You have no {tab === 'bait' ? 'bait' : 'charms'}. Buy some in the Elf Emporium.</p>}
       {chosen !== current && (
         <div class="preview-box">
