@@ -189,6 +189,23 @@ export const traps: Record<string, () => string> = {
       glint(300, 190, 0.8),
     ),
 
+  tidepool_pail: () =>
+    g(
+      {},
+      // pail body and rim
+      path('M214 340 L236 190 L364 190 L386 340 Z', ol(P.silver)),
+      path('M226 250 L374 250 M222 290 L378 290', line(8, P.silverDark)),
+      path('M228 190 Q300 168 372 190', line(14, P.silverDark)),
+      // water with a wave
+      path('M236 190 Q262 150 300 168 Q336 186 364 190 Z', ol('#2fa3b8')),
+      path('M250 176 Q276 148 304 164', line(8, P.white)),
+      // handle
+      path('M236 200 Q300 90 364 200', line(10, P.cocoa)),
+      // pearls
+      circle(268, 120, 14, ol(P.white, 6)), circle(312, 98, 11, ol(P.white, 6)), circle(344, 134, 9, ol(P.white, 6)),
+      glint(262, 114, 0.6),
+    ),
+
   sleigh_bell_snapper: () =>
     g(
       {},
@@ -389,6 +406,80 @@ export const baits: Record<string, () => string> = {
       circle(256, 176, 18, ol(P.gold)),
       path('M246 190 L220 250 M266 190 L292 250', line(10, P.goldBright)),
       sparkle(360, 140, 18), sparkle(150, 330, 14),
+    ),
+
+  glitter_gumdrop: () =>
+    g(
+      {},
+      shadow(256, 430, 150),
+      path('M130 380 Q130 190 256 170 Q382 190 382 380 Z', ol(P.goldBright)),
+      path('M170 340 Q170 230 256 214', line(10, P.cream)),
+      sparkle(190, 260, 14), sparkle(320, 300, 12), sparkle(280, 220, 10),
+      // tiny bow
+      path('M256 170 C216 130 186 160 214 184 C230 196 248 184 256 174 Z', ol(P.gold)),
+      path('M256 170 C296 130 326 160 298 184 C282 196 264 184 256 174 Z', ol(P.gold)),
+      circle(256, 174, 12, ol(P.gold)),
+      glint(300, 230, 0.8),
+    ),
+
+  pantry_crumbs: () =>
+    g(
+      {},
+      shadow(256, 420, 150),
+      circle(190, 330, 34, ol('#b98d58')), circle(290, 350, 26, ol('#b98d58')), circle(340, 300, 20, ol('#b98d58')),
+      circle(240, 280, 16, ol('#b98d58', 6)), circle(150, 390, 12, ol('#b98d58', 5)), circle(380, 380, 11, ol('#b98d58', 5)),
+      circle(200, 322, 7, { fill: P.cocoa }), circle(298, 346, 6, { fill: P.cocoa }),
+    ),
+
+  gingersnap: () =>
+    g(
+      {},
+      shadow(256, 420, 150),
+      circle(256, 270, 140, ol('#a8672c')),
+      circle(256, 270, 100, line(8, '#c98a4c')),
+      path('M170 230 L256 180 L342 230 M200 330 L256 360 L312 330', line(8, P.cream)),
+      circle(256, 270, 14, ol(P.goldBright, 6)),
+    ),
+
+  hay_biscuit: () =>
+    g(
+      {},
+      shadow(256, 420, 160),
+      path('M120 330 Q120 210 256 210 Q392 210 392 330 Q392 390 256 390 Q120 390 120 330 Z', ol('#d9b45a')),
+      path('M170 250 L210 380 M230 230 L260 385 M290 232 L312 384 M345 260 L350 372', line(8, '#a8832f')),
+      path('M150 200 L190 150 M256 190 L256 130 M360 200 L330 150', line(10, '#d9b45a')),
+    ),
+
+  spiced_honey_drop: () =>
+    g(
+      {},
+      shadow(256, 420, 150),
+      path('M256 120 Q380 260 380 330 Q380 420 256 420 Q132 420 132 330 Q132 260 256 120 Z', ol(P.gold)),
+      path('M190 330 Q190 280 240 220', line(12, P.cream)),
+      circle(300, 340, 10, ol(P.red, 5)), circle(260, 370, 8, ol(P.red, 5)),
+      sparkle(350, 190, 14), glint(210, 260, 0.8),
+    ),
+
+  gilded_cocoa: () =>
+    g(
+      {},
+      shadow(256, 430, 160),
+      path('M140 220 L372 220 L352 400 Q352 420 332 420 L180 420 Q160 420 160 400 Z', ol(P.goldBright)),
+      path('M372 250 Q440 250 436 320 Q432 370 360 366', line(14, P.gold)),
+      ellipse(256, 222, 114, 26, ol(P.cocoa)),
+      path('M200 200 Q190 150 215 110 M260 200 Q250 150 275 110 M320 200 Q310 150 335 110', line(8, P.cream)),
+      sparkle(190, 320, 16), sparkle(320, 350, 14), glint(200, 260, 0.9),
+    ),
+
+  honey_lozenge: () =>
+    g(
+      {},
+      shadow(256, 420, 150),
+      ellipse(256, 300, 140, 110, ol(P.gold)),
+      ellipse(256, 290, 100, 72, ol(P.goldBright)),
+      path('M180 290 Q256 220 332 290 Q256 340 180 290 Z', line(10, P.cream)),
+      path('M230 392 Q230 440 250 440 Q268 440 268 410', ol(P.gold)),
+      glint(200, 250, 0.8),
     ),
 
   stale_cookie: () =>
@@ -730,6 +821,17 @@ export const materials: Record<string, () => string> = {
       sparkle(430, 300, 18, P.white), sparkle(84, 330, 14, P.white),
     ),
 
+  steam_pearl: () =>
+    g(
+      {},
+      shadow(256, 440, 130),
+      circle(256, 290, 130, ol(P.white, 12)),
+      circle(256, 290, 130, { fill: '#cfeef6', opacity: 0.7 }),
+      path('M200 250 Q230 200 280 214', line(14, P.white)),
+      path('M226 160 Q200 110 240 70 Q262 40 244 10', line(12, P.silver)),
+      glint(210, 246, 0.8),
+    ),
+
   brimstone_coal: () =>
     g(
       {},
@@ -760,6 +862,15 @@ export const trapTypes: Record<string, () => string> = {
       sparkle(66, 70, 14, P.white), sparkle(192, 186, 10, P.white), sparkle(196, 64, 8, P.goldBright),
     ),
   frost: () => g({}, circle(128, 128, 116, ol(P.cream, 8)), circle(128, 128, 82, ol(P.frostLight, 8)), snowflake(128, 128, 64, P.frostDark, 12)),
+  tide: () =>
+    g(
+      {},
+      circle(128, 128, 116, ol('#0d4a5c', 8)),
+      circle(128, 130, 84, { fill: '#2fa3b8' }),
+      path('M128 52 C164 98 184 122 184 150 A56 56 0 0 1 72 150 C72 122 92 98 128 52 Z', ol(P.white, 8)),
+      path('M92 196 Q128 214 164 196', line(8, P.white)),
+      sparkle(196, 66, 10, P.white),
+    ),
   carol: () =>
     g(
       {},

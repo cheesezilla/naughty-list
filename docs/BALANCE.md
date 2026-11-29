@@ -117,6 +117,63 @@ Recommended gear per area: Cookie Pantry: Jack-in-the-Box / Starlit Stocking on 
 
 Beginner gear per area: Cookie Pantry: Jack-in-the-Box + Gingerbread Slab; Wrapping Room: Star Lantern + Candy Cane Platform; Toy Workshop: Nutcracker Jaws + Ice Block; Reindeer Stables: Snow Globe Prison + Yule Log Base; Carol Loft: Star Lantern or Icicle Jar or Jack-in-the-Box + Candy Cane Platform. Madame Shredwell is weak to Carol, so a beginner with a Carol Horn catches her much more often than the Star Lantern figure (see section 2).
 
+### 1c. Gold profit per hunt in every area: beginner, recommended, endgame gear
+
+Net gold per hunt = expected gold from catches (encounter weight x catch rate x elf gold, using the exact hunt odds) minus the price of the one bait a hunt uses. Every hunt uses one bait and the best bait is picked per area and tier (shop baits only; beginner and recommended players can only use baits up to the area's rank). Charms are left out (one-use, 25 to 90 gold each) and so are boons, events and pillage. Gear tiers are the same as 1b; for each tier the trap and base with the most net gold per hunt in that area are used. **Farm index** = endgame net gold per hunt here divided by the recommended net gold per hunt in the area the player would be progressing in (the highest-rank main area): below 100% means farming here with endgame gear pays less than hunting in the top area with recommended gear.
+
+| Area | Rank | 1. Beginner: net gold / hunt | 2. Recommended: net gold / hunt | 3. Endgame: net gold / hunt | Farm index (endgame here vs recommended in Reindeer Stables) |
+| --- | --- | --- | --- | --- | --- |
+| Cookie Pantry | 1 | 10 (gold 18, Stale Cookie 8) | 10 (gold 18, Stale Cookie 8) | 24 (gold 32, Stale Cookie 8) | 3% |
+| Wrapping Room | 2 | 53 (gold 77, Glitter Gumdrop 24) | 83 (gold 107, Glitter Gumdrop 24) | 95 (gold 119, Glitter Gumdrop 24) | 10% |
+| Toy Workshop | 3 | 135 (gold 285, Gingersnap 150) | 201 (gold 351, Gingersnap 150) | 267 (gold 417, Gingersnap 150) | 29% |
+| Reindeer Stables | 4 | 744 (gold 1194, Hay Biscuit 450) | 920 (gold 1370, Hay Biscuit 450) | 920 (gold 1370, Hay Biscuit 450) | 100% |
+| Carol Loft | 2 | 54 (gold 78, Honey Lozenge 24) | 58 (gold 82, Honey Lozenge 24) | 86 (gold 110, Honey Lozenge 24) | 9% |
+
+### 1d. Reindeer Stables: gold per hunt with the sleigh run off and on
+
+**Off** = hunting without starting a run (the 1c numbers). **On** = back-to-back sleigh runs: each run lasts up to 40 hunts, catches add Readiness (common +5, rare +12, miniboss +20), escapes from Bell Thief and Harness Snipper take some away, and from 50 Readiness Antler Ripper comes at weight 6. While a run is on, hunting with a budget bait lets the sleigh thief take 4000 gold on every escape (premium bait is safe), and catches pay 100% of their gold. A launch (100 Readiness) pays 8000 gold; a run that times out pays 30 gold per Readiness. Solved exactly over every Readiness and hunts-left state, with the cheapest-net bait (the same as 1c, so the bait cost is small). Left out: the launch item (silver_sleighbell), the forced Cinderhoof fight after 2 launches, pillage.
+
+| Gear | Setup used | Gold / hunt, ride off | Gold / hunt, ride on (after thief) | On vs off | Hunts per run | Runs that launch | Net per hunt after bait (off / on) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Beginner | Snow Globe Prison + Yule Log Base | 1251 | 1337 | +7% | 38.6 | 21% | -749 / -663 |
+| 2. Recommended | Sleigh-Bell Snapper + Gingerbread Cottage | 1370 | 14 | -99% | 37.3 | 37% | 920 / -436 |
+| 3. Endgame | Sleigh-Bell Snapper + Gingerbread Cottage | 1370 | 14 | -99% | 37.3 | 37% | 920 / -436 |
+**Cost per launch by bait.** Net per hunt on a run, the hunts a run lasts, and the gold lost per launch (negative net per hunt x hunts per run / launches per run; launch payouts are already in the net). The bait with the lower cost per launch is the better run bait.
+
+| Gear | Bait | Setup | Net per hunt on a run | Hunts per run | Runs that launch | Gold lost per launch |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2. Recommended | hot_cocoa | Snow Globe Prison + Gingerbread Cottage | -438 | 36.2 | 47% | 33724 |
+| 2. Recommended | hay_biscuit | Sleigh-Bell Snapper + Gingerbread Cottage | -436 | 37.3 | 37% | 43838 |
+| 3. Endgame | hot_cocoa | Snow Globe Prison + Gingerbread Cottage | -438 | 36.2 | 47% | 33724 |
+| 3. Endgame | hay_biscuit | Sleigh-Bell Snapper + Gingerbread Cottage | -436 | 37.3 | 37% | 43838 |
+
+### 1e. Farm and push: the loop in every area
+
+The loop (eddy, 28 Nov): **farm** a stage with its cheap bait to earn gold, **push** a boss or progress with its pricey bait (a sink: it costs more per hunt than it earns, and returns keys, crafting loot and portraits that gold cannot buy), then repeat. Numbers use Recommended gear (as 1c). Farm = best cheap `farm` bait; Push = the priciest `push` bait (crafted bait is priced at its recipe gold per bait, materials left out). **Costs scale with rank** (eddy, 28 Nov): each area's bait and gear should cost well above what the previous area earns, so an outranked farm cannot keep up. The last two columns are that check: the cheapest farm bait against the previous area's gross gold per hunt, and the intended trap's price in hunts of the previous area's income.
+
+| Area | Stage | Gross gold / hunt (farm bait) | Farm: net gold / hunt (bait, cost) | Push: net gold / hunt (bait, cost) | Previous area earns / hunt | Farm bait cost vs previous earnings | Intended trap cost in hunts of previous area | Arrival: net / hunt with the previous area's gear | Arrival vs previous farm |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Cookie Pantry | farm | 18 | 10 (Stale Cookie 8) | -0 (Sugar Cookie 20) | - | - | - | - | - |
+| Wrapping Room | sink | 107 | 83 (Glitter Gumdrop 24) | 77 (Golden Bow Bonbon 100) | 18 (Cookie Pantry) | 1.3x | 66 | 16 (gross 40) | 1.6x |
+| Toy Workshop | farm | 351 | 201 (Gingersnap 150) | -145 (Peppermint Bark 450) | 107 (Wrapping Room) | 1.4x | 84 | 144 (gross 294) | 1.7x |
+| Reindeer Stables | sink | 1370 | 920 (Hay Biscuit 450) | -588 (Hot Cocoa 2000) | 351 (Toy Workshop) | 1.3x | 71 | 437 (gross 887) | 2.2x |
+| Carol Loft | farm | 82 | 58 (Honey Lozenge 24) | 1 (Spiced Honey Drop 75) | 18 (Cookie Pantry) | 1.3x | 66 | 23 (gross 47) | 2.3x |
+
+**Jackpot elves** (`jackpot: true`): rare elves with a low encounter weight (more with push bait) that pay far more gold than the area's usual catch, enough to feel like a leap forward or to buy part of the next area's gear. Recommended gear, best set per bait. **Share of income** = jackpot gold per hunt over the area's gross gold per hunt.
+
+| Area | Jackpot elf | Gold per catch | Bait | Encounter | Hunts per jackpot catch | Share of income | Worth, next area's intended trap |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Cookie Pantry | Gingerbread Rascal | 150 | farm: Stale Cookie | 4.4% | 56 | 14.9% | 13% of Star Lantern |
+| Cookie Pantry | Gingerbread Rascal | 150 | push: Sugar Cookie | 7.1% | 34 | 22.3% | 13% of Star Lantern |
+| Wrapping Room | Glitterbug | 500 | farm: Glitter Gumdrop | 0.0% | - | 0.0% | 6% of Nutcracker Jaws |
+| Wrapping Room | Glitterbug | 500 | push: Golden Bow Bonbon | 10.7% | 12 | 21.8% | 6% of Nutcracker Jaws |
+| Toy Workshop | Wind-up Elf | 1500 | farm: Gingersnap | 4.7% | 28 | 15.3% | 6% of Snow Globe Prison |
+| Toy Workshop | Wind-up Elf | 1500 | push: Peppermint Bark | 7.3% | 18 | 22.4% | 6% of Snow Globe Prison |
+| Reindeer Stables | Carrot Crook | 5200 | farm: Hay Biscuit | 5.0% | 29 | 13.1% | - |
+| Reindeer Stables | Carrot Crook | 5200 | push: Hot Cocoa | 7.3% | 20 | 18.5% | - |
+| Carol Loft | Silver Piper | 380 | farm: Honey Lozenge | 5.1% | 28 | 16.8% | 4% of Nutcracker Jaws |
+| Carol Loft | Silver Piper | 380 | push: Spiced Honey Drop | 7.9% | 18 | 23.1% | 4% of Nutcracker Jaws |
+
 ### 2. Rare, mini boss and boss catch rates: fresh player vs endgame gear
 
 Fresh = the best trap the player could own on entering the area, on the area's base, no charm. Endgame = best trap, base and charm of everything in the game. Best setup per elf.
@@ -194,7 +251,7 @@ Gain = mean change in catch rate (best setup per elf) from owning the item, over
 | Yule Log Base | base | 3 | 4,000 gold + 6 materials | +5.6 / +6.4 | +0.0 / +0.0 | replaced later |
 | Toffee Anvil (Bosses and mini bosses) | base | 2 | 3,500 gold | +2.6 / +1.0 | +0.0 / +0.0 | FLAG: no value |
 | Chestnut Brazier (Cheap bait) | base | 2 | 3,500 gold | +0.0 / +0.0 | +0.0 / +0.0 | FLAG: no value |
-| Wishbone Plinth (Farming common elves) | base | 2 | 4,500 gold | +0.0 / +4.7 | +0.0 / +0.0 | replaced later |
+| Wishbone Plinth (Catching common elves) | base | 2 | 4,500 gold | +0.0 / +4.7 | +0.0 / +0.0 | replaced later |
 | Sleigh Runner (Bosses, best with Clockwork traps) | base | 4 | 12,000 gold + 4 materials | +3.5 / +3.2 | +0.0 / +0.0 | replaced later |
 | Gingerbread Cottage (Cheap bait, best with Frost traps) | base | 4 | 8,000 gold + 6 materials | +6.8 / +6.5 | +3.3 / +2.9 | ok |
 | Wishing Star Pedestal (Elves that resist your trap, best with Starlight and Carol traps) | base | 4 | 12,000 gold + 7 materials | +0.0 / +0.0 | +0.0 / +0.0 | FLAG: no value |
@@ -206,7 +263,7 @@ Gain = mean change in catch rate (best setup per elf) from owning the item, over
 | Mistletoe Charm | 0 power / 0% / 4 luck | 30 | +2.3 | +0.6 | +1.8 | ok |
 | Wind-up Key Charm | 0 power / +35% / 0 luck | 60 | +1.9 | +5.4 | +2.7 | ok |
 
-Attraction and Cheer charms (Jingle Bell, Cheer charms) do not change catch chance and are not measured here.
+Allure and Cheer charms (Jingle Bell, Cheer charms) do not change catch chance and are not measured here.
 
 ### 7. Top setups in each area (commons, every trap x base x charm)
 
@@ -224,6 +281,160 @@ Attraction and Cheer charms (Jingle Bell, Cheer charms) do not change catch chan
 Written for eddy. Findings and recommendations first, numbers second. Report 1 used `npm run simulate -- --players 1000 --seeds 5` (5,000 virtual hunters). Report 2 uses 1,000 players, seed 1 per scenario (eddy asked to cut the run time); the baseline there is 1,286 against 1,291 above, so the two agree within 0.5%. Tuning is a separate task: nothing in `content/` changed.
 
 **Standard game-length metrics (eddy, 27 Nov): every report states both.** (1) Median hunts to rank 5. (2) Hunts to catch every elf, 100% of the Naughty List portraits, Carol Loft and bosses included. The simulator prints both at the top of every run, with the mean, p10, p90 and the share of players who finish (cap 20,000 hunts, `--max-collect-hunts`).
+
+### Report 21: Allure rework and Jingle Bell Charm (200 players, seed 1, Cheer and events on)
+
+eddy: attraction became Allure; shop baits keep their strength (0.88 to 1.15), crafted baits are higher (1.2 to 1.6), standard setups cap at 1.2 and the Jingle Bell Charm adds +0.5 after the cap. Median hunts to rank 5 went 1,693 to 1,628 (-4%), hunts to catch every elf 1,727 to 1,719 (198 of 200 finish); ranks 3 and 4 each about 2% faster. `npm run balance` unchanged: 9 flags before and after, since it does not model Allure.
+
+### Report 20: Hay Biscuit draws small fry on a sleigh run (200 players, seed 1, Cheer and events on)
+
+eddy: instead of a bigger thief, make Hay Biscuit attract elves that add little sleigh readiness, keep the thief at 4,000, so players with few escapes prefer Hay Biscuit and players on Recommended gear prefer Hot Cocoa. Built as `budgetGainMult` on the run: catches on budget bait add that share of their Readiness (rounded, at least 1). Balance 1d now prints cost per launch by bait (net per hunt x hunts per run / launches per run). Swept 0.6, 0.8, 0.9, 1: at 0.6 Hay Biscuit never launches, at 0.8 it launches 10% of runs (about 190,000 gold lost per launch), at 0.9 it launches 37% (44,115 per launch against 34,060 on Hot Cocoa), at 1 it is 40,497. Chosen 0.9. Finding: the crossover eddy wants does not appear, because the best gear in the model is the same for Recommended and Endgame at the Stables (Snow Globe Prison + Gingerbread Cottage, or Sleigh-Bell Snapper for Hay Biscuit); escape rates stay near a third even with the best gear, so Hot Cocoa is cheaper per launch for both. It only appears if endgame gear catches commons better. **Target for later endgame gear (eddy: keep 0.9 and leave room):** I scaled the Stables elves' power down to find where Hay Biscuit becomes the cheaper run bait per launch (Recommended-style gear, thief 4,000, gain 0.9). At 100% power Hot Cocoa 34,060 vs Hay Biscuit 44,115; at 95% power 27,385 vs 29,848 (Hot Cocoa still ahead; commons 70.8% Recommended / 73.6% Endgame); at 90% power Hay Biscuit wins, 18,500 vs 21,811 (commons 72.0% / 74.7%); at 85% 9,436 vs 16,732; at 80% 2,153 vs 12,482. So the flip is at about 92% power, roughly 71.5 to 72% commons with the run gear (today 69.6% Recommended, 72.5% Endgame). To get the intended split, Recommended gear must stay under about 71% and a new endgame trap or base must lift commons to 75% or more (about +3 points on today's Endgame, equal to about -10% elf power). At 80% power the gap is large (2,153 against 12,482 a launch), so do not push far past that. Sim: median 1,693 hunts to rank 5, median 1,727 to catch every elf (197 of 200 catch all). Flags unchanged at 9.
+
+### Report 19: sleigh run catches pay full gold (200 players, seed 1, Cheer and events on)
+
+eddy: catches during a sleigh run pay 100% gold, not 25% (`catchGoldMult` 0.25 to 1). Follow-ups the same day: Hot Cocoa 1,500 to 2,000 and the sleigh thief 800 to 4,000 gold. Only checks 1c to 1e move.
+
+| Metric | Before | After |
+| --- | --- | --- |
+| Hunts to rank 5 | median 1,698 (197 of 200 reach it) | median 1,701 (197 of 200) |
+| Hunts to catch every elf | median 1,706 | median 1,706 |
+| Run on, Recommended gear: gold per hunt | 166 (-88% vs off) | 1,202 (-12% vs off) |
+| Run on, net per hunt after bait | -284 | +752 (off +919) |
+| Runs that launch | 40% | 40% |
+| Balance flags | 9 | 9 (unchanged) |
+
+Hot Cocoa runs (Recommended gear): gold per hunt about 1,541 to 1,557 on, so net about +41 to +57 at 1,500 and about -460 at 2,000. Hay Biscuit runs netted +752 per hunt (check 1d picks the best bait), so the budget-bait run was the better deal. eddy: raise the thief. `thiefGold` 800 to 4,000: Hay Biscuit runs now net about -433 per hunt, Hot Cocoa runs about -440 (1d now reports -433 for the Recommended gear; Beginner picks Hot Cocoa). Flags unchanged at 9. Final sim: median 1,693 hunts to rank 5 (197 of 200), median 1,727 to catch every elf.
+
+The run is no longer a gold sink: it earns about 18% less than hunting with the run off. Cinderhoof's two launches still cost 2,000 gold and a Silver Sleighbell each.
+
+### Report 18: the loop bot wears charms on pushes; walkthrough prices refreshed (200 players, seed 1, Cheer and events on)
+
+Checked the default loop bot against the Walkthrough in `docs/WIKI.md`. It already matched on farming with budget bait, saving, pushing with premium bait (Sugar Cookie, Ribbon Candy and Bonbons, Spiced Honey Drop, Peppermint Bark, Hot Cocoa) once about 30 hunts of it plus the next gear piece are affordable, banking a full Cheer meter until push bait is armed, opening areas under the rank gates (deepest allowed area first, gold fee x1.5), and starting a sleigh run only with the whole run's cost in hand, a run trap and a reason. Mismatches found:
+
+| Mismatch | Bot before | Fix |
+| --- | --- | --- |
+| Charms | never wore one (the walkthrough pushes with Mistletoe or Wind-up Key) | pushes and sleigh runs weigh Mistletoe, Jingle Bell and Wind-up Key charms by catch odds against their price, buy a stock and wear the best; farming stays charm-free (a charm on farm hunts cost 8 to 20% more hunts to rank 5 and missed the rank 3 and 4 targets) |
+| Gear order | buys Icicle Jar and Toffee Anvil before the walkthrough's Star Lantern and Carol Horn, and Nutcracker Jaws in only 72% of runs (it picks the best farm value, not the boss plan) | not changed: the order is a legitimate alternative, and the walkthrough only recommends it |
+| Cheer | banks and cashes at 10 pips, never Overcharges before a boss | not changed: the hold policy is a separate flag (`--boon-policy hold`) |
+| Walkthrough | still quoted pre-economy prices (Hot Cocoa 90 g, Gumdrop 16 g, Ribbon Candy 30 g, Bonbons 100 g, Wind-up Key +35%), rank 5 at about 1,200 hunts, and said nothing of farm and push | updated in `docs/WIKI.md` (farm and push rule, Cheer banking, budget and premium baits per area, sleigh run cost 22,000 g with Hay Biscuit) |
+
+| Metric | Report 17 (100-player re-run of the same code) | After |
+| --- | --- | --- |
+| Hunts to rank 5 | median 1,663 (1,671 re-run) | median 1,698 (197 of 200 reach it) |
+| Hunts to catch every elf | median 1,873 (1,889 re-run; 97 of 100 finish) | median 1,751 (197 of 200 finish) |
+| Ranks 1 to 4 (median hunts; targets 150, 250, 500, 750) | 135, 257, 493, 748 | 136, 262, 499, 737 (all ok) |
+| Sleigh runs launched per player | 1.8 | 2.5 |
+| Farm / push stage | | farm 72% of hunts at +148 gold, push 28% at -130 gold |
+
+The better launch rate (charm raises the odds of the Stables objective) is why more players catch Antler Ripper and Cinderhoof. No content numbers changed, so `npm run balance` is unchanged.
+
+### Report 17: Steam Pearl drop and Tidepool Pail (200 players, seed 1, Cheer and events on)
+
+eddy (28 Nov): a rare Cinderhoof trap part (Steam Pearl, 40% per catch) and, from 3 of them, the Tidepool Pail, a sealed trap of a new water type, Tide, for a rank 5 Tide area that is not built. It has no effect on any hunt, so `npm run balance` ignores it (flags unchanged) and pace is a regression check only.
+
+| Metric | Report 16 | Report 17 |
+| --- | --- | --- |
+| Median hunts to rank 5 | 1,649 | 1,663 |
+| Hunts to catch every elf (median / mean / p90) | 1,961 | 1,873 / 2,015 / 2,839 |
+| Cinderhoof, best build | 26.3% | 26.3% (unchanged, target 25% +/- 5) |
+| General Grimbolt, best build | 59.1% | 59.1% (limit 60%) |
+
+Collecting 3 Steam Pearls (Monte Carlo, 300 players, endgame Stables gear, repeated sleigh runs, Hay Biscuit bait, gold held at 300,000):
+
+| Gear while collecting | Hunts (mean / median / p90) | Boss fights | Gold from the game | Bait gold |
+| --- | --- | --- | --- | --- |
+| Sleigh-Bell Snapper + Gingerbread Cottage | 1,814 / 1,622 / 3,201 | about 35 | +57,000 | about 875,000 |
+
+The Pail cannot be equipped, so nothing changes for fights. The collection cost is the whole price of owning it. Lever: the drop chance in `content/locations.json` (0.5 gives about 1,450 hunts). When the Tide area ships, its real power and luck go through `npm run balance` then.
+
+### Report 15: Cheer boons weaker on farms, stronger on pushes (200 players, seed 1, Cheer and events on)
+
+Content change (eddy, 28 Nov): Cheer boon bonuses count at 50% while the armed bait is not push bait and at 150% with push bait, and a boon picked with push bait has a 25% chance to Surge (twice the hunts). `npm run balance` is unchanged (it does not model boons), so the flags are the same. Same seed, before and after:
+
+| Metric | Before | After |
+| --- | --- | --- |
+| Median hunts to rank 5 | 1,679 | 1,730 |
+| Hunts to catch every elf (median / mean / p90) | 2,311 / 2,746 / 4,160 | 2,481 / 2,993 / 4,677 |
+| Reached rank 5 / every elf | 200 / 186 | 199 / 184 |
+| Farm stage catch rate / push stage catch rate | 68% / 63% | 69% / 63% |
+| Random boosts per 100 stale hunts: jackpots, events, Cheer draws | 2.3, 0.7, 0.7 | 2.3, 0.7, 0.7 |
+
+The game gets about 3% slower to rank 5 and 7% slower to finish the collection. Cheer draws are about 1 per 100 hunts and most land while farming, so the bot rarely holds a boon during a push; in real play, banking a draw for the push is the intended skill. Jackpot rares are still the main windfall in stale farming. Levers: raise `pushScale` or `surgeChance` to win back the pace, or raise `farmScale` to soften the farming nerf.
+
+### Report 16: push hunts fill the Cheer meter 2x, bot banks a full meter (200 players, seed 1, Cheer and events on)
+
+eddy (28 Nov): slower pacing is fine and the 50% farm nerf stays, but boons should be reachable during pushes. `pushPipMult` 2 doubles catch pips with push bait armed, and the bot now keeps a full meter until push bait is armed (`--no-bank` for the old behaviour). `npm run balance` unchanged.
+
+| Metric | Report 15 | Pips x2 | Pips x2 + bank |
+| --- | --- | --- | --- |
+| Median hunts to rank 5 | 1,730 | 1,629 | 1,649 |
+| Hunts to catch every elf (median) | 2,481 | 1,898 | 1,961 |
+| Cheer draws per 100 hunts | 1.1 | 2.6 | 2.1 |
+| Push hunts under a boon | about 4% | 22% | 25% |
+| Farm hunts under a boon | about 4% | 5% | 2% |
+
+Pace is now back to or faster than before Report 15, because boons are drawn more often and used where they count. Lever if that is too fast: `pushPipMult` 1.5, or `farmScale` lower.
+
+### Report 14: pacing targets for ranks 3 and 4 raised (200 players, seed 1, Cheer and events on)
+
+Targets only, no content or gameplay change (eddy, 28 Nov: pacing is fine). The loop bot takes a median 496 hunts in rank 3 and 742 in rank 4, so the simulator targets move from 400 to 500 (rank 3) and from 600 to 750 (rank 4). Ranks 1 and 2 stay at 150 and 250. All four ranks now read ok (143, 268, 496, 742). Rank 5 median stays 1,679 hunts.
+
+### Report 14: sleigh toll folded into bait (200 players, seed 42, Cheer and events on)
+
+Per-hunt gold upkeep (300) removed; Hot Cocoa 1,200 to 1,500; a run hunted on budget bait loses 800 gold to the thief on every escape. Balance 1d, recommended gear: net per hunt on a run -284 (was -288); beginner -437 (was -386). Simulated: median 1,692 hunts to rank 5, 1,783 to catch every elf (197 of 200 reach rank 5, 195 catch all). The bot runs on Hot Cocoa so it never meets the thief. No balance flag changed.
+
+### Report 13: simulator plays the farm and push loop (200 players, seed 1, Cheer and events on)
+
+Simulator change only, no content changed (`npm run balance` still shows the same 9 flags). Review of the bot against the farm and push loop (eddy, 28 Nov): the old bot picked bait by best net gold, so it farmed with cheap bait, never bought push bait (crafted bait was costed at 0 gold, so the ladder looked free), never planned a push, started sleigh runs it could not win (8.0 started, 0.5 launched per player), and stalled whenever it ran out of a run bait it could not buy. The new default bot (`--bot loop`; the old one stays as `--bot legacy` for comparison) plays farm, then push, then repeats:
+
+- **Farm:** hunt where the free Crumbs or a cheap farm bait nets the most gold; a broke player falls back to the Pantry. Gear is judged where the player farms and at the deepest open area.
+- **Push:** once gold covers 30 hunts of push bait, 25 hunts of farm bait and part of the next gear item, spend on the best push bait (bought or crafted) in an area that holds an elf the player still wants: an uncaught rare, mini boss or boss, loot for gear that is a clear upgrade, and the materials of the bait a wanted elf needs (Ribbon Candy, Bonbon). Continue until gold drops to 5 hunts of bait, then farm again.
+- **Sleigh run:** only with an uncaught Stables mini boss or boss, the best run setup (including crafted Gilded Cocoa), the whole cost in hand and an expected Readiness of 50 or more over 40 hunts. It restocks or swaps bait mid-run.
+- **Collection:** works the shallowest area that still holds an uncaught elf first.
+
+Cheer Meter and events are unchanged (greedy boons, safe events), and still land in both stages. New report sections: farm vs push stage table, hunts on the free fallback, stale stretches (50+ hunts with no first catch, rank-up, key or gear) with the random boosts that land in them.
+
+| Metric | Old bot (legacy) | New bot (loop) |
+| --- | --- | --- |
+| Reach rank 5 | 200 of 200, median 1,540 hunts | 200 of 200, median 1,679 hunts |
+| Hunts to catch all 28 elves | median 3,612 (p10 2,105, p90 7,560; 198 of 200 finish) | median 2,311 (p10 1,636, p90 4,160; 186 of 200 finish) |
+| Ranks 1 to 4 (median hunts) | 122, 302, 429, 679 | 143, 268, 496, 742 (targets 150, 250, 400, 600) |
+| Push hunts (push bait armed) | 7% of hunts, nets +155 gold per hunt | 29% of hunts, nets -208 gold per hunt |
+| Points per hunt, farm / push | 140 / 120 | 102 / 191 |
+| First catches per player, farm / push | 22.6 / 3.0 | 15.9 / 10.8 |
+| Bait spend, share of gold earned | 60% | 73% |
+| Sleigh runs started / launched per player | 8.0 / 0.5 | 6.5 / 1.4 |
+| Jackpot elves per player | 33 (11% of gold) | 59 (15% of gold) |
+| Hunts in Pantry / Wrapping / Workshop / Stables / Loft | 181 / 635 / 98 / 532 / 177 | 589 / 638 / 78 / 362 / 99 |
+
+**Findings.**
+
+1. **The loop works as designed for a competent player.** Push hunts are a sink (net -208 gold per hunt) that nearly doubles progress per hunt (191 points against 102) and finds most first catches per hunt (10.8 in 516 push hunts against 15.9 in 1,251 farm hunts). Bait is 73% of gold earned, sleigh upkeep a median 39,600 gold per player.
+2. **Full collection is faster, rank 5 slower.** Pushing makes the portraits quicker (median 2,311 against 3,612), but the farm discipline costs about 140 hunts to rank 5 (1,679 against 1,540). Rank 3 (496 against 400) and rank 4 (742 against 600) are over target; both are the bot saving up and farming, not a content change, so no number was touched.
+3. **Rank 2 and 3 players spend a lot of time in the Pantry (589 hunts a player, 82 hunts at p90 on the free Crumbs).** Arriving in the Wrapping Room with starter gear nets below zero, so the bot farms the Pantry until it owns a Wrapping Room trap. The arrival rule in the balance check (1.5x the previous farm) only holds with Recommended gear from the previous area. If eddy wants arrival to beat the old farm with any gear, lower Glitter Gumdrop 24 or raise Wrapping Room gold a little.
+4. **Antler Ripper and Cinderhoof are the long tail: 12 and 7 of 200 players never catch them in 20,000 hunts.** A launch needs 100 Readiness in 40 hunts and the Ripper only comes at 50. With Snow Globe Prison and Wishing Star Pedestal and the best bait the expected Readiness is about 30 to 60, so a run launches rarely. Lever if it feels too hard: Readiness gain per common 5 to 6, or `minibossFrom` 50 to 40.
+5. **Random boosts help only a little during stale farming.** In stretches of 50 or more hunts with no first catch, rank-up, key or gear, per 100 hunts: 2.3 jackpot catches (about 28 gold per stale hunt), 0.7 event cards or Grand Gifts, 0.7 Cheer draws. Gear purchases end 54% of stretches, first catches 30%, rank-ups 16%. Jackpots are the main windfall; the Cheer Meter and events add little because they fire about once per 100 hunts.
+6. **Gold hoards after rank 5** (millions by hunt 20,000) because nothing but bait, upkeep and the Gilded Cocoa craft costs gold. Not a problem for the first run through the game.
+
+Bot limits that remain: charms only on pushes and runs, one fixed push length rule, no choice of when to skip a run, and boons are picked by a fixed table, not by stage. The `--push-hunts`, `--farm-reserve` and `--run-min` flags change the bot's thresholds.
+
+### Report 13: Santa's favour more forgiving (200 players, seed 42, Cheer and events on)
+
+Grand Gift chance went from 10% base +5% per boon to **12% base +6% per boon** (`constants.events`). Exact pity chain: 4.52 gifts offered per Grand Gift before, 4.05 after, so 3.5 boons became 3.0 boons before a Grand Gift. Simulated: events 1.15 per 100 hunts (boon cards 0.88, Grand Gifts 0.27, about one per 370 hunts), 4.4 Grand Gifts per player over a full run. Boon cards stay at the same rate, so pace is unaffected; only the share that are Grand Gifts rose slightly. `npm run balance` does not model events.
+
+### Report 12: farm and push loop, costs scaled by rank, jackpots (200 players, seed 1, Cheer and events on)
+
+Built on `integration` (eddy, 28 Nov). Each area is a farm or sink stage with a cheap farm bait and a pricey push bait. A first version cut catch gold once a player outranked an area; eddy rejected it, so the final version scales costs with rank instead: area gold per catch x1.7 (Wrapping Room), x2.9 (Toy Workshop), x3.8 (Stables), farm baits cost 1.3 to 1.4x the previous area's gross gold per hunt, the sleigh run costs 300 upkeep per hunt and pays 8,000 on launch, and a player arriving with the previous area's gear nets 1.6 to 2.3x what the previous area paid. Five rares became gold jackpots (Rascal 150, Glitterbug 500, Wind-up Elf 1,500, Carrot Crook 5,200, Silver Piper 380). Section 1e of the balance check covers it all (`economy` thresholds). No older flag changed (9 flags, as before).
+
+| Metric | Before | After |
+| --- | --- | --- |
+| Hunts to rank 5 | median 1,697 | median 1,496 (196 of 200 reach it) |
+| Hunts to catch all 28 elves | median 2,781 (p10 1,798, p90 5,308) | median 3,209 (p10 1,831, p90 7,560; 190 of 200 finish) |
+| Ranks 1 to 4 (median hunts) | 127, 291, 444, 810 (rank 4 too slow) | 126, 287, 413, 664 (targets 150, 250, 400, 600) |
+| Jackpot elves | | 33 caught per player, 11% of gold from catches |
+| Net gold per hunt, recommended gear, farm bait | Pantry 9, Wrapping 47, Workshop 89, Stables 304 | Pantry 10, Wrapping 83, Workshop 201, Stables 919 |
+
+Limits: 4 players never reach rank 5 and 10 never catch every elf in 20,000 hunts. The greedy bot is gold-starved by the dearer baits and the 300-gold run upkeep, and it picks bait by best net gold, so it does not buy push baits; the push-bait numbers are exact odds, not simulated spend. Report 13 fixes this: the simulator now plays the loop.
 
 ### Report 1: baseline (Allure built, no Cheer Meter or events yet)
 
@@ -419,3 +630,16 @@ eddy: the Carol Horn (a rank 2 Carol trap) caught Stables commons 98% with the b
 - **Reading it:** the Horn now sits 6 points above the rank 1 trap, 10 above the Star Lantern and 5 below an on-type rank 2 Frost trap. It no longer outshines the on-type traps. The best Carol build (Wishing Star Pedestal) is about 70%; before it was 98%.
 - **Shredwell:** Carol Horn on a Candy Cane Platform with a Mistletoe Charm is 30% (31% before), 35% with a Wind-up Key. Power was not raised: luck cannot be traded for power here without lifting Shredwell (+2 points per 50 power).
 - **Cost:** the game is 7% longer, because the Horn also made the Wrapping Room and Carol Loft quicker. Rank 3 is 405 against 400. The Toy Workshop commons (44%, target 55 to 65%) were already below target before this change and are not retuned.
+
+### Report 11: area baits and the sleigh run cost (200 players, seed 42, Cheer and events on)
+
+Built on `integration` (eddy, 28 Nov). Each area only works with its own bait (a wrong bait always fails the catch), new baits Glitter Gumdrop 16 and Honey Lozenge 8, Peppermint Bark 50 to 40, Hot Cocoa 90 to 45; the sleigh run costs 100 gold upkeep per hunt, catches pay 25% gold while it is on, and it can be abandoned. `npm run balance` gains section 1c (net gold per hunt per area, three gear tiers, farm index) and 1d (Reindeer Stables with the run off and on). Details in [Developer notes](DEVELOPER_NOTES.md#area-baits-and-the-sleigh-run-cost-eddy-28-nov-2026-built-on-integration).
+
+| Metric | Before | After |
+| --- | --- | --- |
+| Hunts to rank 5 | median 1,460 | median 1,697 |
+| Hunts to catch all 28 elves | median 2,433 (p10 1,562, p90 4,251) | median 2,781 (p10 1,798, p90 5,308) |
+| Ranks 1 to 4 (median hunts) | | 127, 291, 444, 810 (targets 150, 250, 400, 600; rank 4 flagged too slow) |
+| Net gold per hunt, Stables, recommended gear | 335 (run on 368) | 304 off, -23 on |
+
+The simulated player only starts a run with the whole cost in hand and a Snow Globe Prison or Sleigh-Bell Snapper, and abandons a run it cannot pay for; without that rule it never saved the 25,000 gold for the trap.

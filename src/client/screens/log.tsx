@@ -53,6 +53,15 @@ function HuntRow({ row }: { row: JournalRow & { kind: 'hunt' } }) {
   const imp = e.imp ? data.imps.get(e.imp) : undefined;
   const itemName = (id: string) => data.items.get(id)?.name ?? id;
   const keyName = (id: string) => content.locations.find((l) => l.key?.id === id)?.key?.name ?? id;
+  const { player } = useGame();
+  /** What the key opens and whether the hunter's rank is still short of that area's minimum. */
+  const keyNote = (id: string) => {
+    const chain = content.locations.filter((l) => !l.side);
+    const next = chain[chain.findIndex((l) => l.key?.id === id) + 1];
+    if (!next) return '';
+    const rk = content.ranks[next.rank - 1];
+    return player.rank >= next.rank ? ` It opens the ${next.name}.` : ` It opens the ${next.name} once you reach ${rk?.name ?? `rank ${next.rank}`}: keep hunting.`;
+  };
   const time = <span class="row-time">#{num(row.n)}<br />{when(row.at, prefs.clock24)}</span>;
   const rankUp = e.rankUp ? content.ranks[e.rankUp - 1] : undefined;
   const nextLoc = rankUp ? content.locations.find((l) => l.rank === rankUp.rank) : undefined;
@@ -62,7 +71,7 @@ function HuntRow({ row }: { row: JournalRow & { kind: 'hunt' } }) {
       return (
         <div class="log-row quiet">
           <span class="empty-thumb" aria-hidden="true">empty</span>
-          <div class="row-body"><b>Quiet hunt</b><br />Nothing took the bait.{e.rescued && ' Mrs. Claus slipped you 10 Stale Cookies.'}{e.objective && <ObjectiveNote o={e.objective} itemName={itemName} />}<HuntExtras e={e} /><BaitLeft e={e} itemName={itemName} /></div>
+          <div class="row-body"><b>Quiet hunt</b><br />Nothing took the bait.{e.rescued && ' Mrs. Claus slipped you free bait.'}{e.floorBait && ' Out of bait, so you swept up Pantry Crumbs (free, weak).'}{e.objective && <ObjectiveNote o={e.objective} itemName={itemName} />}<HuntExtras e={e} /><BaitLeft e={e} itemName={itemName} /></div>
           {time}
         </div>
       );
@@ -78,13 +87,17 @@ function HuntRow({ row }: { row: JournalRow & { kind: 'hunt' } }) {
             <span class="tier">{TIER_NAME[imp.tier]}</span>
             {e.firstCatch && <span class="pill gold">Portrait unlocked</span>}
             {e.key && <span class="pill gold">Key found</span>}
+            {caught && imp.jackpot && <span class="pill gold">Jackpot!</span>}
             {e.pillage && <span class="pill red">Pillaged</span>}
           </div>
           {caught
-            ? <>{e.firstCatch && 'First catch! '}+{num(e.gold)} gold, +{num(e.points)} points{loot.length > 0 && `, ${loot.join(', ')}`}{e.key && <>. The boss dropped a key: <b>{keyName(e.key)}</b></>}</>
+            ? <>{e.firstCatch && 'First catch! '}+{num(e.gold)} gold, +{num(e.points)} points{loot.length > 0 && `, ${loot.join(', ')}`}{e.key && <>. The boss dropped a key: <b>{keyName(e.key)}</b>.{keyNote(e.key)}</>}</>
             : e.pillage
               ? <>Escaped and pillaged you: {pillageText(e.pillage, itemName)}. {rateText(e.catchChance ?? 0)} chance</>
-              : <>Escaped. {rateText(e.catchChance ?? 0)} chance</>}
+              : e.wrongBait
+                ? <>Escaped. The {e.baitLeft ? itemName(e.baitLeft.item) : 'bait'} doesn't tempt elves here, so the catch could not happen.</>
+                : <>Escaped. {rateText(e.catchChance ?? 0)} chance</>}
+          {e.thief ? <div class="muted small thief-line">The elf pillaged you for an extra {num(e.thief)} gold looking for <b class="hot-cocoa-red">Hot Cocoa</b></div> : null}
           {e.objective && <ObjectiveNote o={e.objective} itemName={itemName} />}
           <HuntExtras e={e} />
           <BaitLeft e={e} itemName={itemName} />
@@ -118,7 +131,7 @@ export function eventText(ev: GameEvent, itemName: (id: string) => string, locNa
     case 'event_answer': return <><b>{ev.name}</b>: {ev.text}</>;
     case 'achievement': return <>Achievement{ev.ids.length > 1 ? 's' : ''}</>;
     case 'arrival': return <>Arrived in the <b>{locName(ev.location)}</b></>;
-    case 'objective': return ev.action === 'start_run' ? <>Started a <b>sleigh run</b></> : <>Took a <b>Rush order</b></>;
+    case 'objective': return ev.action === 'start_run' ? <>Started a <b>sleigh run</b></> : ev.action === 'abandon_run' ? <>Abandoned the <b>sleigh run</b></> : <>Took a <b>Rush order</b></>;
     case 'travel': return <>Travelled to the <b>{locName(ev.location)}</b>{ev.unlockCost > 0 && ` and unlocked it for ${num(ev.unlockCost)} gold`}{ev.cheerReset && <> · the Cheer Meter starts fresh{ev.cheerReset.boons > 0 && ` and ${ev.cheerReset.boons === 1 ? 'a boon' : `${ev.cheerReset.boons} boons`} ended`}</>}</>;
     case 'equip':
       if (!ev.item) return <>Took off {ev.previous ? itemName(ev.previous) : 'your'} {ev.slot}</>;

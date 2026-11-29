@@ -4,7 +4,8 @@ import { useGame } from '../game.js';
 import { Art } from '../lib/art.js';
 import { num } from '../lib/format.js';
 import { go } from '../lib/route.js';
-import { MainScreen, Stepper, Tabs } from '../ui.js';
+import { MainScreen, ShowAllBaits, Stepper, Tabs } from '../ui.js';
+import { usePrefs } from '../lib/prefs.js';
 import { GoldCoin } from '../lib/medal.js';
 import { useExactOdds } from '../lib/effectiveness.js';
 import { ItemStatBlock, ItemThumb } from './gear.js';
@@ -76,9 +77,24 @@ function SellCard({ item }: { item: AnyItem }) {
 
 export function EmporiumScreen({ tab }: { tab: ShopTab }) {
   const { data, player } = useGame();
+  const prefs = usePrefs();
+  const here = data.locations.get(player.location);
   const items = [...data.items.values()];
   const list = tab === 'sell' ? [] : items.filter((i) => i.kind === KIND[tab]);
   const forSale = list.filter((i) => priceOf(i) !== null);
+  // Bait shelf: grouped by the first location (in area order) whose working baits include it; the rest go last.
+  const baitGroups: { name: string; items: AnyItem[] }[] = [];
+  if (tab === 'bait') {
+    const left = new Set(forSale.map((i) => i.id));
+    for (const loc of data.locations.values()) {
+      if (!prefs.showAllBaits && loc.id !== player.location) continue;
+      const items = forSale.filter((i) => left.has(i.id) && loc.baits?.includes(i.id));
+      items.forEach((i) => left.delete(i.id));
+      if (items.length) baitGroups.push({ name: loc.name, items });
+    }
+    const rest = forSale.filter((i) => left.has(i.id));
+    if (rest.length && (prefs.showAllBaits || !here?.baits)) baitGroups.push({ name: 'Other', items: rest });
+  }
   const craftedOnly = list.filter((i) => priceOf(i) === null && i.id !== 'starlit_stocking' && i.id !== 'cardboard_box');
   const sellable = items.filter((i) => count(player, i.id) > 0 && sellValue(data, i) > 0)
     .sort((a, b) => (a.kind === 'material' ? 0 : 1) - (b.kind === 'material' ? 0 : 1));
@@ -90,7 +106,13 @@ export function EmporiumScreen({ tab }: { tab: ShopTab }) {
           <p class="sub">You have {num(player.gold)} gold</p>
         </div>
         <Tabs label="Shelf" tabs={SHOP_TABS} value={tab} onChange={(t) => go(`emporium/${t}`, true)} />
-        {tab !== 'sell' && forSale.map((i) => <BuyCard key={i.id} item={i} />)}
+        {tab === 'bait' && <ShowAllBaits />}
+        {tab === 'bait' ? baitGroups.map((g) => (
+          <div key={g.name} class="stack">
+            <h2 class="list-head">{g.name}</h2>
+            {g.items.map((i) => <BuyCard key={i.id} item={i} />)}
+          </div>
+        )) : tab !== 'sell' && forSale.map((i) => <BuyCard key={i.id} item={i} />)}
         {tab !== 'sell' && craftedOnly.length > 0 && (
           <p class="note">{craftedOnly.map((i) => i.name).join(' and ')} {craftedOnly.length === 1 ? "isn't" : "aren't"} sold in the Emporium. Craft {craftedOnly.length === 1 ? 'it' : 'them'} in <button class="link" onClick={() => go('workshop')}>Santa's Workshop</button>.</p>
         )}

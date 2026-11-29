@@ -7,11 +7,26 @@ A Christmas elf-trapping browser game for eddy and friends. Scrinch, a horned de
 - Every hunt meets an elf (Allure), a Cheer Meter gives pick-1-of-3 boons, and Santa and Mrs. Claus drop in with gifts. Achievements, badges and a hunters' leaderboard keep friends competing.
 - Phone-first web page with original art, accounts with open sign-up, server-side hunts and SQLite saves.
 
-## Current version: 1.0.1
+## Current version: 1.1.0
 
 Release notes for every version are in [CHANGELOG.md](CHANGELOG.md). The version lives in `package.json`.
 
 ### What's new
+
+1.1.0 (2026-11-29), economy and balance:
+
+- Every area has its own bait; the wrong bait always fails. Cheap bait farms gold, pricey bait pushes at rares and bosses, and free Pantry Crumbs keep you hunting.
+- Sleigh run: no per-hunt gold, Hot Cocoa 2,000, thief takes 4,000 on Hay Biscuit escapes, catches pay full gold.
+- Attraction is now Allure; the Jingle Bell Charm adds +0.5. The Cheer Meter moves onto the Hunt button. Catch is now Effectiveness.
+- New Steam Pearl and sealed Tide trap; saved gold and points are capped once to fit the new economy.
+
+1.0.3 (2026-11-28), patch:
+
+- More > What's new can show the latest notes popup again.
+
+1.0.2 (2026-11-28), patch:
+
+- Fresh release notes so the What's new popup shows once on the first load after updating.
 
 1.0.1 (2026-11-28), balance and fixes:
 
@@ -21,7 +36,7 @@ Release notes for every version are in [CHANGELOG.md](CHANGELOG.md). The version
 
 1.0.0 (2026-11-27), the first full release:
 
-- Every hunt now meets an elf; bait attraction became **Allure**, which pulls rarer elves.
+- Every hunt now meets an elf; bait attraction became **Allure** (and the Jingle Bell Charm now adds a big Allure boost), which pulls rarer elves.
 - **Cheer Meter** with boons and Overcharge, plus Santa and Mrs. Claus boons and free Grand Gifts.
 - Parallel Toy Workshop orders, tougher Madame Shredwell, a Cookie Pantry goals panel, and an all-elves Naughty List tab.
 - Rank 5 now needs 217,000 points.

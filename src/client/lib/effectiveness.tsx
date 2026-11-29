@@ -2,7 +2,7 @@ import { useGame } from '../game.js';
 import { pct } from './format.js';
 import { usePrefs } from './prefs.js';
 
-/** Five tiers that hide the exact attraction and catch rates from players. Lower bound of each tier (rate 0 to 1). */
+/** Five tiers that hide the exact allure and catch rates from players. Lower bound of each tier (rate 0 to 1). */
 export const TIERS = [
   { name: 'Very weak', min: 0 },
   { name: 'Weak', min: 0.2 },

@@ -1,16 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { count, huntOdds, type Setup } from '../../engine/index.js';
+import { allureRate, baitWorksHere, count, huntOdds, priceOf, type Setup } from '../../engine/index.js';
 import { useGame } from '../game.js';
 import { Art, Icon } from '../lib/art.js';
 import { num, pct, plural } from '../lib/format.js';
 import { usePrefs } from '../lib/prefs.js';
 import { go } from '../lib/route.js';
-import { BottomNav, Sheet, Tabs, TopHeader } from '../ui.js';
+import { BottomNav, Sheet, ShowAllBaits, Tabs, TopHeader } from '../ui.js';
 import { PowerBar, useExactOdds, useRateText } from '../lib/effectiveness.js';
 import { LogRow } from './log.js';
 import { HintSheet, ObjectivePanel } from './objective.js';
 import { TypeMedal } from '../lib/medal.js';
-import { BoonCard, CheerCard } from './cheer.js';
+import { HuntDock } from './cheer.js';
 import { TYPE_NAME } from '../lib/format.js';
 
 /** Catch chance once an imp is attracted, averaged over the imps this bait draws. */
@@ -18,13 +18,38 @@ export function catchIfAttracted(odds: ReturnType<typeof huntOdds>) {
   return odds.catchPerHunt;
 }
 
+const TIPS = {
+  power: 'How hard your trap hits. Beat an elf\'s own power to catch it.',
+  luck: 'Gives a small extra chance to catch an elf that would otherwise slip away. It helps most against common elves.',
+  allure: 'How strongly your gear and bait draw the rarer elves. Higher allure means more rare elves and bosses show up.',
+  effectiveness: 'How likely you are to catch an elf once it comes. It rises with power and with a trap type the elf is weak to.',
+};
+
+/** A small "?" that explains a stat: click or tap to open, click again to close. */
+export function StatTip({ text }: { text: string }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: Event) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener('pointerdown', close);
+    return () => document.removeEventListener('pointerdown', close);
+  }, [open]);
+  return (
+    <span class={`stat-tip${open ? ' open' : ''}`} ref={ref}>
+      <button type="button" class="tip-btn" aria-label="What is this?" aria-expanded={open} onClick={() => setOpen(!open)}>?</button>
+      <span class="tip-bubble" role="tooltip">{text}</span>
+    </span>
+  );
+}
+
 export function StatRow({ setup }: { setup: Setup }) {
   const { content, player } = useGame();
   const odds = huntOdds(content, setup, player.location);
   return (
     <div class="stat-row">
-      <div><b>{num(odds.stats.power)}</b><span>Power</span></div>
-      <div><b>{num(odds.stats.luck)}</b><span>Luck</span></div>
+      <div><b>{num(odds.stats.power)}</b><span>Power<StatTip text={TIPS.power} /></span></div>
+      <div><b>{num(odds.stats.luck)}</b><span>Luck<StatTip text={TIPS.luck} /></span></div>
     </div>
   );
 }
@@ -35,8 +60,8 @@ export function RateBars({ setup }: { setup: Setup }) {
   const odds = huntOdds(content, setup, player.location);
   return (
     <div class="rate-bars">
-      <div><span>Allure</span><PowerBar rate={odds.stats.attraction} /></div>
-      <div class="catch"><span>Catch</span><PowerBar rate={catchIfAttracted(odds)} /></div>
+      <div><span>Allure<StatTip text={TIPS.allure} /></span><PowerBar rate={allureRate(odds.stats.allure)} /></div>
+      <div class="catch"><span>Effectiveness<StatTip text={TIPS.effectiveness} /></span><PowerBar rate={catchIfAttracted(odds)} /></div>
     </div>
   );
 }
@@ -132,9 +157,17 @@ export function HuntScreen() {
             </div>
           </div>
 
+          {location.baits && !(player.setup.bait && location.baits.includes(player.setup.bait)) && (
+            <div class="card wrong-bait" role="alert">
+              <b>Wrong bait for the {location.name}.</b> {bait ? `${bait.name} won't tempt the elves here: every catch fails.` : 'You have no bait armed.'} Use {location.baits.map((id) => data.items.get(id)?.name ?? id).join(' or ')}.
+              <button class="small-btn" onClick={() => setSheet('bait')}>Change bait</button>
+            </div>
+          )}
+
+          <QuickBait />
+          <StageCard />
+          <SessionCard />
           <ObjectivePanel location={location} onHint={() => setHint(true)} />
-          <BoonCard />
-          <CheerCard />
 
           <div class="section-head"><h2>Hunt log</h2><span>newest first</span></div>
           <div class="log">
@@ -149,7 +182,7 @@ export function HuntScreen() {
             </div>
           )}
           <div class="hunt-dock">
-            <button class="hunt-btn" disabled={busy} onClick={() => hunt()}>Hunt</button>
+            <HuntDock busy={busy} onHunt={() => hunt()} />
             {prefs.spaceHunts && <p class="hint desktop-only">or press Space</p>}
           </div>
         </div>
@@ -157,6 +190,92 @@ export function HuntScreen() {
       <BottomNav tab="hunt" />
       {sheet && <BaitSheet initial={sheet} onClose={() => setSheet(null)} />}
       {hint && <HintSheet location={location} onClose={() => setHint(false)} />}
+    </div>
+  );
+}
+
+/** Offered when the equipped shop bait runs out (or the free fallback took over): buy a pack in one tap and keep hunting. Never offers bait that fails in this area. */
+function QuickBait() {
+  const { data, player, act, busy } = useGame();
+  const location = data.locations.get(player.location)!;
+  const equipped = player.setup.bait ? data.items.get(player.setup.bait) : undefined;
+  const onFallback = !equipped || (equipped.kind === 'bait' && equipped.role === 'floor');
+  const targetId = onFallback ? player.lastBait : equipped && count(player, equipped.id) < 1 ? equipped.id : undefined;
+  const target = targetId ? data.items.get(targetId) : undefined;
+  if (!target || target.kind !== 'bait' || target.price === null || !baitWorksHere(location, target.id)) return null;
+  const price = priceOf(target)!;
+  const affordable = Math.floor(player.gold / price);
+  const have = count(player, target.id);
+  const buy = async (n: number) => {
+    if (!(await act('/api/buy', { item: target.id, amount: n }, `Bought ${num(n)} ${target.name}.`))) return;
+    if (player.setup.bait !== target.id) await act('/api/setup', { slot: 'bait', item: target.id });
+  };
+  const sizes = [10, 25, 100].filter((n) => n > 1 && n <= affordable);
+  const packs = [...sizes];
+  if (affordable > 0 && !packs.includes(affordable) && affordable < 400) packs.push(affordable);
+  return (
+    <div class="card quick-bait" role="status">
+      <b>{have > 0 ? `Re-arm ${target.name}?` : `Out of ${target.name}.`}</b>
+      {affordable > 0 ? (
+        <>
+          <span class="small">{num(price)} gold each. You have {num(player.gold)} gold.</span>
+          <div class="quick-buys">
+            {[1, ...packs].map((n) => (
+              <button class="primary-btn" disabled={busy} onClick={() => buy(n)}>
+                ×{num(n)}<small>{num(n * price)} gold</small>
+              </button>
+            ))}
+          </div>
+        </>
+      ) : (
+        <span class="small">{target.name} costs {num(price)} gold each and you have {num(player.gold)}.{onFallback ? ' Free bait keeps you hunting meanwhile.' : ''}</span>
+      )}
+    </div>
+  );
+}
+
+const ROLE_NAME = { floor: 'Free fallback', farm: 'Budget bait', push: 'Premium bait' } as const;
+const ROLE_HELP = {
+  floor: 'free and weak, home area only',
+  farm: 'cheap: earns gold',
+  push: 'pricey: more rare, mini boss and boss elves',
+} as const;
+
+/** Admin-only dev card: says whether this area is a farm or a sink, which bait suits each half of the loop, and when the area has stopped paying. */
+function StageCard() {
+  const { data, player, user } = useGame();
+  const prefs = usePrefs();
+  if (!user.isAdmin || !prefs.showStageCard) return null;
+  const location = data.locations.get(player.location)!;
+  if (!location.role) return null;
+  const baits = (location.baits ?? []).map((id) => data.items.get(id)).filter((b) => b?.kind === 'bait');
+  const pick = (role: 'farm' | 'push') => baits.filter((b) => b?.kind === 'bait' && b.role === role).map((b) => b!.name).join(' or ');
+  return (
+    <div class={`card stage-card ${location.role}`}>
+      <div class="row-head">
+        <span class={`pill ${location.role === 'farm' ? 'green' : 'gold'}`}>{location.role === 'farm' ? 'Farm stage' : 'Sink stage'}</span>
+        <b>{location.role === 'farm' ? 'Earn gold here' : 'Spend gold here to push on'}</b>
+      </div>
+      <small class="muted">
+        {location.role === 'farm' ? 'Farm with ' : 'Farm gold with '}{pick('farm') || 'cheap bait'}; push a boss or progress with {pick('push') || 'pricey bait'}. Then come back and farm again.
+      </small>
+    </div>
+  );
+}
+
+/** Admin-only dev card. Gold this session: earned, spent on bait and pillage, net, and net per hunt. */
+function SessionCard() {
+  const { session, resetSession, user } = useGame();
+  const prefs = usePrefs();
+  if (!user.isAdmin || !prefs.showGoldSession || session.hunts === 0) return null;
+  const net = session.earned - session.spent;
+  const per = net / session.hunts;
+  const sign = (n: number) => `${n >= 0 ? '+' : '−'}${num(Math.abs(Math.round(n)))}`;
+  return (
+    <div class="card session-card" aria-label="Gold this session">
+      <div class="row-head"><b>Gold this session</b><span class={`pill ${net >= 0 ? 'green' : 'red'}`}>{sign(net)}</span></div>
+      <small class="muted">Earned {num(session.earned)} · spent {num(session.spent)} (bait, pillage) · {sign(per)} per hunt over {plural(session.hunts, 'hunt')}</small>
+      <button class="text-btn" onClick={resetSession}>Reset</button>
     </div>
   );
 }
@@ -204,13 +323,18 @@ function BaitSheet({ initial, onClose }: { initial: 'bait' | 'charm'; onClose: (
   const [tab, setTab] = useState<'bait' | 'charm'>(initial);
   const [pick, setPick] = useState<string | null | undefined>(undefined);
   const [confirming, setConfirming] = useState(false);
-  const list = (tab === 'bait' ? content.items.baits : content.items.charms).filter((i) => count(player, i.id) > 0);
   const current = player.setup[tab];
+  const here = data.locations.get(player.location);
+  // Bait that can't work in this area is hidden unless asked for; the equipped one always stays listed.
+  const list = (tab === 'bait' ? content.items.baits : content.items.charms)
+    .filter((i) => count(player, i.id) > 0 && (tab !== 'bait' || prefs.showAllBaits || !here?.baits || here.baits.includes(i.id) || i.id === current));
   const chosen = pick === undefined ? current : pick;
   const item = chosen ? data.items.get(chosen) : undefined;
   const before = huntOdds(content, player.setup, player.location);
   const after = huntOdds(content, { ...player.setup, [tab]: chosen }, player.location);
   const rare = item?.kind === 'bait' && item.price === null;
+  const wrongHere = (id: string | null) => tab === 'bait' && !!here?.baits && !(id && here.baits.includes(id));
+  const goodNames = here?.baits?.map((id) => data.items.get(id)?.name ?? id).join(' or ');
 
   const use = async () => {
     if (rare && prefs.confirmRareBait && !confirming) { setConfirming(true); return; }
@@ -218,8 +342,8 @@ function BaitSheet({ initial, onClose }: { initial: 'bait' | 'charm'; onClose: (
   };
   const describe = (i: (typeof list)[number]) => {
     const it = data.items.get(i.id)!;
-    if (it.kind === 'bait') return [exact && pct(it.attraction), it.rareMultiplier && `rares ×${it.rareMultiplier}`].filter(Boolean).join(', ');
-    if (it.kind === 'charm') return [it.luck && `+${it.luck} luck`, exact && it.attraction && `+${pct(it.attraction)} attr.`, it.powerBonus && `+${pct(it.powerBonus)} power`].filter(Boolean).join(', ');
+    if (it.kind === 'bait') return [it.role && ROLE_NAME[it.role], `allure ${it.allure.toFixed(2)}`, it.rareMultiplier && `rares ×${it.rareMultiplier}`].filter(Boolean).join(', ');
+    if (it.kind === 'charm') return [it.luck && `+${it.luck} luck`, it.allure && `+${it.allure.toFixed(2)} allure`, it.powerBonus && `+${pct(it.powerBonus)} power`].filter(Boolean).join(', ');
     return '';
   };
   const exact = useExactOdds();
@@ -243,16 +367,20 @@ function BaitSheet({ initial, onClose }: { initial: 'bait' | 'charm'; onClose: (
             {current === i.id && <span class="pill green corner">Equipped</span>}
             <b>{i.name}</b>
             <small>×{num(count(player, i.id))} · {describe(i)}</small>
+            {wrongHere(i.id) && <small class="warn-text"><b>Won't work in the {here!.name}</b></small>}
           </button>
         ))}
       </div>
+      {tab === 'bait' && <ShowAllBaits />}
       {list.length === 0 && <p class="muted">You have no {tab === 'bait' ? 'bait' : 'charms'}. Buy some in the Elf Emporium.</p>}
       {chosen !== current && (
         <div class="preview-box">
+          {wrongHere(chosen ?? null) && <p class="warn-text"><b>Wrong bait for the {here!.name}.</b> Every hunt here would use it up and the catch always fails. Use {goodNames}.</p>}
+          {item?.kind === 'bait' && item.role && <p class="small"><b>{ROLE_NAME[item.role]}:</b> {ROLE_HELP[item.role]}.</p>}
           {item?.flavour && <p><b>{item.name}:</b> {item.flavour.description}</p>}
-          <p class="small">Catch chance {change(catchIfAttracted(before), catchIfAttracted(after), rateText)}; allure {change(before.stats.attraction, after.stats.attraction, rateText)}; power {change(before.stats.power, after.stats.power, num)}; luck {change(before.stats.luck, after.stats.luck, num)}</p>
+          <p class="small">Effectiveness {change(catchIfAttracted(before), catchIfAttracted(after), rateText)}; allure {change(allureRate(before.stats.allure), allureRate(after.stats.allure), rateText)}; power {change(before.stats.power, after.stats.power, num)}; luck {change(before.stats.luck, after.stats.luck, num)}</p>
           <button class="primary-btn wide" onClick={use}>
-            {confirming ? `Yes, use ${item?.name}` : chosen ? `Use ${item?.name}` : 'Take off charm'}
+            {confirming ? `Yes, use ${item?.name}` : wrongHere(chosen ?? null) ? `Use ${item?.name} anyway` : chosen ? `Use ${item?.name}` : 'Take off charm'}
           </button>
           {confirming && <p class="small muted">{item?.name} is crafted, not sold. Each hunt uses one.</p>}
         </div>

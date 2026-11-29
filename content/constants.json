@@ -8,11 +8,11 @@
     "silver": { "jingle_bell_charm": 1, "peppermint_bark": 8 },
     "gold": { "windup_key_charm": 1, "hot_cocoa": 10 }
   },
-  "attractionCap": 0.95,
-  "allure": { "baseline": 0.8 },
+  "allureCap": 1.2,
   "catchCap": 0.98,
   "luck": { "scale": 3, "tierWeight": { "common": 1, "uncommon": 1, "rare": 0.5, "miniboss": 0.25, "boss": 0.1 } },
   "sellBackRate": 0.4,
+  "economyReset": { "id": "farm-sink-1", "goldByRank": [750, 4250, 14000, 55000], "pointsGapShare": 0.25 },
   "rescue": { "maxGold": 50, "item": "stale_cookie", "amount": 10 },
   "maxHuntsPerSecond": 2,
   "pillage": {
@@ -28,6 +28,7 @@
   },
   "cheer": {
     "enabled": true, "full": 10, "max": 15, "catchPips": 1, "bigCatchPips": 2, "escapePips": 3, "heldEscapePips": 5, "orderPips": 1, "blessingCopies": 2,
+    "farmScale": 0.5, "pushScale": 1.5, "surgeChance": 0.25, "surgeMult": 2, "pushPipMult": 2,
     "pity": { "rare": 3, "legendary": 8 },
     "tiers": [
       { "from": 0, "name": "Full", "cards": 3, "rerolls": 0, "weights": { "common": 70, "rare": 25, "legendary": 5 } },
@@ -38,7 +39,7 @@
   },
   "events": {
     "enabled": true, "chancePerHunt": 0.015, "minHunts": 30, "minGap": 20,
-    "grandBase": 0.1, "grandPerBoon": 0.05
+    "grandBase": 0.12, "grandPerBoon": 0.06
   },
   "stamina": { "enabled": false, "name": "Cocoa", "max": 100, "costPerHunt": 1, "refillPerMinute": 1, "buyPrice": 5 }
 }

@@ -49,7 +49,7 @@ export function MoreMenu() {
 }
 
 export function TravelScreen() {
-  const { content, player, act } = useGame();
+  const { content, data, player, act, toast } = useGame();
   const map = artEntry('map', 'lair_map');
   return (
     <MainScreen tab="more">
@@ -85,9 +85,12 @@ export function TravelScreen() {
                 <b>{l.name}</b>
                 <small>Rank {rankName} · unlock {l.unlockCost ? `${num(l.unlockCost)} gold` : 'free'}{' '}<span class={`pill ${open ? 'green' : ''}`}>{open ? 'Unlocked' : 'Locked'}</span></small>
                 <small class="desc">{l.description}</small>
+                {l.role && <small>{l.role === 'farm' ? 'Cheap bait earns gold here.' : 'Pricey bait pays off here: save up gold for it.'}</small>}
                 {l.side && <small>Side area: no boss key, and nothing later needs it.</small>}
                 {needAfter && <small>Opens once you have unlocked the {needAfter.name}.</small>}
+                {!open && l.rank > player.rank && <small><b>Needs rank {rankName}</b> ({num((content.ranks[l.rank - 1]?.points ?? 0) - player.points)} more points).{needKey && !missingKey ? ` You already have the ${needKey.name}.` : ''}</small>}
                 {needKey && <small>{missingKey ? `Needs the ${needKey.name}: catch ${bossName} to get it.` : `${needKey.name} found.`}</small>}
+                {l.baits && <small>Bait that works here: <b>{l.baits.map((id) => data.items.get(id)?.name ?? id).join(', ')}</b>. Any other bait always fails.</small>}
                 <span class="weak-row"><small>Best traps</small>{l.homeTypes.map((t) => <TypeMedal type={t} size={22} />)}</span>
               </div>
               {here ? <span class="pill gold">You are here</span>
@@ -95,7 +98,16 @@ export function TravelScreen() {
                 : missingKey ? <span class="small muted">Needs key</span>
                 : needAfter ? <span class="small muted">Needs {needAfter.name}</span>
                 : <button class="primary-btn" disabled={!open && player.gold < l.unlockCost}
-                    onClick={async () => { if (await act('/api/travel', { location: l.id }, `Welcome to the ${l.name}.`)) go('hunt'); }}>
+                    onClick={async () => {
+                      if (await act('/api/travel', { location: l.id }, `Welcome to the ${l.name}.`)) {
+                        const armed = player.setup.bait ? data.items.get(player.setup.bait) : undefined;
+                        // Say so at once if the armed bait will fail here, so the first hunt isn't wasted.
+                        if (l.baits && !(player.setup.bait && l.baits.includes(player.setup.bait))) {
+                          toast(`${armed ? `Your ${armed.name} won't work` : 'You have no bait that works'} in the ${l.name}. Buy ${l.baits.map((id) => data.items.get(id)?.name ?? id).join(' or ')} and arm it before you hunt.`, 'bad');
+                        }
+                        go('hunt');
+                      }
+                    }}>
                     {open ? 'Go' : `Unlock ${num(l.unlockCost)}`}
                   </button>}
             </div>
@@ -280,17 +292,18 @@ const HOWTO: { id: string; title: string; text: string }[] = [
   { id: 'attraction', title: 'Allure', text: 'Every hunt meets an elf. Your bait, plus allure bonuses from gear, sets how strongly it pulls the rarer elves: more rare, mini boss and boss visits.' },
   { id: 'power', title: 'Power', text: "Your trap, base and charm add up to your power. The higher it is compared with the elf's power, the better your catch chance." },
   { id: 'luck', title: 'Luck', text: 'Luck adds a bonus that ignores weakness and resistance. It is strongest against common elves and weakest against bosses, so build luck to catch the small fry quickly and power to catch bosses. Charms are the easiest way to get more.' },
-  { id: 'trap_types', title: 'Trap types', text: "Clockwork, Starlight and Frost, plus Carol, made in the Carol Loft. Some elves are weak to a type (×1.5 power) and some resist it (×0.5) or are immune. Each room's elves mostly share one weakness: Starlight in the Wrapping Room, Clockwork in the Toy Workshop, Frost in the Reindeer Stables. An elf's file and rumour hint at it." },
+  { id: 'trap_types', title: 'Trap types', text: "Clockwork, Starlight and Frost, plus Carol, made in the Carol Loft, and Tide, a water type from the Reindeer Stables. Some elves are weak to a type (×1.5 power) and some resist it (×0.5) or are immune. Each room's elves mostly share one weakness: Starlight in the Wrapping Room, Clockwork in the Toy Workshop, Frost in the Reindeer Stables. An elf's file and rumour hint at it." },
   { id: 'loot', title: "Loot and Santa's Workshop", text: "Rare elves and bosses drop materials. Craft them in Santa's Workshop into gear and bait you can't buy." },
   { id: 'pillage', title: 'Pillage', text: 'An elf that escapes may pillage you, taking gold, bait or points. Bosses do it most and take the most; ordinary elves only rarely. A pillage never takes your gold below 100 or costs you a rank.' },
   { id: 'ranks', title: 'Ranks', text: 'Catches earn points. New ranks open new rooms of the lair and new gear in the Elf Emporium.' },
 ];
 export function WhatsNewScreen() {
-  const { content } = useGame();
+  const { content, player, setPlayer } = useGame();
   return (
     <MainScreen tab="more">
       <BackRow to="more" title="What's new" sub="Release notes, newest first" />
       <div class="pad stack">
+        <button class="hunt-btn wide" onClick={() => setPlayer({ ...player, releaseSeen: undefined })}>Show the latest notes popup</button>
         {content.releases.map((r) => (
           <div class="card" key={r.version}>
             <div class="popup-kicker">Version {r.version} · {r.date}</div>
@@ -451,7 +464,12 @@ export function AdminScreen() {
         </div>
         <h2 class="list-head">Odds display (testing)</h2>
         <div class="card toggles">
-          <Toggle label="Show exact attraction and catch rates" hint="Adds the real percentages next to the tier bars and on item cards (bait, charms, traps, shop). Admins only, this device only." checked={prefs.exactOdds} onChange={(v) => setPref('exactOdds', v)} />
+          <Toggle label="Show exact allure and catch rates" hint="Adds the real percentages next to the tier bars and on item cards (bait, charms, traps, shop). Admins only, this device only." checked={prefs.exactOdds} onChange={(v) => setPref('exactOdds', v)} />
+        </div>
+        <h2 class="list-head">Hunt screen dev cards</h2>
+        <div class="card toggles">
+          <Toggle label="Show Gold this session card" hint="Earned, spent and net gold since the page opened. This device only." checked={prefs.showGoldSession} onChange={(v) => setPref('showGoldSession', v)} />
+          <Toggle label="Show farm / sink stage card" hint="Says whether the area is a farm or a sink and which bait suits it. This device only." checked={prefs.showStageCard} onChange={(v) => setPref('showStageCard', v)} />
         </div>
         <SpeedRun />
         <h2 class="list-head">Player feedback ({feedback.data?.feedback.length ?? '…'})</h2>

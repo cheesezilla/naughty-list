@@ -3,12 +3,21 @@ import { hunt, rollPillage } from '../src/engine/hunt.js';
 import { newPlayer, buy, sell, craft, equip, travel, grantKeys, keyNeeded, type PlayerState } from '../src/engine/player.js';
 import { seededRng } from '../src/engine/rng.js';
 import { catchChance, effectiveness, huntOdds, luckFactor } from '../src/engine/odds.js';
-import { content, scripted, withConstants } from './helpers.js';
+import { content, scripted, withAllure, withConstants } from './helpers.js';
 
 const fresh = () => newPlayer(content);
 const fresh300 = () => ({ ...fresh(), gold: 300 });
 
 describe('hunt', () => {
+  it('a sealed trap (the Tidepool Pail) can be owned but not equipped yet', () => {
+    const p = newPlayer(content, 0);
+    p.inventory.tidepool_pail = 1;
+    const r = equip(content, p, 'trap', 'tidepool_pail');
+    expect(r.ok).toBe(false);
+    const pail = content.items.traps.find((t) => t.id === 'tidepool_pail')!;
+    expect(pail.sealed).toBe(true);
+    expect(pail.power).toBe(0);
+  });
   it('every hunt meets an elf and uses bait: there are no quiet hunts', () => {
     const r = hunt(content, fresh(), scripted(0.99));
     if (!r.ok) throw new Error(r.error);
@@ -18,12 +27,11 @@ describe('hunt', () => {
     expect(r.player.stats.hunts).toBe(1);
   });
 
-  it('allure scales rare, mini boss and boss odds by attraction / baseline, and leaves commons alone', () => {
+  it('allure scales rare, mini boss and boss odds by the allure rating, and leaves commons alone', () => {
     const setup = { trap: 'starlit_stocking', base: 'cardboard_box', bait: 'stale_cookie', charm: null };
     const loc = 'cookie_pantry';
-    const a = huntOdds(content, setup, loc).stats.attraction;
-    const neutral = huntOdds(withConstants({ allure: { baseline: a } }), setup, loc);
-    const strong = huntOdds(withConstants({ allure: { baseline: a / 2 } }), setup, loc);
+    const neutral = huntOdds(withAllure(1), setup, loc);
+    const strong = huntOdds(withAllure(2), setup, loc);
     const rare = (o: typeof neutral) => o.imps.find((i) => i.imp.tier === 'rare')!.encounter;
     const common = (o: typeof neutral) => o.imps.find((i) => i.imp.tier === 'common')!.encounter;
     expect(rare(strong)).toBeGreaterThan(rare(neutral));
@@ -68,19 +76,63 @@ describe('hunt', () => {
     expect(r.player.rank).toBe(2);
   });
 
-  it('refuses to hunt with no bait when the player can afford some', () => {
-    const p = fresh();
+  it('refuses to hunt with no bait outside the home area when the player can afford some', () => {
+    const p = { ...fresh(), location: 'wrapping_room', unlocked: ['cookie_pantry', 'wrapping_room'], rank: 2 };
     delete p.inventory.stale_cookie;
     expect(hunt(content, p, scripted(0)).ok).toBe(false);
   });
 
-  it("gives free cookies to a broke player so nobody gets stuck", () => {
-    const p = { ...fresh(), gold: 10 };
+  it('the free Pantry Crumbs keep a player with no bait hunting in the Pantry', () => {
+    const p = fresh();
+    delete p.inventory.stale_cookie;
+    const r = hunt(content, p, scripted(0.99));
+    if (!r.ok) throw new Error(r.error);
+    expect(r.entry.floorBait).toBe(true);
+    expect(r.player.setup.bait).toBe('pantry_crumbs');
+    expect(r.player.inventory.pantry_crumbs).toBeUndefined();
+    expect(r.entry.baitCost).toBe(0);
+  });
+
+  it('remembers the shop bait it replaced so the Hunt screen can offer a restock', () => {
+    const p = fresh();
+    delete p.inventory.stale_cookie;
+    p.setup.bait = 'stale_cookie';
+    const r = hunt(content, p, scripted(0.99));
+    if (!r.ok) throw new Error(r.error);
+    expect(r.player.lastBait).toBe('stale_cookie');
+  });
+
+  it('Pantry Crumbs do not work outside the Pantry', () => {
+    const wr = content.locations.find((l) => l.id === 'wrapping_room')!;
+    expect(wr.baits).not.toContain('pantry_crumbs');
+  });
+
+  it("gives free cookies to a broke player outside the home area so nobody gets stuck", () => {
+    const p = { ...fresh(), gold: 10, location: 'carol_loft', unlocked: ['cookie_pantry', 'wrapping_room', 'carol_loft'], rank: 2 };
     delete p.inventory.stale_cookie;
     const r = hunt(content, p, scripted(0.99));
     if (!r.ok) throw new Error(r.error);
     expect(r.entry.rescued).toBe(true);
-    expect(r.player.inventory.stale_cookie).toBe(9);
+    expect(r.player.setup.bait).toBe('honey_lozenge');
+  });
+
+  it("the wrong area's bait is used up and the catch always fails", () => {
+    const p = { ...fresh(), location: 'wrapping_room', unlocked: ['cookie_pantry', 'wrapping_room'], rank: 2 };
+    const r = hunt(content, p, scripted(0, 0, 0, 0));
+    if (!r.ok) throw new Error(r.error);
+    expect(r.entry.outcome).toBe('escape');
+    expect(r.entry.wrongBait).toBe(true);
+    expect(r.entry.catchChance).toBe(0);
+    expect(r.player.inventory.stale_cookie).toBe(99);
+  });
+
+  it("a stranded player's free bait is the cheapest that works in the area they are in", () => {
+    const p = { ...fresh(), gold: 10, location: 'toy_workshop', unlocked: ['cookie_pantry', 'toy_workshop'], rank: 3 };
+    delete p.inventory.stale_cookie;
+    const r = hunt(content, p, scripted(0.99));
+    if (!r.ok) throw new Error(r.error);
+    expect(r.entry.rescued).toBe(true);
+    expect(r.player.setup.bait).toBe('gingersnap');
   });
 
   it('uses and then unequips a charm when the last one is spent', () => {
@@ -229,6 +281,14 @@ describe('boss keys', () => {
     expect(travel(content, { ...rich, unlocked: ['cookie_pantry', 'toy_workshop'] }, 'toy_workshop').ok).toBe(true);
   });
 
+  it('still needs the minimum rank of the next area even with the key', () => {
+    const early = { ...fresh(), rank: 3, gold: 1e6, keys: ['gift_tag_key', 'cog_key'] };
+    const r = travel(content, early, 'reindeer_stables');
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.error).toMatch(/needs rank Frost Warden.*even with the boss key/);
+    expect(travel(content, { ...early, rank: 4, unlocked: [...early.unlocked, 'toy_workshop'] }, 'reindeer_stables').ok).toBe(true);
+  });
+
   it('drops the key on the first catch of the local boss only', () => {
     const p: PlayerState = { ...fresh(), location: 'wrapping_room', rank: 2, gold: 1e6 };
     p.inventory.golden_bow_bonbon = 5000; // the boss only shows for the top bait
@@ -306,8 +366,8 @@ describe('carol loft and luck', () => {
   });
 
   it('gives luck more say against commons than bosses, and power more against bosses', () => {
-    const luckBuild = { power: 1500, luck: 12, attraction: 1, type: 'carol' };
-    const powerBuild = { power: 1800, luck: 8, attraction: 1, type: 'carol' };
+    const luckBuild = { power: 1500, luck: 12, allure: 1, type: 'carol' };
+    const powerBuild = { power: 1800, luck: 8, allure: 1, type: 'carol' };
     const all = content.locations.flatMap((l) => l.imps);
     const get = (id: string) => all.find((i) => i.id === id)!;
     const chance = (s: typeof luckBuild, id: string) => catchChance(s, get(id), 0.98, luckFactor(content.constants, get(id)));

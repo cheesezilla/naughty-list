@@ -143,7 +143,7 @@ Tiers: **common** and **uncommon** fill most hunts, **rare** elves are about 5%,
 | **Harness Snipper** | Common    | 1,600 | 450   | 480    | Clockwork weak, Starlight resists | —                        |
 | **Carrot Crook**       | Rare      | 2,000 | 600   | 650    | Frost weak, Starlight resists     | Sugar Glass (50%)        |
 | **Antler Ripper**     | Mini boss | 3,500 | 800   | 1,200  | Frost weak, Starlight resists     | Silver Sleighbell (100%) |
-| **Cinderhoof**           | Boss      | 6,000 | 1,500 | 3,000  | Frost weak, Starlight immune      | Brimstone Coal (100%)    |
+| **Cinderhoof**           | Boss      | 6,000 | 1,500 | 3,000  | Frost weak, Starlight immune | Brimstone Coal (100%), Steam Pearl (40%) |
 
 ### Carol Loft
 
@@ -182,6 +182,7 @@ The main source of power and the only slot with a power type. Never consumed.
 | **Constellation Wreath** | Starlight | 1400  | 5    | +5%          | 3    | Crafted / reward (3× Enchanted Wrapping, 2× Brass Spring + 6,000 gold)                        |
 | **Snow Globe Prison**    | Frost         | 1800  | 4    | —            | 4    | 25,000 gold                                                                                   |
 | **Sleigh-Bell Snapper**  | Clockwork | 2600  | 6    | +5%          | 4    | Crafted / reward (3× Silver Sleighbell, 1× Clockwork Heart, 1× Nutcracker Jaws + 15,000 gold) |
+| **Tidepool Pail**     | Tide          | ???   | ???  | —            | 4    | Crafted (3× Steam Pearl, 2× Silver Sleighbell, 1× Snow Globe Prison + 20,000 gold). Saved for a future area: it can't be equipped yet |
 
 ## Bases
 
@@ -196,24 +197,33 @@ Add power, luck and Allure, and the later ones have a **type affinity** bonus to
 | **Yule Log Base**         | 600   | 5    | +10%         | 3    | Crafted / reward (3× Toymaker's Gear, 1× Golden Ribbon, 2× Sugar Glass + 4,000 gold)       | —                                                                                                 |
 | **Toffee Anvil**          | 300   | 0    | —            | 2    | 3,500 gold                                                                                 | Bosses and mini bosses                                                                            |
 | **Chestnut Brazier**      | 100   | 1    | +15%         | 2    | 3,500 gold                                                                                 | Cheap bait                                                                                        |
-| **Wishbone Plinth**       | 50    | 4    | —            | 2    | 4,500 gold                                                                                 | Farming common elves                                                                              |
+| **Wishbone Plinth**       | 50    | 4    | —            | 2    | 4,500 gold                                                                                 | Catching common elves                                                                              |
 | **Sleigh Runner**         | 1300  | 2    | —            | 4    | Crafted / reward (2× Silver Sleighbell, 2× Toymaker's Gear + 12,000 gold)                  | Bosses, best with Clockwork traps; +10% power with Clockwork                                      |
 | **Gingerbread Cottage**   | 550   | 4    | +30%         | 4    | Crafted / reward (3× Cookie Tin, 2× Golden Ribbon, 1× Candy Cane Platform + 8,000 gold)    | Cheap bait, best with Frost traps; +10% power with Frost                                          |
 | **Wishing Star Pedestal** | 300   | 9    | —            | 4    | Crafted / reward (1× Clockwork Heart, 2× Enchanted Wrapping, 4× Sugar Glass + 12,000 gold) | Elves that resist your trap, best with Starlight and Carol traps; +10% power with Starlight/Carol |
 
 ## Baits
 
-One bait is used on every hunt, whether it catches or not. Higher Allure pulls rarer elves more often.
+One bait is used on every hunt, whether it catches or not. Higher Allure pulls rarer elves more often. **Each area has its own bait**: a bait from another area still gets used up, but the catch always fails (a red warning on the Hunt screen, in the bait picker and on the Travel map tells you, and arriving with the wrong bait armed shows a notice). Cookie Pantry: Pantry Crumbs, Stale Cookie, Sugar Cookie, Fruitcake. Wrapping Room: Glitter Gumdrop, Ribbon Candy, Golden Bow Bonbon. Carol Loft: Honey Lozenge, Spiced Honey Drop. Toy Workshop: Gingersnap, Peppermint Bark. Reindeer Stables: Hay Biscuit, Hot Cocoa, Gilded Cocoa. If you run out of bait in the Cookie Pantry you sweep up free Pantry Crumbs (weak, home area only), so you can always rebuild. **Quick restock:** when your shop bait runs out, a card on the Hunt screen offers ×1, ×10, ×25, ×100 or as many as you can afford, with the gold cost, and arms the bait for you. It only offers bait that works in the area you are in. The Emporium and the bait pickers also show only the bait that works where you are; tick **Show baits for other areas** to see the rest. Elsewhere, with no bait and under 50 gold, Mrs. Claus slips you 10 of the cheapest bait that works where you are.
+
+**Gold and bait.** Every area has cheap bait that earns gold and pricey bait that draws rare elves, mini bosses and bosses (the bait sheet calls them Budget bait and Premium bait). Every area pays far more gold per catch than the one before, and its bait costs more too, so you move on: arrive with your old trap, hunt at a low catch rate, save for the area's own trap, then go for the boss. Rare **jackpot elves** (Gingerbread Rascal, Glitterbug, Wind-up Elf, Carrot Crook, Silver Piper) pay a big pile of gold; catch one and you get a head start on the next area. Each log row shows its net gold.
 
 | Bait                  | Allure | Rank | Price                                                          | Notes                                                                         |
 |-----------------------|--------|------|----------------------------------------------------------------|-------------------------------------------------------------------------------|
-| **Stale Cookie**      | 70%    | 1    | 8 gold                                                         | Works everywhere.                                                             |
+| **Stale Cookie**      | 70%    | 1    | 8 gold                                                         | Cookie Pantry bait.                                                           |
 | **Sugar Cookie**      | 78%    | 1    | 20 gold                                                        | Draws more Sootcaps in the Pantry.                                            |
-| **Peppermint Bark**   | 82%    | 3    | 50 gold                                                        | A solid mid-game shop bait.                                                   |
+| **Peppermint Bark**   | 86%    | 3    | 450 gold                                                       | Toy Workshop bait.                                                            |
 | **Fruitcake**         | 85%    | 2    | Crafted / reward (3× Candied Peel, 1× Cookie Tin + 100 gold)   | Doubles rare, mini boss and boss odds (cannot skip the Wrapping Room ladder). |
-| **Ribbon Candy**      | 82%    | 2    | Crafted / reward (2× Sugar Twist, 1× Candied Peel + 30 gold)   | Wrapping Room ladder tier 2.                                                  |
-| **Golden Bow Bonbon** | 86%    | 2    | Crafted / reward (1× Sugar Glass, 1× Golden Ribbon + 100 gold) | Wrapping Room ladder tier 3: the bait Madame Shredwell takes.                 |
-| **Hot Cocoa**         | 88%    | 4    | 90 gold                                                        | Reindeer Stables elves show up at half rate with any other bait.              |
+| **Ribbon Candy**      | 82%    | 2    | Crafted / reward (2× Sugar Twist, 1× Candied Peel + 90 gold)   | Wrapping Room ladder tier 2.                                                  |
+| **Golden Bow Bonbon** | 86%    | 2    | Crafted / reward (1× Sugar Glass, 1× Golden Ribbon + 200 gold) | Wrapping Room ladder tier 3: the bait Madame Shredwell takes.                 |
+| **Hot Cocoa**         | 92%    | 4    | 2,000 gold                                                       | Reindeer Stables bait.                                                        |
+| **Glitter Gumdrop**   | 80%    | 2    | 24 gold                                                        | Wrapping Room shop bait (ladder tier 1).                                      |
+| **Honey Lozenge**     | 78%    | 2    | 24 gold                                                        | Carol Loft bait.                                                              |
+| **Pantry Crumbs**     | 55%    | 1    | Free fallback (Cookie Pantry only)                             | Used automatically when you run out of bait in the Pantry.                    |
+| **Gingersnap**        | 78%    | 3    | 150 gold                                                       | Toy Workshop budget bait.                                                       |
+| **Hay Biscuit**       | 78%    | 4    | 450 gold                                                       | Reindeer Stables budget bait.                                                   |
+| **Spiced Honey Drop** | 86%    | 2    | 75 gold                                                        | Carol Loft premium bait: rarer singers show up more.                             |
+| **Gilded Cocoa**      | 95%    | 4    | Crafted (1× Brimstone Coal, 4× Hot Cocoa + 2,000 gold, makes 10) | Reindeer Stables premium bait: the strongest, and a big gold sink.            |
 
 ## Charms
 
@@ -242,6 +252,9 @@ Ice magic. Home type of the Reindeer Stables.
 Carol  
 A fourth type made only from Carol Loft drops. It is weak-point for Madame Shredwell, the one off-type boss.
 
+Tide  
+A water type, for an area that is not open yet. The Tidepool Pail, crafted from Steam Pearls that Cinderhoof sometimes drops, is the only Tide trap. Keep it safe: its power and luck are a secret and it can't be equipped until that area opens.
+
 From the Wrapping Room on, each area has a **home type** most of its elves are weak to and a **rival type** they resist (Wrapping Room: Starlight beats, Clockwork resists. Toy Workshop: Clockwork beats, Frost resists. Reindeer Stables: Frost beats, Starlight resists). Each area has one or two exceptions, and every elf's description hints at its weakness. The Cookie Pantry is a teaching room with no home type. Power-type medals on the Hunt screen show the best traps for the current area.
 
 ## Crafting and materials
@@ -254,8 +267,8 @@ Done in **Santa's Workshop** with gold plus materials. Materials can also be sol
 |---------------------------|--------------------------|--------------------------------------------------------------|--------|------|
 | **Mistletoe Charm**       | 10× Mistletoe Charm      | 1× Sugar Glass                                               | 150    | 1    |
 | **Fruitcake**             | 5× Fruitcake             | 3× Candied Peel, 1× Cookie Tin                               | 100    | 2    |
-| **Ribbon Candy**          | 3× Ribbon Candy          | 2× Sugar Twist, 1× Candied Peel                              | 30     | 2    |
-| **Golden Bow Bonbon**     | 2× Golden Bow Bonbon     | 1× Sugar Glass, 1× Golden Ribbon                             | 100    | 2    |
+| **Ribbon Candy**          | 3× Ribbon Candy          | 2× Sugar Twist, 1× Candied Peel                              | 90     | 2    |
+| **Golden Bow Bonbon**     | 2× Golden Bow Bonbon     | 1× Sugar Glass, 1× Golden Ribbon                             | 200    | 2    |
 | **Carol Horn**            | 1× Carol Horn            | 5× Hymn Reed, 1× Carol Songsheet                             | 600    | 2    |
 | **Constellation Wreath**  | 1× Constellation Wreath  | 3× Enchanted Wrapping, 2× Brass Spring                       | 6,000  | 3    |
 | **Yule Log Base**         | 1× Yule Log Base         | 3× Toymaker's Gear, 1× Golden Ribbon, 2× Sugar Glass         | 4,000  | 3    |
@@ -263,6 +276,7 @@ Done in **Santa's Workshop** with gold plus materials. Materials can also be sol
 | **Gingerbread Cottage**   | 1× Gingerbread Cottage   | 3× Cookie Tin, 2× Golden Ribbon, 1× Candy Cane Platform      | 8,000  | 4    |
 | **Wishing Star Pedestal** | 1× Wishing Star Pedestal | 1× Clockwork Heart, 2× Enchanted Wrapping, 4× Sugar Glass    | 12,000 | 4    |
 | **Sleigh-Bell Snapper**   | 1× Sleigh-Bell Snapper   | 3× Silver Sleighbell, 1× Clockwork Heart, 1× Nutcracker Jaws | 15,000 | 4    |
+| **Tidepool Pail**      | 1× Tidepool Pail      | 3× Steam Pearl, 2× Silver Sleighbell, 1× Snow Globe Prison  | 20,000 | 4    |
 
 #### Materials
 
@@ -278,6 +292,7 @@ Done in **Santa's Workshop** with gold plus materials. Materials can also be sol
 | **Toymaker's Gear**    | 120 gold  | Hammerhand                                                                                                                           |
 | **Clockwork Heart**    | 200 gold  | General Grimbolt                                                                                                               |
 | **Silver Sleighbell**  | 200 gold  | Antler Ripper                                                                                                                     |
+| **Steam Pearl**       | 600 gold  | Cinderhoof (sometimes)                                                                                                               |
 | **Brimstone Coal**     | 200 gold  | Cinderhoof                                                                                                                           |
 | **Hymn Reed**          | 25 gold   | Tin Whistler, Hoarse Caroller, Mistletoe Mumbler, Silver Piper |
 | **Carol Songsheet**    | 150 gold  | Choirmaster Hollowvoice                                                                                                 |
@@ -293,7 +308,7 @@ Every hunt goes into the **hunt log**, which also records buys, crafts, travel, 
 
 ## Allure
 
-Your bait and gear set an attraction rate (capped at 95%). **Allure factor = attraction ÷ 0.8.** It multiplies the odds of **rare, mini boss and boss** elves; commons and uncommons are unchanged, so higher Allure means more rare visits. Stale Cookie is about 0.88×, the best gear around 1.2×. In the Reindeer Stables, any bait except Hot Cocoa halves attraction. The Hunt screen shows Allure as a five-step bar (Very weak to Very strong) instead of exact numbers.
+Your bait and gear set an **Allure rating** (1.00 is neutral). It multiplies the odds of **rare, mini boss and boss** elves; commons and uncommons are unchanged, so higher Allure means more rare visits. Stale Cookie is 0.88, the best shop bait and gear tops out at 1.2, and only crafted baits (Fruitcake, Golden Bow Bonbon, Gilded Cocoa) and the **Jingle Bell Charm** (+0.5, added after the cap) go beyond. In the Reindeer Stables, any bait except Hot Cocoa halves Allure. The Hunt screen shows Allure as a five-step bar (Very weak to Very strong) instead of exact numbers; item cards show each item's Allure rating.
 
 ## Luck, power and catch odds
 
@@ -318,11 +333,11 @@ Three bait tiers, each crafted from the last tier's drops. Shop bait draws commo
 
 ### Toy Workshop: Order Board
 
-Each order is 3 slots, each asking for a trap type. A catch with the right type fills the next slot. A finished order pays a Toy Crate (400 gold plus a reward). Every 3rd finished order triggers an Inspection: **Hammerhand** (mini boss) comes next. After that you can take a 5-slot Rush order; finishing it brings **General Grimbolt**. This makes you own traps of every type.
+Each order is 3 slots, each asking for a trap type. A catch with the right type fills the next slot. A finished order pays a Toy Crate (1,000 gold plus a reward). Every 3rd finished order triggers an Inspection: **Hammerhand** (mini boss) comes next. After that you can take a 5-slot Rush order; finishing it brings **General Grimbolt**. This makes you own traps of every type.
 
 ### Reindeer Stables: Sleigh Run
 
-Start a run and get Readiness to 100 within 40 hunts. Common catches add 5, rares 12, the Antler Ripper (mini boss, appears from 50 readiness) 20. Escapes from the Bell Thief (−8) or Harness Snipper (−5) set you back. Launching pays 2,000 gold and a Silver Sleighbell, then **Cinderhoof** ambushes the sleigh. A failed run pays 10 gold per readiness and can be restarted.
+Start a run and get Readiness to 100 within 40 hunts. Common catches add 5, rares 12, the Antler Ripper (mini boss, appears from 50 readiness) 20. Escapes from the Bell Thief (−8) or Harness Snipper (−5) set you back. Launching pays 8,000 gold and a Silver Sleighbell, then **Cinderhoof** ambushes the sleigh. A run is a gold sink: catches pay their full gold, but if you hunt a run with budget bait (Hay Biscuit) the sleigh thief robs you of **4,000 gold every time an elf escapes**, and Hay Biscuit only draws small fry, so every catch adds 10% less readiness (rounded, at least 1). Premium bait (Hot Cocoa) keeps him away and draws the full range, so Hot Cocoa is the bait for a run unless your escapes are rare. Either way a run is a net loss until it launches. A failed run pays 30 gold per readiness. You can **abandon a run at any time** (Readiness goes back to 0, launches already made stay) and start again. Earn gold with the run off, then pay for the run.
 
 ### Carol Loft
 
@@ -330,7 +345,7 @@ An optional side area off the Wrapping Room with no boss key. Choirmaster Hollow
 
 ## Keys and unlocks
 
-To enter a new area you need **rank, gold fee and the boss key** of the area before it. The first catch of a local boss drops its key (shown as a "Key found" log entry). Keys are never spent and unlocked areas stay open.
+To enter a new area you need **rank, gold fee and the boss key** of the area before it. The first catch of a local boss drops its key (shown as a "Key found" log entry). Keys are never spent and unlocked areas stay open. The key does not skip the rank: if you beat a boss early, keep hunting until you reach the next area's rank (Travel shows how many points you still need).
 
 | Area             | Boss             | Key                   | Opens                                 |
 |------------------|------------------|-----------------------|---------------------------------------|
@@ -341,13 +356,14 @@ To enter a new area you need **rank, gold fee and the boss key** of the area bef
 
 ## Cheer Meter
 
-A streak meter on the Hunt screen. When it fills, you pick **1 of 3 random boons**.
+A streak meter built into the **Hunt button**: ten segments along its bottom edge fill as you catch. Boons in play sit as small chips on top of the button (hunts or uses left); tap the small Cheer label or a chip for details (tapping the button itself always hunts). When it fills, you pick **1 of 3 random boons**.
 
 - **Fills:** +1 pip per catch, +2 for a rare, mini boss or boss. **Escape:** −3 pips (never below 0).
-- **Full at 10:** press **Cash in** to draw 3 boons (Common 70%, Rare 25%, Legendary 5%). Boons last a number of *hunts* and different boons stack. The boon you just took cannot appear next time.
+- **Full at 10:** the button splits and you press **Cash in** to draw 3 boons (Common 70%, Rare 25%, Legendary 5%). Boons last a number of *hunts* and different boons stack. The boon you just took cannot appear next time.
 - **Pity:** after 3 draws with no rare or better one is guaranteed; after 8 draws with no legendary one is guaranteed.
 - **Overcharge:** instead of cashing in, **Hold** the charge up to 15 pips for a better draw (Warm 11-12, Hot 13-14, Blazing 15 with 4 cards and a reroll). While held, an escape costs −5.
 - **Cheer charms** (Cheer Bauble, Tinsel, Gold Star) fill the meter faster.
+- **Bait matters:** boons are built for your big hunts. With **premium bait** armed their bonuses count at **150%** and catches fill the meter **twice as fast**; with budget bait they count at **50%**. A boon you pick with premium bait armed has a **25% chance to Surge** and last twice as many hunts. A full meter waits for you, so you can bank it and cash in as you start using premium bait. Boons that just switch something on (Free Bait, Cosy Mittens, Mulligan, Boss Bell) are not scaled. The table shows the base values: a +30% boon is +45% with premium bait and +15% with budget bait.
 
 | Boon                 | Rarity    | Lasts   | Effect                                                                             |
 |----------------------|-----------|---------|------------------------------------------------------------------------------------|
@@ -368,7 +384,7 @@ A streak meter on the Hunt screen. When it fills, you pick **1 of 3 random boons
 
 ## Random events
 
-After a hunt there is a 2.5% chance of an event (none in the first 30 hunts, at least 20 hunts apart). 60% are a gift from **Santa or Mrs. Claus**, 40% are a [Scrinch](#scrinch) challenge. Rewards scale with **H**, the average gold of the area's commons, so they matter everywhere. Events never touch Cheer pips.
+After a hunt there is a 1.5% chance of a gift from **Santa or Mrs. Claus** (none in the first 30 hunts, at least 20 hunts apart). Rewards scale with **H**, the average gold of the area's commons, so they matter everywhere. Events never touch Cheer pips.
 
 #### Gifts (pick one of two)
 
@@ -382,7 +398,7 @@ After a hunt there is a 2.5% chance of an event (none in the first 30 hunts, at 
 
 #### Grand Gifts (rare, free, no choice)
 
-Each gift has a 10% chance to be a Grand Gift instead. That chance goes up 15% for each Scrinch challenge you beat and 5% for each gift without one. The **Santa's favour** bar shows it.
+Each gift has a 12% chance to be a Grand Gift instead. Every gift that is not one adds 6% to that chance (so about 3 gifts on average before a Grand Gift), and it drops back to 12% after you get one. Tap the Cheer meter to see Santa's mood (Cold, Warm, Merry, Glowing) in the details.
 
 | Grand Gift                      | From      | Effect                                                                     |
 |---------------------------------|-----------|----------------------------------------------------------------------------|
@@ -394,15 +410,7 @@ Each gift has a 10% chance to be a Grand Gift instead. That chance goes up 15% f
 
 ## Scrinch
 
-**Scrinch** is the horned devil who rules the hexed elves. Beside random events, his grudge also strikes: when a mini boss or boss escapes there is a 25% chance of a challenge (not after the same boss escapes twice in a row). Each shows a live counter above the Hunt button. Beat it and the threat is cancelled, you get a prize and Santa's favour. Fail and the penalty lands once. You can also pay a gold **skip toll** at any time.
-
-| Event               | What Scrinch does                                                                      | Beat it by                                                       | Prize                         | Skip toll |
-|---------------------|----------------------------------------------------------------------------------------|------------------------------------------------------------------|-------------------------------|-----------|
-| **Soot Snatch**     | Scrinch's hounds are after your gold! The hounds steal some gold.                      | Catch 5 of the next 8 elves                                      | Keep your gold, plus 3 H gold | 3% gold   |
-| **Bait Bandits**    | Scrinch's bandits are eyeing your bait. The bandits make off with your bait.           | Catch 3 in a row within 10 hunts                                 | Keep your bait, plus 3 bait   | 2 H gold  |
-| **Hex on the Trap** | Scrinch hexes your trap! Your trap is hexed: -25% power for 30 hunts.                  | Catch one rare elf or better within 30 hunts                     | The hex lifts, plus a charm   | 4 H gold  |
-| **Toll Booth**      | Scrinch has set up a toll booth on your path. You pay the toll.                        | Catch 8 of the next 12 elves                                     | 4 H gold                      | 4% gold   |
-| **Frosted Footing** | Scrinch freezes the floor and your bait slips away. Each hunt uses 2 bait for 8 hunts. | Catch an elf with a trap of this area's home type within 8 hunts | Normal bait use, plus 2 bait  | 3 H gold  |
+**Scrinch** is the horned devil who rules the hexed elves. He is the story villain only: there are no Scrinch challenges, tolls or penalties in random events.
 
 ## Achievements
 
@@ -492,7 +500,7 @@ Secret (6)
 - **Cookie Pantry goals panel:** a main goal ("Rank up and move on", ticked at the next area's rank) and an optional one (catch every portrait, shown as caught/total).
 - Match the trap type to the area: the home-type medals on the Hunt screen show what is best.
 - Use luck gear (and Wishbone Plinth) for commons, power gear (and Toffee Anvil) for bosses.
-- Bait is your cost: keep a cheap bait for farming and a rich bait for objectives.
+- Bait is your cost, and every area has its own: buy the area's bait when you arrive, since a bait from another area never catches anything.
 - The Naughty List screen shows each elf's weakness once you have its card.
 - Beginner tips appear once each as a small card above your gear. Start over resets your save but keeps your feedback.
 
@@ -549,15 +557,12 @@ Where gear and bait are crafted.
 Scrinch  
 The devil who rules the hexed elves.
 
-Skip toll  
-Gold you pay to dismiss a Scrinch challenge.
-
 Yule Marshal  
 Rank 5, the top rank for now.
 
 ## Walkthrough
 
-From sign-up to a full Naughty List (all 28 elves, rank 5). Built from `content/*.json` and the engine, 27 Nov 2026. Catch odds are worked out with the game's formula for the setup shown (no Cheer boon, no gift) and are rough. Each area has a table with trap 1 (what you arrive with) and trap 2 (what you farm for, and what you bring back to beat the local boss); recommended gear is almost always needed to catch the boss at a reasonable rate. Tables are generated from `content/*.json` with the engine's formula (28 Nov 2026 tuning). Numbers are draft and change when tuning lands, so update this page with any PR that changes them.
+From sign-up to a full Naughty List (all 28 elves, rank 5). Built from `content/*.json` and the engine, 27 Nov 2026. Catch odds are worked out with the game's formula for the setup shown (no Cheer boon, no gift) and are rough. Each area has a table with trap 1 (what you arrive with) and trap 2 (what you hunt for, and what you bring back to beat the local boss); recommended gear is almost always needed to catch the boss at a reasonable rate. Tables are generated from `content/*.json` with the engine's formula (28 Nov 2026 tuning); prices and the farm and push advice follow the area-bait economy (PRs 86 to 101). Numbers are draft and change when tuning lands, so update this page with any PR that changes them.
 
 ### Rules that decide everything
 
@@ -565,12 +570,14 @@ From sign-up to a full Naughty List (all 28 elves, rank 5). Built from `content/
 - **Luck** helps most against commons and uncommons. Power helps against bosses (luck counts a tenth as much there).
 - Ranks come from points only. A new room needs the rank, its gold fee and the previous boss's key (the Pantry has no boss, so the Wrapping Room needs only rank 2 and 250 gold).
 - Allure (bait) mostly changes how often rare elves show up. Bosses and mini bosses come only through each room's objective.
+- **Farm, then push.** Every area has cheap **budget bait** (Stale Cookie, Glitter Gumdrop, Honey Lozenge, Gingersnap, Hay Biscuit) that earns gold, and dearer **premium bait** (Sugar Cookie, Ribbon Candy and Bonbons, Spiced Honey Drop, Peppermint Bark, Hot Cocoa) that draws rares, mini bosses and bosses. Farm with budget bait and no charm until you have gold for the next piece of gear plus about 30 hunts of premium bait. Then push: arm the strongest trap, premium bait and a Mistletoe or Wind-up Key Charm (one charm is used per hunt, so buy only what the push needs), go for the rare, mini boss or boss, and go back to budget bait when the premium bait runs low. A push costs gold per hunt; the farm pays it back. Bait from another area is used up and always fails, so swap bait when you travel.
+- **Bank your Cheer.** A full meter waits for you. Fill it while farming and cash it in when you start a push, because boons count at 150% with premium bait and 50% with budget bait.
 
 ### 1. Cookie Pantry (rank 1, 0 to 2,500 points)
 
 Start: 200 gold, 100 Stale Cookies, a Starlit Stocking. Elves: Crumb Elf, Sprinkle Snatcher (weak Clockwork), Sootcap (weak Starlight), Jarbelly (uncommon, weak Clockwork, steals bait), rare Gingerbread Rascal (weak Frost). No boss.
 
-**Steps.** 1) You start here with trap 1: **Starlit Stocking + Cardboard Box**. 2) Hunt with Stale Cookie until you have 300 gold, then buy the Jack-in-the-Box, then the Gingerbread Slab (500 g) and a Mistletoe Charm. 3) Trap 2: **Jack-in-the-Box + Gingerbread Slab + Mistletoe Charm**. There is no boss, so trap 2 is simply what you hunt the rest of the room with. Catch rates below (best weakness, no Cheer boon):
+**Steps.** 1) You start here with trap 1: **Starlit Stocking + Cardboard Box**. 2) Farm with Stale Cookie (8 g) until you have 300 gold, then buy the Jack-in-the-Box, then the Gingerbread Slab (500 g). Use Sugar Cookie (20 g) for short pushes at the Rascal and Sootcaps, and a Mistletoe Charm on those pushes. 3) Trap 2: **Jack-in-the-Box + Gingerbread Slab + Mistletoe Charm**. There is no boss, so trap 2 is simply what you hunt the rest of the room with. Catch rates below (best weakness, no Cheer boon):
 
 | Elf | Tier | Power | Weak | Trap 1 | Trap 2 |
 | --- | --- | --- | --- | --- | --- |
@@ -581,8 +588,8 @@ Start: 200 gold, 100 Stale Cookies, a Starlit Stocking. Elves: Crumb Elf, Sprink
 | Gingerbread Rascal | rare | 350 | frost | 19% | 49% |
 
 
-- Hunt with Stale Cookie until you have 300 gold, then buy the **Jack-in-the-Box** (Clockwork 150). Then the **Gingerbread Slab** (500 g) and a Mistletoe Charm for luck.
-- Move to **Sugar Cookie** once affordable: more uncommons and rares. Badge rewards give free Sugar Cookies and charms early.
+- Farm with Stale Cookie until you have 300 gold, then buy the **Jack-in-the-Box** (Clockwork 150). Then the **Gingerbread Slab** (500 g).
+- **Sugar Cookie** is the Pantry's premium bait: more uncommons and rares. Use it in pushes, with a Mistletoe Charm for luck, not for everyday farming. Badge rewards give free Sugar Cookies and charms early.
 - Catch the Rascal for Sugar Glass (10 Mistletoe Charms for 1 Sugar Glass + 150 g). Keep the Candied Peel from Sprinkle Snatchers.
 - At 2,500 points you are an Elf Deputy. Keep 250 gold for the Wrapping Room.
 
@@ -590,7 +597,7 @@ Start: 200 gold, 100 Stale Cookies, a Starlit Stocking. Elves: Crumb Elf, Sprink
 
 Commons: Ribbon Tangler (weak Frost), Tape Biter and Bow Burglar (weak Starlight; Bow Burglar resists Clockwork and steals bait). Rare Glitterbug, mini boss Spoolwick and boss Madame Shredwell come only for ladder baits. Shredwell is weak to Carol (x1.5) and resists every other type (x0.6).
 
-**Steps.** 1) Travel here from the Pantry and equip trap 1: **Star Lantern + Candy Cane Platform** (about 4,000 gold in total). 2) Hunt the commons until you can make trap 2: **Carol Horn + Toffee Anvil + Mistletoe Charm** (Carol Horn: 5 Hymn Reed + 1 Carol Songsheet + 600 g from the Carol Loft; Toffee Anvil 3,500 g). 3) Come back with trap 2 and hunt Madame Shredwell with Golden Bow Bonbons. Catch rates:
+**Steps.** 1) Travel here from the Pantry and equip trap 1: **Star Lantern + Candy Cane Platform** (about 4,000 gold in total). 2) Hunt the commons until you can make trap 2: **Carol Horn + Toffee Anvil + Mistletoe Charm** (Carol Horn: 5 Hymn Reed + 1 Carol Songsheet + 600 g from the Carol Loft; Toffee Anvil 3,500 g). 3) Come back with trap 2 and hunt Madame Shredwell with Golden Bow Bonbons. Farm the commons with Glitter Gumdrop (24 g). Catch rates:
 
 | Elf | Tier | Power | Weak | Trap 1 | Trap 2 |
 | --- | --- | --- | --- | --- | --- |
@@ -605,15 +612,15 @@ Commons: Ribbon Tangler (weak Frost), Tape Biter and Bow Burglar (weak Starlight
 | Step | What to do |
 | --- | --- |
 | Gear | **Star Lantern** (1,200 g, Starlight 300) and **Candy Cane Platform** (2,500 g): about 55 to 64% on the commons. Later the **Icicle Jar** (3,000 g, Frost) for Ribbon Tanglers and Hammerhand. |
-| Bait tier 1 | Any shop bait. Commons drop Sugar Twist and Candied Peel. |
-| Bait tier 2 | 2 Sugar Twist + 1 Candied Peel + 30 g = 3 **Ribbon Candy**. Draws Glitterbug (Sugar Glass 50%) and Spoolwick (always a Golden Ribbon). |
-| Bait tier 3 | 1 Sugar Glass + 1 Golden Ribbon + 100 g = 2 **Golden Bow Bonbons**. The only bait that draws Shredwell (half of visits). Craft 4 to 6, because she steals bait when she escapes. |
+| Bait tier 1 | Glitter Gumdrop (24 g), the Wrapping Room's budget bait. Commons drop Sugar Twist and Candied Peel. |
+| Bait tier 2 | 2 Sugar Twist + 1 Candied Peel + 90 g = 3 **Ribbon Candy**. Draws Glitterbug (Sugar Glass 50%) and Spoolwick (always a Golden Ribbon). |
+| Bait tier 3 | 1 Sugar Glass + 1 Golden Ribbon + 200 g = 2 **Golden Bow Bonbons**. The only bait that draws Shredwell (half of visits). Craft 4 to 6, because she steals bait when she escapes. |
 | Boss gear | Madame Shredwell is tough without Carol. With the rank 2 setup (Star Lantern or Icicle Jar on a Candy Cane Platform) she is about 10 to 13%. A Carol Horn on the same platform gives about 30%, 31% with a Mistletoe Charm; a Toffee Anvil base adds a couple of points. Use a Cheer boon (Santa's Blessing, Boss Bell) and craft plenty of Bonbons, because she steals bait when she escapes.
 ### 3. Toy Workshop (rank 3)
 
-Commons: Cog Pincher and Stuffing Ripper (weak Clockwork), Paint Smudger (weak Starlight). Rare Wind-up Elf (weak Clockwork, immune to Frost). Mini boss Hammerhand and boss General Grimbolt come through the order board.
+Commons: Cog Pincher and Stuffing Ripper (weak Clockwork), Paint Smudger (weak Starlight). Rare Wind-up Elf (weak Clockwork, immune to Frost). Mini boss Hammerhand and boss General Grimbolt come through the order board. Farm with Gingersnap (150 g); Peppermint Bark (450 g) is the premium bait for pushes.
 
-**Steps.** 1) Travel here with the Wrapping Room's key and equip trap 1: **Nutcracker Jaws + Ice Block** (Nutcracker Jaws 9,000 g, Ice Block 8,000 g). 2) Hunt, clear the order board and craft the Yule Log Base from Toymaker's Gear. Trap 2 is **Nutcracker Jaws + Yule Log Base + Wind-up Key Charm**. 3) Come back with trap 2 for General Grimbolt. Catch rates:
+**Steps.** 1) Travel here with the Wrapping Room's key and equip trap 1: **Nutcracker Jaws + Ice Block** (Nutcracker Jaws 9,000 g, Ice Block 8,000 g). 2) Hunt, clear the order board and craft the Yule Log Base (3 Toymaker's Gear + 1 Golden Ribbon + 2 Sugar Glass + 4,000 g). Trap 2 is **Nutcracker Jaws + Yule Log Base + Wind-up Key Charm**. 3) Come back with trap 2 for General Grimbolt. Catch rates:
 
 | Elf | Tier | Power | Weak | Trap 1 | Trap 2 |
 | --- | --- | --- | --- | --- | --- |
@@ -628,9 +635,9 @@ Commons: Cog Pincher and Stuffing Ripper (weak Clockwork), Paint Smudger (weak S
 
 ### 4. Reindeer Stables (rank 4, to 217,000 points; 5,000 g + Cog Key)
 
-Commons: Hay Hoarder and Bell Thief (weak Frost), Harness Snipper (weak Clockwork). Rare Carrot Crook (weak Frost). They all resist Starlight, so leave those traps at home. Use **Hot Cocoa** (90 g): other bait halves Allure.
+Commons: Hay Hoarder and Bell Thief (weak Frost), Harness Snipper (weak Clockwork). Rare Carrot Crook (weak Frost). They all resist Starlight, so leave those traps at home. Farm with **Hay Biscuit** (450 g) and save for pushes with **Hot Cocoa** (1,200 g, the premium bait); both are Stables-only baits.
 
-**Steps.** 1) Travel here with the Workshop's key and equip trap 1: **Snow Globe Prison + Yule Log Base** (Snow Globe Prison 25,000 g). 2) Hunt and run sleigh runs; craft the Gingerbread Cottage (3 Cookie Tin + 2 Golden Ribbon + 1 Candy Cane Platform + 8,000 g) and wear the Wind-up Key Charm. Trap 2 is **Snow Globe Prison + Gingerbread Cottage + Wind-up Key Charm**. 3) Return with trap 2 for Cinderhoof. Catch rates:
+**Steps.** 1) Travel here with the Workshop's key and equip trap 1: **Snow Globe Prison + Yule Log Base** (Snow Globe Prison 25,000 g). 2) Hunt and run sleigh runs; craft the Gingerbread Cottage (3 Cookie Tin + 2 Golden Ribbon + 1 Candy Cane Platform + 8,000 g) and wear the Wind-up Key Charm on pushes. Trap 2 is **Snow Globe Prison + Gingerbread Cottage + Wind-up Key Charm**. 3) Return with trap 2 for Cinderhoof. Catch rates:
 
 | Elf | Tier | Power | Weak | Trap 1 | Trap 2 |
 | --- | --- | --- | --- | --- | --- |
@@ -642,14 +649,14 @@ Commons: Hay Hoarder and Bell Thief (weak Frost), Harness Snipper (weak Clockwor
 | Cinderhoof | boss | 20,500 | frost | 16% | 26% |
 
 
-- **Frost build (trap 2):** Snow Globe Prison (25,000 g, Frost 1,800), Gingerbread Cottage base (power 1,550, Frost affinity +10%, more Allure), Wind-up Key Charm (+35% power). See the table above: Cinderhoof about 26% (16% with trap 1).
-- **Sleigh Run:** start a run (free) and reach 100 readiness within 40 hunts. Commons add 5, Carrot Crook 12, Antler Ripper 20 (it appears only above 50 readiness). A Bell Thief escape costs 8, a Harness Snipper escape 5. Launching pays 2,000 g and a Silver Sleighbell, then Cinderhoof ambushes the next hunt.
+- **Frost build (trap 2):** Snow Globe Prison (25,000 g, Frost 1,800), Gingerbread Cottage base (power 1,550, Frost affinity +10%, more Allure), Wind-up Key Charm (+20% power). See the table above: Cinderhoof about 26% (16% with trap 1).
+- **Sleigh Run:** start a run (catches pay full gold, Hot Cocoa (2,000 each) costs gold on every hunt, and hunting with Hay Biscuit lets the sleigh thief take 4,000 gold on every escape and every catch adds 10% less readiness; hunt with the run off first, and abandon it if you run short) and reach 100 readiness within 40 hunts. Commons add 5, Carrot Crook 12, Antler Ripper 20 (it appears only above 50 readiness). A Bell Thief escape costs 8, a Harness Snipper escape 5. Launching pays 2,000 g (most runs, about 43%, launch with the recommended gear) and a Silver Sleighbell, then Cinderhoof ambushes the next hunt. Hot Cocoa bait draws the rarer elves, so use it on a run for the best results (the "How to clear" tips say so).
 - **Antler Ripper** (5,000 power, weak Frost) is about 60% with trap 2. **Cinderhoof** (20,500 power, weak Frost, immune to Starlight) is about 26% with trap 2 (16% with trap 1), so expect several tries. Escapes never cost rank.
 - Optional: Sleigh Runner base (2 Silver Sleighbell + 2 Toymaker's Gear + 12,000 g) and Sleigh-Bell Snapper trap (3 Silver Sleighbell + Clockwork Heart + Nutcracker Jaws + 15,000 g) are for the Workshop and Wrapping Room bosses and for completionists; against Cinderhoof the Frost build above is just as good. The Wishing Star Pedestal (1 Clockwork Heart, 2 Enchanted Wrapping, 4 Sugar Glass, 12,000 g) adds luck 9.
 
 ### Carol Loft (optional side area)
 
-**Steps.** Optional side trip inside rank 2. Trap 1: **Icicle Jar + Candy Cane Platform**. Farm Hymn Reed and the Songsheet, craft the Carol Horn, and trap 2 is **Carol Horn + Candy Cane Platform + Mistletoe Charm**. Catch rates:
+**Steps.** Optional side trip inside rank 2. Trap 1: **Icicle Jar + Candy Cane Platform**. Hunt for Hymn Reed and the Songsheet, craft the Carol Horn, and trap 2 is **Carol Horn + Candy Cane Platform + Mistletoe Charm**. Catch rates:
 
 | Elf | Tier | Power | Weak | Trap 1 | Trap 2 |
 | --- | --- | --- | --- | --- | --- |
@@ -662,10 +669,10 @@ Commons: Hay Hoarder and Bell Thief (weak Frost), Harness Snipper (weak Clockwor
 ### Cheer Meter and Overcharge
 
 - Catches fill pips (1 each, 2 for a rare, mini boss or boss). An escape costs 3. At 10 pips, cash in: pick 1 of 3 boons.
-- **Usually cash in at 10.** Lucky Stocking, Sweet Tooth, Double Haul and Free Bait suit farming.
+- **Usually cash in at 10.** Lucky Stocking, Sweet Tooth, Double Haul and Free Bait suit steady gold hunting.
 - **Hold only just before a boss attempt.** Hold to 13 or more, then cash in right before Shredwell, Grimbolt or Cinderhoof. Hot and Blazing draws favour rares and legendaries (Santa's Blessing x2.5 power for 3 hunts, Cocoa Rush x1.5, Boss Bell). At 15 you get 2 rare or legendary cards, a reroll and a perk such as two Santa's Blessings back to back (six boss hunts at x2.5). While held above 10, an escape costs 5, so do not hold while farming hard commons.
 - **Boss Bell** makes the next hunt the room's boss. It skips the Bonbon ladder, the Rush order and the Sleigh Run, so save it for a boss and pair it with a Blessing.
-- Cheer charms (Cheer Bauble, Tinsel, Gold Star) fill the meter faster but use the charm slot: wear one while farming, then swap back to the Wind-up Key Charm for bosses.
+- Cheer charms (Cheer Bauble, Tinsel, Gold Star) fill the meter faster but use the charm slot: wear one for everyday hunting, then swap back to the Wind-up Key Charm for bosses.
 
 ### The last elves
 
@@ -675,5 +682,5 @@ Commons: Hay Hoarder and Bell Thief (weak Frost), Harness Snipper (weak Clockwor
 - **Toy Workshop (6):** Wind-up Elf (keep Jaws on, never Frost), then Hammerhand and Grimbolt through the order board.
 - **Stables (6):** Carrot Crook, Antler Ripper and Cinderhoof through the sleigh run. Cinderhoof is the last elf. At 217,000 points you are a Yule Marshal.
 
-Pacing: the latest simulator run (Report 5 in `docs/BALANCE.md`) has a median of about 1,200 hunts to rank 5. The Carol Loft is a detour inside rank 2, so it adds hunts there.
+Pacing: the latest simulator run (Report 18 in `docs/BALANCE.md`) has a median of about 1,700 hunts to rank 5 and 1,800 to catch every elf, following this walkthrough. The Carol Loft is a detour inside rank 2, so it adds hunts there.
 

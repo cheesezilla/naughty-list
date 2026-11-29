@@ -2,8 +2,8 @@ import { z } from 'zod';
 
 /** The three core types: the order board asks for these and "own every type" counts them. */
 export const powerTypes = ['clockwork', 'starlight', 'frost'] as const;
-/** Every type. Carol is the side-area type (the Carol Loft) and is kept out of the core three. */
-export const PowerType = z.enum([...powerTypes, 'carol']);
+/** Every type. Carol (the Carol Loft) and Tide (the Cinderhoof reward trap) are kept out of the core three. */
+export const PowerType = z.enum([...powerTypes, 'carol', 'tide']);
 export const ImpTier = z.enum(['common', 'uncommon', 'rare', 'miniboss', 'boss']);
 
 const id = z.string().regex(/^[a-z0-9_]+$/, 'ids are lowercase letters, digits and underscores');
@@ -52,6 +52,8 @@ export const Imp = z.object({
   gold: z.number().int().nonnegative(),
   points: z.number().int().nonnegative(),
   weight: z.number().nonnegative(),
+  /** A jackpot elf: a rare that is seldom met (low weight, more with push bait) and pays far more gold than its area's usual catch. */
+  jackpot: z.boolean().optional(),
   baitWeights: z.record(id, z.number().nonnegative()).optional(),
   effectiveness: z.partialRecord(PowerType, z.number().nonnegative()).optional(),
   loot: z.array(z.object({ item: id, chance, amount: z.number().int().positive().optional() })).optional(),
@@ -96,6 +98,12 @@ export const Objective = z.discriminatedUnion('type', [
     launchGold: z.number().int().nonnegative(),
     launchItems: z.record(id, z.number().int().positive()),
     failGoldPerReadiness: z.number().nonnegative(),
+    /** While a run is going, catches pay this share of their gold (the rest goes into the sleigh). */
+    catchGoldMult: z.number().min(0).max(1).default(1),
+    /** While a run is on, a hunt with a budget (non-push) bait loses this much gold to the thief on every escape (taken from what the player has). */
+    thiefGold: z.number().int().nonnegative().default(0),
+    /** While a run is on, a catch hunted with budget (non-push) bait adds this share of its Readiness (budget bait only draws small fry). */
+    budgetGainMult: z.number().min(0).max(1).default(1),
     miniboss: id,
     boss: id,
   }),
@@ -113,8 +121,10 @@ export const Location = z.object({
   after: id.optional(),
   /** Power types recommended here, shown on the location banner. */
   homeTypes: z.array(PowerType).default([]),
-  preferredBait: id.optional(),
-  otherBaitPenalty: chance.optional(),
+  /** `farm` areas are where gold is earned (cheap bait); `sink` areas are where it is spent to push a boss or progress. Every area has both a farm segment (cheap bait) and a push segment (pricey bait). */
+  role: z.enum(['farm', 'sink']).optional(),
+  /** The only baits that work here. Any other bait is used up and the catch always fails. Missing: every bait works. */
+  baits: z.array(id).min(1).optional(),
   objective: Objective.optional(),
   /** Dropped on the first catch of this location's boss. The next location in the list needs it to unlock. */
   key: z.object({ id, name: z.string(), description: z.string() }).optional(),
@@ -124,13 +134,15 @@ export const Location = z.object({
 export const Trap = z.object({
   id, name: z.string(), type: PowerType,
   power: z.number().nonnegative(), luck: z.number().nonnegative(),
-  attraction: z.number().optional(), rank: z.number().int().positive(), price,
+  allure: z.number().optional(), rank: z.number().int().positive(), price,
+  /** Earned now, usable in a later release: its stats show as ??? and it cannot be equipped yet. Power and luck stay 0 so nothing leaks. */
+  sealed: z.boolean().optional(),
   flavour: Flavour.optional(),
 });
 export const Base = z.object({
   id, name: z.string(),
   power: z.number().nonnegative(), luck: z.number().nonnegative(),
-  attraction: z.number().optional(), rank: z.number().int().positive(), price,
+  allure: z.number().optional(), rank: z.number().int().positive(), price,
   /** Extra power (a fraction of total power) when the trap's power type is one of `types`. */
   affinity: z.object({ types: z.array(PowerType).min(1), powerBonus: z.number().positive() }).optional(),
   /** One line on the item card saying what the base is for. */
@@ -138,13 +150,15 @@ export const Base = z.object({
   flavour: Flavour.optional(),
 });
 export const Bait = z.object({
-  id, name: z.string(), attraction: chance,
+  id, name: z.string(), allure: z.number().positive(),
   rareMultiplier: z.number().positive().optional(), rank: z.number().int().positive(), price,
+  /** The bait's job in the farm-then-push loop: `floor` is the free fallback, `farm` the cheap bait that earns gold, `push` the pricey bait that raises rare, mini boss and boss odds. */
+  role: z.enum(['floor', 'farm', 'push']).optional(),
   flavour: Flavour.optional(),
 });
 export const Charm = z.object({
   id, name: z.string(),
-  power: z.number().optional(), powerBonus: z.number().optional(), luck: z.number().optional(), attraction: z.number().optional(),
+  power: z.number().optional(), powerBonus: z.number().optional(), luck: z.number().optional(), allure: z.number().optional(),
   /** Cheer charm: extra meter pips on every catch (`all`), on rare-or-better catches (`rare`), and pips an escape costs less (`escape`). At most +1 pip a catch. */
   cheer: z.object({ all: z.number().int().min(0).max(1).optional(), rare: z.number().int().min(0).max(1).optional(), escape: z.number().int().min(0).optional() }).optional(),
   rank: z.number().int().positive(), price,
@@ -173,13 +187,20 @@ export const Constants = z.object({
   startingLocation: id,
   /** Free items for each badge frame (item id → amount), granted when a badge is earned unless the badge sets its own `reward`. */
   achievementRewards: z.object({ bronze: z.record(id, z.number().int().positive()), silver: z.record(id, z.number().int().positive()), gold: z.record(id, z.number().int().positive()) }),
-  attractionCap: chance,
-  /** Allure: attraction no longer decides whether an elf shows up; it scales the rare, mini boss and boss weights by attraction / baseline. */
-  allure: z.object({ baseline: z.number().positive() }),
+  /** Highest Allure a standard setup (bait + trap + base + boons) reaches. Baits rated above it keep their own rating; only the charm bonus lifts any setup past it. */
+  allureCap: z.number().positive(),
   catchCap: chance,
   /** Luck: its bonus is `scale` x luck squared x the weight of the elf's tier, so luck helps most against common elves and least against bosses. */
   luck: z.object({ scale: z.number().nonnegative(), tierWeight: z.object({ common: z.number(), uncommon: z.number(), rare: z.number(), miniboss: z.number(), boss: z.number() }) }),
   sellBackRate: chance,
+  /** One-time cap on saved gold and points, applied the first time a save opens after the update that adds it. Bump `id` for a new reset. */
+  economyReset: z.object({
+    id: z.string().min(1),
+    /** Gold cap by rank, index 0 = rank 1; ranks beyond the list use the last entry. */
+    goldByRank: z.array(z.number().int().nonnegative()).min(1),
+    /** Points cap = the player's rank threshold + this share of the gap to the next rank (0 at the top rank), so nobody drops a rank. */
+    pointsGapShare: z.number().min(0).max(1),
+  }).optional(),
   rescue: z.object({ maxGold: z.number().int().nonnegative(), item: id, amount: z.number().int().positive() }),
   maxHuntsPerSecond: z.number().positive(),
   pillage: z.object({
@@ -202,6 +223,12 @@ export const Constants = z.object({
     longBoons: z.number().nonnegative().default(0.5),
     /** The `blessing` Overcharge perk grants this many Santa's Blessings back to back (they do not stack, so the boon lasts this many times as long). */
     blessingCopies: z.number().int().positive().default(1),
+    /** Boon bonuses (power, luck, Allure, gold, points, loot) count at this fraction while farming and this multiple while pushing (push bait). */
+    farmScale: z.number().nonnegative().default(1), pushScale: z.number().nonnegative().default(1),
+    /** Picking a boon while pushing has this chance to make it a Surge: it lasts `surgeMult` times as many hunts. */
+    surgeChance: chance.default(0), surgeMult: z.number().positive().default(1),
+    /** Meter pips from a catch count this many times over while pushing, so a push can fill the meter. */
+    pushPipMult: z.number().positive().default(1),
     /** Draws without a rare (or better) / without a legendary before one card is forced. */
     pity: z.object({ rare: z.number().int().positive(), legendary: z.number().int().positive() }),
     /** Draw table by pips: the last row whose `from` is at most the meter's pips applies. */
@@ -250,7 +277,7 @@ export const Story = z.object({
 export const achievementStats = [
   'hunts', 'caught', 'escapes', 'goldEarned', 'bossesCaught', 'weaknessCatches', 'bought', 'crafted', 'newTrap',
   'unlocked', 'pillaged', 'ordersDone', 'rushOrders', 'launches', 'expressLaunches', 'sleighFails', 'ladderBoss', 'starterBoss',
-  'catches_clockwork', 'catches_starlight', 'catches_frost', 'catches_carol', 'bestCatchStreak', 'bestEscapeStreak', 'bestQuietStreak',
+  'catches_clockwork', 'catches_starlight', 'catches_frost', 'catches_carol', 'catches_tide', 'bestCatchStreak', 'bestEscapeStreak', 'bestQuietStreak',
 ] as const;
 export const AchievementStat = z.enum(achievementStats);
 
@@ -310,7 +337,7 @@ export const EventsFile = z.object({
 /** What a boon changes while it lasts. Every field is optional; see `modsOf` in src/engine/mods.ts. */
 export const BoonEffect = z.object({
   goldMult: z.number().optional(), pointsMult: z.number().optional(), freeBait: z.boolean().optional(),
-  powerMult: z.number().optional(), luckAdd: z.number().optional(), attractionBonus: z.number().optional(),
+  powerMult: z.number().optional(), luckAdd: z.number().optional(), allureBonus: z.number().optional(),
   noPillage: z.boolean().optional(), rareMult: z.number().optional(), lootMult: z.number().optional(), minLoot: z.number().int().optional(),
   mulligan: z.boolean().optional(), bossBell: z.boolean().optional(), pipMult: z.number().optional(), freeEscape: z.boolean().optional(),
 }).strict();

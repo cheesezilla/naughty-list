@@ -14,86 +14,137 @@ function useDelta(value: number) {
   return r.current.prev;
 }
 
-/** The Cheer Meter: pips, Cash in / Hold, boons in play, and the always-visible Santa's favour bar. */
-export function CheerCard() {
+/** Santa's favour in the details sheet. Self-contained so the display can be swapped (word, bar or number) without touching the dock. */
+function FavourRow({ favour, move }: { favour: number; move: string }) {
+  const { user } = useGame();
+  const mood = favour < 0.15 ? 'Cold' : favour < 0.3 ? 'Warm' : favour < 0.5 ? 'Merry' : 'Glowing';
+  return (
+    <div class="favour" title="Every boon from Santa or Mrs. Claus has a chance to be a free Grand Gift.">
+      <span>Santa's mood</span>
+      <b class={`favour-mood ${move}`}>{mood}</b>
+      {user.isAdmin && <span class="muted">{Math.round(favour * 100)}%</span>}
+    </div>
+  );
+}
+
+/** The pinned bottom dock: the Hunt button is also the Cheer Meter. Segments sit along its bottom edge, active boons perch on top, and a full meter splits it into Hunt and Cash in. */
+export function HuntDock({ busy, onHunt }: { busy: boolean; onHunt: () => void }) {
   const { content, player, act } = useGame();
   const c = content.constants.cheer;
-  const [open, setOpen] = useState(false);
-  if (!c.enabled && !content.constants.events.enabled) return null;
+  const [details, setDetails] = useState(false);
+  const [picking, setPicking] = useState(false);
   const s = player.cheer;
-  const pips = s?.pips ?? 0;
-  const full = pips >= c.full;
-  const draw = s?.draw;
-  const cashIn = async () => { if (draw || (await act('/api/cheer', { action: 'draw' }))) setOpen(true); };
-  const favour = player.events?.grand ?? content.constants.events.grandBase;
+  const pips = c.enabled ? s?.pips ?? 0 : 0;
   const prevPips = useDelta(pips);
-  const prevFavour = useDelta(favour);
-  const favourMove = favour > prevFavour ? 'up' : favour < prevFavour ? 'down' : '';
+  const full = c.enabled && pips >= c.full;
+  const held = !!s?.held;
+  const draw = s?.draw;
+  const segments = held ? c.max : c.full;
+  const chips = buffChips(content, player, c.enabled);
+  const label = !c.enabled ? '' : draw ? 'Boon ready' : held ? `Overcharged ${pips}/${c.max}` : `Cheer ${pips}/${c.full}`;
+  const cashIn = async () => { if (draw || (await act('/api/cheer', { action: 'draw' }))) setPicking(true); };
+  const showDetails = c.enabled || chips.length > 0;
   return (
-    <div class="card cheer-card">
-      {c.enabled && (
-        <>
-          <div class="cheer-head">
-            <b>Cheer Meter</b>
-            <span class="muted">{pips}/{c.full}{s?.held ? ' · Overcharged' : ''}</span>
-          </div>
-          <div class={`pips ${full ? 'full' : ''}`} role="img" aria-label={`Cheer ${pips} of ${c.full}`}>
-            {Array.from({ length: c.max }, (_, i) => (
-              <i class={`pip ${i < pips ? 'on' : ''} ${i >= c.full ? 'over' : ''} ${i >= c.full && !s?.held ? 'hidden' : ''} ${i >= prevPips && i < pips ? 'pop' : ''} ${i >= pips && i < prevPips ? 'drop' : ''}`} />
-            ))}
-          </div>
-          {full && (
-            <div class="cheer-actions">
-              <button class="primary-btn" onClick={cashIn}>{draw ? 'Pick a boon' : 'Cash in'}</button>
-              {!draw && !s?.held && <button class="outline-btn" onClick={() => act('/api/cheer', { action: 'hold' })}>Hold the charge</button>}
-            </div>
-          )}
-          {!full && <p class="hint cheer-hint">Catch elves to fill it. Rares count double. An escape costs {c.escapePips}.</p>}
-          {s?.held && <p class="hint cheer-hint">Overcharged: better boons at {c.max}, but an escape costs {c.heldEscapePips}.</p>}
-        </>
-      )}
-      <ActiveBuffs />
-      {content.constants.events.enabled && (
-        <div class="favour" title="Every boon from Santa or Mrs. Claus has this chance to be a free Grand Gift.">
-          <span>Santa's favour</span>
-          <span class={`favour-bar ${favourMove}`}><i style={{ width: `${Math.round(favour * 100)}%` }} /></span>
-          <b>{Math.round(favour * 100)}%</b>
+    <div class="dock">
+      <BoonCard />
+      {chips.length > 0 && (
+        <div class="dock-chips" aria-label="Active effects">
+          {chips.map((ch) => <button class={`dock-chip ${ch.kind}`} onClick={() => setDetails(true)}>{ch.text}<b>{ch.left}</b></button>)}
         </div>
       )}
-      {open && (draw ?? player.cheer?.draw) && <CheerSheet onClose={() => setOpen(false)} />}
+      <div class="dock-row">
+        <div class={`hunt-wrap ${c.enabled ? 'metered' : ''}`}>
+          <button class="hunt-btn" disabled={busy} onClick={onHunt}>Hunt</button>
+          {c.enabled && (
+            <div class={`meter-tap ${full ? 'full' : ''} ${held ? 'held' : ''}`}>
+              <button class="meter-label" onClick={() => setDetails(true)} aria-label={`${label}. Open Cheer details`}>{label} <span aria-hidden="true">ⓘ</span></button>
+              <span class="segs" role="img" aria-label={`Cheer ${pips} of ${c.full}`}>
+                {Array.from({ length: segments }, (_, i) => (
+                  <i class={`seg ${i < pips ? 'on' : ''} ${i >= c.full ? 'over' : ''} ${i >= prevPips && i < pips ? 'pop' : ''} ${i >= pips && i < prevPips ? 'drop' : ''}`} />
+                ))}
+              </span>
+            </div>
+          )}
+        </div>
+        {full && <button class="cash-btn" onClick={cashIn}>{draw ? <>Pick a<br />boon</> : <>Cash in</>}</button>}
+      </div>
+      {details && showDetails && <CheerDetails onClose={() => setDetails(false)} onCashIn={() => { setDetails(false); cashIn(); }} />}
+      {picking && (draw ?? player.cheer?.draw) && <CheerSheet onClose={() => setPicking(false)} />}
     </div>
   );
 }
 
 const left = (n: number, unit: string) => `${n} ${unit}${n === 1 ? '' : 's'} left`;
-/** Everything in play with a countdown: boons, Santa's gifts, and event effects. */
-function ActiveBuffs() {
-  const { content, player } = useGame();
-  const boons = content.constants.cheer.enabled ? player.cheer?.active ?? [] : [];
+type Chip = { kind: string; text: string; left: string };
+/** Everything in play with a countdown: boons, Santa's gifts, and event effects, as dock chips. */
+function buffChips(content: ReturnType<typeof useGame>['content'], player: ReturnType<typeof useGame>['player'], cheerOn: boolean): Chip[] {
+  const out: Chip[] = [];
+  for (const a of cheerOn ? player.cheer?.active ?? [] : []) {
+    const b = content.boons.find((x) => x.id === a.id);
+    out.push({ kind: b?.rarity ?? 'common', text: `${b?.name}${a.surge ? ' ✦' : ''}`, left: String(a.hunts) });
+  }
+  for (const b of player.events?.buffs ?? []) out.push({ kind: 'gift', text: b.label, left: String(b.hunts ?? b.uses ?? '') });
+  return out;
+}
+
+/** Tap the meter or a chip: the full Cheer text, every effect in play, Santa's mood, and Hold / Cash in. */
+function CheerDetails({ onClose, onCashIn }: { onClose: () => void; onCashIn: () => void }) {
+  const { content, player, act } = useGame();
+  const c = content.constants.cheer;
+  const s = player.cheer;
+  const pips = s?.pips ?? 0;
+  const full = c.enabled && pips >= c.full;
+  const draw = s?.draw;
+  const boons = c.enabled ? s?.active ?? [] : [];
   const buffs = player.events?.buffs ?? [];
-  if (!boons.length && !buffs.length) return null;
+  const favour = player.events?.grand ?? content.constants.events.grandBase;
+  const prevFavour = useDelta(favour);
+  const move = favour > prevFavour ? 'up' : favour < prevFavour ? 'down' : '';
   return (
-    <div class="boon-chips" aria-label="Active effects">
-      {boons.map((a) => {
-        const b = content.boons.find((x) => x.id === a.id);
-        return <span class={`boon-chip boon-effect ${b?.rarity}`}><b>{b?.name} · {left(a.hunts, 'hunt')}</b><small>{b?.text}</small></span>;
-      })}
-      {buffs.map((b) => (
-        <span class={`boon-chip gift`}>
-          {b.label} · {[b.hunts !== undefined && left(b.hunts, 'hunt'), b.uses !== undefined && left(b.uses, b.stat === 'noPillage' || b.stat === 'bossShield' ? 'try' : 'use')].filter(Boolean).join(', ')}
-        </span>
-      ))}
-    </div>
+    <Sheet title="Cheer and boons" onClose={onClose}>
+      {c.enabled && (
+        <>
+          <div class="pips" role="img" aria-label={`Cheer ${pips} of ${c.full}`}>
+            {Array.from({ length: s?.held ? c.max : c.full }, (_, i) => <i class={`pip ${i < pips ? 'on' : ''} ${i >= c.full ? 'over' : ''}`} />)}
+          </div>
+          <p class="hint cheer-hint">
+            {pips}/{c.full}. Catch elves to fill it. Rares count double. An escape costs {s?.held ? c.heldEscapePips : c.escapePips}.
+            {s?.held ? ` Overcharged: better boons at ${c.max}.` : ` At ${c.full} you can Cash in, or Hold the charge up to ${c.max} for better boons (an escape then costs ${c.heldEscapePips}).`}
+          </p>
+        </>
+      )}
+      {(boons.length > 0 || buffs.length > 0) && (
+        <div class="boon-chips" aria-label="Active effects">
+          {boons.map((a) => {
+            const b = content.boons.find((x) => x.id === a.id);
+            return <span class={`boon-chip boon-effect ${b?.rarity}`}><b>{b?.name}{a.surge ? ' · Surge!' : ''} · {left(a.hunts, 'hunt')}</b><small>{b?.text}</small></span>;
+          })}
+          {buffs.map((b) => (
+            <span class="boon-chip gift">
+              {b.label} · {[b.hunts !== undefined && left(b.hunts, 'hunt'), b.uses !== undefined && left(b.uses, b.stat === 'noPillage' || b.stat === 'bossShield' ? 'try' : 'use')].filter(Boolean).join(', ')}
+            </span>
+          ))}
+        </div>
+      )}
+      {content.constants.events.enabled && <FavourRow favour={favour} move={move} />}
+      {c.enabled && (
+        <div class="cheer-actions">
+          <button class="outline-btn dark" disabled={!full || !!draw || !!s?.held} onClick={() => act('/api/cheer', { action: 'hold' })}>Hold the charge</button>
+          <button class="primary-btn" disabled={!full} onClick={onCashIn}>{draw ? 'Pick a boon' : 'Cash in'}</button>
+        </div>
+      )}
+    </Sheet>
   );
 }
 
 function CheerSheet({ onClose }: { onClose: () => void }) {
   const { content, player, act } = useGame();
   const draw = player.cheer!.draw!;
+  const cc = content.constants.cheer;
   const cards = draw.cards.map((id) => content.boons.find((b) => b.id === id)!).filter(Boolean);
   return (
     <Sheet title={`Pick a boon · ${draw.tier}`} onClose={onClose}>
-      <p class="muted">{(draw.picks ?? 1) > 1 ? `Overcharged: choose ${draw.picks} of these.` : 'Choose one.'} It lasts a number of hunts. Closing this keeps your draw.</p>
+      <p class="muted">{(draw.picks ?? 1) > 1 ? `Overcharged: choose ${draw.picks} of these.` : 'Choose one.'} It lasts a number of hunts. Boons count {Math.round(cc.farmScale * 100)}% with budget bait and {Math.round(cc.pushScale * 100)}% with premium bait, where a pick has a {Math.round(cc.surgeChance * 100)}% chance to Surge and last {cc.surgeMult}x as long, and catches fill the meter {cc.pushPipMult}x as fast. Closing this keeps your draw.</p>
       <div class="boon-cards">
         {cards.map((b) => (
           <button class={`boon-card ${b.rarity}`} onClick={async () => { if (await act('/api/cheer', { action: 'pick', boon: b.id }) && (draw.picks ?? 1) <= 1) onClose(); }}>

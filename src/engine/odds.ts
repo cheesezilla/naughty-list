@@ -6,12 +6,13 @@ import type { Setup } from './player.js';
 export interface SetupStats {
   power: number;
   luck: number;
-  attraction: number;
+  /** Allure rating: the multiplier on rare, mini boss and boss weights (1 is neutral). */
+  allure: number;
   type: string | null;
 }
 
-/** Total power, luck and attraction rate for a setup in a location. */
-export function setupStats(content: Content, setup: Setup, location: Location, extraAttractionBonus = 0): SetupStats {
+/** Total power, luck and Allure rating for a setup in a location. */
+export function setupStats(content: Content, setup: Setup, location: Location, extraAllureBonus = 0): SetupStats {
   const data = gameData(content);
   const trap = itemOfKind(data, setup.trap, 'trap');
   const base = itemOfKind(data, setup.base, 'base');
@@ -23,16 +24,13 @@ export function setupStats(content: Content, setup: Setup, location: Location, e
   const power = rawPower * (1 + (charm?.powerBonus ?? 0) + affinity);
   const luck = (trap?.luck ?? 0) + (base?.luck ?? 0) + (charm?.luck ?? 0);
 
-  let attraction = 0;
+  let allure = 0;
   if (bait) {
-    const bonus = (trap?.attraction ?? 0) + (base?.attraction ?? 0) + (charm?.attraction ?? 0) + extraAttractionBonus;
-    attraction = bait.attraction * (1 + bonus);
-    if (location.preferredBait && location.preferredBait !== bait.id) {
-      attraction *= location.otherBaitPenalty ?? 1;
-    }
-    attraction = Math.min(content.constants.attractionCap, attraction);
+    // Trap, base and boon bonuses stack up to the cap; a bait rated above the cap keeps its own rating. The charm lifts any setup past it.
+    const standard = bait.allure + (trap?.allure ?? 0) + (base?.allure ?? 0) + extraAllureBonus;
+    allure = Math.min(Math.max(content.constants.allureCap, bait.allure), standard) + (charm?.allure ?? 0);
   }
-  return { power, luck, attraction, type: trap?.type ?? null };
+  return { power, luck, allure, type: trap?.type ?? null };
 }
 
 /** Type multiplier of the trap against an imp: 0 immune, 0.5 resists, 1 normal, 1.5 weak. */
@@ -60,9 +58,16 @@ export function catchChance(stats: SetupStats, imp: Imp, cap: number, luckMult =
   return Math.max(0, Math.min(cap, c));
 }
 
-/** Allure: the multiplier on rare, mini boss and boss weights, from the setup's attraction. */
-export function allureFactor(c: Content['constants'], attraction: number): number {
-  return attraction / c.allure.baseline;
+/** True when the armed bait works in this location (every bait works where the location lists none). */
+export function baitWorksHere(location: Location, baitId: string | null): boolean {
+  return !location.baits || (baitId !== null && location.baits.includes(baitId));
+}
+
+/** Highest Allure rating the hunt bars scale to (a top non-standard bait plus the Jingle Bell Charm). */
+export const ALLURE_BAR_MAX = 2;
+/** Allure rating as a 0 to 1 rate for the tier bars. */
+export function allureRate(allure: number): number {
+  return Math.min(1, allure / ALLURE_BAR_MAX);
 }
 
 /** Encounter weights for every imp in a location with a given bait. */
@@ -98,12 +103,12 @@ export function huntOdds(content: Content, setup: Setup, locationId: string): Hu
   const location = data.locations.get(locationId);
   if (!location) throw new Error(`unknown location ${locationId}`);
   const stats = setupStats(content, setup, location);
-  const weights = impWeights(data, location, setup.bait, allureFactor(content.constants, stats.attraction));
+  const weights = impWeights(data, location, setup.bait, stats.allure);
   const total = weights.reduce((s, w) => s + w, 0) || 1;
   const imps = location.imps.map((imp, i) => ({
     imp,
     encounter: weights[i]! / total,
-    catchChance: catchChance(stats, imp, content.constants.catchCap, luckFactor(content.constants, imp)),
+    catchChance: baitWorksHere(location, setup.bait) ? catchChance(stats, imp, content.constants.catchCap, luckFactor(content.constants, imp)) : 0,
   }));
   let catchPerHunt = 0;
   let expectedGold = 0;

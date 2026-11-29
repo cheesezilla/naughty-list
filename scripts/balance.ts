@@ -15,8 +15,8 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { loadContent } from '../src/content/load.js';
 import type { Content, Imp, Location } from '../src/content/schema.js';
-import { gameData } from '../src/engine/data.js';
-import { catchChance, luckFactor, setupStats } from '../src/engine/odds.js';
+import { baitGoldValue, gameData } from '../src/engine/data.js';
+import { baitWorksHere, catchChance, huntOdds, impWeights, luckFactor, setupStats } from '../src/engine/odds.js';
 
 const args = process.argv.slice(2);
 const flag = (n: string) => args.includes(`--${n}`);
@@ -25,7 +25,7 @@ const val = (n: string) => { const i = args.indexOf(`--${n}`); return i >= 0 ? a
 const content: Content = loadContent(val('content') ?? 'content');
 const T = JSON.parse(readFileSync(val('thresholds') ?? 'balance/thresholds.json', 'utf8'));
 const data = gameData(content);
-const I = content.items;
+const I = { ...content.items, traps: content.items.traps.filter((t) => !t.sealed) };
 const DOC = 'docs/BALANCE.md';
 const START = '<!-- balance:generated:start -->';
 const END = '<!-- balance:generated:end -->';
@@ -140,6 +140,220 @@ out.push('**Beginner** = a player who has just entered the area with the gear th
   table(['Area', 'Elf', 'Tier', '1. Beginner gear', '2. Recommended gear (trap used)', '3. Endgame gear', 'Endgame setup'], rows);
   out.push('', 'Recommended gear per area: ' + content.locations.filter((l) => T.recommended?.[l.id]).map((l) => { const R = T.recommended[l.id]; return `${l.name}: ${(R.traps as string[]).map(name).join(' / ')} on ${(R.bases as string[]).map(name).join(' / ')}${R.charm ? ' + ' + name(R.charm) : ''}`; }).join('; ') + '.');
   out.push('', 'Beginner gear per area: ' + content.locations.filter((l) => T.fresh[l.id]).map((l) => `${l.name}: ${(T.fresh[l.id].meant as string[]).map(name).join(' or ')} + ${name(T.fresh[l.id].base)}`).join('; ') + '. Madame Shredwell is weak to Carol, so a beginner with a Carol Horn catches her much more often than the Star Lantern figure (see section 2).');
+}
+
+// ---- 1c. Gold profit per hunt per area ----------------------------------------------------------------------------
+h('### 1c. Gold profit per hunt in every area: beginner, recommended, endgame gear');
+out.push('Net gold per hunt = expected gold from catches (encounter weight x catch rate x elf gold, using the exact hunt odds) minus the price of the one bait a hunt uses. Every hunt uses one bait and the best bait is picked per area and tier (shop baits only; beginner and recommended players can only use baits up to the area\'s rank). Charms are left out (one-use, 25 to 90 gold each) and so are boons, events and pillage. Gear tiers are the same as 1b; for each tier the trap and base with the most net gold per hunt in that area are used. **Farm index** = endgame net gold per hunt here divided by the recommended net gold per hunt in the area the player would be progressing in (the highest-rank main area): below 100% means farming here with endgame gear pays less than hunting in the top area with recommended gear.', '');
+const goldRows: { id: string; beg: number; rec: number; end: number }[] = [];
+{
+  const shopBaits = I.baits.filter((b) => b.price !== null && b.price !== undefined);
+  const netBest = (loc: Location, sets: Setup[], maxRank: number) => {
+    let top = { net: -Infinity, gold: 0, bait: '', price: 0, s: sets[0]! };
+    for (const s of sets) for (const b of shopBaits) {
+      if (b.rank > maxRank || !baitWorksHere(loc, b.id)) continue;
+      const o = huntOdds(content, { ...s, bait: b.id }, loc.id);
+      const net = o.expectedGold - (b.price as number);
+      if (net > top.net) top = { net, gold: o.expectedGold, bait: b.id, price: b.price as number, s };
+    }
+    return top;
+  };
+  const allSets: Setup[] = allTraps.flatMap((trap) => allBases.map((base) => ({ trap, base, charm: null })));
+  const rows: string[][] = [];
+  for (const loc of content.locations) {
+    const f = T.fresh[loc.id];
+    if (!f) continue;
+    const R = T.recommended?.[loc.id];
+    const begSets = (f.meant as string[]).map((trap) => ({ trap, base: f.base as string, charm: null as string | null }));
+    const recSets = R ? (R.traps as string[]).flatMap((trap) => (R.bases as string[]).map((base) => ({ trap, base, charm: null as string | null }))) : [];
+    const beg = netBest(loc, begSets, loc.rank);
+    const rec = recSets.length ? netBest(loc, recSets, loc.rank) : null;
+    const end = netBest(loc, allSets, 99);
+    goldRows.push({ id: loc.id, beg: beg.net, rec: rec ? rec.net : NaN, end: end.net });
+    const cell = (x: typeof beg | null) => (x ? `${x.net.toFixed(0)} (gold ${x.gold.toFixed(0)}, ${name(x.bait)} ${x.price})` : '-');
+    rows.push([loc.name, String(loc.rank), cell(beg), cell(rec), cell(end)]);
+  }
+  const main = content.locations.filter((l) => !l.side);
+  const top = main.reduce((a, l) => (l.rank > a.rank ? l : a), main[0]!);
+  const topRec = goldRows.find((g) => g.id === top.id)!.rec;
+  for (const [i] of content.locations.entries()) rows[i]!.push(`${((goldRows[i]!.end / topRec) * 100).toFixed(0)}%`);
+  table(['Area', 'Rank', '1. Beginner: net gold / hunt', '2. Recommended: net gold / hunt', '3. Endgame: net gold / hunt', `Farm index (endgame here vs recommended in ${top.name})`], rows);
+}
+
+// ---- 1d. Sleigh ride on and off (Reindeer Stables) ------------------------------------------------------------------
+{
+  const loc = content.locations.find((l) => l.objective?.type === 'sleigh_run');
+  const ob: any = loc?.objective;
+  const f = loc ? T.fresh[loc.id] : undefined;
+  if (loc && ob && f) {
+    h(`### 1d. ${loc.name}: gold per hunt with the sleigh run off and on`);
+    out.push(`**Off** = hunting without starting a run (the 1c numbers). **On** = back-to-back sleigh runs: each run lasts up to ${ob.hunts} hunts, catches add Readiness (${Object.entries(ob.gain).map(([k, v]) => `${k} +${v}`).join(', ')}), escapes from ${Object.keys(ob.loss).map((id) => impName(id)).join(' and ')} take some away, and from ${ob.minibossFrom} Readiness ${impName(ob.miniboss)} comes at weight ${ob.minibossWeight}. While a run is on, hunting with a budget bait lets the sleigh thief take ${ob.thiefGold ?? 0} gold on every escape (premium bait is safe), and catches pay ${Math.round((ob.catchGoldMult ?? 1) * 100)}% of their gold. A launch (100 Readiness) pays ${ob.launchGold} gold; a run that times out pays ${ob.failGoldPerReadiness} gold per Readiness. Solved exactly over every Readiness and hunts-left state, with the cheapest-net bait (the same as 1c, so the bait cost is small). Left out: the launch item (${Object.keys(ob.launchItems).join(', ')}), the forced ${impName(ob.boss)} fight after ${ob.bossAfterLaunches} launches, pillage.`, '');
+    const shop = I.baits.filter((b) => b.price !== null && b.price !== undefined);
+    const allSets: Setup[] = allTraps.flatMap((trap) => allBases.map((base) => ({ trap, base, charm: null })));
+    const run = (s: Setup, baitId: string, price: number) => {
+      const stats = setupStats(content, { ...s, bait: baitId }, loc);
+      const ws = impWeights(data, loc, baitId, stats.allure);
+      const baitRole = shop.find((x) => x.id === baitId)?.role;
+      const thief = baitRole === 'push' ? 0 : (ob.thiefGold ?? 0);
+      const wsHot = ws.map((w, j) => (loc.imps[j]!.id === ob.miniboss ? ob.minibossWeight : w));
+      const dist = (w: number[]) => { const t = w.reduce((a, b) => a + b, 0) || 1; return loc.imps.map((imp, j) => ({ imp, p: w[j]! / t, c: catchChance(stats, imp, content.constants.catchCap, luckFactor(content.constants, imp)) })); };
+      const cold = dist(ws), hot = dist(wsHot);
+      // G[left][r]: expected gold (catch gold + payouts) and T: expected hunts, from this state until the run ends.
+      const G: number[][] = [], Tm: number[][] = [], L: number[][] = [];
+      for (let left = 0; left <= ob.hunts; left++) { G.push(new Array(101).fill(0)); Tm.push(new Array(101).fill(0)); L.push(new Array(101).fill(0)); }
+      for (let left = 1; left <= ob.hunts; left++) for (let r = 0; r < 100; r++) {
+        let g = 0, t = 1, l = 0;
+        for (const o of (r >= ob.minibossFrom ? hot : cold)) {
+          const gain0 = (ob.gain as Record<string, number>)[o.imp.tier] ?? 0; const gain = gain0 > 0 ? Math.max(1, Math.round(gain0 * (baitRole === 'push' ? 1 : (ob.budgetGainMult ?? 1)))) : 0;
+          const outcomes: [number, number, number][] = [[o.c, Math.min(100, r + gain), o.imp.gold * (ob.catchGoldMult ?? 1)], [1 - o.c, Math.max(0, r - ((ob.loss as Record<string, number>)[o.imp.id] ?? 0)), -thief]];
+          for (const [pr, r2, gold] of outcomes) {
+            const w = o.p * pr;
+            if (w === 0) continue;
+            let eg = gold, et = 0, el = 0;
+            if (r2 >= 100) { eg += ob.launchGold; el = 1; }
+            else if (left - 1 <= 0) eg += Math.round(r2 * ob.failGoldPerReadiness);
+            else { eg += G[left - 1]![r2]!; et = Tm[left - 1]![r2]!; el = L[left - 1]![r2]!; }
+            g += w * eg; t += w * et; l += w * el;
+          }
+        }
+        G[left]![r] = g; Tm[left]![r] = t; L[left]![r] = l;
+      }
+      const off = huntOdds(content, { ...s, bait: baitId }, loc.id).expectedGold;
+      return { off, on: G[ob.hunts]![0]! / Tm[ob.hunts]![0]!, hunts: Tm[ob.hunts]![0]!, launches: L[ob.hunts]![0]!, price };
+    };
+    const pick = (sets: Setup[], maxRank: number) => {
+      let top: ReturnType<typeof run> & { s: Setup; bait: string } | null = null;
+      for (const s of sets) for (const b of shop) {
+        if (b.rank > maxRank || !baitWorksHere(loc, b.id)) continue;
+        const r = run(s, b.id, b.price as number);
+        if (!top || r.on - r.price > top.on - top.price) top = { ...r, s, bait: b.id };
+      }
+      return top!;
+    };
+    const R = T.recommended?.[loc.id];
+    const tiers: [string, Setup[], number][] = [
+      ['1. Beginner', (f.meant as string[]).map((trap) => ({ trap, base: f.base as string, charm: null })), loc.rank],
+      ['2. Recommended', R ? (R.traps as string[]).flatMap((trap) => (R.bases as string[]).map((base) => ({ trap, base, charm: null }))) : [], loc.rank],
+      ['3. Endgame', allSets, 99],
+    ];
+    const rows: string[][] = [];
+    for (const [label, sets, mr] of tiers) {
+      if (!sets.length) continue;
+      const r = pick(sets, mr);
+      rows.push([label, fmt(r.s), r.off.toFixed(0), r.on.toFixed(0), `${(r.on - r.off >= 0 ? '+' : '')}${(((r.on / r.off) - 1) * 100).toFixed(0)}%`, r.hunts.toFixed(1), `${(r.launches * 100).toFixed(0)}%`, `${(r.off - r.price).toFixed(0)} / ${(r.on - r.price).toFixed(0)}`]);
+    }
+    table(['Gear', 'Setup used', 'Gold / hunt, ride off', 'Gold / hunt, ride on (after thief)', 'On vs off', 'Hunts per run', 'Runs that launch', 'Net per hunt after bait (off / on)'], rows);
+    {
+      // Cost per launch by bait: net gold lost per hunt on a run, times hunts per run, divided by launches per run (negative net = a cost).
+      const crow: string[][] = [];
+      for (const [label, sets, mr] of tiers.slice(1)) {
+        if (!sets.length) continue;
+        for (const b of shop.filter((x) => x.rank <= mr && baitWorksHere(loc, x.id))) {
+          // The gear that suits this bait best (most net gold per hunt on a run).
+          let best = sets[0]!, r = run(best, b.id, b.price as number);
+          for (const s2 of sets) { const r2 = run(s2, b.id, b.price as number); if (r2.on > r.on) { best = s2; r = r2; } }
+          const net = r.on - r.price;
+          crow.push([label, b.id, fmt(best), net.toFixed(0), r.hunts.toFixed(1), `${(r.launches * 100).toFixed(0)}%`, r.launches > 0.005 ? (-net * r.hunts / r.launches).toFixed(0) : 'never launches']);
+        }
+      }
+      out.push('**Cost per launch by bait.** Net per hunt on a run, the hunts a run lasts, and the gold lost per launch (negative net per hunt x hunts per run / launches per run; launch payouts are already in the net). The bait with the lower cost per launch is the better run bait.', '');
+      table(['Gear', 'Bait', 'Setup', 'Net per hunt on a run', 'Hunts per run', 'Runs that launch', 'Gold lost per launch'], crow);
+    }
+  }
+}
+
+// ---- 1e. Farm and push stages ---------------------------------------------------------------------------------------
+h('### 1e. Farm and push: the loop in every area');
+out.push('The loop (eddy, 28 Nov): **farm** a stage with its cheap bait to earn gold, **push** a boss or progress with its pricey bait (a sink: it costs more per hunt than it earns, and returns keys, crafting loot and portraits that gold cannot buy), then repeat. Numbers use Recommended gear (as 1c). Farm = best cheap `farm` bait; Push = the priciest `push` bait (crafted bait is priced at its recipe gold per bait, materials left out). **Costs scale with rank** (eddy, 28 Nov): each area\'s bait and gear should cost well above what the previous area earns, so an outranked farm cannot keep up. The last two columns are that check: the cheapest farm bait against the previous area\'s gross gold per hunt, and the intended trap\'s price in hunts of the previous area\'s income.', '');
+const econ = T.economy as { farmMinNet: Record<string, number>; sinkMinPushCost: Record<string, number>; baitCostMargin: number; arrivalMargin: number; jackpotMaxShare: number; minGearHunts: Record<string, number> };
+{
+  const shop = I.baits;
+  const bestNet = (loc: Location, sets: Setup[], role: 'farm' | 'push') => {
+    let top = { net: -Infinity, gross: 0, bait: '', price: -1 };
+    for (const s of sets) for (const b of shop) {
+      if (b.role !== role || !baitWorksHere(loc, b.id) || b.rank > loc.rank + 1) continue;
+      const price = baitGoldValue(data, b.id);
+      if (role === 'farm' && b.price === null) continue;
+      const gross = huntOdds(content, { ...s, bait: b.id }, loc.id).expectedGold;
+      const net = gross - price;
+      // Farming takes the bait that nets the most; pushing takes the priciest push bait (the sink end of the loop).
+      if (role === 'farm' ? net > top.net : price > top.price) top = { net, gross, bait: b.id, price };
+    }
+    return top;
+  };
+  const rows: string[][] = [];
+  const grossOf: Record<string, number> = {};
+  const farmOf: Record<string, ReturnType<typeof bestNet>> = {};
+  const main = content.locations.filter((l) => !l.side);
+  const prevOf = (loc: Location) => main.filter((l) => l.rank < loc.rank).sort((a, b) => b.rank - a.rank)[0];
+  const setsOf = (id: string): Setup[] => {
+    const R = T.recommended?.[id];
+    return R ? (R.traps as string[]).flatMap((trap) => (R.bases as string[]).map((base) => ({ trap, base, charm: null as string | null }))) : [];
+  };
+  for (const loc of content.locations) {
+    if (!loc.role || !setsOf(loc.id).length) continue;
+    farmOf[loc.id] = bestNet(loc, setsOf(loc.id), 'farm');
+    grossOf[loc.id] = farmOf[loc.id]!.gross;
+  }
+  for (const loc of content.locations) {
+    const farm = farmOf[loc.id];
+    if (!farm) continue;
+    const push = bestNet(loc, setsOf(loc.id), 'push');
+    const prev = prevOf(loc);
+    // Arrival: the player has just walked in with the previous area's recommended gear (eddy 28 Nov): low catch rate, but each catch pays far more.
+    const arrival = prev ? bestNet(loc, setsOf(prev.id), 'farm') : undefined;
+    const prevNet = prev ? farmOf[prev.id]?.net : undefined;
+    const prevGross = prev ? grossOf[prev.id] : undefined;
+    // The intended trap's price (shop price, or the crafting gold) against what the previous area earns per hunt.
+    const meant = (T.fresh[loc.id]?.meant as string[] | undefined)?.[0];
+    const gear = meant ? (data.items.get(meant) as any) : undefined;
+    const gearPrice = gear ? (gear.price ?? content.recipes.find((r) => r.output.item === meant)?.gold ?? 0) : 0;
+    const ratio = prevGross ? farm.price / prevGross : NaN;
+    const gearHunts = prevGross && gearPrice ? gearPrice / prevGross : NaN;
+    rows.push([loc.name, loc.role!, farm.gross.toFixed(0), `${farm.net.toFixed(0)} (${name(farm.bait)} ${farm.price})`, push.net > -Infinity ? `${push.net.toFixed(0)} (${name(push.bait)} ${push.price})` : '-', prev ? `${prevGross!.toFixed(0)} (${prev.name})` : '-', Number.isNaN(ratio) ? '-' : `${ratio.toFixed(1)}x`, Number.isNaN(gearHunts) ? '-' : `${gearHunts.toFixed(0)}`, arrival && arrival.net > -Infinity ? `${arrival.net.toFixed(0)} (gross ${arrival.gross.toFixed(0)})` : '-', arrival && prevNet ? `${(arrival.net / prevNet).toFixed(1)}x` : '-']);
+    if (arrival && prevNet && prevNet > 0 && arrival.net < prevNet * econ.arrivalMargin) warn('economy', `${loc.name} arrival`, `Arriving with ${prev!.name} gear earns ${arrival.net.toFixed(0)} net gold per hunt, under ${econ.arrivalMargin}x what ${prev!.name} pays (${prevNet.toFixed(0)}): a new area should pay more at once, even at a low catch rate.`);
+    const min = econ.farmMinNet[loc.id];
+    if (loc.role === 'farm' && min !== undefined && farm.net < min) warn('economy', `${loc.name} farm`, `Farm stage earns ${farm.net.toFixed(0)} net gold per hunt with recommended gear, under the ${min} target.`);
+    if (loc.role === 'sink' && push.net > -Infinity && push.net >= farm.net) warn('economy', `${loc.name} sink`, `Pushing earns ${push.net.toFixed(0)} net gold per hunt, no less than farming (${farm.net.toFixed(0)}): a sink should cost gold compared with farming.`);
+    const minCost = econ.sinkMinPushCost[loc.id];
+    if (loc.role === 'sink' && minCost !== undefined && push.price < minCost) warn('economy', `${loc.name} push bait`, `Push bait costs ${push.price} gold per hunt, under the ${minCost} that makes pushing a real spend.`);
+    if (!Number.isNaN(ratio) && ratio < econ.baitCostMargin) warn('economy', `${loc.name} bait cost`, `The cheapest farm bait costs ${farm.price} gold, only ${ratio.toFixed(1)}x what ${prev!.name} earns per hunt (${prevGross!.toFixed(0)}); costs should scale up with rank, at least ${econ.baitCostMargin}x.`);
+    const minGear = econ.minGearHunts[loc.id];
+    if (minGear !== undefined && !Number.isNaN(gearHunts) && gearHunts < minGear) warn('economy', `${loc.name} gear cost`, `${name(meant!)} costs ${gearPrice} gold, only ${gearHunts.toFixed(0)} hunts of ${prev!.name} income; it should take at least ${minGear}.`);
+  }
+  table(['Area', 'Stage', 'Gross gold / hunt (farm bait)', 'Farm: net gold / hunt (bait, cost)', 'Push: net gold / hunt (bait, cost)', 'Previous area earns / hunt', 'Farm bait cost vs previous earnings', 'Intended trap cost in hunts of previous area', 'Arrival: net / hunt with the previous area\'s gear', 'Arrival vs previous farm'], rows);
+
+  // Jackpot elves: rare elves that pay far more gold than the area's usual catch and are met seldom (eddy, 28 Nov).
+  out.push('', '**Jackpot elves** (`jackpot: true`): rare elves with a low encounter weight (more with push bait) that pay far more gold than the area\'s usual catch, enough to feel like a leap forward or to buy part of the next area\'s gear. Recommended gear, best set per bait. **Share of income** = jackpot gold per hunt over the area\'s gross gold per hunt.', '');
+  const jrows: string[][] = [];
+  for (const loc of content.locations) {
+    const jp = loc.imps.find((i) => i.jackpot);
+    const farm = farmOf[loc.id];
+    if (!jp || !farm) continue;
+    const next = main.filter((l) => l.rank > loc.rank).sort((a, b) => a.rank - b.rank)[0];
+    const nextTrap = next ? ((T.fresh[next.id]?.meant as string[] | undefined)?.[0]) : undefined;
+    const nextItem = nextTrap ? (data.items.get(nextTrap) as any) : undefined;
+    const nextPrice = nextItem ? (nextItem.price ?? content.recipes.find((r) => r.output.item === nextTrap)?.gold ?? 0) : 0;
+    const cell = (baitId: string) => {
+      let best = { rate: 0, enc: 0, catchPerHunt: 0 };
+      for (const set of setsOf(loc.id)) {
+        const o = huntOdds(content, { ...set, bait: baitId }, loc.id);
+        const e = o.imps.find((x) => x.imp.id === jp.id)!;
+        const per = e.encounter * e.catchChance;
+        if (per > best.rate) best = { rate: per, enc: e.encounter, catchPerHunt: o.expectedGold };
+      }
+      return best;
+    };
+    const pushId = I.baits.filter((b) => b.role === 'push' && baitWorksHere(loc, b.id) && b.rank <= loc.rank + 1).sort((a, b) => baitGoldValue(data, b.id) - baitGoldValue(data, a.id))[0]?.id;
+    for (const [label, id] of [['farm', farm.bait], ['push', pushId]] as const) {
+      if (!id) continue;
+      const c = cell(id);
+      const hunts = c.rate > 0 ? 1 / c.rate : Infinity;
+      jrows.push([loc.name, jp.name, String(jp.gold), `${label}: ${name(id)}`, pc(c.enc), Number.isFinite(hunts) ? hunts.toFixed(0) : '-', pc(c.rate * jp.gold / (c.catchPerHunt || 1)), nextPrice ? `${(jp.gold / nextPrice * 100).toFixed(0)}% of ${name(nextTrap!)}` : '-']);
+      if (c.rate > 0 && c.rate * jp.gold / (c.catchPerHunt || 1) > econ.jackpotMaxShare) warn('economy', `${loc.name} jackpot`, `${jp.name} adds ${pc(c.rate * jp.gold / c.catchPerHunt)} to income with ${name(id)}, over the ${pc(econ.jackpotMaxShare)} cap: it should be a windfall, not the main income.`);
+    }
+  }
+  table(['Area', 'Jackpot elf', 'Gold per catch', 'Bait', 'Encounter', 'Hunts per jackpot catch', 'Share of income', 'Worth, next area\'s intended trap'], jrows);
 }
 
 // ---- 2. Elves: fresh vs endgame -----------------------------------------------------------------------------------
@@ -302,7 +516,7 @@ h('### 6. Charms: what a catch charm adds on top of the best setup');
     if (st.startsWith('FLAG')) warn('charm', c.name, `${c.name}: ${st.slice(6)} (adds ${pp(avg(commonG))} pts on commons, ${pp(avg(bossG))} on bosses and mini bosses, ${pp(avg(allG))} overall to the best setup).`);
   }
   table(['Charm', 'Stats', 'Price', 'Commons (pts)', 'Mini bosses and bosses (pts)', 'All elves (pts)', 'Status'], rows);
-  out.push('', 'Attraction and Cheer charms (Jingle Bell, Cheer charms) do not change catch chance and are not measured here.');
+  out.push('', 'Allure and Cheer charms (Jingle Bell, Cheer charms) do not change catch chance and are not measured here.');
 }
 
 // ---- 7. Best setups per area --------------------------------------------------------------------------------------

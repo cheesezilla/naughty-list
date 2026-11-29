@@ -29,7 +29,7 @@ Original review copy: https://claude.ai/artifact/VRKBh16CBkcZuN8FiqeWn9 (this fi
 | Early-game onboarding: 200 starting gold (first trap costs 300), free charms and better bait for every badge (logged in the hunt log), a close button on achievement banners and one-time beginner tips; see [Early game and tips](#early-game-and-tips) | Done | this PR |
 | Frozen top header on every main screen, auto-scroll to the Hunt log when Hunt is pressed, and the New Catch popup for the first catch of each elf (with Quiet toast); achievements show as a non-blocking banner instead of a popup; see [User interface](#user-interface) | Done | #26 |
 | Hunt-log rows for rare, mini boss and boss catches glow and shimmer in their tier colour, matching the portraits | Done | this PR |
-| Allure: attraction no longer decides whether an elf shows up. Every hunt meets an elf; attraction (now called Allure) scales the rare, mini boss and boss weights; see [Allure](#allure) | Done | this PR |
+| Allure: every hunt meets an elf; the Allure rating (29 Nov: attraction replaced by Allure everywhere, standard setups capped at 1.2, Jingle Bell Charm +0.5 after the cap) scales the rare, mini boss and boss weights; see [Allure](#allure) | Done | this PR |
 | Trap effectiveness tiers: attraction and catch chance shown as five-tier power bars (Very weak to Very strong) instead of exact percentages; an admin toggle on More > Admin brings the percentages back for tuning; see [Trap effectiveness tiers](#trap-effectiveness-tiers) | Done | this PR |
 | Player feedback: More > Feedback box for signed-in players, saved in its own never-wiped table, readable under More > Admin | Done | this PR |
 | Admin speed-run tools for testing: on the Admin page, boost rewards (x1 to x200), always attract and catch with full loot, add gold, jump to a rank, unlock every location, stock up supplies; see [Admin speed-run tools](#admin-speed-run-tools) | Done | this PR |
@@ -43,9 +43,16 @@ Original review copy: https://claude.ai/artifact/VRKBh16CBkcZuN8FiqeWn9 (this fi
 | Cheer Meter and boons (eddy): a streak meter, pick 1 of 3 from 14 boons in three rarities, Overcharge and Cheer charms; see [Cheer Meter](#cheer-meter-and-boons-eddy-26-nov-2026-built-on-integration) | Built on `integration` (test playground), draft numbers | this PR |
 | Full-game strategy walkthrough: [Wiki walkthrough](WIKI.md#walkthrough), gear, bosses and Cheer Meter use for every location | Done | this PR |
 | Docs consolidated into three: Developer notes, Balance notes, Wiki with walkthrough | Done | this PR |
+| Area baits (each area has its own bait, a wrong bait always fails), sleigh run costs gold and can be abandoned, net gold per hunt benchmark in `npm run balance`; see [Area baits](#area-baits-and-the-sleigh-run-cost-eddy-28-nov-2026-built-on-integration) | Built on `integration` | this PR (sleigh run tip added) |
+| Farm and push loop (eddy, 28 Nov): every area is a farm or sink stage with a cheap farm bait and a pricey push bait; bait, gear and area gold all scale up with rank so a new area pays far more per catch even with the old trap; a free fallback bait (Pantry Crumbs); five existing rares reworked into gold jackpots; a Gilded Cocoa craft as the endgame gold sink; gold this session and net per hunt in the UI; farm, sink, arrival and jackpot bands in `npm run balance`; see [Farm and push loop](#farm-and-push-the-gold-loop-eddy-28-nov-2026-built-on-integration) | Built on `integration` | this PR |
+| Simulator plays the farm and push loop (`--bot loop`), stage and stale-stretch reports; see Balance notes Report 13 | Done | this PR |
+| Loop bot wears charms on pushes and sleigh runs and the walkthrough follows the new economy; see Balance notes Report 18 | Done | this PR |
 | 5. Tune from play-test | Planned | |
 | Daily branch cleanup: keeps the 10 most recently merged PR branches, deletes older merged ones (`cleanup-branches.yml`) | Done | this PR |
 | Versioned releases: semver in `package.json`, `CHANGELOG.md`, merging a new version into `main` publishes version-tagged Docker images, a `vX.Y.Z` tag and a GitHub Release, plus in-game release notes (`content/releases.json`, What's new popup and More screen); first release 1.0.0 (integration promoted to main); see [Deployment](#deployment) and [RELEASING.md](#releasing) | Done | this PR |
+| Quick bait restock card on the Hunt screen when shop bait runs out | Done | this PR |
+| Hunt screen stat help: the "Catch" bar is now called Effectiveness, and Power, Luck, Allure and Effectiveness each have a small ? (click or tap to open, click again to close; white text) with a one-line explanation | Done | this PR |
+| Cinderhoof's rare drop, the Steam Pearl (40% on a catch), and the Tidepool Pail, a sealed trap of the new water type Tide that players can craft from 3 pearls but not use until the rank 5 Tide area is built | Done | this PR |
 
 The server runs every hunt and saves each player in SQLite. To play locally, follow "Run it locally" below.
 
@@ -98,9 +105,9 @@ The player spends gold on bait and gear, hunts to earn gold, points and material
 
 | Slot | What it gives | Consumed? |
 | --- | --- | --- |
-| Trap | Power, power type, luck, attraction bonus | No |
-| Base | Power, luck, attraction bonus | No |
-| Bait | Attraction rate, changes which elves show up | 1 per attracted hunt |
+| Trap | Power, power type, luck, allure bonus | No |
+| Base | Power, luck, allure bonus | No |
+| Bait | Allure rating, changes which elves show up | 1 per attracted hunt |
 | Charm (optional) | A bonus such as +luck or +power % | 1 per attracted hunt |
 
 **One hunt, step by step:**
@@ -124,7 +131,7 @@ Each hunt is written to the hunt log, the main feedback screen, together with th
 All constants live in `content/constants.json` and the other content files, so they can be tuned without code changes. Code: `src/engine/odds.ts` and `src/engine/hunt.ts`.
 
 - **Power** = (trap + base + charm power) x (1 + charm power bonus). **Luck** = trap + base + charm luck.
-- **Attraction (Allure)** = min(95%, bait attraction x (1 + trap, base and charm attraction bonuses)). In the Reindeer Stables it is halved unless the bait is Hot Cocoa. It no longer rolls for an encounter; it sets the Allure multiplier, see [Allure](#allure).
+- **Allure** = bait allure + trap and base allure bonuses, capped at 1.2 (a bait rated above the cap keeps its rating), plus the charm bonus after the cap. In the Reindeer Stables it is halved unless the bait is Hot Cocoa. It no longer rolls for an encounter; it sets the Allure multiplier, see [Allure](#allure).
 - **Elf pick**: chance of elf i = its weight / sum of weights for that bait, with rare, mini boss and boss weights times the Allure factor. A location's 3 commons share about 91%, the rare elf 5%, the mini boss 3% and the boss 1%. Fruitcake doubles the rare, mini boss and boss weights.
 - **Effectiveness** E of the trap's power type against an elf: 0 (immune), 0.5 (resists), 1 (normal) or 1.5 (weak). Types: Clockwork (toy machines), Starlight (Christmas-star magic, strong against shadowy elves; called Holly before PR #17), Frost (ice magic), and Carol (a fourth type, made in the Carol Loft side area; the Toy Workshop order board and the "Three of a Kind" badge still use only the first three). From the Wrapping Room on, each location has a home type and a rival type; see [Power types by location](#power-types-by-location).
 - **Catch chance** = clamp((P x E + f x L^2) / (P x E + M), 0, 98%), where M is the elf's power and f is the luck factor of the elf's tier (`luck` in `content/constants.json`: scale 3 times a tier weight of common 1, uncommon 1, rare 0.5, mini boss 0.25, boss 0.1). Luck ignores weakness and resistance, but only counts when E > 0. See [Branching progression](#branching-progression).
@@ -136,13 +143,15 @@ All constants live in `content/constants.json` and the other content files, so t
 
 *(eddy, 26 Nov 2026.)* Before, a hunt first rolled attraction and a miss was a quiet hunt: no bait used, nothing gained. Now every hunt meets an elf, and attraction sets how strongly your bait pulls the rarer elves.
 
-- **Allure factor** = attraction / `allure.baseline` (0.8 in `content/constants.json`). It multiplies the weights of **rare, mini boss and boss** elves. Commons and uncommons are not changed, so a higher factor pushes rare visits up and the commons share down. Examples: Stale Cookie (70%) 0.88x, Peppermint Bark with gear around 95% 1.19x, Reindeer Stables without Hot Cocoa about 0.4x.
+- **Allure rating** (eddy, 29 Nov 2026; "attraction" is gone, it is all Allure now). Every bait, trap, base and charm has an `allure` number, and the rating of a setup **is** the multiplier on the weights of **rare, mini boss and boss** elves (1.00 is neutral; commons and uncommons are not changed). Standard setup = bait + trap + base (+ boon bonuses), capped at `allureCap` **1.2** in `content/constants.json`. A bait rated above the cap keeps its own rating and takes the gear bonuses on top. The **Jingle Bell Charm adds +0.5 after the cap**, so it lifts any setup, and it is the only way to reach about 1.7.
+- Ratings: shop baits (Stale Cookie 0.88, Sugar Cookie 0.98, Glitter Gumdrop 1.00, Honey Lozenge 0.98, Gingersnap 0.98, Hay Biscuit 0.98, Peppermint Bark 1.08, Spiced Honey Drop 1.08, Hot Cocoa 1.15) are the same strength as before, so no standard setup is "strong". Non-standard baits that cannot be bought are higher: Pantry Crumbs 0.70, Ribbon Candy 1.20, Fruitcake 1.30, Golden Bow Bonbon 1.30, Gilded Cocoa 1.60. Trap and base bonuses are small adds (+0.05 to +0.30, Gingerbread Cottage the top). Baits keep their separate `rareMultiplier`.
+- The Hunt screen bar is `allureRate` = rating / 2, shown in five tiers. Bait, trap, base and charm tiles show the rating as a plain number (Allure 1.08, +0.50). The old "attraction rate" is gone from the UI and the content.
+- **Why:** eddy plans rare-elf catch objectives, so Allure builds should matter. Strong Allure needs a crafted bait or the Jingle Bell Charm, not just standard gear.
 - Bait is used on every hunt (it used to be about 80% of hunts), and a hunt always ends in a catch or an escape.
-- Attraction gear (bait, traps, bases, the Jingle Bell Charm) keeps its numbers. In the UI the bar is called **Allure**.
-- The Catch bar now shows the overall catch chance of the hunt, averaged over the elves the setup draws.
+- The Effectiveness bar (was "Catch") now shows the overall catch chance of the hunt, averaged over the elves the setup draws.
 - Quiet hunts are gone from the engine, but old log rows with outcome `quiet` still display. The secret badge Silent Night changed to "Lose 4 elves in a row" (`bestEscapeStreak`), because nothing can be quiet now.
 - The numbers were not retuned (eddy's call): with every hunt now paying out, hunts to rank 5 dropped from 1,652 to 1,289 (see Simulator).
-- Code: `allureFactor()` and `impWeights()` in `src/engine/odds.ts`, `hunt()` in `src/engine/hunt.ts`. Admin "always attract and catch" forces the catch (chance 1, even against an elf immune to the armed trap type, such as Cinderhoof vs Starlight) and the loot.
+- Code: `setupStats()` (rating), `allureRate()` and `impWeights()` in `src/engine/odds.ts`, `hunt()` in `src/engine/hunt.ts`. Admin "always attract and catch" forces the catch (chance 1, even against an elf immune to the armed trap type, such as Cinderhoof vs Starlight) and the loot.
 
 ## Pacing without a cooldown
 
@@ -151,7 +160,7 @@ Bait is the clock. With no timer, progress is limited by gold: every attracted h
 - **Bait is a real cost.** Each location's best bait costs roughly 40 to 70% of the average gold per attracted hunt with suitable gear. Weak or wrong-type gear in a deeper location loses gold.
 - **Steep rank thresholds.** Points needed grow about 4x each rank, while points per catch grow about 2x per location.
 - **Bosses drive gear goals.** Mini bosses and bosses drop the parts for the next crafted item.
-- **No dead ends.** With no bait and under 50 gold, Mrs. Claus hands over 10 free Stale Cookies.
+- **No dead ends.** In the Cookie Pantry a player with no bait uses free Pantry Crumbs; elsewhere, with no bait and under 50 gold, Mrs. Claus hands over 10 of the cheapest bait that works there.
 - **Fair play limits.** The server accepts at most 2 hunts a second per player; the page paces rapid clicks to match.
 
 **Optional stamina meter (built, switched off).** `constants.json` > `stamina.enabled`. When on, a Cocoa meter costs 1 per hunt, holds 100 and refills 1 per minute.
@@ -164,7 +173,7 @@ Nothing here is built and no game number changes. It says what the simulator and
 
 ### What exists today
 
-`scripts/simulate.ts` (`npm run simulate`, flags `--players`, `--seed`, `--max-hunts`, `--max-collect-hunts`, `--without`, `--strict`, `--verbose`) plays seeded virtual hunters through the real engine with a greedy strategy (best setup by points plus net gold, buys bait, crafts, takes the Loft detour, plays the objectives) and reports hunts per rank against the targets (150, 250, 400, 600), per-location hunts, Allure rate, catch rate and bait cost share, pillages, gear purchase timing, boss catches, objective counts and badge timing. It does not model the Cheer Meter, events or the Goals panel, and its "attracted" column is meaningless once Allure removes quiet hunts.
+`scripts/simulate.ts` (`npm run simulate`, flags `--players`, `--seed`, `--max-hunts`, `--max-collect-hunts`, `--without`, `--strict`, `--verbose`, `--bot loop|legacy`, `--push-hunts`, `--farm-reserve`, `--run-min`) plays seeded virtual hunters through the real engine. The default bot (`--bot loop`) farms for gold, then pushes with push bait, boss keys and sleigh runs when the savings allow, and repeats; `--bot legacy` is the old greedy strategy (best setup by points plus net gold, buys bait, crafts, takes the Loft detour, plays the objectives) and reports hunts per rank against the targets (150, 250, 500, 750), per-location hunts, Allure rate, catch rate and bait cost share, pillages, gear purchase timing, boss catches, objective counts and badge timing. It does not model the Cheer Meter, events or the Goals panel, and its "attracted" column is meaningless once Allure removes quiet hunts.
 
 ### Balance check (standard step for every balance PR)
 
@@ -253,6 +262,8 @@ Ranks depend on points only. Location unlock fees are paid once; travel between 
 
 To unlock a location the player needs three things: the rank, the gold fee **and the boss key** of the location before it. The first time a player catches a location's local boss (tier `boss`), it drops that location's key and the hunt log shows a "Key found" pill. Keys are never spent, and a location that is already unlocked stays open for good.
 
+**Rank is a separate gate (eddy, 28 Nov 2026).** The key never skips the area's minimum rank (the location's `rank` in `content/locations.json`: Wrapping Room 2 Elf Deputy, Toy Workshop 3 Hex Tracker, Reindeer Stables 4 Frost Warden, Carol Loft 2). A player who beats a boss early keeps the key and hunts until they reach that rank. `travel()` checks the rank first and says "needs rank Frost Warden (N more points), even with the boss key". The Travel map shows "Needs rank X (N more points)" and "You already have the key", and the "Key found" hunt-log line says which area the key opens and the rank still needed. The Cookie Pantry has no boss, so the Wrapping Room needs only rank 2 and gold. The Carol Loft is a side area with no key: it needs rank 2, the Wrapping Room unlocked and gold. The simulator prints a "Boss key vs rank gate" block (how often the key arrives before the rank and the median wait): Shredwell's key comes before rank 3 in 6% of runs (median wait 19 hunts), Grimbolt's before rank 4 in 8% (median wait 31 hunts). No numbers changed by this PR: 1,496 hunts to rank 5, 3,209 to catch every elf (after PR 87).
+
 | Location | Local boss | Key it drops | Opens |
 | --- | --- | --- | --- |
 | Cookie Pantry | none (simple start) | none | Wrapping Room needs only rank 2 and 250 gold |
@@ -301,7 +312,7 @@ The numbers below mirror `content/*.json`. Types: C = Clockwork, S = Starlight, 
 | Reindeer Stables | Harness Snipper | Common | 4,800 | 450 | 480 | C | S | |
 | Reindeer Stables | Carrot Crook | Rare | 3,200 | 600 | 650 | F | S | Sugar Glass 50% |
 | Reindeer Stables | Antler Ripper | Mini boss | 5,700 | 800 | 1,200 | F | S | Silver Sleighbell 100% |
-| Reindeer Stables | Cinderhoof | Boss | 20,500 | 1,500 | 3,000 | F | S immune | Brimstone Coal 100% |
+| Reindeer Stables | Cinderhoof | Boss | 20,500 | 1,500 | 3,000 | F | S immune | Brimstone Coal 100%, Steam Pearl 40% |
 
 Baron Crumblewick, the old Pantry boss, is parked in `content/parked/baron_crumblewick.json` and Grizzlewick the Horned, the old Stables boss, in `content/parked/grizzlewick.json` (not loaded) for a later location or event. Elf weights and which elves a bait draws are in `content/locations.json`; the Wrapping Room's rare, mini boss and boss come only for ladder baits, and the Toy Workshop and Stables mini bosses and bosses only through their objective (weight 0 otherwise). Jarbelly, Bow Burglar and Bell Thief always pillage one bait when they escape; other elves pillage by tier (see [Pillage on escape](#pillage-on-escape)). Brimstone Coal has no use in v1; it is saved for later recipes, including The Naughty List.
 
@@ -322,46 +333,47 @@ The home types are data (`homeTypes` per location in `locations.json`; the Cooki
 
 **Traps**
 
-| Trap | Type | Power | Luck | Attraction | Rank | Price |
+| Trap | Type | Power | Luck | Allure | Rank | Price |
 | --- | --- | --- | --- | --- | --- | --- |
 | Starlit Stocking | S | 60 | 0 | | 1 | Starter |
 | Jack-in-the-Box | C | 150 | 1 | | 1 | 300 gold |
 | Star Lantern | S | 300 | 2 | | 2 | 1,200 gold |
 | Carol Horn | Carol | 600 | 1 | | 2 | Crafted (Carol Loft) |
-| Icicle Jar | F | 500 | 2 | +5% | 2 | 3,000 gold |
+| Icicle Jar | F | 500 | 2 | +0.05 | 2 | 3,000 gold |
 | Nutcracker Jaws | C | 900 | 3 | | 3 | 9,000 gold |
-| Constellation Wreath | S | 1,400 | 5 | +5% | 3 | Crafted |
+| Constellation Wreath | S | 1,400 | 5 | +0.05 | 3 | Crafted |
 | Snow Globe Prison | F | 1,800 | 4 | | 4 | 25,000 gold |
-| Sleigh-Bell Snapper | C | 2,600 | 6 | +5% | 4 | Crafted (v1 capstone) |
+| Sleigh-Bell Snapper | C | 2,600 | 6 | +0.05 | 4 | Crafted (v1 capstone) |
+| Tidepool Pail | Tide | ??? | ??? | | 4 | Crafted, sealed: power and luck are secret (stored as 0) and it cannot be equipped until the rank 5 Tide area exists |
 
 **Bases**
 
-| Base | Power | Luck | Attraction | Rank | Price |
+| Base | Power | Luck | Allure | Rank | Price |
 | --- | --- | --- | --- | --- | --- |
 | Cardboard Box | 20 | 0 | | 1 | Starter |
 | Gingerbread Slab | 80 | 1 | | 1 | 500 gold |
-| Candy Cane Platform | 200 | 1 | +5% | 2 | 2,500 gold |
+| Candy Cane Platform | 200 | 1 | +0.05 | 2 | 2,500 gold |
 | Ice Block | 400 | 3 | | 3 | 8,000 gold |
-| Yule Log Base | 800 | 5 | +10% | 3 | Crafted |
+| Yule Log Base | 800 | 5 | +0.10 | 3 | Crafted |
 
 **Baits**
 
-| Bait | Attraction | Effect | Rank | Price |
+| Bait | Allure | Effect | Rank | Price |
 | --- | --- | --- | --- | --- |
-| Stale Cookie | 70% | Works everywhere | 1 | 8 gold |
-| Sugar Cookie | 78% | Draws more Sootcaps in the Pantry | 1 | 20 gold |
-| Peppermint Bark | 82% | | 3 | 50 gold |
-| Fruitcake | 85% | Doubles uncommon, rare, mini boss and boss odds (cannot skip the Wrapping Room ladder) | 2 | Crafted |
-| Hot Cocoa | 88% | Stable elves show up at half rate with any other bait | 4 | 90 gold |
-| Ribbon Candy | 82% | Wrapping Room tier 2: draws the Glitterbug and Spoolwick | 2 | Crafted |
-| Golden Bow Bonbon | 86% | Wrapping Room tier 3: the only bait Madame Shredwell takes | 2 | Crafted |
+| Stale Cookie | 0.88 | Works everywhere | 1 | 8 gold |
+| Sugar Cookie | 0.98 | Draws more Sootcaps in the Pantry | 1 | 20 gold |
+| Peppermint Bark | 1.08 | | 3 | 50 gold |
+| Fruitcake | 1.30 | Doubles uncommon, rare, mini boss and boss odds (cannot skip the Wrapping Room ladder) | 2 | Crafted |
+| Hot Cocoa | 1.15 | Stable elves show up at half rate with any other bait | 4 | 90 gold |
+| Ribbon Candy | 1.20 | Wrapping Room tier 2: draws the Glitterbug and Spoolwick | 2 | Crafted |
+| Golden Bow Bonbon | 1.30 | Wrapping Room tier 3: the only bait Madame Shredwell takes | 2 | Crafted |
 
 **Charms** (one used per attracted hunt)
 
 | Charm | Effect | Rank | Price |
 | --- | --- | --- | --- |
 | Mistletoe Charm | +4 luck | 1 | 30 gold |
-| Jingle Bell Charm | +15% attraction | 2 | 25 gold |
+| Jingle Bell Charm | +0.5 Allure after the cap (reworked 29 Nov: rare, mini boss and boss weights x1.5 on a neutral setup, with any bait) | 2 | 25 gold |
 | Wind-up Key Charm | +35% power | 3 | 60 gold |
 
 ## New bases: power, attraction and luck
@@ -381,10 +393,10 @@ Built in #21. Six optional bases in two tiers. In each tier there is one base fo
 | Base | Leaning | Power | Luck | Attraction | Affinity | Rank | How to get it |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Toffee Anvil | Power | 300 | 0 | | | 2 | 3,500 gold |
-| Chestnut Brazier | Attraction | 100 | 1 | +15% | | 2 | 3,500 gold |
+| Chestnut Brazier | Allure | 100 | 1 | +0.15 | | 2 | 3,500 gold |
 | Wishbone Plinth | Luck | 50 | 4 | | | 2 | 4,500 gold |
 | Sleigh Runner | Power | 1,300 | 2 | | Clockwork +10% power | 4 | Crafted: 2 Silver Sleighbell, 2 Toymaker's Gear, 12,000 gold |
-| Gingerbread Cottage | Attraction | 1,550 | 4 | +30% | Frost +10% power | 4 | Crafted: 3 Cookie Tin, 2 Golden Ribbon, 1 Candy Cane Platform, 8,000 gold |
+| Gingerbread Cottage | Allure | 1,550 | 4 | +0.30 | Frost +10% power | 4 | Crafted: 3 Cookie Tin, 2 Golden Ribbon, 1 Candy Cane Platform, 8,000 gold |
 | Wishing Star Pedestal | Luck | 300 | 9 | | Starlight or Carol +10% power | 4 | Crafted: 1 Clockwork Heart, 2 Enchanted Wrapping, 4 Sugar Glass, 12,000 gold |
 
 The rank 2 shop bases sit beside the Candy Cane Platform as sidegrades; none of them replaces the Ice Block (400 power, 3 luck, 8,000 gold), which stays the all-round rank 3 shop base. The rank 4 bases are crafted from loot of the mini bosses and bosses, so they come once a player has farmed the Toy Workshop and the Stables. The Gingerbread Cottage uses up a Candy Cane Platform, so a player who wants it keeps the platform until then. Names are working titles. They follow the theme and copy nothing from other games.
@@ -511,8 +523,8 @@ eddy's loop, starting in the second location: common bait catches common elves, 
 | Tier | Bait (how you get it) | Elves it draws (weight) | What they drop toward the next tier |
 | --- | --- | --- | --- |
 | 1 | Any shop bait (Stale Cookie, Sugar Cookie, later Peppermint Bark) | `ribbon_tangler` 36, `tape_biter` 30, `bow_burglar` 25. `glitterbug`, `spoolwick` and `madame_shredwell` 0 | `ribbon_tangler`: Sugar Twist 25%. `tape_biter`: Sugar Twist 20%. `bow_burglar`: Candied Peel 30% (was 10%). Any common: 2% for 1 Ribbon Candy outright |
-| 2 | **Ribbon Candy** (new bait, 82% attraction, not sold). Recipe: 2 Sugar Twist + 1 Candied Peel + 30 gold → 3 Ribbon Candy | commons 50 in total, `glitterbug` 30, `spoolwick` 20, `madame_shredwell` 0 | `glitterbug`: Sugar Glass 50% (as now). `spoolwick`: Golden Ribbon 100% (as now) |
-| 3 | **Golden Bow Bonbon** (new bait, 86% attraction, not sold). Recipe: 1 Sugar Glass + 1 Golden Ribbon + 100 gold → 2 Bonbons | commons 30, `glitterbug` 10, `spoolwick` 10, `madame_shredwell` 50 | `madame_shredwell`: Enchanted Wrapping 100% (trap part for Constellation Wreath, as now) and 25% for 5 Jingle Bell Charms |
+| 2 | **Ribbon Candy** (new bait, 82% attraction, not sold). Recipe: 2 Sugar Twist + 1 Candied Peel + 90 gold (was 30) → 3 Ribbon Candy | commons 50 in total, `glitterbug` 30, `spoolwick` 20, `madame_shredwell` 0 | `glitterbug`: Sugar Glass 50% (as now). `spoolwick`: Golden Ribbon 100% (as now) |
+| 3 | **Golden Bow Bonbon** (new bait, 86% attraction, not sold). Recipe: 1 Sugar Glass + 1 Golden Ribbon + 200 gold (was 100) → 2 Bonbons | commons 30, `glitterbug` 10, `spoolwick` 10, `madame_shredwell` 50 | `madame_shredwell`: Enchanted Wrapping 100% (trap part for Constellation Wreath, as now) and 25% for 5 Jingle Bell Charms |
 
 - New ids: material `sugar_twist`; baits `ribbon_candy`, `golden_bow_bonbon`; recipes `ribbon_candy_x3`, `golden_bow_bonbon_x2`.
 - Fruitcake uses the tier 1 weights here, so it can't skip the ladder (2 x 0 is still 0).
@@ -954,7 +966,7 @@ Elf descriptions and rumours hint at each elf's weaknesses and resistances, so p
 
 ## Cheer Meter and boons (eddy, 26 Nov 2026, built on integration)
 
-**Built (27 Nov 2026, on the `integration` playground, draft numbers, untuned).** Code: `src/engine/cheer.ts` (meter, draw, pity, Overcharge, pick, reroll), `src/engine/mods.ts` (what active boons and buffs change in a hunt), `content/boons.json` (14 boons) and `constants.cheer` (all meter numbers and the draw table); UI in `src/client/screens/cheer.tsx`; server route `POST /api/cheer` (`draw`, `hold`, `reroll`, `pick`). `constants.cheer.enabled: false` switches the whole system off for baselines. Where the build reads the design below slightly differently: a full meter that is not held, or an open draw, neither fills nor drains (so waiting to pick costs nothing); the held state is a flag, and only a held meter takes the -5 escape (a held 10 still pays 5); the carry-over is stored as `carry` and becomes the next meter's starting pips (capped at 9). Cheer charms are three new charms (Cheer Bauble rank 2, Tinsel Cheer Charm rank 3, Gold Star Cheer Charm rank 4) with simple generated art. Admin tool: More > Admin > Speed run > Fill the Cheer Meter. UI: the Cheer card lists everything with a countdown as compact chips ("in play"): boons ("Name · 8 hunts left"), Santa and Mrs. Claus gifts and event buffs (green, hunts and/or uses left, e.g. "Golden Ticket · 5 uses left") and Scrinch penalties (red, e.g. Hexed trap, Frosted floor). **Travel resets the meter (eddy, 27 Nov 2026):** changing location drops pips, a held Overcharge, the carry-over, an open (unpicked) draw and every boon in play, so a meter built in an easy area cannot be cashed in at a harder one. Pity counters are kept. Boons end too, because they are the cashed-in perk. The travel screen says so, and the travel log line reads "the Cheer Meter starts fresh" (with the number of boons that ended) when something was lost. Code: `resetCheerOnTravel` in `src/engine/cheer.ts`, called from `travel`. Simulator, 200 players: median 1,234 hunts to rank 5 and all 28 elves by a median of 1,243 hunts (mean 1,253, p90 1,374), 3.3 Cheer draws per 100 hunts, unchanged from before the reset. Not built: the Cheer book screen, badges for boons, and simulator policies (a separate thread).
+**Built (27 Nov 2026, on the `integration` playground, draft numbers, untuned).** Code: `src/engine/cheer.ts` (meter, draw, pity, Overcharge, pick, reroll), `src/engine/mods.ts` (what active boons and buffs change in a hunt), `content/boons.json` (14 boons) and `constants.cheer` (all meter numbers and the draw table); UI in `src/client/screens/cheer.tsx` (the `HuntDock`, see the 29 Nov changelog row); server route `POST /api/cheer` (`draw`, `hold`, `reroll`, `pick`). `constants.cheer.enabled: false` switches the whole system off for baselines. Where the build reads the design below slightly differently: a full meter that is not held, or an open draw, neither fills nor drains (so waiting to pick costs nothing); the held state is a flag, and only a held meter takes the -5 escape (a held 10 still pays 5); the carry-over is stored as `carry` and becomes the next meter's starting pips (capped at 9). Cheer charms are three new charms (Cheer Bauble rank 2, Tinsel Cheer Charm rank 3, Gold Star Cheer Charm rank 4) with simple generated art. Admin tool: More > Admin > Speed run > Fill the Cheer Meter. UI: the Cheer card lists everything with a countdown as compact chips ("in play"): boons ("Name · 8 hunts left"), Santa and Mrs. Claus gifts and event buffs (green, hunts and/or uses left, e.g. "Golden Ticket · 5 uses left") and Scrinch penalties (red, e.g. Hexed trap, Frosted floor). **Travel resets the meter (eddy, 27 Nov 2026):** changing location drops pips, a held Overcharge, the carry-over, an open (unpicked) draw and every boon in play, so a meter built in an easy area cannot be cashed in at a harder one. Pity counters are kept. Boons end too, because they are the cashed-in perk. The travel screen says so, and the travel log line reads "the Cheer Meter starts fresh" (with the number of boons that ended) when something was lost. Code: `resetCheerOnTravel` in `src/engine/cheer.ts`, called from `travel`. Simulator, 200 players: median 1,234 hunts to rank 5 and all 28 elves by a median of 1,243 hunts (mean 1,253, p90 1,374), 3.3 Cheer draws per 100 hunts, unchanged from before the reset. **Farm versus push (eddy, 28 Nov 2026):** boons are weaker while farming (bonuses at 50%) and stronger with push bait armed (150%), and a boon picked with push bait has a 25% chance to Surge and last twice as long. Jackpot rares stay the main windfall in stale farming. Constants `farmScale`, `pushScale`, `surgeChance`, `surgeMult`. Not built: the Cheer book screen, badges for boons, and simulator policies (a separate thread).
 
 A streak meter that rewards catching in a row. When it fills, the player picks 1 of 3 random boons, roguelike style, from a pool of 14 with three rarity tiers. Not built yet. It is separate from the random events plan (#43) (those are rare surprise encounters; this is a meter the player fills) and works with Allure (#44) because every boon is applied after Allure's odds are worked out.
 
@@ -1060,19 +1072,21 @@ Gold comes in only from catches and sales, and goes out on bait, charms, gear, l
 | --- | --- | --- | --- |
 | Mistletoe Charm x10 | 1 Sugar Glass | 150 | 1 |
 | Fruitcake x5 | 3 Candied Peel, 1 Cookie Tin | 100 | 2 |
-| Ribbon Candy x3 | 2 Sugar Twist, 1 Candied Peel | 30 | 2 |
-| Golden Bow Bonbon x2 | 1 Sugar Glass, 1 Golden Ribbon | 100 | 2 |
+| Ribbon Candy x3 | 2 Sugar Twist, 1 Candied Peel | 90 | 2 |
+| Golden Bow Bonbon x2 | 1 Sugar Glass, 1 Golden Ribbon | 200 | 2 |
+| Gilded Cocoa x10 | 1 Brimstone Coal, 10 Hot Cocoa | 2,000 | 4 |
 | Carol Horn (trap) | 5 Hymn Reed, 1 Carol Songsheet | 600 | 2 |
 | Constellation Wreath (trap) | 3 Enchanted Wrapping, 2 Brass Spring | 6,000 | 3 |
 | Yule Log Base | 3 Toymaker's Gear, 1 Golden Ribbon, 2 Sugar Glass | 4,000 | 3 |
 | Sleigh-Bell Snapper (trap) | 3 Silver Sleighbell, 1 Clockwork Heart, 1 Nutcracker Jaws (used up) | 15,000 | 4 |
+| Tidepool Pail (trap) | 3 Steam Pearl, 2 Silver Sleighbell, 1 Snow Globe Prison (used up) | 20,000 | 4 |
 
 **Balance targets per location**
 
 | Location | Meant-for gear | Bait cost / gold per attracted hunt | Catch rate (commons) |
 | --- | --- | --- | --- |
 | Cookie Pantry | Jack-in-the-Box + Gingerbread Slab | about 60% | 60 to 70% |
-| Wrapping Room | Star Lantern + Candy Cane Platform | about 50% | 55 to 65% |
+| Wrapping Room | Star Lantern + Candy Cane Platform | about 25% (Glitter Gumdrop 16) | 55 to 65% |
 | Toy Workshop | Nutcracker Jaws + Ice Block | about 45% | 55 to 65% |
 | Reindeer Stables | Snow Globe Prison or Sleigh-Bell Snapper + Yule Log Base | about 45% | 45 to 55% |
 
@@ -1093,6 +1107,124 @@ Previous run (boss keys, 200 players): all reached rank 5, median 1,447 hunts. M
 Previous run (hexed elves and home power types, 200 players): all reached rank 5, median 1,403 hunts (1,503 before). Median hunts in ranks 1 to 4: 166, 288, 457, 497 (targets 150, 250, 400, 600, all within 25%, so no power or price retune was needed). Pillages per player by location: 8, 33, 13, 60, costing 5%, 6%, 14% and 10% of the gold earned there. Mini boss and boss catches per player: Spoolwick 1.8, Madame Shredwell 0.3, Hammerhand 3.9, General Grimbolt 2.2, Antler Ripper 2.4, Cinderhoof 1.4. Toy orders 34.8 per player; sleigh runs 13.3, 3.7 launched. Every player buys the Icicle Jar (for the order board) and 94% buy Snow Globe Prison, which nobody bought before; Sleigh-Bell Snapper is crafted by 81% (was 41%). Median 44 of 55 badges. Known gap: Constellation Wreath is still rarely crafted (1%). The simulated player now buys the cheapest trap of any power type it lacks before hunting at the order board.
 
 Before the home types, with the old buying rule, the simulator never bought a Frost trap for the Workshop and finished only 0.5 toy orders per player; that was a gap in the simulated player, not in the game, and the buying rule above fixed it.
+
+## Sleigh toll folded into bait (eddy, 29 Nov 2026, built on integration)
+
+Rule (eddy): hunting never spends gold directly; gold only leaves through bait (and pillage). The only per-hunt gold charge was the Reindeer Stables sleigh run upkeep (300 gold per hunt while a run is on). Everything else that costs gold is one-off (launch fee, failed-run payout, gold-floor pillage on an escape).
+
+- Upkeep is removed (`upkeep` becomes `thiefGold` on the sleigh run objective, 4,000; `budgetGainMult` 0.9 added later).
+- **Hot Cocoa 1,200 to 1,500** (the premium Stables bait, +300 per hunt).
+- Budget Hay Biscuit still works on a run, so the toll cannot just move into one bait. Instead, while a run is on and the armed bait is not a `push` bait, the sleigh thief takes `thiefGold` on **every escape** (never below the 100-gold floor; counted in `entry.pillage.gold` and `entry.thief`; Cosy Mittens, hunt shields and Snow Globe still stop it). About 35% of run hunts escape, so a run on Hay Biscuit costs about the old 300 per hunt in expectation.
+- UI: the Stables objective card and run panel say that budget bait draws the thief and premium bait is safe; the hunt log says the sleigh thief pillaged the sleigh for an extra 4,000 gold looking for Hot Cocoa (Hot Cocoa in bold red).
+- Balance 1d models the thief (net per hunt on a run, recommended gear: -284, was -288; beginner -437, was -386). The simulator bot runs on push bait, so it never meets the thief. Sim 200 players: median 1,692 hunts to rank 5, 1,783 to catch every elf. No balance flag changed.
+
+## Area baits and the sleigh run cost (eddy, 28 Nov 2026, built on integration)
+
+### Why
+
+Every hunt uses one bait, but the bait was almost free: a Stale Cookie (8 gold) was 2% of a Reindeer Stables hunt's gold, so gold was a non-issue past rank 2 and nothing made a player spend on the area they were in. The "bait cost / gold per hunt" targets in [Economy](#economy) (about 60%, 50%, 45%, 45%) were never reached once Allure made every hunt meet an elf.
+
+### The rules (eddy's decisions, 28 Nov)
+
+1. **Each area has its own baits** (`baits` on the location). Any other bait is still used up, but **the catch always fails** (Allure is irrelevant; the hunt log says why, and the Hunt screen shows a "Wrong bait" warning with a Change bait button). Admin "exact odds" speed-run still wins.
+2. **The sleigh run costs gold.** While a run is on, every hunt costs **100 gold upkeep** (taken from what you have, never below 0) on top of bait. Catches pay full gold again (`catchGoldMult` 1, was 0.25; eddy, 29 Nov). Launch (2,000 gold and a Silver Sleighbell) and the 10-gold-per-Readiness payout for a timed-out run are unchanged. The run is the only road to Cinderhoof (two launches), so fighting Cinderhoof costs gold; hunting with the run off still earns.
+3. **A player can abandon a run at any time** (`abandon_run` action, "Abandon run and restart" button with a second tap to confirm): the run ends, Readiness goes to 0, no payout, launches already made stay, and a new run can be started at once.
+4. **Stranded players** (no bait and under 50 gold) get 10 of the cheapest shop bait that works in their area, not always Stale Cookies.
+
+### Baits
+
+| Area | Baits that work (farm / push) | Shop price | New or changed |
+| --- | --- | --- | --- |
+| Cookie Pantry | Pantry Crumbs (free fallback), Stale Cookie (farm), Sugar Cookie (push), Fruitcake (push, crafted) | 8, 20 | Pantry Crumbs new, see [Farm and push](#farm-and-push-the-gold-loop-eddy-28-nov-2026-built-on-integration) |
+| Wrapping Room | **Glitter Gumdrop** (farm, ladder tier 1), Ribbon Candy and Golden Bow Bonbon (push, crafted) | 24 | Glitter Gumdrop new: attraction 0.80, rank 2 |
+| Carol Loft (side) | **Honey Lozenge** (farm), **Spiced Honey Drop** (push) | 24, 75 | Lozenge new: attraction 0.78, rank 2; Drop new |
+| Toy Workshop | **Gingersnap** (farm), Peppermint Bark (push) | 150, 450 | Gingersnap new; Bark 50 to 450, 0.86 attraction with rares x1.5 |
+| Reindeer Stables | **Hay Biscuit** (farm), Hot Cocoa (push), **Gilded Cocoa** (push, crafted) | 450, 1,200 | Hay Biscuit and Gilded Cocoa new; Cocoa 90 to 1,200, 0.92 attraction with rares x1.5; the old half-attraction penalty for other baits is gone (replaced by the always-fail rule) |
+
+**Warnings before the hunt:** a red "Wrong bait" card on the Hunt screen (with a Change bait button), baits that will not work in the current area are marked "Won't work" in the bait sheet and equipping one needs "Use ... anyway", the Travel map lists each area's baits, and arriving in an area with the wrong bait armed shows a toast naming the bait to buy. The Bait Ladder's tier 1 is now Glitter Gumdrop only. The bait art for the new area baits is now custom ChatGPT art too (see Custom art progress). Flavour text for both baits is in `content/flavour.json`.
+
+### The benchmark and the numbers
+
+Section 1c of [Balance notes](BALANCE.md) gives **net gold per hunt** (expected gold minus the bait used) per area with Beginner, Recommended and Endgame gear, plus a **farm index**: endgame net gold in this area divided by recommended net gold in the Reindeer Stables. Section 1d solves the Stables with the sleigh run off and on (exact, over every Readiness and hunts-left state). Before and after:
+
+| Area | Net gold / hunt before (beginner / recommended / endgame) | After | Farm index before to after |
+| --- | --- | --- | --- |
+| Cookie Pantry | 9 / 9 / 20 | 9 / 9 / 20 | 6% to 7% |
+| Wrapping Room | 37 / 55 / 62 | 29 / 47 / 54 | 19% to 18% |
+| Carol Loft | 24 / 25 / 37 | 25 / 26 / 37 | 11% to 12% |
+| Toy Workshop | 96 / 120 / 145 | 65 / 89 / 114 | 43% to 38% |
+| Reindeer Stables, run off | 289 / 335 / 335 | 261 / 304 / 304 | 100% |
+| Reindeer Stables, run on | about 308 / 368 / 368 | **-47 / -23 / -23** | |
+
+A run on recommended gear costs about 850 gold (36.7 hunts at -23); on beginner gear about 1,800 (38.8 hunts at -47), about 3 and 7 hunts of ride-off income. Only 18% (beginner) to 43% (recommended) of runs launch, so two launches need roughly 5 to 11 runs. Bait is now 18 to 33% of a hunt's gold in the Pantry-to-Stables range at recommended gear, within the 25 to 35% rule, except the Pantry (47%, left as the starter area).
+
+### Simulator results (200 players, seed 42, bot starts a run only with its whole cost in hand and a Frost trap that can win it, and abandons a run it can no longer pay for)
+
+| Metric | Before | After |
+| --- | --- | --- |
+| Hunts to rank 5 | median 1,460 | **median 1,697** |
+| Hunts to catch every elf | median 2,433 (p10 1,562, p90 4,251) | **median 2,781 (p10 1,798, p90 5,308)** |
+| Ranks 1 to 4 (median hunts) | | 127, 291, 444, 810 (targets 150, 250, 400, 600) |
+| Sleigh runs per player / launched | | 6.9 / 0.9 |
+
+Rank 4 is now flagged too slow (810 vs 600): the Snow Globe Prison costs 25,000 and the Stables bait and run upkeep slow the saving. The full collection takes about 350 more hunts because Antler Ripper needs runs. Not retuned: levers if eddy wants it faster are Hot Cocoa 45 to 30, upkeep 100 to 70, or launch gold 2,000 to 3,000.
+
+### Build notes
+
+`Location.baits`, `baitWorksHere()` (odds.ts, used by `hunt` and `huntOdds`), `entry.wrongBait`, `entry.upkeep`, sleigh `catchGoldMult` and `upkeep`, `abandon_run` in `/api/objective`, hunt-log lines for all three. The balance check and simulator only use baits that work in the area. Not built: a farm-index flag in `thresholds.json` (suggested: warn if endgame net gold at a lower area exceeds 60% of the top area's recommended net).
+
+## Farm and push: the gold loop (eddy, 28 Nov 2026, built on integration)
+
+### The loop
+
+With no hunt cooldown, **bait and gold are the limited resources**. eddy's loop: **farm** a stage with cheap bait to earn gold, then spend it on a **sink**, a stage or a segment of one where the player pushes a boss or progress with pricey bait, then repeat. Built on top of [Area baits](#area-baits-and-the-sleigh-run-cost-eddy-28-nov-2026-built-on-integration) (PR 86).
+
+### What was built (eight tips, all approved)
+
+| Tip | Built as |
+| --- | --- |
+| Alternate farm and sink | Every area has `role` in `content/locations.json`: Cookie Pantry **farm**, Wrapping Room **sink**, Toy Workshop **farm**, Reindeer Stables **sink**, Carol Loft **farm** (side). Each area also has both halves of the loop: a farm segment (cheap bait) and a push segment (pricey bait) |
+| Bait choice | Baits have `role`: `farm`, `push` or `floor`. Cheap farm bait earns gold; push bait has higher attraction and a `rareMultiplier`, so rare, mini boss and boss elves show up more. New: Gingersnap (Workshop), Hay Biscuit (Stables), Spiced Honey Drop (Loft). Peppermint Bark and Hot Cocoa are the push baits (0.86 and 0.92 attraction, rares x1.5). Wrapping Room push baits are the crafted ladder baits (Ribbon Candy recipe 90 gold, Bonbon 200) |
+| Costs scale with rank | **Replaced the rank gold falloff** (eddy did not like it). Each area pays far more per catch than the one before (Wrapping Room x1.7, Toy Workshop x2.9 and Stables x3.8 of their old gold) and its bait, gear and sleigh run cost far more than the previous area earns, so an old farm cannot fund the new one. See [Costs scale with rank](#costs-scale-with-rank) |
+| Sinks give what gold cannot buy | Sink segments return boss keys, crafting loot (Enchanted Wrapping, Silver Sleighbell, Brimstone Coal) and portraits. Nothing in the shop sells those |
+| Show the numbers | An admin-only "Gold this session" card on the Hunt screen (with an admin-only stage card; players never see the words farm or push: bait sheet says Budget bait / Premium bait) (earned, spent on bait, upkeep and pillage, net, net per hunt, Reset button) and a net line on every hunt log row. The engine adds `baitCost` and `floorBait` to each journal entry | Both cards have a toggle on More > Admin > "Hunt screen dev cards" (on by default, stored per device).
+| Safety floor | **Pantry Crumbs**: free, 0.55 attraction, works only in the Cookie Pantry. If the armed bait runs out there, the next hunt arms and uses one automatically. Elsewhere the stranded-player rescue still gives the cheapest bait that works there |
+| Endgame craft sink | **Gilded Cocoa** (Stables push bait, 0.95 attraction, rares x2.5): 1 Brimstone Coal + 4 Hot Cocoa + 2,000 gold makes 10, about 680 gold a bait |
+| Benchmark | `npm run balance` section 1e: gross and net gold per hunt with the farm and push bait, bait cost against the previous area's earnings, intended trap cost in hunts of the previous area, the arrival check and the jackpot table. Thresholds in `balance/thresholds.json` > `economy` |
+
+### Costs scale with rank
+
+eddy's loop (28 Nov): arriving in a new area with the previous area's weak trap, the player has a low catch rate but earns **significantly more gold per catch**, which still beats farming the old area. They save for that area's trap, then hunt and push there properly.
+
+| Area | Gross gold / hunt (recommended gear, farm bait) | Farm bait (price) | Bait cost vs previous area's earnings | Arrival net / hunt with the previous area's gear | Arrival vs previous farm net |
+| --- | --- | --- | --- | --- | --- |
+| Cookie Pantry | 18 | Stale Cookie (8) | - | - | - |
+| Wrapping Room | 107 | Glitter Gumdrop (24) | 1.3x | 16 | 1.6x |
+| Toy Workshop | 351 | Gingersnap (150) | 1.4x | 143 | 1.7x |
+| Reindeer Stables | 1,369 | Hay Biscuit (450) | 1.3x | 437 | 2.2x |
+| Carol Loft (side) | 82 | Honey Lozenge (24) | 1.3x | 23 | 2.3x |
+
+Push baits: Sugar Cookie 20, Spiced Honey Drop 75, Bonbon 100 (crafted), Peppermint Bark 450, Hot Cocoa 2,000, Gilded Cocoa about 680. The sleigh run no longer charges upkeep per hunt (see the Sleigh toll folded into bait section; it was 300), launches pay 8,000 gold, a failed run pays 30 gold per Readiness, and Toy Crates pay 1,000 gold (Triple Crate 2,000). Rules the balance check enforces (all in `balance/thresholds.json` > `economy`): the cheapest farm bait costs at least 1.2x the previous area's gross gold per hunt, the arrival net is at least 1.5x the previous area's farm net, the intended trap costs at least 40 hunts of the previous area's income, pushing nets less than farming, and push bait costs a real amount.
+
+### Jackpot elves
+
+Five existing rares are reworked into **jackpots** (`jackpot: true` on the elf, a "Jackpot!" pill in the hunt log). They are met seldom (low weight, more with push bait) and pay far more gold than the area's usual catch, enough to feel like a leap forward or to buy part of the next area's gear. No new elves were added.
+
+| Area | Jackpot elf | Gold per catch (before) | Weight |
+| --- | --- | --- | --- |
+| Cookie Pantry | Gingerbread Rascal | 150 (81) | 5 |
+| Wrapping Room | Glitterbug | 500 (about 250), only with Ribbon Candy or Bonbon | 0 (bait only) |
+| Toy Workshop | Wind-up Elf | 1,500 (about 510) | 4 (was 5) |
+| Reindeer Stables | Carrot Crook | 5,200 (about 2,740) | 4 (was 5) |
+| Carol Loft (side) | Silver Piper | 380 (about 190) | 5 |
+
+The balance check caps a jackpot elf at 25% of the area's income, so it stays a windfall.
+
+### Numbers
+
+Simulator (200 players, seed 1, Cheer and events on), before to after: hunts to rank 5 **1,697 to 1,496**; hunts to catch every elf **2,781 to 3,209** (p10 1,831, p90 7,560); ranks 1 to 4 (median hunts) 126, 287, 413, **664** (rank 4 was 810, target 600). Jackpot elves: 33 caught per player worth 48,059 gold, 11% of gold from catches. `npm run balance` shows no open economy flag (9 older gear flags unchanged). Details: [Report 12](BALANCE.md#simulation-history).
+
+**Known gaps:** 4 of 200 simulated players never reach rank 5 and 10 never catch every elf (6 of them never reach the Toy Workshop elves in 20,000 hunts); the old greedy bot was gold-starved and never bought push bait. The simulator now plays farm then push (`--bot loop`, Report 13): 200 of 200 reach rank 5 (median 1,679), 186 of 200 catch every elf (median 2,311), and 12 and 7 never catch Antler Ripper and Cinderhoof because sleigh runs launch rarely. Real players can farm the Loft or the Pantry for a safe floor. Gear upgrades as a sink were not built.
 
 ## Art
 
@@ -1223,7 +1355,7 @@ The container starts as root only to fix the save folder's ownership, then drops
 
 ## Random events (built on integration)
 
-**Built (27 Nov 2026, on the `integration` playground, draft numbers, untuned).** Code: `src/engine/events.ts` (roll, offer, answer, Grand Gifts, buffs), content in `content/events.json` (5 boons, 5 Grand Gifts) and `constants.events` (1.5% per hunt, 30-hunt start guard, 20-hunt gap, Grand Gift 10% +5% per boon without one). UI in `src/client/screens/cheer.tsx` (boon card, an always-visible Santa's favour bar); server route `POST /api/event` (`a`, `b`, `decline`). `constants.events.enabled: false` switches events off. Differences from the design: Mrs. Claus's three Cocoa Flasks are one timed +4 luck buff for 30 hunts; "best-affordable bait" is the best bait the shop sells at the player's rank. Admin tool: More > Admin > Speed run > Trigger an event (boon or Grand Gift). Not built: event badges (Good Elf, Santa's Favourite). **Scrinch events removed (27 Nov 2026, eddy):** the threats, gold toll, mini objectives, boss-escape grudge and their penalty buffs and UI are gone; Scrinch stays the story villain. Old saves still load: the pending challenge, its counters, the escape tracker and any penalty buffs are dropped when a player's events state is read. The chance per hunt went from 2.5% to 1.5% so boons come as often as before (they were 60% of the old 2.5%).
+**Built (27 Nov 2026, on the `integration` playground, draft numbers, untuned).** Code: `src/engine/events.ts` (roll, offer, answer, Grand Gifts, buffs), content in `content/events.json` (5 boons, 5 Grand Gifts) and `constants.events` (1.5% per hunt, 30-hunt start guard, 20-hunt gap, Grand Gift 12% +6% per boon without one). UI in `src/client/screens/cheer.tsx` (boon card, an always-visible Santa's favour bar); server route `POST /api/event` (`a`, `b`, `decline`). `constants.events.enabled: false` switches events off. Differences from the design: Mrs. Claus's three Cocoa Flasks are one timed +4 luck buff for 30 hunts; "best-affordable bait" is the best bait the shop sells at the player's rank. Admin tool: More > Admin > Speed run > Trigger an event (boon or Grand Gift). Not built: event badges (Good Elf, Santa's Favourite). **Scrinch events removed (27 Nov 2026, eddy):** the threats, gold toll, mini objectives, boss-escape grudge and their penalty buffs and UI are gone; Scrinch stays the story villain. Old saves still load: the pending challenge, its counters, the escape tracker and any penalty buffs are dropped when a player's events state is read. The chance per hunt went from 2.5% to 1.5% so boons come as often as before (they were 60% of the old 2.5%).
 
 **Ask (eddy, 26 Nov 2026):** rare random events after a hunt. Santa or Mrs. Claus offer boons. **Answers (27 Nov 2026):** **big gifts are rare and free, with no sacrifice**, so the player feels powerful and has something to work toward; events can happen in every location including the Cookie Pantry. eddy's focus is refinement, not balance: every hunt should make tangible short-term progress toward something. Written for Allure (PR #44): every hunt meets an elf, so triggers are per hunt. **Update (27 Nov 2026, eddy):** Scrinch events (threats, tolls, fights, grudge) were dropped from the design; the sections below describe only what is kept.
 
@@ -1235,7 +1367,7 @@ The container starts as root only to fix the save folder's ownership, then drops
 - **Who.** Always a boon from Santa or Mrs. Claus. No rank limit, so the Cookie Pantry gets events too.
 - **Scale.** Rewards and penalties are multiples of **H**, the average gold of the current location's common elves, so an event matters equally everywhere.
 - **Boon card (the decision).** The sender's portrait and **two small gifts of different kinds** (for example gold or bait), at low or no cost, so the player picks what they need now. No sacrifice is asked. A "No thanks" link does nothing. The card survives a reload.
-- **Grand Gift (rare, free, no choice).** Each boon has a 10% chance to be a Grand Gift instead: a big, free reward shown with a gold-framed card and a sparkle (see table below). **Santa's favour** is the thing to watch: every boon without a Grand Gift adds +5% (a pity counter). The chance resets to 10% after one is given. The next-boon chance is visible as a small "Santa's favour" bar.
+- **Grand Gift (rare, free, no choice).** Each boon has a 12% chance to be a Grand Gift instead: a big, free reward shown with a gold-framed card and a sparkle (see table below). **Santa's favour** is the thing to watch: every boon without a Grand Gift adds +6% (a pity counter). The chance resets to 12% after one is given. The next-boon chance is visible as a small "Santa's favour" bar.
 - **Rails** (same spirit as pillage): gold never drops below 100, points never cost a rank, gear, keys and Naughty List cards are never touched, and a penalty only takes what the player has.
 - **Log and badges.** Every offer and choice is a hunt-log event. Badge ideas: "Good Elf" (take 5 boons), "Santa's Favourite" (get a Grand Gift).
 - **Build.** `events.json` plus `src/engine/events.ts` (roll, offer, apply, resolve), `pendingEvent` and the favour counter in the save, one POST route to answer, a card and the favour bar in the UI. Simulator gets an events flag and a policy (always the first gift, or always the second).
@@ -1266,7 +1398,7 @@ One is picked at random. Each is big enough to notice and cost the player nothin
 
 ### Decided by eddy (27 Nov 2026)
 
-- Grand Gift rates stay at 10% base, +5% per boon without one, until play-testing.
+- Grand Gift rates stay at 12% base, +6% per boon without one, until play-testing.
 - The Santa's favour bar always shows.
 
 ## Parked ideas (eddy, 26 Nov 2026: not now)
@@ -1368,6 +1500,10 @@ All 97 pictures outside the icons are custom art, imported from eddy's downloade
 
 Icons (`icons` slot, 19) stay generated SVG.
 
+##### Done (28 Nov 2026)
+
+The 13 pictures that were still generated SVG placeholders are now custom ChatGPT art (3D Disney/Pixar-like, transparent, made in batches of 3 per prompt): 7 baits (`glitter_gumdrop`, `honey_lozenge`, `gingersnap`, `hay_biscuit`, `spiced_honey_drop`, `pantry_crumbs`, `gilded_cocoa`) 3 Cheer charms (`cheer_bauble`, `gold_star_cheer_charm`, `tinsel_cheer_charm`), the Steam Pearl material, the Tidepool Pail trap (600x450, same ground line as the other traps) and the Tide trap type badge (256x256 gold-rimmed teal medal). Each is cropped to its content, fitted into 512x512 with about 6% margin and saved as WebP; the SVGs were deleted and the manifest shows `custom`. No generated placeholders remain except the `icons` slot.
+
 Each asset's `prompt` for regenerating it is in `art/manifest.json`. Older custom PNGs of the retired imps are in `art-archive/imps/`.
 
 ## Deployment guide (NAS)
@@ -1454,8 +1590,11 @@ services:
       - /volume1/docker/naughty-list-test:/data   # separate save folder
     environment:
       - TZ=Asia/Singapore
+      - COOKIE_NAME=nl_session_test   # own login cookie, see below
     restart: unless-stopped
 ```
+
+**Separate logins (28 Nov 2026).** Browsers share cookies across ports on the same host, so two deployments on one NAS used to log each other out. The session cookie name is now the `COOKIE_NAME` environment variable and defaults to `nl_session`, so the main project keeps its name and nobody is logged out. Give every other deployment on the same host its own name (the test project uses `nl_session_test`), not the port number: a name set in compose stays correct if the port changes. Players on 8082 log in once more after this change.
 
 Open `http://<your-NAS-address>:8082`. To get the newest integration build, pull the image and redeploy the project. The test save starts empty, and you can delete `/volume1/docker/naughty-list-test` any time to start fresh. When integration work is ready, a pull request merges it into `main`.
 
@@ -1513,9 +1652,39 @@ To stay on a version or roll back, set the image line to `ghcr.io/cheesezilla/na
 
 | Date | PR | Change |
 | --- | --- | --- |
+| 2026-11-29 | this PR | **Release 1.1.0.** `package.json` and lockfile bumped; `CHANGELOG.md`, `content/releases.json` and the README What's new carry the 1.1.0 notes (everything on `integration` since 1.0.3: area baits, farm and push loop, one-time gold and points cap, sleigh run changes, Allure, Cheer dock, Effectiveness, Steam Pearl and sealed Tidepool Pail, new art). No game numbers changed in this PR |
+| 2026-11-29 | this PR | **Hay Biscuit draws small fry on a run (eddy).** New `budgetGainMult` (0.9) on the Stables sleigh run: a catch hunted with budget (non-push) bait adds that share of its Readiness (rounded, at least 1: common 5 stays 5, rare 12 to 11, mini boss 20 to 18). The thief stays at 4,000 per escape. Balance 1d now lists cost per launch by bait for Recommended and Endgame gear. Objective card says budget bait draws small fry. Sim: median 1,693 hunts to rank 5, 1,727 to catch every elf. Result: Hot Cocoa 34,060 gold lost per launch, Hay Biscuit 44,115 (best gear for each bait); the best gear is the same for both tiers, so no crossover yet. **Room for later endgame traps (eddy):** Hay Biscuit becomes the cheaper run bait once Stables commons are caught about 72% or more with the run gear (today 69.6% Recommended, 72.5% Endgame); aim for Recommended under 71% and a future endgame trap or base at 75% or more (about -10% elf power). See Balance notes, Report 20. |
+| 2026-11-29 | this PR | **Sleigh run catches pay full gold again (eddy).** `catchGoldMult` on the Reindeer Stables sleigh run goes 0.25 to 1, and Hot Cocoa goes 1,500 to 2,000 so a run hunted on Hot Cocoa nets about -460 gold per hunt with Recommended gear (+41 to +57 at 1,500). The sleigh thief's take on a budget-bait escape (`thiefGold`) goes 800 to 4,000, so a run on Hay Biscuit nets about -433 per hunt (was +752; the thief now costs it about 1,350 a hunt) and both baits lose about the same. Never more than the gold you hold (`goldFloor`). Balance check 1d, Recommended gear: run-on net per hunt after bait -284 to +752 (off +919), runs that launch 40%. Sim (200 players): 197 reach rank 5, median 1,701 hunts to rank 5, 1,727 to catch every elf (rank 5 median 1,693). Flags unchanged at 9. |
+| 2026-11-29 | this PR | **Sleigh run text reworded (eddy).** The Stables objective now reads "Prepare Santa's sleigh for launch within 40 hunts! ..." (hunts, boss, launch count and thief gold come from content), and the hunt log thief line reads "The elf pillaged you for an extra 800 gold looking for **Hot Cocoa**" (still bold red). Wiki quotes neither line. |
+| 2026-11-29 | this PR | **Reindeer Stables tips reworded (eddy).** The Sleigh Run box no longer shows the Hot Cocoa tip while a run is on. The five "How to clear" tips (`content/story.json`) now read: Frost power-type hint, start a 40-hunt run, catches build Readiness and escaped Bell Thieves and Harness Snippers take it away, use Hot Cocoa on a run, reach 100 Readiness and launch twice to face Cinderhoof. The Abandon run button now uses the same primary button style as Start sleigh run (still asks for a second tap). No rules or numbers changed. Wiki updated; the UI canvas has no row for this text |
+| 2026-11-29 | this PR | **Hunt dock fixes (eddy).** The segment strip no longer takes taps, so a tap anywhere on the Hunt button hunts; only the small `CHEER n/10 ⓘ` label pill (and the chips) open the Cheer details sheet. The Hunt button grows to 88px to fit the pill. Sheets opened from the dock no longer sit under the bottom nav (`.hunt-dock` z-index 25 lifts its stacking context above the nav). Client only |
+| 2026-11-29 | this PR | **Hunt dock: the Hunt button is the Cheer Meter (eddy).** The Cheer card, boon chips and Santa's favour bar no longer sit in the scroll. The pinned Hunt button is now 80px tall with the 10 Cheer segments and a `CHEER n/10` label along its bottom edge (15 segments and `OVERCHARGED` when held); active boons, Santa gifts and event buffs are chips on its top edge (name plus hunts or uses left, `✦` = Surge). At 10 the segments glow and the button splits into Hunt and a gold **Cash in** (**Pick a boon** when a draw waits). Tapping the label, segments or a chip opens a **Cheer and boons** sheet (meter text, effects with their text, Santa's mood, Hold the charge, Cash in); a pending Santa or Mrs. Claus gift card sits above the dock. Favour display is isolated in `FavourRow` (`src/client/screens/cheer.tsx`): a mood word (Cold under 15%, Warm, Merry from 30%, Glowing from 50%), admin also sees the %. Client only, no rules or numbers changed. UI canvas: row "Hunt dock" |
+| 2026-11-29 | this PR | **Attraction is now Allure (eddy).** Every `attraction` field, stat and label became `allure`; the rating is the multiplier on rare, mini boss and boss weights directly (`allure.baseline` removed, `attractionCap` 0.95 became `allureCap` 1.2). Shop baits keep their old strength; non-standard baits raised (Ribbon Candy 1.20, Fruitcake and Golden Bow Bonbon 1.30, Gilded Cocoa 1.60); trap and base bonuses are flat adds. **Jingle Bell Charm reworked**: +0.5 Allure after the cap (was +15% attraction, mostly lost to the cap). Allure ratings now show on bait, trap, base and charm tiles. Sim, 200 players, seed 1: median hunts to rank 5 1,693 to 1,628 (-4%), to catch every elf 1,727 to 1,719; `npm run balance` flags unchanged (9) |
+| 2026-11-28 | this PR | **Steam Pearl and the sealed Tidepool Pail (eddy).** Cinderhoof drops a Steam Pearl 40% of the time on a catch (second `loot` entry beside Brimstone Coal), sells for 600. Three pearls, 2 Silver Sleighbell, a Snow Globe Prison (used up) and 20,000 gold craft the Tidepool Pail, a trap of the new water type **Tide** (a side type like Carol: `PowerType` gains `tide`, medal, badge art, `catches_tide`). It is meant for a rank 5 Tide area that is not built, so it is **sealed**: new optional `sealed` on traps in `content/items.json`, power and luck stored as 0 (nothing to leak), the client shows Power and Luck as ???, `equip` refuses it ("can't be used yet") and the Equip button reads Not usable yet. No elf is weak or resistant to Tide yet, and Cinderhoof's catch rate is unchanged (26.3% best build; Grimbolt 59.1%). `npm run balance` ignores sealed traps and shows the same flags as before; removed from the Stables recommended traps. Placeholder SVG art. When the Tide area ships, set its real stats and remove `sealed` |
+| 2026-11-28 | this PR | **One-time gold and points cap for existing players (eddy, proposed).** Endgame saves hold far more gold and points than the farm and sink economy (#87) expects, so new content would be trivial. `constants.economyReset` (`id`, `goldByRank`, `pointsGapShare`) drives `Store.applyEconomyReset`, called from `server/main.ts` after content loads. It runs once per `id`: the first start with the new image lowers each player's gold to `goldByRank[rank-1]` (750 / 4,250 / 14,000 / 55,000, about 40 hunts of the best farm area's gross gold for the rank) and points to their rank threshold plus `pointsGapShare` (0.25) of the gap to the next rank (0 at the top), so nobody drops a rank; values are only ever lowered. Items, gear, catches, badges, the log, feedback and accounts are untouched. Done marker and every player's old gold and points are stored in `settings` under `economy_reset:<id>` so a save can be restored by hand. Reopening the save or redeploying does nothing more; a fresh save is marked done. Bump `id` to run a later reset. Players are told in the next release notes. No other game numbers changed |
+| 2026-11-28 | this PR | **Placeholder art replaced (eddy).** The 7 area and top-tier baits, the 3 Cheer charms, the Steam Pearl, the Tidepool Pail trap and the Tide badge that were still generated SVG are now custom ChatGPT WebP (512x512, transparent). SVGs deleted, manifest sources are `custom`. No game rules or numbers changed. |
+| 2026-11-28 | this PR | **Santa's favour more forgiving (eddy).** `constants.events` `grandBase` 0.10 to 0.12 and `grandPerBoon` 0.05 to 0.06. Boons before a Grand Gift: 3.5 on average before, 3.0 after (4.5 to 4.0 offers per Grand Gift, exact from the pity chain; a gift offer every 87 hunts or so with the 20-hunt gap, so one Grand Gift per ~350 hunts, was ~390). Test numbers updated; WIKI no longer mentions Scrinch challenges in events or favour |
+| 2026-11-28 | this PR | **Sleigh run tip (eddy).** While a run is active the Stables Sleigh Run box shows a short tip naming Hot Cocoa bait and the helpful charms (Wind-up Key, Mistletoe, Cheer). UI text only, no game numbers changed |
+| 2026-11-28 | this PR | **Quick bait restock on the Hunt screen (eddy).** `QuickBait` card (`src/client/screens/hunt.tsx`) shows when the equipped shop bait hits 0, or when the free fallback bait took over: buy ×1/×10/×25/×100/max (affordable) for the gold price, then it arms the bait via `/api/buy` + `/api/setup`. Only offers bait that works in the current area (`baitWorksHere`); crafted baits and a new player on Pantry Crumbs see nothing. Engine: optional `PlayerState.lastBait`, set in `hunt` when the fallback is armed over a shop bait, so the card knows what to restock. No game numbers changed; Pantry Crumbs fallback unchanged |
+| 2026-11-28 | this PR | **Cheer fills faster on pushes (eddy, PR 94 follow-up).** New `constants.cheer.pushPipMult` 2: catch pips count double while push bait is armed, so a push can fill the meter. A full meter already waits without draining, so players can bank it and cash in at the start of a push; the simulator bot now does that (`--no-bank` cashes in at once). Sim, 200 players, seed 1: hunts to rank 5 median 1,649, to catch every elf 1,961 (median); Cheer draws 1.1 to 2.1 per 100 hunts; push hunts under a boon 4% to 25% (22% without banking), farm hunts 2%. Farm nerf unchanged | 
+| 2026-11-28 | this PR | **Cheer boons favour pushing (eddy).** Boon bonuses (power, luck, Allure, gold, points, loot multipliers) count at `constants.cheer.farmScale` 0.5 while the armed bait is not push bait, and at `pushScale` 1.5 with push bait (`modsOf`, `cheerScale` in `src/engine/mods.ts`; multipliers scale as `1 + (x - 1) * scale`, flat luck and Allure bonuses scale directly, flag boons like Free Bait and Mulligan are unchanged). Picking a boon with push bait armed rolls a `surgeChance` 25% Surge: the boon lasts `surgeMult` 2x as many hunts (marked "Surge!" on the active chip; Boss Bell excluded). Pick sheet text states the numbers. New constants default to 1/1/0/1 so old content is unchanged. Sim, 200 players, seed 1: median hunts to rank 5 1,679 to 1,730 (+3%), to catch every elf 2,311 to 2,481 (+7%); jackpot, event and Cheer rates in stale stretches unchanged (2.3, 0.7, 0.7 per 100). `npm run balance` unchanged (it does not model boons) |
+| 2026-11-28 | this PR | **Pacing targets for ranks 3 and 4 raised (eddy).** Simulator targets are now 150, 250, 500, 750 hunts (were 400 and 600 for ranks 3 and 4); the loop bot's 496 and 742 now read ok. Simulator constant only, no game numbers changed |
+| 2026-11-28 | this PR | **Separate login cookies per deployment.** `COOKIE_NAME` env var (default `nl_session`) names the session cookie so the main and test projects on one host no longer log each other out; test compose sets `nl_session_test`. See [Deployment](#deployment). |
+| 2026-11-28 | this PR | **Loop bot wears charms; walkthrough refreshed (no content change).** The simulator's push and sleigh run setups now include power and luck charms (bought in stock, one used per hunt); farming stays charm-free. Sim (200 players, seed 1): 1,698 hunts to rank 5, 1,751 to catch every elf (197 of 200), ranks 3 and 4 at 499 and 737 (targets 500 and 750), 2.5 sleigh runs launched per player (Report 18). `docs/WIKI.md` Walkthrough updated with the farm and push rule, Cheer banking, budget and premium baits per area and current prices |
+| 2026-11-28 | this PR | **Simulator plays the farm and push loop (no content change).** New default bot farms, saves, then pushes with push bait, plans sleigh runs and falls back to the free Crumbs; `--bot legacy` keeps the old one. New report sections: farm vs push stages, hunts on the fallback, stale stretches and the random boosts in them. Sim: median 1,679 hunts to rank 5 (legacy 1,540), 2,311 to catch every elf (3,612); push hunts 29% of hunts at -208 gold each; Antler Ripper missed by 12 of 200 (Report 13) |
+| 2026-11-29 | this PR | Admin toggles for the "Gold this session" card and the farm/sink stage card (More > Admin > Hunt screen dev cards). Default on for admins, per device (`showGoldSession`, `showStageCard` in local prefs). No game numbers changed. Also fixes the pinned Hunt dock drawing over the "How does this work?" help sheet: sheets now sit above the dock (z-index 26 over 25), so it must be closed before hunting |
+| 2026-11-29 | this PR | **Sleigh toll folded into bait.** Gold is never charged per hunt any more: the 300 gold sleigh upkeep is gone, Hot Cocoa 1,200 to 1,500, and while a run is on, hunting with a budget bait (Hay Biscuit) lets the sleigh thief take 800 gold on every escape (`thiefGold`, never below the gold floor, shown as pillage in the hunt log; Mittens, shields and premium bait stop it). Sim: median 1,692 hunts to rank 5, 1,783 to catch every elf (was 1,696 / about the same) |
+| 2026-11-28 | this PR | **Farm and push loop built on `integration`.** Areas tagged farm or sink; every area gets a cheap farm bait and a pricey push bait (new Gingersnap 150, Hay Biscuit 450, Spiced Honey Drop 75; Peppermint Bark 450, Hot Cocoa 1,200, Glitter Gumdrop 24, Honey Lozenge 24); free Pantry Crumbs fallback bait; costs scale with rank (area gold x1.7 Wrapping, x2.9 Workshop, x3.8 Stables, sleigh upkeep 300, launch 8,000, crates 1,000), replacing a rank gold falloff eddy rejected; five rares reworked into gold jackpots (Rascal 150, Glitterbug 500, Wind-up Elf 1,500, Carrot Crook 5,200, Silver Piper 380); Ribbon Candy and Bonbon recipes cost more gold; Gilded Cocoa craft; Gold this session card and net per hunt in the log; `npm run balance` 1e farm, push, arrival and jackpot bands. Sim: median 1,496 hunts to rank 5 (1,697 before), 3,209 to catch every elf (2,781 before); rank 4 664 (810 before) |
+| 2026-11-28 | this PR | **Area baits built on `integration`.** Each area only works with its own bait (new Glitter Gumdrop 16 and Honey Lozenge 8, Peppermint Bark 50 to 40, Hot Cocoa 90 to 45); a wrong bait is used up and the catch always fails; the old Stables half-attraction rule is removed. A sleigh run costs 100 gold upkeep per hunt and catches pay 25% gold (net negative while on); a run can be abandoned at any time; the stranded-player rescue gives the area's cheapest bait. `npm run balance` gains 1c (net gold per hunt, farm index) and 1d (Stables run off/on). Sim: median 1,697 hunts to rank 5 (1,460 before), 2,781 to catch every elf (2,433 before); rank 4 now flagged slow (810 vs 600) |
+| 2026-11-28 | this PR | **Release 1.0.3 (integration only).** What's new popup is derived from the save (not a mount-time flag) and More > What's new has a "Show the latest notes popup" button for re-testing. New games and Start over still skip the popup by design (`releaseSeen` starts at the latest version). Every API call, hunts included, runs the `x-app-version` check. |
+| 2026-11-28 | this PR | **Release 1.0.2 (integration only).** Version bump with fresh release notes so the What's new popup can be re-tested on the :integration image. No code or game numbers changed. |
 | 2026-11-28 | this PR | **Release 1.0.1.** `package.json` and lockfile bumped, `CHANGELOG.md` and `content/releases.json` carry the 1.0.1 notes (PRs 71 to 81: refresh popup, admin always-catch fix, Cheer Meter reset on travel, Cinderhoof harder, wording fixes, Carol Horn luck 1, balance check, commons, Grimbolt and gear tuning, docs consolidated, branch cleanup workflow). No game numbers changed in this PR |
+| 2026-11-28 | this PR | **Bait ladder layout fix (eddy).** The selected tier is now one white card per bait: name and ingredients (with have/need) left-aligned inside the card, and owned quantity, Craft and Equip stacked and right-aligned. Craft and Equip share the same button design. UI only, no game change |
 | 2026-11-28 | this PR | **Docs consolidated into three (eddy).** `docs/PLAN.md` became `docs/DEVELOPER_NOTES.md` (design and planning, plus the former ART, ART_PROGRESS, DEPLOY and RELEASING docs as sections); `docs/SIMULATION_REPORT.md` moved into `docs/BALANCE.md` as the Simulation history; `docs/WALKTHROUGH.md` became the Walkthrough section of the new player-facing `docs/WIKI.md`. README, CHANGELOG, CLAUDE.md and script comments point at the new files. No game change. |
 | 2026-11-28 | this PR | **Commons and Grimbolt tuned to the balance bands (eddy).** Elf power raised: Pantry x2.2 (Crumb Elf 40 to 90 and so on), Wrapping Room x2.0, Stables commons x2.55, rares and mini bosses of those rooms raised alongside (table above); General Grimbolt 2,800 to 5,900 so endgame gear catches him 59.1%. **Small gear buffs (eddy):** Wind-up Key Charm +35% power (was +20%), Yule Log Base power 800 (was 600), Gingerbread Cottage power 1,550 (was 550), Cinderhoof power 20,500 (was 16,800), so recommended gear beats beginner gear by 10+ points on every boss (Grimbolt 25% to 37%, Cinderhoof 16% to 26%). Gold and points per elf x1.35 (Pantry, Wrapping Room) and x1.45 (Stables) so rank pace holds (ranks 128, 270, 428, 616 hunts; median 1,448 to rank 5, 2,386 to catch every elf). Shredwell and Cinderhoof untouched. `npm run balance`: commons in band everywhere, Grimbolt flag fixed; new Recommended gear tier in BALANCE.md section 1b and a recommended-gap flag (closed by the gear buffs). docs/WALKTHROUGH.md rewritten: per area, equip trap 1, hunt until trap 2, come back for the boss, with an elf table of catch rates for both |
+| 2026-11-28 | this PR | **Minimum rank for areas stays a separate gate (eddy).** The rank requirement already existed in `travel()`; this PR makes it clear: new travel error, Travel map shows rank and points still needed, boss-key log line names the area and rank, simulator reports key-before-rank wait. No game numbers changed |
+| 2026-11-29 | this PR | **Gold stat lines hidden in the hunter log for everyone.** The "Sleigh run upkeep" line and the "Net gold (bait, upkeep)" line are removed from every hunt row, in all areas. Catch rewards, pillage text, buy, sell, craft and travel rows stay. The engine still records `upkeep` and `baitCost`, so the admin Gold this session card is unchanged |
+| 2026-11-29 | this PR | **Area baits only in shop and pickers (eddy).** The Emporium Bait shelf, the Arsenal bait list and the Hunt bait sheet show only baits that work in the current area (the equipped or previewed bait always stays listed). A "Show baits for other areas" checkbox (device pref `showAllBaits`, default off) reveals the rest; the Emporium then groups them by area as before. Areas with no `baits` list show everything. UI only; no content or numbers changed. |
 | 2026-11-27 | this PR | **Balance check workflow (eddy).** New `npm run balance` (`scripts/balance.ts`, thresholds in `balance/thresholds.json`, report `docs/BALANCE.md`): catch rate of every trap x base x charm against every elf with the real engine formula, fresh-player and endgame profiles for rares, mini bosses and bosses, flags for commons bands, stated elf targets, bosses too easy or near impossible, cheese, obsolete traps, low-value gear and charms. Advisory CI step. CLAUDE.md and this plan make it part of every balance PR. No game numbers changed. First run: 19 flags on `integration`, 13 with PR 76 merged. Section 1b: beginner and endgame catch rate for every elf |
 | 2026-11-27 | this PR | **Quiet-hunt wording removed; Carol Loft hint fixed.** The Carol Loft hint said 6 Hymn Reeds but the Carol Horn recipe needs 5. Quiet hunts left the engine in #49, but the Reindeer Stables hints, the On a Roll badge text and the sleigh run notes still mentioned them. All reworded; old `quiet` log rows still display, and release notes and past changelog rows are unchanged. No game numbers changed |
 | 2026-11-27 | this PR | **Carol Horn: much less luck (eddy).** Carol Horn goes from luck 10 to luck 1 (power stays 600; a first try at 650 power added nothing but Shredwell points). With luck 10 it caught Stables commons 98% (best build with the Wishing Star Pedestal and a Mistletoe Charm), more than the best Frost or Clockwork build, from a rank 2 trap. Now about 70% with the Pedestal and about 61% with Yule Log Base and Mistletoe (target 60%), Carrot Crook 53%, Antler Ripper 36%, Cinderhoof 12% (best Frost 25%). Madame Shredwell with Carol Horn, Candy Cane Platform and Mistletoe stays about 31% (35% with a Wind-up Key). The luck formula is unchanged (an earlier version of this PR made luck count only on weakness matches; eddy dropped it). Shredwell stays 30% (31% with luck 10), so power was not raised: every extra 50 power adds about 2 points to Shredwell. Against other Stables traps on the same Yule Log Base and Mistletoe, commons average: Jack-in-the-Box 55%, Star Lantern 51%, Carol Horn 61%, Icicle Jar (on-type) 66%, Nutcracker Jaws 72%. Sim in Report 10 |
@@ -1597,6 +1766,10 @@ To stay on a version or roll back, set the image line to `ghcr.io/cheesezilla/na
 | 2026-11-25 | #7 | NAS port changed to 8081 and time zone set to Asia/Singapore in compose.yaml and the guides |
 | 2026-11-25 | #6 | Save-file start-up fix: entrypoint repairs root-owned save files or falls back to root, server explains save-folder problems in plain words, smoke test covers locked save files |
 | 2026-11-25 | #4 | Start over: per-player wipe with a confirmation dialog, restart log (own and admin view); Invites tab renamed Admin |
+| 2026-11-28 | UI wording | Hide farm and push terms from players (Budget/Premium bait labels, neutral location text), stage card and Gold this session card admin-only, red bold "Won't work in the ..." warning on the bait sheet, Bait Ladder hints per tab (faceoff advice only on the top tab) |
+| 2026-11-29 | UI fixes | Removed the "While the run is on ..." line from the Reindeer Stables sleigh run box (rules unchanged). The Emporium Bait shelf is grouped by location in area order, with a header per area |
+| 2026-11-29 | UI help tips | Hunt screen "Catch" bar renamed Effectiveness; small ? tips next to Power, Luck, Allure and Effectiveness (hover/focus on desktop, tap on phones). No rules or numbers changed |
+| 2026-11-29 | UI polish | Stat ? tips now open and close on click or tap only (no hover) with white text; the sleigh thief log line ("The elf pillaged you for an extra N gold looking for Hot Cocoa") is red, Hot Cocoa bold red. No rules or numbers changed |
 | 2026-11-25 | #3 | NAS deploy: compose file with optional Cloudflare Tunnel, DEPLOY.md guide, entrypoint that fixes save-folder ownership, image smoke test in CI |
 | 2026-11-25 | #2 | Milestone 3: accounts (first one is admin), invite codes, server-side hunts with rate limit, SQLite saves, login screen and Invites tab; local run steps |
 | 2026-11-25 | #1 | Plan added to the repo; milestones 1 and 2 built; first simulator run recorded |

@@ -9,10 +9,16 @@ export interface Prefs {
   spaceHunts: boolean;
   /** Show a full popup for a first catch, or only a small toast. */
   newCatchPopups: boolean;
-  /** Admins only: show exact attraction and catch percentages next to the tier bars. */
+  /** Admins only: show exact allure and catch percentages next to the tier bars. */
   exactOdds: boolean;
+  /** Admins only: show the "Gold this session" card on the hunt screen. */
+  showGoldSession: boolean;
+  /** Admins only: show the farm/sink stage card on the hunt screen. */
+  showStageCard: boolean;
+  /** Show baits that don't work in the current area (Emporium and bait pickers). */
+  showAllBaits: boolean;
 }
-const DEFAULTS: Prefs = { sound: false, vibrate: true, confirmRareBait: true, clock24: false, spaceHunts: true, newCatchPopups: true, exactOdds: false };
+const DEFAULTS: Prefs = { sound: false, vibrate: true, confirmRareBait: true, clock24: false, spaceHunts: true, newCatchPopups: true, exactOdds: false, showGoldSession: true, showStageCard: true, showAllBaits: false };
 const KEY = 'nl_prefs';
 const listeners = new Set<(p: Prefs) => void>();
 

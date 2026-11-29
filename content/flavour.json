@@ -35,6 +35,11 @@
       "description": "A giant snow globe that swallows its catch whole and swirls it in a blizzard until it forgets which way is out.",
       "backstory": "Santa keeps a shelf of snow globes, each holding a tiny winter that is really happening somewhere. This one holds no village, only a storm that never ends. The elves say a hexed elf once spent three days inside it trying to build a snowman to climb out on."
     },
+    "tidepool_pail": {
+      "tagline": "Slosh it, and the fire goes out.",
+      "description": "A tin pail brimming with a tidepool that never empties. The only Tide trap, and its power is a secret until a place made for it opens.",
+      "backstory": "The Workshop elves sealed three Steam Pearls into a pail and filled it from the one tidepool under the lair that stays warm. The water sloshes by itself and chimes like a bell. Santa says to keep it safe: the next stretch of the North Pole has more water than anyone expects."
+    },
     "sleigh_bell_snapper": {
       "tagline": "Hear the jingle? Too late.",
       "description": "The finest trap in the lair: a sleigh-bell harness with a clockwork heart, built on the bones of a Nutcracker Jaws.",
@@ -105,6 +110,41 @@
       "description": "A soft, frosted sugar cookie. It works anywhere, and the sweet smoke draws Sootcap down from the Pantry flues.",
       "backstory": "Mrs Claus's recipe calls for one pinch of snow from the roof, which may explain why the smell climbs straight up the chimneys. Sootcap comes tumbling down after it, coughing and delighted. Keep a few in your pocket whenever the Pantry fire is lit."
     },
+    "glitter_gumdrop": {
+      "tagline": "Shiny enough to stop a ribbon mid-tangle.",
+      "description": "A gumdrop rolled in edible glitter. Wrapping Room elves can't look away from it.",
+      "backstory": "Wrapping Room elves hoard anything that sparkles, and a gumdrop in gold glitter is the best thing they have ever seen. The hunters who tested it report that the elves stared, forgot their ribbons, and walked straight into the trap."
+    },
+    "pantry_crumbs": {
+      "tagline": "Free, weak, and better than nothing.",
+      "description": "Crumbs swept from the Pantry floor. Only the Pantry elves will bother with them.",
+      "backstory": "Mrs. Claus insists no hunter should ever be stranded. If you are out of bait in the Pantry, sweep the floor: the hexed bakers will still come for crumbs, just not the clever ones."
+    },
+    "gingersnap": {
+      "tagline": "Cheap, snappy and good for stocking up on gold.",
+      "description": "A plain gingersnap the Toy Workshop elves chew on while they work.",
+      "backstory": "The toymakers are always hungry, and a gingersnap costs next to nothing. It draws the usual crowd, so it is the bait to hunt on while you save up for the real thing."
+    },
+    "hay_biscuit": {
+      "tagline": "A stable favourite, cheap by the sackful.",
+      "description": "A dry hay biscuit that the Stables hands nibble on all day.",
+      "backstory": "Reindeer feed that the hexed stable hands cannot leave alone. It will not tempt the big prizes, but it keeps your purse healthy between sleigh runs."
+    },
+    "spiced_honey_drop": {
+      "tagline": "Sweet, spiced, and a bit showy.",
+      "description": "A spiced honey drop that makes the Loft carollers sing their best worst notes.",
+      "backstory": "A pricier cousin of the lozenge. The Silver Piper and Choirmaster Hollowvoice cannot resist the spice, so it raises the odds of the rarer singers."
+    },
+    "gilded_cocoa": {
+      "tagline": "Cocoa dusted with real gold.",
+      "description": "Crafted by Mrs. Claus from Brimstone Coal and Hot Cocoa. The strongest bait in the lair.",
+      "backstory": "A very expensive way to say please. Gilded Cocoa draws rare and mighty elves from across the Stables, and every cup burns a fortune."
+    },
+    "honey_lozenge": {
+      "tagline": "Soothes a sore throat. Lures a sorer one.",
+      "description": "A golden lozenge the Carol Loft singers suck on between hexed hymns.",
+      "backstory": "The hoarse carollers of the Loft are always one note from losing their voices, and a honey lozenge is the only thing that keeps them singing flat. They will follow the smell of honey across a whole attic."
+    },
     "peppermint_bark": {
       "tagline": "Snaps loud, smells louder.",
       "description": "Slabs of chocolate and crushed peppermint. Its sharp smell cuts through the noise of busy rooms.",
@@ -127,7 +167,7 @@
     },
     "jingle_bell_charm": {
       "tagline": "One little bell, a lot of curiosity.",
-      "description": "A tiny brass bell that tinkles on its own. Hexed elves can't resist investigating, so more of them come to your trap.",
+      "description": "A tiny brass bell that tinkles on its own. Hexed elves can't resist investigating, so rare elves and bosses visit your trap far more often, whatever the bait.",
       "backstory": "These bells fall off reindeer harnesses by the dozen, and the elves gather them up each morning. Hexed elves believe a ringing bell means a sleigh is loading presents nearby. They come sneaking to see, and find your trap waiting instead of a sack of toys."
     },
     "cheer_bauble": {
@@ -199,6 +239,11 @@
       "tagline": "Hot to the touch, and it never goes out.",
       "description": "A lump of devil's coal broken from Cinderhoof's antlers, smouldering with Scrinch's own fire. Saved for greater gear.",
       "backstory": "Naughty children get coal. Scrinch's lieutenants carry it as a badge of rank, warmed by the fires under his throne. The elves keep every lump in an iron chest, because Santa's Workshop will one day need fire that hot to make the strongest gear of all."
+    },
+    "steam_pearl": {
+      "tagline": "A small cloud that learned to be round.",
+      "description": "A pearl of hissing steam that forms where Cinderhoof's embers meet cold air. It only forms sometimes after a catch, and three are needed for the Tidepool Pail.",
+      "backstory": "Cinderhoof snorts a gust of steam whenever it is truly beaten, but only some of the time, and the elves cup their hands to catch the pearl before it drifts away. Left alone it cools into water, which is exactly what the Tidepool Pail is built from."
     },
     "carol_horn": {
       "tagline": "One true note, held very loud.",

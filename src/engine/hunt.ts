@@ -1,6 +1,6 @@
 import type { Content, Imp, PillageKind } from '../content/schema.js';
-import { gameData, itemOfKind } from './data.js';
-import { allureFactor, catchChance, effectiveness, impWeights, luckFactor, setupStats } from './odds.js';
+import { baitGoldValue, gameData, itemOfKind } from './data.js';
+import { baitWorksHere, catchChance, effectiveness, impWeights, luckFactor, setupStats } from './odds.js';
 import { addItem, bump, count, rankFor, type PlayerState } from './player.js';
 import { pickWeighted, type Rng } from './rng.js';
 import { afterHunt, objectiveState, objectiveWeights, type ObjectiveResult } from './objectives.js';
@@ -13,6 +13,15 @@ export interface JournalEntry {
   location: string;
   imp?: string;
   catchChance?: number;
+  /** The armed bait does not work in this location, so the catch could not happen. */
+  wrongBait?: boolean;
+  /** Gold the sleigh run cost this hunt on top of bait. */
+  /** Gold lost on an escape to the sleigh-run thief (budget bait during a run); also counted in `pillage.gold`. */
+  thief?: number;
+  /** Gold value of the bait this hunt used (shop price, or recipe gold per crafted bait). */
+  baitCost?: number;
+  /** The free fallback bait was armed because the player ran out. */
+  floorBait?: boolean;
   gold: number;
   points: number;
   loot: { item: string; amount: number }[];
@@ -83,10 +92,22 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
   if (!location) return { ok: false, error: 'You are in an unknown location.' };
 
   let rescued = false;
+  let floored = false;
   if (!p.setup.bait || count(p, p.setup.bait) < 1) {
-    if (!hasAnyBait(content, p) && p.gold < c.rescue.maxGold) {
-      addItem(p, c.rescue.item, c.rescue.amount);
-      p.setup.bait = c.rescue.item;
+    const floor = content.items.baits.find((b) => b.role === 'floor' && baitWorksHere(location, b.id));
+    if (floor) {
+      // Safety floor: a weak free bait that only works in the home area, so a broke player can always rebuild.
+      const prev = p.setup.bait ? data.items.get(p.setup.bait) : undefined;
+      if (prev?.kind === 'bait' && prev.price !== null) p.lastBait = prev.id;
+      addItem(p, floor.id, 1);
+      p.setup.bait = floor.id;
+      floored = true;
+    } else if (!hasAnyBait(content, p) && p.gold < c.rescue.maxGold) {
+      // The rescue gives the cheapest bait that works here, so a stranded player is never stuck with bait that always fails.
+      const fit = content.items.baits.filter((b) => b.price !== null && baitWorksHere(location, b.id)).sort((a, b) => (a.price ?? 0) - (b.price ?? 0))[0];
+      const rescueItem = fit && !baitWorksHere(location, c.rescue.item) ? fit.id : c.rescue.item;
+      addItem(p, rescueItem, c.rescue.amount);
+      p.setup.bait = rescueItem;
       rescued = true;
     } else {
       return { ok: false, error: 'You are out of bait. Buy some or arm a different bait.' };
@@ -101,10 +122,11 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
 
   p.stats.hunts += 1;
   const mods = modsOf(content, p);
-  const baseStats = setupStats(content, p.setup, location, mods.attractionBonus);
+  const baseStats = setupStats(content, p.setup, location, mods.allureBonus);
   const stats = { ...baseStats, power: baseStats.power * mods.powerMult, luck: (baseStats.luck + mods.luckAdd) * mods.luckMult };
   const entry: JournalEntry = { outcome: 'quiet', location: location.id, gold: 0, points: 0, loot: [], baitUsed: 0, charmUsed: false };
   if (rescued) entry.rescued = true;
+  if (floored) entry.floorBait = true;
 
   objectiveState(p, location, rng);
   const track = (imp: Imp | undefined, caught: boolean) => {
@@ -123,7 +145,7 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
   };
 
   p.stats.attracted += 1;
-  const idx = pickWeighted(objectiveWeights(p, location, impWeights(data, location, p.setup.bait, boost?.odds ? 1 : allureFactor(c, stats.attraction) * mods.allureMult)), rng);
+  const idx = pickWeighted(objectiveWeights(p, location, impWeights(data, location, p.setup.bait, boost?.odds ? 1 : stats.allure * mods.allureMult)), rng);
   // Boss Bell: this hunt meets the area's boss, or its strongest mini boss.
   const bellImp = mods.bossBell
     ? location.imps.find((i) => i.tier === 'boss') ?? location.imps.filter((i) => i.tier === 'miniboss').sort((a, b) => b.power - a.power)[0]
@@ -134,17 +156,25 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
   if (location.objective?.type === 'bait_ladder' && imp.id === location.objective.boss) bump(p, 'ladderBoss');
   p.seen = { ...(p.seen ?? {}), [imp.id]: (p.seen?.[imp.id] ?? 0) + 1 };
 
+  // A sleigh run in progress pays only a share of catch gold, and a budget bait draws a thief that robs every escape.
+  const sleighOb = location.objective?.type === 'sleigh_run' ? location.objective : undefined;
+  const sleighState = sleighOb ? p.objectives?.[location.id] : undefined;
+  const runOn = !!sleighOb && sleighState?.type === 'sleigh_run' && sleighState.active;
+  const runGoldMult = runOn ? sleighOb!.catchGoldMult : 1;
   const bait = p.setup.bait!;
   const baitTaken = mods.freeBait ? 0 : Math.min(mods.baitCost, count(p, bait));
   addItem(p, bait, -baitTaken);
   entry.baitUsed = baitTaken;
+  entry.baitCost = baitTaken * baitGoldValue(data, bait);
   if (p.setup.charm && count(p, p.setup.charm) > 0 && itemOfKind(data, p.setup.charm, 'charm')) {
     addItem(p, p.setup.charm, -1);
     entry.charmUsed = true;
     if (count(p, p.setup.charm) < 1) p.setup.charm = null;
   }
 
-  let chance = boost?.odds ? 1 : catchChance(stats, imp, c.catchCap, luckFactor(c, imp));
+  const wrongBait = !baitWorksHere(location, bait);
+  let chance = boost?.odds ? 1 : wrongBait ? 0 : catchChance(stats, imp, c.catchCap, luckFactor(c, imp));
+  if (wrongBait) entry.wrongBait = true;
   const shielded = isBoss && mods.bossShield > 0;
   if (shielded && chance > 0) chance = Math.min(c.catchCap, chance + mods.bossShield);
   const mult = boost?.reward ?? 1;
@@ -155,7 +185,7 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
   if (won) {
     entry.outcome = 'catch';
     const ticket = mods.ticket > 1;
-    entry.gold = Math.round(imp.gold * mult * mods.goldMult * mods.ticket);
+    entry.gold = Math.round(imp.gold * mult * mods.goldMult * mods.ticket * runGoldMult);
     entry.points = Math.round(imp.points * mult * mods.pointsMult * mods.ticket);
     if (ticket) useBuff(p, 'goldPointsMult');
     p.gold += entry.gold;
@@ -200,6 +230,16 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
     if (!hunted) {
       const pillage = rollPillage(content, p, imp, bait, rng);
       if (pillage) entry.pillage = pillage;
+      // Hunting a run on a budget bait: the sleigh thief takes gold on every escape (never below the gold floor).
+      if (runOn && sleighOb!.thiefGold > 0 && itemOfKind(data, bait, 'bait')?.role !== 'push') {
+        const take = Math.max(0, Math.min(sleighOb!.thiefGold, p.gold - c.pillage.goldFloor));
+        if (take > 0) {
+          p.gold -= take;
+          entry.thief = take;
+          if (entry.pillage) entry.pillage.gold += take;
+          else { entry.pillage = { gold: take, points: 0 }; p.stats.pillaged = (p.stats.pillaged ?? 0) + 1; }
+        }
+      }
     } else if (mods.shield && !mods.noPillage && !shielded) useBuff(p, 'noPillage');
     track(imp, false);
   }

@@ -1,29 +1,29 @@
 import { describe, expect, it } from 'vitest';
-import { catchChance, huntOdds, setupStats } from '../src/engine/odds.js';
-import { content, withConstants } from './helpers.js';
+import { baitWorksHere, catchChance, huntOdds, setupStats } from '../src/engine/odds.js';
+import { content, withAllure } from './helpers.js';
 import type { Imp, Location } from '../src/content/schema.js';
 
 const imp = (over: Partial<Imp> = {}): Imp => ({ id: 'x', name: 'X', tier: 'common', power: 90, gold: 0, points: 0, weight: 1, ...over });
 
 describe('catch chance', () => {
   it('matches the worked example in the plan: (170 + 4) / (170 + 90)', () => {
-    const stats = { power: 170, luck: 2, attraction: 1, type: 'clockwork' };
+    const stats = { power: 170, luck: 2, allure: 1, type: 'clockwork' };
     expect(catchChance(stats, imp(), 0.98)).toBeCloseTo(174 / 260, 6);
   });
 
   it('applies weakness and resistance to power', () => {
-    const stats = { power: 100, luck: 0, attraction: 1, type: 'starlight' };
+    const stats = { power: 100, luck: 0, allure: 1, type: 'starlight' };
     expect(catchChance(stats, imp({ effectiveness: { starlight: 1.5 } }), 1)).toBeCloseTo(150 / 240);
     expect(catchChance(stats, imp({ effectiveness: { starlight: 0.5 } }), 1)).toBeCloseTo(50 / 140);
   });
 
   it('is zero against an immune imp, even with luck', () => {
-    const stats = { power: 5000, luck: 20, attraction: 1, type: 'frost' };
+    const stats = { power: 5000, luck: 20, allure: 1, type: 'frost' };
     expect(catchChance(stats, imp({ effectiveness: { frost: 0 } }), 0.98)).toBe(0);
   });
 
   it('is capped', () => {
-    const stats = { power: 1e6, luck: 50, attraction: 1, type: 'starlight' };
+    const stats = { power: 1e6, luck: 50, allure: 1, type: 'starlight' };
     expect(catchChance(stats, imp(), 0.98)).toBe(0.98);
   });
 });
@@ -39,24 +39,34 @@ describe('setup stats', () => {
     expect(s.type).toBe('clockwork');
   });
 
-  it('caps attraction and halves it in the stables without Hot Cocoa', () => {
+  it('caps standard allure and lets the Jingle Bell Charm lift past the cap', () => {
     const base = { trap: 'icicle_jar', base: 'yule_log_base', charm: 'jingle_bell_charm' } as const;
-    expect(setupStats(content, { ...base, bait: 'hot_cocoa' }, stables).attraction).toBe(0.95);
-    expect(setupStats(content, { ...base, bait: 'sugar_cookie' }, stables).attraction).toBeCloseTo(0.78 * 1.3 * 0.5);
+    expect(setupStats(content, { ...base, charm: null, bait: 'hot_cocoa' }, stables).allure).toBe(1.2);
+    expect(setupStats(content, { ...base, bait: 'hot_cocoa' }, stables).allure).toBeCloseTo(1.7);
+    expect(setupStats(content, { ...base, charm: null, bait: 'gilded_cocoa' }, stables).allure).toBeCloseTo(1.6);
   });
 
-  it('is zero attraction with no bait', () => {
-    expect(setupStats(content, { trap: 'starlit_stocking', base: 'cardboard_box', bait: null, charm: null }, pantry).attraction).toBe(0);
+  it('a bait from another area never catches anything', () => {
+    const setup = { trap: 'icicle_jar', base: 'yule_log_base', charm: null };
+    expect(baitWorksHere(stables, 'hot_cocoa')).toBe(true);
+    expect(baitWorksHere(stables, 'sugar_cookie')).toBe(false);
+    expect(baitWorksHere(stables, null)).toBe(false);
+    expect(huntOdds(content, { ...setup, bait: 'hot_cocoa' }, 'reindeer_stables').catchPerHunt).toBeGreaterThan(0.3);
+    expect(huntOdds(content, { ...setup, bait: 'sugar_cookie' }, 'reindeer_stables').catchPerHunt).toBe(0);
+  });
+
+  it('is zero allure with no bait', () => {
+    expect(setupStats(content, { trap: 'starlit_stocking', base: 'cardboard_box', bait: null, charm: null }, pantry).allure).toBe(0);
   });
 });
 
 describe('hunt odds', () => {
   it('encounter chances add up to 1 and Fruitcake doubles uncommon and rare odds', () => {
     const setup = { trap: 'starlit_stocking', base: 'cardboard_box', bait: 'stale_cookie', charm: null };
-    // Allure is neutral here (baseline = the setup's attraction) so the weights stay plain.
-    const neutral = (bait: string) => withConstants({ allure: { baseline: huntOdds(content, { ...setup, bait }, 'cookie_pantry').stats.attraction } });
-    const plain = huntOdds(neutral('stale_cookie'), setup, 'cookie_pantry');
-    const fruit = huntOdds(neutral('fruitcake'), { ...setup, bait: 'fruitcake' }, 'cookie_pantry');
+    // Allure is neutral here (every bait rated 1) so the weights stay plain.
+    const neutral = () => withAllure(1);
+    const plain = huntOdds(neutral(), setup, 'cookie_pantry');
+    const fruit = huntOdds(neutral(), { ...setup, bait: 'fruitcake' }, 'cookie_pantry');
     expect(plain.imps.reduce((s, o) => s + o.encounter, 0)).toBeCloseTo(1);
     const rare = (o: typeof plain) => o.imps.find((i) => i.imp.tier === 'rare')!.encounter;
     expect(rare(plain)).toBeCloseTo(0.05);

@@ -37,6 +37,8 @@ export interface PlayerState {
   tally?: Record<string, number>;
   /** False until the player closes the welcome popup of a new game. Missing (seen) in older saves. */
   welcomeSeen?: boolean;
+  /** The shop bait the hunter was using when the free fallback bait took over, so the Hunt screen can offer to restock it. */
+  lastBait?: string;
   /** Version of the release notes the player has been shown. Missing in older saves, so they see the current notes once. */
   releaseSeen?: string;
   /** Boss keys found (location key ids). Missing in saves from before keys; the server fills it in on load. */
@@ -175,6 +177,7 @@ export function equip(content: Content, player: PlayerState, slot: keyof Setup, 
   const item = itemOfKind(data, itemId, slot);
   if (!item) return fail(`That isn't a ${slot}.`);
   if (count(player, itemId) < 1) return fail(`You don't have ${item.name}.`);
+  if ((item as { sealed?: boolean }).sealed) return fail(`${item.name} can't be used yet. It is waiting for a place made for it.`);
   const p = clone(player);
   p.setup[slot] = itemId;
   if (slot === 'trap' && itemId !== content.constants.startingSetup.trap) bump(p, 'newTrap');
@@ -211,7 +214,10 @@ export function travel(content: Content, player: PlayerState, locationId: string
   if (!loc) return fail('No such location.');
   const p = clone(player);
   if (!p.unlocked.includes(locationId)) {
-    if (loc.rank > p.rank) return fail(`${loc.name} opens at rank ${loc.rank}.`);
+    if (loc.rank > p.rank) {
+      const rk = content.ranks.find((r) => r.rank === loc.rank);
+      return fail(`${loc.name} needs rank ${rk?.name ?? loc.rank}${rk ? ` (${Math.max(0, rk.points - p.points)} more points)` : ''}, even with the boss key. Keep hunting.`);
+    }
     const before = loc.after ? data.locations.get(loc.after) : undefined;
     if (before && !p.unlocked.includes(before.id)) return fail(`${loc.name} opens once you have unlocked the ${before.name}.`);
     const key = keyNeeded(content, locationId);

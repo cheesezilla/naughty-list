@@ -59,6 +59,10 @@ function LadderPanel({ o, location }: { o: Ladder; location: Location }) {
   const recipe = tier.recipe ? data.recipes.get(tier.recipe) : undefined;
   const boss = location.imps.find((i) => i.id === o.boss);
   const top = o.tiers.at(-1)!;
+  // On the lower tabs, nudge the player toward the next bait; the faceoff advice shows only on the top tab.
+  const next = o.tiers[sel + 1];
+  const nextRecipe = next?.recipe ? data.recipes.get(next.recipe) : undefined;
+  const makings = nextRecipe ? Object.keys(nextRecipe.ingredients).map((id) => data.items.get(id)?.name ?? id).join(' and ') : '';
   return (
     <>
       <h3><Art slot="baits" id="ribbon_candy" class="panel-icon" alt="" />Bait Ladder <small>Tier {armed + 1} armed</small></h3>
@@ -74,31 +78,32 @@ function LadderPanel({ o, location }: { o: Ladder; location: Location }) {
       </ol>
       <div class="ladder-next">
         <div>
-          {recipe && (
-            <p>
-              <b>{data.items.get(recipe.output.item)?.name}</b>
-              <br />
-              {Object.entries(recipe.ingredients).map(([id, need], i) => (
-                <>{i > 0 && ' · '}{data.items.get(id)?.name} <span class={count(player, id) >= need ? 'ok' : 'no'}>{num(count(player, id))}/{need}</span></>
-              ))}
-            </p>
-          )}
           {tier.baits.map((id) => {
             const have = count(player, id);
             const on = player.setup.bait === id;
             const name = data.items.get(id)?.name ?? id;
+            const crafts = recipe && recipe.output.item === id;
             return (
-              <p class="ladder-bait">
-                {tier.baits.length > 1 || !recipe ? <b>{name}</b> : null} <span class="muted">owned {num(have)}</span>{' '}
-                <button class="small-btn" disabled={on || have < 1} onClick={() => act('/api/setup', { slot: 'bait', item: id }, `Equipped ${name}.`)}>{on ? 'Equipped' : 'Equip'}</button>
-              </p>
+              <div class="ladder-bait">
+                <div class="ladder-bait-info">
+                  <b>{name}</b>
+                  {crafts && Object.entries(recipe.ingredients).map(([ing, need]) => (
+                    <span class="ladder-ing">{data.items.get(ing)?.name} <span class={count(player, ing) >= need ? 'ok' : 'no'}>{num(count(player, ing))}/{need}</span></span>
+                  ))}
+                </div>
+                <div class="ladder-bait-side">
+                  <span class="muted">owned {num(have)}</span>
+                  {crafts && <button class="small-btn" onClick={() => go(`workshop/${tier.recipe}`)}>Craft</button>}
+                  <button class="small-btn" disabled={on || have < 1} onClick={() => act('/api/setup', { slot: 'bait', item: id }, `Equipped ${name}.`)}>{on ? 'Equipped' : 'Equip'}</button>
+                </div>
+              </div>
             );
           })}
         </div>
-        {tier.recipe && <button class="small-btn" onClick={() => go(`workshop/${tier.recipe}`)}>Craft</button>}
       </div>
       <p class="panel-line">{boss?.name} only comes for {top.name}s.</p>
-      {boss && (
+      {next && makings && <p class="panel-line">Keep hunting here to gather {makings}, the makings of {next.name}.</p>}
+      {boss && sel === o.tiers.length - 1 && (
         <p class="panel-line">
           <b>Prepare before the faceoff:</b> {boss.name} is weak only to the Carol power type, and Clockwork traps do half damage. Bring a Carol trap. The elves in the Workshop say they can make a Carol Horn from a bundle of bent reeds and a torn songsheet. Listen for singing drifting down from somewhere above.
         </p>
@@ -154,6 +159,7 @@ function OrderPanel({ o, s, location }: { o: Orders; s?: Extract<ObjectiveState,
 
 function SleighPanel({ o, s, location }: { o: Sleigh; s?: Extract<ObjectiveState, { type: 'sleigh_run' }>; location: Location }) {
   const { act, log, data } = useGame();
+  const [sure, setSure] = useState(false);
   // The newest hunt here that changed Readiness, as "Bell Thief escaped −8".
   const last = (() => {
     for (const r of log) {
@@ -180,7 +186,7 @@ function SleighPanel({ o, s, location }: { o: Sleigh; s?: Extract<ObjectiveState
     return (
       <>
         <h3><Art slot="materials" id="silver_sleighbell" class="panel-icon" alt="" />Sleigh Run {s?.launches ? <small>{s.launches} launched</small> : null}</h3>
-        <p class="panel-line">Get the sleigh 100% ready within {o.hunts} hunts. Catches build Readiness; escaped thieves take it away. Launch it and {name(o.boss)} attacks.</p>
+        <p class="panel-line">Prepare Santa's sleigh for launch within {o.hunts} hunts! Every catch brings it closer to readiness, but escaped thieves will set it back. {name(o.boss)} strikes after {o.bossAfterLaunches} launch{o.bossAfterLaunches === 1 ? '' : 'es'}!{o.thiefGold > 0 && <> Choose your bait wisely: budget bait only draws small fry (catches add {Math.round((1 - o.budgetGainMult) * 100)}% less readiness) and lets escaping elves steal an extra {o.thiefGold} gold, while premium bait keeps your pockets safe.</>}</p>
         <button class="primary-btn wide" onClick={() => act('/api/objective', { action: 'start_run' }, `Sleigh run started: ${o.hunts} hunts.`)}>Start sleigh run</button>
       </>
     );
@@ -197,6 +203,9 @@ function SleighPanel({ o, s, location }: { o: Sleigh; s?: Extract<ObjectiveState
       </div>
       <p class="panel-line"><b>Readiness {s.readiness}</b> / 100 · {s.readiness >= o.minibossFrom ? `${name(o.miniboss)} is about (${o.minibossFrom}+)` : `${name(o.miniboss)} comes at ${o.minibossFrom}`}</p>
       {last && <p class="panel-line small">Last: {last}</p>}
+      <button class="primary-btn wide" onClick={() => { if (!sure) { setSure(true); return; } setSure(false); act('/api/objective', { action: 'abandon_run' }, 'Sleigh run abandoned.'); }}>
+        {sure ? 'Tap again to abandon (Readiness resets to 0)' : 'Abandon run and restart'}
+      </button>
     </>
   );
 }

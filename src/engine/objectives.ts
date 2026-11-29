@@ -1,5 +1,6 @@
 import { powerTypes, type Content, type Imp, type Location, type PowerType } from '../content/schema.js';
 import { addItem, bump, type ActionResult, type PlayerState } from './player.js';
+import { gameData, itemOfKind } from './data.js';
 import type { Rng } from './rng.js';
 
 /** Saved progress on a location's own loop. The bait ladder needs none: it lives in the inventory. */
@@ -39,7 +40,7 @@ export interface ObjectiveResult {
 export type CoreType = 'clockwork' | 'starlight' | 'frost';
 export const coreTypes: CoreType[] = ['clockwork', 'starlight', 'frost'];
 
-const TYPE_NAME: Record<PowerType, string> = { clockwork: 'Clockwork', starlight: 'Starlight', frost: 'Frost', carol: 'Carol' };
+const TYPE_NAME: Record<PowerType, string> = { clockwork: 'Clockwork', starlight: 'Starlight', frost: 'Frost', carol: 'Carol', tide: 'Tide' };
 
 /** The saved state for a location's loop, created on first use. Bait ladders have none. */
 export function objectiveState(p: PlayerState, location: Location, rng?: Rng): ObjectiveState | undefined {
@@ -146,7 +147,12 @@ export function afterHunt(
     if (!s.active) return undefined;
     const before = s.readiness;
     s.left -= 1;
-    if (imp && caught) s.readiness = Math.min(100, s.readiness + (o.gain[imp.tier] ?? 0));
+    // Budget bait (Hay Biscuit) only draws the small fry: a catch moves the sleigh only a share as far as on premium bait.
+    if (imp && caught) {
+      const base = o.gain[imp.tier] ?? 0;
+      const budget = itemOfKind(gameData(content), p.setup.bait, 'bait')?.role !== 'push';
+      s.readiness = Math.min(100, s.readiness + (base > 0 && budget ? Math.max(1, Math.round(base * o.budgetGainMult)) : base));
+    }
     if (imp && !caught) s.readiness = Math.max(0, s.readiness - (o.loss[imp.id] ?? 0));
     if (s.readiness !== before) out.notes.push(`Readiness ${before} → ${s.readiness}`);
     if (s.readiness >= 100) {
@@ -171,7 +177,7 @@ export function afterHunt(
   return undefined;
 }
 
-export type ObjectiveAction = 'start_run' | 'rush_order';
+export type ObjectiveAction = 'start_run' | 'abandon_run' | 'rush_order';
 
 /** Player actions on a location's loop: start a sleigh run, or take a Rush order. */
 export function objectiveAction(content: Content, player: PlayerState, action: ObjectiveAction, rng: Rng): ActionResult {
@@ -184,6 +190,12 @@ export function objectiveAction(content: Content, player: PlayerState, action: O
     if (s.active) return { ok: false, error: 'A sleigh run is already going.' };
     if (s.forced) return { ok: false, error: 'Deal with the attack on the sleigh first.' };
     Object.assign(s, { active: true, left: o.hunts, readiness: 0 });
+    return { ok: true, player: p };
+  }
+  if (action === 'abandon_run' && o.type === 'sleigh_run' && s?.type === 'sleigh_run') {
+    if (!s.active) return { ok: false, error: 'There is no sleigh run to abandon.' };
+    // Walking away pays nothing and drops the Readiness; launches already made stay.
+    Object.assign(s, { active: false, left: 0, readiness: 0 });
     return { ok: true, player: p };
   }
   if (action === 'rush_order' && o.type === 'order_board' && s?.type === 'order_board') {
