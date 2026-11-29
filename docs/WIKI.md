@@ -356,7 +356,7 @@ To enter a new area you need **rank, gold fee and the boss key** of the area bef
 
 ## Cheer Meter
 
-A streak meter built into the **Hunt button**: ten segments along its bottom edge fill as you catch. Boons in play sit as small chips on top of the button (hunts or uses left); tap the meter or a chip for details. When it fills, you pick **1 of 3 random boons**.
+A streak meter built into the **Hunt button**: ten segments along its bottom edge fill as you catch. Boons in play sit as small chips on top of the button (hunts or uses left); tap the small Cheer label or a chip for details (tapping the button itself always hunts). When it fills, you pick **1 of 3 random boons**.
 
 - **Fills:** +1 pip per catch, +2 for a rare, mini boss or boss. **Escape:** −3 pips (never below 0).
 - **Full at 10:** the button splits and you press **Cash in** to draw 3 boons (Common 70%, Rare 25%, Legendary 5%). Boons last a number of *hunts* and different boons stack. The boon you just took cannot appear next time.
