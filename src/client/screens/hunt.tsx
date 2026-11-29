@@ -18,13 +18,38 @@ export function catchIfAttracted(odds: ReturnType<typeof huntOdds>) {
   return odds.catchPerHunt;
 }
 
+const TIPS = {
+  power: 'How hard your trap hits. Beat an elf\'s own power to catch it.',
+  luck: 'Gives a small extra chance to catch an elf that would otherwise slip away. It helps most against common elves.',
+  allure: 'How strongly your gear and bait draw the rarer elves. Higher allure means more rare elves and bosses show up.',
+  effectiveness: 'How likely you are to catch an elf once it comes. It rises with power and with a trap type the elf is weak to.',
+};
+
+/** A small "?" that explains a stat: hover or keyboard focus on desktop, tap on phones. */
+export function StatTip({ text }: { text: string }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: Event) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener('pointerdown', close);
+    return () => document.removeEventListener('pointerdown', close);
+  }, [open]);
+  return (
+    <span class={`stat-tip${open ? ' open' : ''}`} ref={ref}>
+      <button type="button" class="tip-btn" aria-label="What is this?" aria-expanded={open} onClick={() => setOpen(!open)}>?</button>
+      <span class="tip-bubble" role="tooltip">{text}</span>
+    </span>
+  );
+}
+
 export function StatRow({ setup }: { setup: Setup }) {
   const { content, player } = useGame();
   const odds = huntOdds(content, setup, player.location);
   return (
     <div class="stat-row">
-      <div><b>{num(odds.stats.power)}</b><span>Power</span></div>
-      <div><b>{num(odds.stats.luck)}</b><span>Luck</span></div>
+      <div><b>{num(odds.stats.power)}</b><span>Power<StatTip text={TIPS.power} /></span></div>
+      <div><b>{num(odds.stats.luck)}</b><span>Luck<StatTip text={TIPS.luck} /></span></div>
     </div>
   );
 }
@@ -35,8 +60,8 @@ export function RateBars({ setup }: { setup: Setup }) {
   const odds = huntOdds(content, setup, player.location);
   return (
     <div class="rate-bars">
-      <div><span>Allure</span><PowerBar rate={odds.stats.attraction} /></div>
-      <div class="catch"><span>Catch</span><PowerBar rate={catchIfAttracted(odds)} /></div>
+      <div><span>Allure<StatTip text={TIPS.allure} /></span><PowerBar rate={odds.stats.attraction} /></div>
+      <div class="catch"><span>Effectiveness<StatTip text={TIPS.effectiveness} /></span><PowerBar rate={catchIfAttracted(odds)} /></div>
     </div>
   );
 }
@@ -353,7 +378,7 @@ function BaitSheet({ initial, onClose }: { initial: 'bait' | 'charm'; onClose: (
           {wrongHere(chosen ?? null) && <p class="warn-text"><b>Wrong bait for the {here!.name}.</b> Every hunt here would use it up and the catch always fails. Use {goodNames}.</p>}
           {item?.kind === 'bait' && item.role && <p class="small"><b>{ROLE_NAME[item.role]}:</b> {ROLE_HELP[item.role]}.</p>}
           {item?.flavour && <p><b>{item.name}:</b> {item.flavour.description}</p>}
-          <p class="small">Catch chance {change(catchIfAttracted(before), catchIfAttracted(after), rateText)}; allure {change(before.stats.attraction, after.stats.attraction, rateText)}; power {change(before.stats.power, after.stats.power, num)}; luck {change(before.stats.luck, after.stats.luck, num)}</p>
+          <p class="small">Effectiveness {change(catchIfAttracted(before), catchIfAttracted(after), rateText)}; allure {change(before.stats.attraction, after.stats.attraction, rateText)}; power {change(before.stats.power, after.stats.power, num)}; luck {change(before.stats.luck, after.stats.luck, num)}</p>
           <button class="primary-btn wide" onClick={use}>
             {confirming ? `Yes, use ${item?.name}` : wrongHere(chosen ?? null) ? `Use ${item?.name} anyway` : chosen ? `Use ${item?.name}` : 'Take off charm'}
           </button>
