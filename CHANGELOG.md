@@ -6,6 +6,9 @@ Each version's section is also the text of its GitHub Release, so write it for p
 
 ## [Unreleased]
 
+### Changed
+- The Elf Emporium and the bait pickers now show only the bait that works in your current area. Tick "Show baits for other areas" to see all of it.
+
 ### Balance
 - Catches during a sleigh run pay full gold again, not a quarter.
 - The sleigh run no longer charges gold every hunt. Hot Cocoa now costs 2,000, and hunting a run with Hay Biscuit lets the sleigh thief take 4,000 gold whenever an elf escapes, and Hay Biscuit catches add 10% less readiness.
