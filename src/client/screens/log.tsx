@@ -97,6 +97,7 @@ function HuntRow({ row }: { row: JournalRow & { kind: 'hunt' } }) {
               : e.wrongBait
                 ? <>Escaped. The {e.baitLeft ? itemName(e.baitLeft.item) : 'bait'} doesn't tempt elves here, so the catch could not happen.</>
                 : <>Escaped. {rateText(e.catchChance ?? 0)} chance</>}
+          {e.thief ? <div class="muted small">The sleigh thief pillaged the sleigh for an extra {num(e.thief)} gold looking for <b class="hot-cocoa-red">Hot Cocoa</b>.</div> : null}
           {e.objective && <ObjectiveNote o={e.objective} itemName={itemName} />}
           <HuntExtras e={e} />
           <BaitLeft e={e} itemName={itemName} />

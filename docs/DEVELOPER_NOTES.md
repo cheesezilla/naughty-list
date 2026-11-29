@@ -1112,7 +1112,7 @@ Rule (eddy): hunting never spends gold directly; gold only leaves through bait (
 - Upkeep is removed (`upkeep` becomes `thiefGold` on the sleigh run objective, 800).
 - **Hot Cocoa 1,200 to 1,500** (the premium Stables bait, +300 per hunt).
 - Budget Hay Biscuit still works on a run, so the toll cannot just move into one bait. Instead, while a run is on and the armed bait is not a `push` bait, the sleigh thief takes `thiefGold` on **every escape** (never below the 100-gold floor; counted in `entry.pillage.gold` and `entry.thief`; Cosy Mittens, hunt shields and Snow Globe still stop it). About 35% of run hunts escape, so a run on Hay Biscuit costs about the old 300 per hunt in expectation.
-- UI: the Stables objective card and run panel say that budget bait draws the thief and premium bait is safe; the gold shows as pillage in the hunt log.
+- UI: the Stables objective card and run panel say that budget bait draws the thief and premium bait is safe; the hunt log says the sleigh thief pillaged the sleigh for an extra 800 gold looking for Hot Cocoa (Hot Cocoa in bold red).
 - Balance 1d models the thief (net per hunt on a run, recommended gear: -284, was -288; beginner -437, was -386). The simulator bot runs on push bait, so it never meets the thief. Sim 200 players: median 1,692 hunts to rank 5, 1,783 to catch every elf. No balance flag changed.
 
 ## Area baits and the sleigh run cost (eddy, 28 Nov 2026, built on integration)

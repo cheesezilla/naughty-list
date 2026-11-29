@@ -789,3 +789,5 @@ body.pillaged .hunt-btn { animation: pillage-shake 0.45s ease-in-out; }
 
 /* Keep the sheets opened from the dock above the bottom nav (the sticky dock is its own stacking context). */
 .hunt-dock { z-index: 25; }
+
+.hot-cocoa-red { color: var(--red); font-weight: 700; }
