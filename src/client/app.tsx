@@ -134,7 +134,7 @@ function Playing({ content, me, onLogout }: { content: Content; me: MeResponse; 
       celebrate(r.newAchievements ?? []);
       if (r.entry.kind === 'hunt') {
         const e = r.entry.entry;
-        setSession((s) => ({ ...s, hunts: s.hunts + 1, earned: s.earned + e.gold, spent: s.spent + (e.baitCost ?? 0) + (e.upkeep ?? 0) + (e.pillage?.gold ?? 0) }));
+        setSession((s) => ({ ...s, hunts: s.hunts + 1, earned: s.earned + e.gold, spent: s.spent + (e.baitCost ?? 0) + (e.pillage?.gold ?? 0) }));
         const imp = e.imp ? data.imps.get(e.imp) : undefined;
         if (e.outcome === 'catch' && e.firstCatch && e.imp) setNewCatch({ imp: e.imp, points: e.points ?? 0, quiet: !getPrefs().newCatchPopups });
         if (e.rankUp) {

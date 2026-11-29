@@ -186,7 +186,7 @@ function SleighPanel({ o, s, location }: { o: Sleigh; s?: Extract<ObjectiveState
     return (
       <>
         <h3><Art slot="materials" id="silver_sleighbell" class="panel-icon" alt="" />Sleigh Run {s?.launches ? <small>{s.launches} launched</small> : null}</h3>
-        <p class="panel-line">Get the sleigh 100% ready within {o.hunts} hunts. Catches build Readiness; escaped thieves take it away. Launch it and {name(o.boss)} attacks.{(o.upkeep > 0 || o.catchGoldMult < 1) && <> A run costs gold: {o.upkeep} per hunt, and catches pay {Math.round(o.catchGoldMult * 100)}% gold.</>}</p>
+        <p class="panel-line">Get the sleigh 100% ready within {o.hunts} hunts. Catches build Readiness; escaped thieves take it away. Launch it and {name(o.boss)} attacks.{(o.thiefGold > 0 || o.catchGoldMult < 1) && <> Catches pay {Math.round(o.catchGoldMult * 100)}% gold while a run is on.{o.thiefGold > 0 && <> Hunt with a budget bait and the sleigh thief robs you of {o.thiefGold} gold every time an elf escapes; premium bait keeps him away.</>}</>}</p>
         <button class="primary-btn wide" onClick={() => act('/api/objective', { action: 'start_run' }, `Sleigh run started: ${o.hunts} hunts.`)}>Start sleigh run</button>
       </>
     );
@@ -203,7 +203,7 @@ function SleighPanel({ o, s, location }: { o: Sleigh; s?: Extract<ObjectiveState
       </div>
       <p class="panel-line"><b>Readiness {s.readiness}</b> / 100 · {s.readiness >= o.minibossFrom ? `${name(o.miniboss)} is about (${o.minibossFrom}+)` : `${name(o.miniboss)} comes at ${o.minibossFrom}`}</p>
       {last && <p class="panel-line small">Last: {last}</p>}
-      {(o.upkeep > 0 || o.catchGoldMult < 1) && <p class="panel-line small muted">While the run is on, each hunt costs {o.upkeep} gold and catches pay {Math.round(o.catchGoldMult * 100)}% gold.</p>}
+      {(o.thiefGold > 0 || o.catchGoldMult < 1) && <p class="panel-line small muted">While the run is on, catches pay {Math.round(o.catchGoldMult * 100)}% gold{o.thiefGold > 0 && <>, and with a budget bait every escape costs you {o.thiefGold} gold to the thief (premium bait is safe)</>}.</p>}
       <button class="primary-btn wide" onClick={() => { if (!sure) { setSure(true); return; } setSure(false); act('/api/objective', { action: 'abandon_run' }, 'Sleigh run abandoned.'); }}>
         {sure ? 'Tap again to abandon (Readiness resets to 0)' : 'Abandon run and restart'}
       </button>

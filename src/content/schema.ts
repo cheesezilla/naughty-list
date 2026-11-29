@@ -100,8 +100,8 @@ export const Objective = z.discriminatedUnion('type', [
     failGoldPerReadiness: z.number().nonnegative(),
     /** While a run is going, catches pay this share of their gold (the rest goes into the sleigh). */
     catchGoldMult: z.number().min(0).max(1).default(1),
-    /** Gold the run costs per hunt on top of bait, taken from what the player has. */
-    upkeep: z.number().int().nonnegative().default(0),
+    /** While a run is on, a hunt with a budget (non-push) bait loses this much gold to the thief on every escape (taken from what the player has). */
+    thiefGold: z.number().int().nonnegative().default(0),
     miniboss: id,
     boss: id,
   }),

@@ -16,7 +16,8 @@ export interface JournalEntry {
   /** The armed bait does not work in this location, so the catch could not happen. */
   wrongBait?: boolean;
   /** Gold the sleigh run cost this hunt on top of bait. */
-  upkeep?: number;
+  /** Gold lost on an escape to the sleigh-run thief (budget bait during a run); also counted in `pillage.gold`. */
+  thief?: number;
   /** Gold value of the bait this hunt used (shop price, or recipe gold per crafted bait). */
   baitCost?: number;
   /** The free fallback bait was armed because the player ran out. */
@@ -155,16 +156,11 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
   if (location.objective?.type === 'bait_ladder' && imp.id === location.objective.boss) bump(p, 'ladderBoss');
   p.seen = { ...(p.seen ?? {}), [imp.id]: (p.seen?.[imp.id] ?? 0) + 1 };
 
-  // A sleigh run in progress costs gold every hunt, and its catches pay only a share of their gold.
+  // A sleigh run in progress pays only a share of catch gold, and a budget bait draws a thief that robs every escape.
   const sleighOb = location.objective?.type === 'sleigh_run' ? location.objective : undefined;
   const sleighState = sleighOb ? p.objectives?.[location.id] : undefined;
   const runOn = !!sleighOb && sleighState?.type === 'sleigh_run' && sleighState.active;
   const runGoldMult = runOn ? sleighOb!.catchGoldMult : 1;
-  if (runOn && sleighOb!.upkeep > 0) {
-    const cost = Math.min(sleighOb!.upkeep, p.gold);
-    p.gold -= cost;
-    entry.upkeep = cost;
-  }
   const bait = p.setup.bait!;
   const baitTaken = mods.freeBait ? 0 : Math.min(mods.baitCost, count(p, bait));
   addItem(p, bait, -baitTaken);
@@ -234,6 +230,16 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
     if (!hunted) {
       const pillage = rollPillage(content, p, imp, bait, rng);
       if (pillage) entry.pillage = pillage;
+      // Hunting a run on a budget bait: the sleigh thief takes gold on every escape (never below the gold floor).
+      if (runOn && sleighOb!.thiefGold > 0 && itemOfKind(data, bait, 'bait')?.role !== 'push') {
+        const take = Math.max(0, Math.min(sleighOb!.thiefGold, p.gold - c.pillage.goldFloor));
+        if (take > 0) {
+          p.gold -= take;
+          entry.thief = take;
+          if (entry.pillage) entry.pillage.gold += take;
+          else { entry.pillage = { gold: take, points: 0 }; p.stats.pillaged = (p.stats.pillaged ?? 0) + 1; }
+        }
+      }
     } else if (mods.shield && !mods.noPillage && !shielded) useBuff(p, 'noPillage');
     track(imp, false);
   }
