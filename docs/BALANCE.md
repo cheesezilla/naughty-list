@@ -148,7 +148,7 @@ The loop (eddy, 28 Nov): **farm** a stage with its cheap bait to earn gold, **pu
 | Cookie Pantry | farm | 18 | 10 (Stale Cookie 8) | -1 (Sugar Cookie 20) | - | - | - | - | - |
 | Wrapping Room | sink | 107 | 83 (Glitter Gumdrop 24) | 73 (Golden Bow Bonbon 100) | 18 (Cookie Pantry) | 1.3x | 66 | 16 (gross 40) | 1.6x |
 | Toy Workshop | farm | 351 | 201 (Gingersnap 150) | -145 (Peppermint Bark 450) | 107 (Wrapping Room) | 1.4x | 84 | 143 (gross 293) | 1.7x |
-| Reindeer Stables | sink | 1369 | 919 (Hay Biscuit 450) | -90 (Hot Cocoa 1500) | 351 (Toy Workshop) | 1.3x | 71 | 437 (gross 887) | 2.2x |
+| Reindeer Stables | sink | 1369 | 919 (Hay Biscuit 450) | -590 (Hot Cocoa 2000) | 351 (Toy Workshop) | 1.3x | 71 | 437 (gross 887) | 2.2x |
 | Carol Loft | farm | 82 | 58 (Honey Lozenge 24) | 1 (Spiced Honey Drop 75) | 18 (Cookie Pantry) | 1.3x | 66 | 23 (gross 47) | 2.3x |
 
 **Jackpot elves** (`jackpot: true`): rare elves with a low encounter weight (more with push bait) that pay far more gold than the area's usual catch, enough to feel like a leap forward or to buy part of the next area's gear. Recommended gear, best set per bait. **Share of income** = jackpot gold per hunt over the area's gross gold per hunt.
@@ -276,7 +276,7 @@ Written for eddy. Findings and recommendations first, numbers second. Report 1 u
 
 ### Report 19: sleigh run catches pay full gold (200 players, seed 1, Cheer and events on)
 
-eddy: catches during a sleigh run pay 100% gold, not 25% (`catchGoldMult` 0.25 to 1). Only check 1d moves.
+eddy: catches during a sleigh run pay 100% gold, not 25% (`catchGoldMult` 0.25 to 1). Follow-up the same day: Hot Cocoa 1,500 to 2,000. Only checks 1c to 1e move.
 
 | Metric | Before | After |
 | --- | --- | --- |
@@ -286,6 +286,8 @@ eddy: catches during a sleigh run pay 100% gold, not 25% (`catchGoldMult` 0.25 t
 | Run on, net per hunt after bait | -284 | +752 (off +919) |
 | Runs that launch | 40% | 40% |
 | Balance flags | 9 | 9 (unchanged) |
+
+Hot Cocoa runs (Recommended gear): gold per hunt about 1,541 to 1,557 on, so net about +41 to +57 at 1,500 and about -460 at 2,000. Hay Biscuit runs still net +752 per hunt (check 1d, which picks the best bait), so the budget-bait run is the better deal; the thief would need to take about 4,000 per escape to close that. Final sim: median 1,704 hunts to rank 5 (197 of 200), median 1,721 to catch every elf.
 
 The run is no longer a gold sink: it earns about 18% less than hunting with the run off. Cinderhoof's two launches still cost 2,000 gold and a Silver Sleighbell each.
 
