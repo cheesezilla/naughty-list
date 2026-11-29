@@ -7,11 +7,18 @@ A Christmas elf-trapping browser game for eddy and friends. Scrinch, a horned de
 - Every hunt meets an elf (Allure), a Cheer Meter gives pick-1-of-3 boons, and Santa and Mrs. Claus drop in with gifts. Achievements, badges and a hunters' leaderboard keep friends competing.
 - Phone-first web page with original art, accounts with open sign-up, server-side hunts and SQLite saves.
 
-## Current version: 1.0.3
+## Current version: 1.1.0
 
 Release notes for every version are in [CHANGELOG.md](CHANGELOG.md). The version lives in `package.json`.
 
 ### What's new
+
+1.1.0 (2026-11-29), economy and balance:
+
+- Every area has its own bait; the wrong bait always fails. Cheap bait farms gold, pricey bait pushes at rares and bosses, and free Pantry Crumbs keep you hunting.
+- Sleigh run: no per-hunt gold, Hot Cocoa 2,000, thief takes 4,000 on Hay Biscuit escapes, catches pay full gold.
+- Attraction is now Allure; the Jingle Bell Charm adds +0.5. The Cheer Meter moves onto the Hunt button. Catch is now Effectiveness.
+- New Steam Pearl and sealed Tide trap; saved gold and points are capped once to fit the new economy.
 
 1.0.3 (2026-11-28), patch:
 
