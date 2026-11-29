@@ -3,7 +3,7 @@ import { hunt } from '../src/engine/hunt.js';
 import { huntOdds } from '../src/engine/odds.js';
 import { objectiveAction } from '../src/engine/objectives.js';
 import { newPlayer, type PlayerState } from '../src/engine/player.js';
-import { content, scripted, withConstants } from './helpers.js';
+import { content, scripted, withAllure } from './helpers.js';
 
 const at = (location: string, setup: Partial<PlayerState['setup']> = {}, inventory: Record<string, number> = {}): PlayerState => {
   const p = newPlayer(content);
@@ -21,11 +21,10 @@ const ok = (r: ReturnType<typeof hunt>) => {
   if (!r.ok) throw new Error(r.error);
   return r;
 };
-// Allure is made neutral (baseline = the setup's attraction) so these read the plain bait weights.
+// Allure is made neutral (every bait rated 1, no gear bonus) so these read the plain bait weights.
 const encounter = (p: PlayerState, bait: string) => {
   const setup = { ...p.setup, bait };
-  const a = huntOdds(content, setup, p.location).stats.attraction || 1;
-  return Object.fromEntries(huntOdds(withConstants({ allure: { baseline: a } }), setup, p.location).imps.map((o) => [o.imp.id, o.encounter]));
+  return Object.fromEntries(huntOdds(withAllure(1), setup, p.location).imps.map((o) => [o.imp.id, o.encounter]));
 };
 
 describe('Wrapping Room bait ladder', () => {

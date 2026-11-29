@@ -29,7 +29,7 @@ Release notes for every version are in [CHANGELOG.md](CHANGELOG.md). The version
 
 1.0.0 (2026-11-27), the first full release:
 
-- Every hunt now meets an elf; bait attraction became **Allure**, which pulls rarer elves.
+- Every hunt now meets an elf; bait attraction became **Allure** (and the Jingle Bell Charm now adds a big Allure boost), which pulls rarer elves.
 - **Cheer Meter** with boons and Overcharge, plus Santa and Mrs. Claus boons and free Grand Gifts.
 - Parallel Toy Workshop orders, tougher Madame Shredwell, a Cookie Pantry goals panel, and an all-elves Naughty List tab.
 - Rank 5 now needs 217,000 points.

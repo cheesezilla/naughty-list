@@ -308,7 +308,7 @@ Every hunt goes into the **hunt log**, which also records buys, crafts, travel, 
 
 ## Allure
 
-Your bait and gear set an attraction rate (capped at 95%). **Allure factor = attraction ÷ 0.8.** It multiplies the odds of **rare, mini boss and boss** elves; commons and uncommons are unchanged, so higher Allure means more rare visits. Stale Cookie is about 0.88×, the best gear around 1.2×. In the Reindeer Stables, any bait except Hot Cocoa halves attraction. The Hunt screen shows Allure as a five-step bar (Very weak to Very strong) instead of exact numbers.
+Your bait and gear set an **Allure rating** (1.00 is neutral). It multiplies the odds of **rare, mini boss and boss** elves; commons and uncommons are unchanged, so higher Allure means more rare visits. Stale Cookie is 0.88, the best shop bait and gear tops out at 1.2, and only crafted baits (Fruitcake, Golden Bow Bonbon, Gilded Cocoa) and the **Jingle Bell Charm** (+0.5, added after the cap) go beyond. In the Reindeer Stables, any bait except Hot Cocoa halves Allure. The Hunt screen shows Allure as a five-step bar (Very weak to Very strong) instead of exact numbers; item cards show each item's Allure rating.
 
 ## Luck, power and catch odds
 

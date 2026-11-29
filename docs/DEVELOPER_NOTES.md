@@ -29,7 +29,7 @@ Original review copy: https://claude.ai/artifact/VRKBh16CBkcZuN8FiqeWn9 (this fi
 | Early-game onboarding: 200 starting gold (first trap costs 300), free charms and better bait for every badge (logged in the hunt log), a close button on achievement banners and one-time beginner tips; see [Early game and tips](#early-game-and-tips) | Done | this PR |
 | Frozen top header on every main screen, auto-scroll to the Hunt log when Hunt is pressed, and the New Catch popup for the first catch of each elf (with Quiet toast); achievements show as a non-blocking banner instead of a popup; see [User interface](#user-interface) | Done | #26 |
 | Hunt-log rows for rare, mini boss and boss catches glow and shimmer in their tier colour, matching the portraits | Done | this PR |
-| Allure: attraction no longer decides whether an elf shows up. Every hunt meets an elf; attraction (now called Allure) scales the rare, mini boss and boss weights; see [Allure](#allure) | Done | this PR |
+| Allure: every hunt meets an elf; the Allure rating (29 Nov: attraction replaced by Allure everywhere, standard setups capped at 1.2, Jingle Bell Charm +0.5 after the cap) scales the rare, mini boss and boss weights; see [Allure](#allure) | Done | this PR |
 | Trap effectiveness tiers: attraction and catch chance shown as five-tier power bars (Very weak to Very strong) instead of exact percentages; an admin toggle on More > Admin brings the percentages back for tuning; see [Trap effectiveness tiers](#trap-effectiveness-tiers) | Done | this PR |
 | Player feedback: More > Feedback box for signed-in players, saved in its own never-wiped table, readable under More > Admin | Done | this PR |
 | Admin speed-run tools for testing: on the Admin page, boost rewards (x1 to x200), always attract and catch with full loot, add gold, jump to a rank, unlock every location, stock up supplies; see [Admin speed-run tools](#admin-speed-run-tools) | Done | this PR |
@@ -105,9 +105,9 @@ The player spends gold on bait and gear, hunts to earn gold, points and material
 
 | Slot | What it gives | Consumed? |
 | --- | --- | --- |
-| Trap | Power, power type, luck, attraction bonus | No |
-| Base | Power, luck, attraction bonus | No |
-| Bait | Attraction rate, changes which elves show up | 1 per attracted hunt |
+| Trap | Power, power type, luck, allure bonus | No |
+| Base | Power, luck, allure bonus | No |
+| Bait | Allure rating, changes which elves show up | 1 per attracted hunt |
 | Charm (optional) | A bonus such as +luck or +power % | 1 per attracted hunt |
 
 **One hunt, step by step:**
@@ -131,7 +131,7 @@ Each hunt is written to the hunt log, the main feedback screen, together with th
 All constants live in `content/constants.json` and the other content files, so they can be tuned without code changes. Code: `src/engine/odds.ts` and `src/engine/hunt.ts`.
 
 - **Power** = (trap + base + charm power) x (1 + charm power bonus). **Luck** = trap + base + charm luck.
-- **Attraction (Allure)** = min(95%, bait attraction x (1 + trap, base and charm attraction bonuses)). In the Reindeer Stables it is halved unless the bait is Hot Cocoa. It no longer rolls for an encounter; it sets the Allure multiplier, see [Allure](#allure).
+- **Allure** = bait allure + trap and base allure bonuses, capped at 1.2 (a bait rated above the cap keeps its rating), plus the charm bonus after the cap. In the Reindeer Stables it is halved unless the bait is Hot Cocoa. It no longer rolls for an encounter; it sets the Allure multiplier, see [Allure](#allure).
 - **Elf pick**: chance of elf i = its weight / sum of weights for that bait, with rare, mini boss and boss weights times the Allure factor. A location's 3 commons share about 91%, the rare elf 5%, the mini boss 3% and the boss 1%. Fruitcake doubles the rare, mini boss and boss weights.
 - **Effectiveness** E of the trap's power type against an elf: 0 (immune), 0.5 (resists), 1 (normal) or 1.5 (weak). Types: Clockwork (toy machines), Starlight (Christmas-star magic, strong against shadowy elves; called Holly before PR #17), Frost (ice magic), and Carol (a fourth type, made in the Carol Loft side area; the Toy Workshop order board and the "Three of a Kind" badge still use only the first three). From the Wrapping Room on, each location has a home type and a rival type; see [Power types by location](#power-types-by-location).
 - **Catch chance** = clamp((P x E + f x L^2) / (P x E + M), 0, 98%), where M is the elf's power and f is the luck factor of the elf's tier (`luck` in `content/constants.json`: scale 3 times a tier weight of common 1, uncommon 1, rare 0.5, mini boss 0.25, boss 0.1). Luck ignores weakness and resistance, but only counts when E > 0. See [Branching progression](#branching-progression).
@@ -143,13 +143,15 @@ All constants live in `content/constants.json` and the other content files, so t
 
 *(eddy, 26 Nov 2026.)* Before, a hunt first rolled attraction and a miss was a quiet hunt: no bait used, nothing gained. Now every hunt meets an elf, and attraction sets how strongly your bait pulls the rarer elves.
 
-- **Allure factor** = attraction / `allure.baseline` (0.8 in `content/constants.json`). It multiplies the weights of **rare, mini boss and boss** elves. Commons and uncommons are not changed, so a higher factor pushes rare visits up and the commons share down. Examples: Stale Cookie (70%) 0.88x, Peppermint Bark with gear around 95% 1.19x, Reindeer Stables without Hot Cocoa about 0.4x.
+- **Allure rating** (eddy, 29 Nov 2026; "attraction" is gone, it is all Allure now). Every bait, trap, base and charm has an `allure` number, and the rating of a setup **is** the multiplier on the weights of **rare, mini boss and boss** elves (1.00 is neutral; commons and uncommons are not changed). Standard setup = bait + trap + base (+ boon bonuses), capped at `allureCap` **1.2** in `content/constants.json`. A bait rated above the cap keeps its own rating and takes the gear bonuses on top. The **Jingle Bell Charm adds +0.5 after the cap**, so it lifts any setup, and it is the only way to reach about 1.7.
+- Ratings: shop baits (Stale Cookie 0.88, Sugar Cookie 0.98, Glitter Gumdrop 1.00, Honey Lozenge 0.98, Gingersnap 0.98, Hay Biscuit 0.98, Peppermint Bark 1.08, Spiced Honey Drop 1.08, Hot Cocoa 1.15) are the same strength as before, so no standard setup is "strong". Non-standard baits that cannot be bought are higher: Pantry Crumbs 0.70, Ribbon Candy 1.20, Fruitcake 1.30, Golden Bow Bonbon 1.30, Gilded Cocoa 1.60. Trap and base bonuses are small adds (+0.05 to +0.30, Gingerbread Cottage the top). Baits keep their separate `rareMultiplier`.
+- The Hunt screen bar is `allureRate` = rating / 2, shown in five tiers. Bait, trap, base and charm tiles show the rating as a plain number (Allure 1.08, +0.50). The old "attraction rate" is gone from the UI and the content.
+- **Why:** eddy plans rare-elf catch objectives, so Allure builds should matter. Strong Allure needs a crafted bait or the Jingle Bell Charm, not just standard gear.
 - Bait is used on every hunt (it used to be about 80% of hunts), and a hunt always ends in a catch or an escape.
-- Attraction gear (bait, traps, bases, the Jingle Bell Charm) keeps its numbers. In the UI the bar is called **Allure**.
 - The Effectiveness bar (was "Catch") now shows the overall catch chance of the hunt, averaged over the elves the setup draws.
 - Quiet hunts are gone from the engine, but old log rows with outcome `quiet` still display. The secret badge Silent Night changed to "Lose 4 elves in a row" (`bestEscapeStreak`), because nothing can be quiet now.
 - The numbers were not retuned (eddy's call): with every hunt now paying out, hunts to rank 5 dropped from 1,652 to 1,289 (see Simulator).
-- Code: `allureFactor()` and `impWeights()` in `src/engine/odds.ts`, `hunt()` in `src/engine/hunt.ts`. Admin "always attract and catch" forces the catch (chance 1, even against an elf immune to the armed trap type, such as Cinderhoof vs Starlight) and the loot.
+- Code: `setupStats()` (rating), `allureRate()` and `impWeights()` in `src/engine/odds.ts`, `hunt()` in `src/engine/hunt.ts`. Admin "always attract and catch" forces the catch (chance 1, even against an elf immune to the armed trap type, such as Cinderhoof vs Starlight) and the loot.
 
 ## Pacing without a cooldown
 
@@ -331,47 +333,47 @@ The home types are data (`homeTypes` per location in `locations.json`; the Cooki
 
 **Traps**
 
-| Trap | Type | Power | Luck | Attraction | Rank | Price |
+| Trap | Type | Power | Luck | Allure | Rank | Price |
 | --- | --- | --- | --- | --- | --- | --- |
 | Starlit Stocking | S | 60 | 0 | | 1 | Starter |
 | Jack-in-the-Box | C | 150 | 1 | | 1 | 300 gold |
 | Star Lantern | S | 300 | 2 | | 2 | 1,200 gold |
 | Carol Horn | Carol | 600 | 1 | | 2 | Crafted (Carol Loft) |
-| Icicle Jar | F | 500 | 2 | +5% | 2 | 3,000 gold |
+| Icicle Jar | F | 500 | 2 | +0.05 | 2 | 3,000 gold |
 | Nutcracker Jaws | C | 900 | 3 | | 3 | 9,000 gold |
-| Constellation Wreath | S | 1,400 | 5 | +5% | 3 | Crafted |
+| Constellation Wreath | S | 1,400 | 5 | +0.05 | 3 | Crafted |
 | Snow Globe Prison | F | 1,800 | 4 | | 4 | 25,000 gold |
-| Sleigh-Bell Snapper | C | 2,600 | 6 | +5% | 4 | Crafted (v1 capstone) |
+| Sleigh-Bell Snapper | C | 2,600 | 6 | +0.05 | 4 | Crafted (v1 capstone) |
 | Tidepool Pail | Tide | ??? | ??? | | 4 | Crafted, sealed: power and luck are secret (stored as 0) and it cannot be equipped until the rank 5 Tide area exists |
 
 **Bases**
 
-| Base | Power | Luck | Attraction | Rank | Price |
+| Base | Power | Luck | Allure | Rank | Price |
 | --- | --- | --- | --- | --- | --- |
 | Cardboard Box | 20 | 0 | | 1 | Starter |
 | Gingerbread Slab | 80 | 1 | | 1 | 500 gold |
-| Candy Cane Platform | 200 | 1 | +5% | 2 | 2,500 gold |
+| Candy Cane Platform | 200 | 1 | +0.05 | 2 | 2,500 gold |
 | Ice Block | 400 | 3 | | 3 | 8,000 gold |
-| Yule Log Base | 800 | 5 | +10% | 3 | Crafted |
+| Yule Log Base | 800 | 5 | +0.10 | 3 | Crafted |
 
 **Baits**
 
-| Bait | Attraction | Effect | Rank | Price |
+| Bait | Allure | Effect | Rank | Price |
 | --- | --- | --- | --- | --- |
-| Stale Cookie | 70% | Works everywhere | 1 | 8 gold |
-| Sugar Cookie | 78% | Draws more Sootcaps in the Pantry | 1 | 20 gold |
-| Peppermint Bark | 82% | | 3 | 50 gold |
-| Fruitcake | 85% | Doubles uncommon, rare, mini boss and boss odds (cannot skip the Wrapping Room ladder) | 2 | Crafted |
-| Hot Cocoa | 88% | Stable elves show up at half rate with any other bait | 4 | 90 gold |
-| Ribbon Candy | 82% | Wrapping Room tier 2: draws the Glitterbug and Spoolwick | 2 | Crafted |
-| Golden Bow Bonbon | 86% | Wrapping Room tier 3: the only bait Madame Shredwell takes | 2 | Crafted |
+| Stale Cookie | 0.88 | Works everywhere | 1 | 8 gold |
+| Sugar Cookie | 0.98 | Draws more Sootcaps in the Pantry | 1 | 20 gold |
+| Peppermint Bark | 1.08 | | 3 | 50 gold |
+| Fruitcake | 1.30 | Doubles uncommon, rare, mini boss and boss odds (cannot skip the Wrapping Room ladder) | 2 | Crafted |
+| Hot Cocoa | 1.15 | Stable elves show up at half rate with any other bait | 4 | 90 gold |
+| Ribbon Candy | 1.20 | Wrapping Room tier 2: draws the Glitterbug and Spoolwick | 2 | Crafted |
+| Golden Bow Bonbon | 1.30 | Wrapping Room tier 3: the only bait Madame Shredwell takes | 2 | Crafted |
 
 **Charms** (one used per attracted hunt)
 
 | Charm | Effect | Rank | Price |
 | --- | --- | --- | --- |
 | Mistletoe Charm | +4 luck | 1 | 30 gold |
-| Jingle Bell Charm | +15% attraction | 2 | 25 gold |
+| Jingle Bell Charm | +0.5 Allure after the cap (reworked 29 Nov: rare, mini boss and boss weights x1.5 on a neutral setup, with any bait) | 2 | 25 gold |
 | Wind-up Key Charm | +35% power | 3 | 60 gold |
 
 ## New bases: power, attraction and luck
@@ -391,10 +393,10 @@ Built in #21. Six optional bases in two tiers. In each tier there is one base fo
 | Base | Leaning | Power | Luck | Attraction | Affinity | Rank | How to get it |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Toffee Anvil | Power | 300 | 0 | | | 2 | 3,500 gold |
-| Chestnut Brazier | Attraction | 100 | 1 | +15% | | 2 | 3,500 gold |
+| Chestnut Brazier | Allure | 100 | 1 | +0.15 | | 2 | 3,500 gold |
 | Wishbone Plinth | Luck | 50 | 4 | | | 2 | 4,500 gold |
 | Sleigh Runner | Power | 1,300 | 2 | | Clockwork +10% power | 4 | Crafted: 2 Silver Sleighbell, 2 Toymaker's Gear, 12,000 gold |
-| Gingerbread Cottage | Attraction | 1,550 | 4 | +30% | Frost +10% power | 4 | Crafted: 3 Cookie Tin, 2 Golden Ribbon, 1 Candy Cane Platform, 8,000 gold |
+| Gingerbread Cottage | Allure | 1,550 | 4 | +0.30 | Frost +10% power | 4 | Crafted: 3 Cookie Tin, 2 Golden Ribbon, 1 Candy Cane Platform, 8,000 gold |
 | Wishing Star Pedestal | Luck | 300 | 9 | | Starlight or Carol +10% power | 4 | Crafted: 1 Clockwork Heart, 2 Enchanted Wrapping, 4 Sugar Glass, 12,000 gold |
 
 The rank 2 shop bases sit beside the Candy Cane Platform as sidegrades; none of them replaces the Ice Block (400 power, 3 luck, 8,000 gold), which stays the all-round rank 3 shop base. The rank 4 bases are crafted from loot of the mini bosses and bosses, so they come once a player has farmed the Toy Workshop and the Stables. The Gingerbread Cottage uses up a Candy Cane Platform, so a player who wants it keeps the platform until then. Names are working titles. They follow the theme and copy nothing from other games.
@@ -1656,6 +1658,7 @@ To stay on a version or roll back, set the image line to `ghcr.io/cheesezilla/na
 | 2026-11-29 | this PR | **Reindeer Stables tips reworded (eddy).** The Sleigh Run box no longer shows the Hot Cocoa tip while a run is on. The five "How to clear" tips (`content/story.json`) now read: Frost power-type hint, start a 40-hunt run, catches build Readiness and escaped Bell Thieves and Harness Snippers take it away, use Hot Cocoa on a run, reach 100 Readiness and launch twice to face Cinderhoof. The Abandon run button now uses the same primary button style as Start sleigh run (still asks for a second tap). No rules or numbers changed. Wiki updated; the UI canvas has no row for this text |
 | 2026-11-29 | this PR | **Hunt dock fixes (eddy).** The segment strip no longer takes taps, so a tap anywhere on the Hunt button hunts; only the small `CHEER n/10 ⓘ` label pill (and the chips) open the Cheer details sheet. The Hunt button grows to 88px to fit the pill. Sheets opened from the dock no longer sit under the bottom nav (`.hunt-dock` z-index 25 lifts its stacking context above the nav). Client only |
 | 2026-11-29 | this PR | **Hunt dock: the Hunt button is the Cheer Meter (eddy).** The Cheer card, boon chips and Santa's favour bar no longer sit in the scroll. The pinned Hunt button is now 80px tall with the 10 Cheer segments and a `CHEER n/10` label along its bottom edge (15 segments and `OVERCHARGED` when held); active boons, Santa gifts and event buffs are chips on its top edge (name plus hunts or uses left, `✦` = Surge). At 10 the segments glow and the button splits into Hunt and a gold **Cash in** (**Pick a boon** when a draw waits). Tapping the label, segments or a chip opens a **Cheer and boons** sheet (meter text, effects with their text, Santa's mood, Hold the charge, Cash in); a pending Santa or Mrs. Claus gift card sits above the dock. Favour display is isolated in `FavourRow` (`src/client/screens/cheer.tsx`): a mood word (Cold under 15%, Warm, Merry from 30%, Glowing from 50%), admin also sees the %. Client only, no rules or numbers changed. UI canvas: row "Hunt dock" |
+| 2026-11-29 | this PR | **Attraction is now Allure (eddy).** Every `attraction` field, stat and label became `allure`; the rating is the multiplier on rare, mini boss and boss weights directly (`allure.baseline` removed, `attractionCap` 0.95 became `allureCap` 1.2). Shop baits keep their old strength; non-standard baits raised (Ribbon Candy 1.20, Fruitcake and Golden Bow Bonbon 1.30, Gilded Cocoa 1.60); trap and base bonuses are flat adds. **Jingle Bell Charm reworked**: +0.5 Allure after the cap (was +15% attraction, mostly lost to the cap). Allure ratings now show on bait, trap, base and charm tiles. Sim, 200 players, seed 1: median hunts to rank 5 1,693 to 1,628 (-4%), to catch every elf 1,727 to 1,719; `npm run balance` flags unchanged (9) |
 | 2026-11-28 | this PR | **Steam Pearl and the sealed Tidepool Pail (eddy).** Cinderhoof drops a Steam Pearl 40% of the time on a catch (second `loot` entry beside Brimstone Coal), sells for 600. Three pearls, 2 Silver Sleighbell, a Snow Globe Prison (used up) and 20,000 gold craft the Tidepool Pail, a trap of the new water type **Tide** (a side type like Carol: `PowerType` gains `tide`, medal, badge art, `catches_tide`). It is meant for a rank 5 Tide area that is not built, so it is **sealed**: new optional `sealed` on traps in `content/items.json`, power and luck stored as 0 (nothing to leak), the client shows Power and Luck as ???, `equip` refuses it ("can't be used yet") and the Equip button reads Not usable yet. No elf is weak or resistant to Tide yet, and Cinderhoof's catch rate is unchanged (26.3% best build; Grimbolt 59.1%). `npm run balance` ignores sealed traps and shows the same flags as before; removed from the Stables recommended traps. Placeholder SVG art. When the Tide area ships, set its real stats and remove `sealed` |
 | 2026-11-28 | this PR | **One-time gold and points cap for existing players (eddy, proposed).** Endgame saves hold far more gold and points than the farm and sink economy (#87) expects, so new content would be trivial. `constants.economyReset` (`id`, `goldByRank`, `pointsGapShare`) drives `Store.applyEconomyReset`, called from `server/main.ts` after content loads. It runs once per `id`: the first start with the new image lowers each player's gold to `goldByRank[rank-1]` (750 / 4,250 / 14,000 / 55,000, about 40 hunts of the best farm area's gross gold for the rank) and points to their rank threshold plus `pointsGapShare` (0.25) of the gap to the next rank (0 at the top), so nobody drops a rank; values are only ever lowered. Items, gear, catches, badges, the log, feedback and accounts are untouched. Done marker and every player's old gold and points are stored in `settings` under `economy_reset:<id>` so a save can be restored by hand. Reopening the save or redeploying does nothing more; a fresh save is marked done. Bump `id` to run a later reset. Players are told in the next release notes. No other game numbers changed |
 | 2026-11-28 | this PR | **Placeholder art replaced (eddy).** The 7 area and top-tier baits, the 3 Cheer charms, the Steam Pearl, the Tidepool Pail trap and the Tide badge that were still generated SVG are now custom ChatGPT WebP (512x512, transparent). SVGs deleted, manifest sources are `custom`. No game rules or numbers changed. |

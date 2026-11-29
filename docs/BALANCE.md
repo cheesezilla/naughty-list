@@ -126,7 +126,7 @@ Net gold per hunt = expected gold from catches (encounter weight x catch rate x 
 | Cookie Pantry | 1 | 10 (gold 18, Stale Cookie 8) | 10 (gold 18, Stale Cookie 8) | 24 (gold 32, Stale Cookie 8) | 3% |
 | Wrapping Room | 2 | 53 (gold 77, Glitter Gumdrop 24) | 83 (gold 107, Glitter Gumdrop 24) | 95 (gold 119, Glitter Gumdrop 24) | 10% |
 | Toy Workshop | 3 | 135 (gold 285, Gingersnap 150) | 201 (gold 351, Gingersnap 150) | 267 (gold 417, Gingersnap 150) | 29% |
-| Reindeer Stables | 4 | 743 (gold 1193, Hay Biscuit 450) | 919 (gold 1369, Hay Biscuit 450) | 919 (gold 1369, Hay Biscuit 450) | 100% |
+| Reindeer Stables | 4 | 744 (gold 1194, Hay Biscuit 450) | 920 (gold 1370, Hay Biscuit 450) | 920 (gold 1370, Hay Biscuit 450) | 100% |
 | Carol Loft | 2 | 54 (gold 78, Honey Lozenge 24) | 58 (gold 82, Honey Lozenge 24) | 86 (gold 110, Honey Lozenge 24) | 9% |
 
 ### 1d. Reindeer Stables: gold per hunt with the sleigh run off and on
@@ -135,17 +135,17 @@ Net gold per hunt = expected gold from catches (encounter weight x catch rate x 
 
 | Gear | Setup used | Gold / hunt, ride off | Gold / hunt, ride on (after thief) | On vs off | Hunts per run | Runs that launch | Net per hunt after bait (off / on) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1. Beginner | Snow Globe Prison + Yule Log Base | 1250 | 1335 | +7% | 38.6 | 20% | -750 / -665 |
-| 2. Recommended | Sleigh-Bell Snapper + Gingerbread Cottage | 1369 | 12 | -99% | 37.3 | 37% | 919 / -438 |
-| 3. Endgame | Sleigh-Bell Snapper + Gingerbread Cottage | 1369 | 12 | -99% | 37.3 | 37% | 919 / -438 |
+| 1. Beginner | Snow Globe Prison + Yule Log Base | 1251 | 1337 | +7% | 38.6 | 21% | -749 / -663 |
+| 2. Recommended | Sleigh-Bell Snapper + Gingerbread Cottage | 1370 | 14 | -99% | 37.3 | 37% | 920 / -436 |
+| 3. Endgame | Sleigh-Bell Snapper + Gingerbread Cottage | 1370 | 14 | -99% | 37.3 | 37% | 920 / -436 |
 **Cost per launch by bait.** Net per hunt on a run, the hunts a run lasts, and the gold lost per launch (negative net per hunt x hunts per run / launches per run; launch payouts are already in the net). The bait with the lower cost per launch is the better run bait.
 
 | Gear | Bait | Setup | Net per hunt on a run | Hunts per run | Runs that launch | Gold lost per launch |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2. Recommended | hot_cocoa | Snow Globe Prison + Gingerbread Cottage | -440 | 36.2 | 47% | 34060 |
-| 2. Recommended | hay_biscuit | Sleigh-Bell Snapper + Gingerbread Cottage | -438 | 37.3 | 37% | 44115 |
-| 3. Endgame | hot_cocoa | Snow Globe Prison + Gingerbread Cottage | -440 | 36.2 | 47% | 34060 |
-| 3. Endgame | hay_biscuit | Sleigh-Bell Snapper + Gingerbread Cottage | -438 | 37.3 | 37% | 44115 |
+| 2. Recommended | hot_cocoa | Snow Globe Prison + Gingerbread Cottage | -438 | 36.2 | 47% | 33724 |
+| 2. Recommended | hay_biscuit | Sleigh-Bell Snapper + Gingerbread Cottage | -436 | 37.3 | 37% | 43838 |
+| 3. Endgame | hot_cocoa | Snow Globe Prison + Gingerbread Cottage | -438 | 36.2 | 47% | 33724 |
+| 3. Endgame | hay_biscuit | Sleigh-Bell Snapper + Gingerbread Cottage | -436 | 37.3 | 37% | 43838 |
 
 ### 1e. Farm and push: the loop in every area
 
@@ -153,26 +153,26 @@ The loop (eddy, 28 Nov): **farm** a stage with its cheap bait to earn gold, **pu
 
 | Area | Stage | Gross gold / hunt (farm bait) | Farm: net gold / hunt (bait, cost) | Push: net gold / hunt (bait, cost) | Previous area earns / hunt | Farm bait cost vs previous earnings | Intended trap cost in hunts of previous area | Arrival: net / hunt with the previous area's gear | Arrival vs previous farm |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Cookie Pantry | farm | 18 | 10 (Stale Cookie 8) | -1 (Sugar Cookie 20) | - | - | - | - | - |
-| Wrapping Room | sink | 107 | 83 (Glitter Gumdrop 24) | 73 (Golden Bow Bonbon 100) | 18 (Cookie Pantry) | 1.3x | 66 | 16 (gross 40) | 1.6x |
-| Toy Workshop | farm | 351 | 201 (Gingersnap 150) | -145 (Peppermint Bark 450) | 107 (Wrapping Room) | 1.4x | 84 | 143 (gross 293) | 1.7x |
-| Reindeer Stables | sink | 1369 | 919 (Hay Biscuit 450) | -590 (Hot Cocoa 2000) | 351 (Toy Workshop) | 1.3x | 71 | 437 (gross 887) | 2.2x |
+| Cookie Pantry | farm | 18 | 10 (Stale Cookie 8) | -0 (Sugar Cookie 20) | - | - | - | - | - |
+| Wrapping Room | sink | 107 | 83 (Glitter Gumdrop 24) | 77 (Golden Bow Bonbon 100) | 18 (Cookie Pantry) | 1.3x | 66 | 16 (gross 40) | 1.6x |
+| Toy Workshop | farm | 351 | 201 (Gingersnap 150) | -145 (Peppermint Bark 450) | 107 (Wrapping Room) | 1.4x | 84 | 144 (gross 294) | 1.7x |
+| Reindeer Stables | sink | 1370 | 920 (Hay Biscuit 450) | -588 (Hot Cocoa 2000) | 351 (Toy Workshop) | 1.3x | 71 | 437 (gross 887) | 2.2x |
 | Carol Loft | farm | 82 | 58 (Honey Lozenge 24) | 1 (Spiced Honey Drop 75) | 18 (Cookie Pantry) | 1.3x | 66 | 23 (gross 47) | 2.3x |
 
 **Jackpot elves** (`jackpot: true`): rare elves with a low encounter weight (more with push bait) that pay far more gold than the area's usual catch, enough to feel like a leap forward or to buy part of the next area's gear. Recommended gear, best set per bait. **Share of income** = jackpot gold per hunt over the area's gross gold per hunt.
 
 | Area | Jackpot elf | Gold per catch | Bait | Encounter | Hunts per jackpot catch | Share of income | Worth, next area's intended trap |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Cookie Pantry | Gingerbread Rascal | 150 | farm: Stale Cookie | 4.4% | 56 | 14.8% | 13% of Star Lantern |
-| Cookie Pantry | Gingerbread Rascal | 150 | push: Sugar Cookie | 7.1% | 35 | 22.2% | 13% of Star Lantern |
+| Cookie Pantry | Gingerbread Rascal | 150 | farm: Stale Cookie | 4.4% | 56 | 14.9% | 13% of Star Lantern |
+| Cookie Pantry | Gingerbread Rascal | 150 | push: Sugar Cookie | 7.1% | 34 | 22.3% | 13% of Star Lantern |
 | Wrapping Room | Glitterbug | 500 | farm: Glitter Gumdrop | 0.0% | - | 0.0% | 6% of Nutcracker Jaws |
-| Wrapping Room | Glitterbug | 500 | push: Golden Bow Bonbon | 10.5% | 12 | 21.9% | 6% of Nutcracker Jaws |
-| Toy Workshop | Wind-up Elf | 1500 | farm: Gingersnap | 4.7% | 28 | 15.2% | 6% of Snow Globe Prison |
-| Toy Workshop | Wind-up Elf | 1500 | push: Peppermint Bark | 7.2% | 18 | 23.7% | 6% of Snow Globe Prison |
-| Reindeer Stables | Carrot Crook | 5200 | farm: Hay Biscuit | 5.0% | 29 | 13.0% | - |
-| Reindeer Stables | Carrot Crook | 5200 | push: Hot Cocoa | 7.3% | 20 | 18.3% | - |
-| Carol Loft | Silver Piper | 380 | farm: Honey Lozenge | 5.1% | 28 | 16.7% | 4% of Nutcracker Jaws |
-| Carol Loft | Silver Piper | 380 | push: Spiced Honey Drop | 7.8% | 18 | 23.1% | 4% of Nutcracker Jaws |
+| Wrapping Room | Glitterbug | 500 | push: Golden Bow Bonbon | 10.7% | 12 | 21.8% | 6% of Nutcracker Jaws |
+| Toy Workshop | Wind-up Elf | 1500 | farm: Gingersnap | 4.7% | 28 | 15.3% | 6% of Snow Globe Prison |
+| Toy Workshop | Wind-up Elf | 1500 | push: Peppermint Bark | 7.3% | 18 | 22.4% | 6% of Snow Globe Prison |
+| Reindeer Stables | Carrot Crook | 5200 | farm: Hay Biscuit | 5.0% | 29 | 13.1% | - |
+| Reindeer Stables | Carrot Crook | 5200 | push: Hot Cocoa | 7.3% | 20 | 18.5% | - |
+| Carol Loft | Silver Piper | 380 | farm: Honey Lozenge | 5.1% | 28 | 16.8% | 4% of Nutcracker Jaws |
+| Carol Loft | Silver Piper | 380 | push: Spiced Honey Drop | 7.9% | 18 | 23.1% | 4% of Nutcracker Jaws |
 
 ### 2. Rare, mini boss and boss catch rates: fresh player vs endgame gear
 
@@ -263,7 +263,7 @@ Gain = mean change in catch rate (best setup per elf) from owning the item, over
 | Mistletoe Charm | 0 power / 0% / 4 luck | 30 | +2.3 | +0.6 | +1.8 | ok |
 | Wind-up Key Charm | 0 power / +35% / 0 luck | 60 | +1.9 | +5.4 | +2.7 | ok |
 
-Attraction and Cheer charms (Jingle Bell, Cheer charms) do not change catch chance and are not measured here.
+Allure and Cheer charms (Jingle Bell, Cheer charms) do not change catch chance and are not measured here.
 
 ### 7. Top setups in each area (commons, every trap x base x charm)
 
@@ -281,6 +281,10 @@ Attraction and Cheer charms (Jingle Bell, Cheer charms) do not change catch chan
 Written for eddy. Findings and recommendations first, numbers second. Report 1 used `npm run simulate -- --players 1000 --seeds 5` (5,000 virtual hunters). Report 2 uses 1,000 players, seed 1 per scenario (eddy asked to cut the run time); the baseline there is 1,286 against 1,291 above, so the two agree within 0.5%. Tuning is a separate task: nothing in `content/` changed.
 
 **Standard game-length metrics (eddy, 27 Nov): every report states both.** (1) Median hunts to rank 5. (2) Hunts to catch every elf, 100% of the Naughty List portraits, Carol Loft and bosses included. The simulator prints both at the top of every run, with the mean, p10, p90 and the share of players who finish (cap 20,000 hunts, `--max-collect-hunts`).
+
+### Report 21: Allure rework and Jingle Bell Charm (200 players, seed 1, Cheer and events on)
+
+eddy: attraction became Allure; shop baits keep their strength (0.88 to 1.15), crafted baits are higher (1.2 to 1.6), standard setups cap at 1.2 and the Jingle Bell Charm adds +0.5 after the cap. Median hunts to rank 5 went 1,693 to 1,628 (-4%), hunts to catch every elf 1,727 to 1,719 (198 of 200 finish); ranks 3 and 4 each about 2% faster. `npm run balance` unchanged: 9 flags before and after, since it does not model Allure.
 
 ### Report 20: Hay Biscuit draws small fry on a sleigh run (200 players, seed 1, Cheer and events on)
 

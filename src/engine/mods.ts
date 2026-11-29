@@ -6,8 +6,8 @@ export interface Mods {
   powerMult: number;
   luckAdd: number;
   luckMult: number;
-  /** Added to the trap, base and charm Allure bonus, before the attraction cap. */
-  attractionBonus: number;
+  /** Added to the trap, base and charm Allure bonus, before the allure cap. */
+  allureBonus: number;
   /** Multiplies the rare, mini boss and boss weights after the cap (event Allure buffs and Starfall). */
   allureMult: number;
   goldMult: number;
@@ -31,7 +31,7 @@ export interface Mods {
 }
 
 export const noMods = (): Mods => ({
-  powerMult: 1, luckAdd: 0, luckMult: 1, attractionBonus: 0, allureMult: 1, goldMult: 1, pointsMult: 1, ticket: 1,
+  powerMult: 1, luckAdd: 0, luckMult: 1, allureBonus: 0, allureMult: 1, goldMult: 1, pointsMult: 1, ticket: 1,
   lootMult: 1, minLoot: 0, freeBait: false, baitCost: 1, noPillage: false, shield: false, bossShield: 0,
   mulligan: false, bossBell: false, pipMult: 1, freeEscape: false,
 });
@@ -65,7 +65,7 @@ export function modsOf(content: Content, p: PlayerState): Mods {
     if (e.freeBait) m.freeBait = true;
     if (e.powerMult) cheerPower *= sc(e.powerMult);
     if (e.luckAdd) m.luckAdd += e.luckAdd * scale;
-    if (e.attractionBonus) m.attractionBonus += e.attractionBonus * scale;
+    if (e.allureBonus) m.allureBonus += e.allureBonus * scale;
     if (e.noPillage) m.noPillage = true;
     if (e.rareMult) m.allureMult *= sc(e.rareMult);
     if (e.lootMult) m.lootMult *= sc(e.lootMult);

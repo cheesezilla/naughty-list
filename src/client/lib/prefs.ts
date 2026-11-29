@@ -9,7 +9,7 @@ export interface Prefs {
   spaceHunts: boolean;
   /** Show a full popup for a first catch, or only a small toast. */
   newCatchPopups: boolean;
-  /** Admins only: show exact attraction and catch percentages next to the tier bars. */
+  /** Admins only: show exact allure and catch percentages next to the tier bars. */
   exactOdds: boolean;
   /** Admins only: show the "Gold this session" card on the hunt screen. */
   showGoldSession: boolean;

@@ -16,7 +16,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { loadContent } from '../src/content/load.js';
 import type { Content, Imp, Location } from '../src/content/schema.js';
 import { baitGoldValue, gameData } from '../src/engine/data.js';
-import { allureFactor, baitWorksHere, catchChance, huntOdds, impWeights, luckFactor, setupStats } from '../src/engine/odds.js';
+import { baitWorksHere, catchChance, huntOdds, impWeights, luckFactor, setupStats } from '../src/engine/odds.js';
 
 const args = process.argv.slice(2);
 const flag = (n: string) => args.includes(`--${n}`);
@@ -192,7 +192,7 @@ const goldRows: { id: string; beg: number; rec: number; end: number }[] = [];
     const allSets: Setup[] = allTraps.flatMap((trap) => allBases.map((base) => ({ trap, base, charm: null })));
     const run = (s: Setup, baitId: string, price: number) => {
       const stats = setupStats(content, { ...s, bait: baitId }, loc);
-      const ws = impWeights(data, loc, baitId, allureFactor(content.constants, stats.attraction));
+      const ws = impWeights(data, loc, baitId, stats.allure);
       const baitRole = shop.find((x) => x.id === baitId)?.role;
       const thief = baitRole === 'push' ? 0 : (ob.thiefGold ?? 0);
       const wsHot = ws.map((w, j) => (loc.imps[j]!.id === ob.miniboss ? ob.minibossWeight : w));
@@ -516,7 +516,7 @@ h('### 6. Charms: what a catch charm adds on top of the best setup');
     if (st.startsWith('FLAG')) warn('charm', c.name, `${c.name}: ${st.slice(6)} (adds ${pp(avg(commonG))} pts on commons, ${pp(avg(bossG))} on bosses and mini bosses, ${pp(avg(allG))} overall to the best setup).`);
   }
   table(['Charm', 'Stats', 'Price', 'Commons (pts)', 'Mini bosses and bosses (pts)', 'All elves (pts)', 'Status'], rows);
-  out.push('', 'Attraction and Cheer charms (Jingle Bell, Cheer charms) do not change catch chance and are not measured here.');
+  out.push('', 'Allure and Cheer charms (Jingle Bell, Cheer charms) do not change catch chance and are not measured here.');
 }
 
 // ---- 7. Best setups per area --------------------------------------------------------------------------------------

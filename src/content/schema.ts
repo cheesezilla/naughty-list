@@ -134,7 +134,7 @@ export const Location = z.object({
 export const Trap = z.object({
   id, name: z.string(), type: PowerType,
   power: z.number().nonnegative(), luck: z.number().nonnegative(),
-  attraction: z.number().optional(), rank: z.number().int().positive(), price,
+  allure: z.number().optional(), rank: z.number().int().positive(), price,
   /** Earned now, usable in a later release: its stats show as ??? and it cannot be equipped yet. Power and luck stay 0 so nothing leaks. */
   sealed: z.boolean().optional(),
   flavour: Flavour.optional(),
@@ -142,7 +142,7 @@ export const Trap = z.object({
 export const Base = z.object({
   id, name: z.string(),
   power: z.number().nonnegative(), luck: z.number().nonnegative(),
-  attraction: z.number().optional(), rank: z.number().int().positive(), price,
+  allure: z.number().optional(), rank: z.number().int().positive(), price,
   /** Extra power (a fraction of total power) when the trap's power type is one of `types`. */
   affinity: z.object({ types: z.array(PowerType).min(1), powerBonus: z.number().positive() }).optional(),
   /** One line on the item card saying what the base is for. */
@@ -150,7 +150,7 @@ export const Base = z.object({
   flavour: Flavour.optional(),
 });
 export const Bait = z.object({
-  id, name: z.string(), attraction: chance,
+  id, name: z.string(), allure: z.number().positive(),
   rareMultiplier: z.number().positive().optional(), rank: z.number().int().positive(), price,
   /** The bait's job in the farm-then-push loop: `floor` is the free fallback, `farm` the cheap bait that earns gold, `push` the pricey bait that raises rare, mini boss and boss odds. */
   role: z.enum(['floor', 'farm', 'push']).optional(),
@@ -158,7 +158,7 @@ export const Bait = z.object({
 });
 export const Charm = z.object({
   id, name: z.string(),
-  power: z.number().optional(), powerBonus: z.number().optional(), luck: z.number().optional(), attraction: z.number().optional(),
+  power: z.number().optional(), powerBonus: z.number().optional(), luck: z.number().optional(), allure: z.number().optional(),
   /** Cheer charm: extra meter pips on every catch (`all`), on rare-or-better catches (`rare`), and pips an escape costs less (`escape`). At most +1 pip a catch. */
   cheer: z.object({ all: z.number().int().min(0).max(1).optional(), rare: z.number().int().min(0).max(1).optional(), escape: z.number().int().min(0).optional() }).optional(),
   rank: z.number().int().positive(), price,
@@ -187,9 +187,8 @@ export const Constants = z.object({
   startingLocation: id,
   /** Free items for each badge frame (item id → amount), granted when a badge is earned unless the badge sets its own `reward`. */
   achievementRewards: z.object({ bronze: z.record(id, z.number().int().positive()), silver: z.record(id, z.number().int().positive()), gold: z.record(id, z.number().int().positive()) }),
-  attractionCap: chance,
-  /** Allure: attraction no longer decides whether an elf shows up; it scales the rare, mini boss and boss weights by attraction / baseline. */
-  allure: z.object({ baseline: z.number().positive() }),
+  /** Highest Allure a standard setup (bait + trap + base + boons) reaches. Baits rated above it keep their own rating; only the charm bonus lifts any setup past it. */
+  allureCap: z.number().positive(),
   catchCap: chance,
   /** Luck: its bonus is `scale` x luck squared x the weight of the elf's tier, so luck helps most against common elves and least against bosses. */
   luck: z.object({ scale: z.number().nonnegative(), tierWeight: z.object({ common: z.number(), uncommon: z.number(), rare: z.number(), miniboss: z.number(), boss: z.number() }) }),
@@ -338,7 +337,7 @@ export const EventsFile = z.object({
 /** What a boon changes while it lasts. Every field is optional; see `modsOf` in src/engine/mods.ts. */
 export const BoonEffect = z.object({
   goldMult: z.number().optional(), pointsMult: z.number().optional(), freeBait: z.boolean().optional(),
-  powerMult: z.number().optional(), luckAdd: z.number().optional(), attractionBonus: z.number().optional(),
+  powerMult: z.number().optional(), luckAdd: z.number().optional(), allureBonus: z.number().optional(),
   noPillage: z.boolean().optional(), rareMult: z.number().optional(), lootMult: z.number().optional(), minLoot: z.number().int().optional(),
   mulligan: z.boolean().optional(), bossBell: z.boolean().optional(), pipMult: z.number().optional(), freeEscape: z.boolean().optional(),
 }).strict();
