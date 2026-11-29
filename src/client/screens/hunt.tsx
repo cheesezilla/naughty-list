@@ -10,7 +10,7 @@ import { PowerBar, useExactOdds, useRateText } from '../lib/effectiveness.js';
 import { LogRow } from './log.js';
 import { HintSheet, ObjectivePanel } from './objective.js';
 import { TypeMedal } from '../lib/medal.js';
-import { BoonCard, CheerCard } from './cheer.js';
+import { HuntDock } from './cheer.js';
 import { TYPE_NAME } from '../lib/format.js';
 
 /** Catch chance once an imp is attracted, averaged over the imps this bait draws. */
@@ -143,8 +143,6 @@ export function HuntScreen() {
           <StageCard />
           <SessionCard />
           <ObjectivePanel location={location} onHint={() => setHint(true)} />
-          <BoonCard />
-          <CheerCard />
 
           <div class="section-head"><h2>Hunt log</h2><span>newest first</span></div>
           <div class="log">
@@ -159,7 +157,7 @@ export function HuntScreen() {
             </div>
           )}
           <div class="hunt-dock">
-            <button class="hunt-btn" disabled={busy} onClick={() => hunt()}>Hunt</button>
+            <HuntDock busy={busy} onHunt={() => hunt()} />
             {prefs.spaceHunts && <p class="hint desktop-only">or press Space</p>}
           </div>
         </div>

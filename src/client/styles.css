@@ -756,3 +756,31 @@ body.pillaged .hunt-btn { animation: pillage-shake 0.45s ease-in-out; }
 .quick-buys { display: flex; flex-wrap: wrap; gap: 6px; }
 .quick-buys .primary-btn { flex: 1 1 70px; min-width: 0; min-height: 44px; padding: 6px 8px; display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
 .quick-buys .primary-btn small { font-size: 11px; opacity: .85; }
+
+/* ---------- Hunt dock: the Hunt button is the Cheer Meter ---------- */
+.dock { display: flex; flex-direction: column; gap: 8px; }
+.dock-chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; margin-bottom: -12px; position: relative; z-index: 2; }
+.dock-chip { display: inline-flex; gap: 5px; align-items: center; font-size: 12px; font-weight: 800; border: 0; border-radius: 999px; padding: 3px 9px; background: #e8dfcf; color: var(--ink); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3); min-height: 24px; }
+.dock-chip b { background: rgba(0, 0, 0, 0.14); border-radius: 999px; padding: 0 6px; }
+.dock-chip.rare { background: #dbe9f7; color: #1d4466; }
+.dock-chip.legendary { background: #ffe3a0; color: #5a3a08; }
+.dock-chip.gift { background: #cfe8d5; color: #14532d; }
+.dock-row { display: flex; gap: 8px; }
+.hunt-wrap { position: relative; flex: 1; min-width: 0; }
+.hunt-wrap.metered .hunt-btn { height: 80px; padding: 0 0 28px; }
+.meter-tap { position: absolute; left: 0; right: 0; bottom: 0; border: 0; background: none; padding: 0 14px 9px; display: flex; flex-direction: column; gap: 3px; text-align: left; color: #ffe9a8; border-radius: 0 0 18px 18px; }
+.meter-tap small { font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+.segs { display: flex; gap: 3px; }
+.seg { flex: 1; height: 8px; border-radius: 4px; background: rgba(0, 0, 0, 0.3); }
+.seg.on { background: linear-gradient(#ffe9a8, #f0b73c); }
+.seg.over { flex: 0.7; }
+.seg.over.on { background: linear-gradient(#ffd76a, #d9a21a); }
+.meter-tap.full .seg.on { box-shadow: 0 0 6px rgba(255, 215, 106, 0.9); animation: cheerglow 1.2s ease-in-out infinite alternate; }
+.meter-tap.held small { color: #ffd76a; }
+.cash-btn { flex: 0 0 116px; border: 0; border-radius: 18px; background: #ffd76a; color: #4a2f00; font-weight: 800; font-size: 17px; line-height: 1.15; box-shadow: 0 4px 0 #b08a1d; }
+.cash-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #b08a1d; }
+.favour-mood { margin-left: auto; color: #14532d; }
+@media (prefers-reduced-motion: reduce) { .seg.on { animation: none !important; } }
+.seg.pop { animation: pip-pop 0.4s ease-out; }
+.seg.drop { animation: pip-drop 0.45s ease-out; }
+@media (prefers-reduced-motion: reduce) { .seg.pop, .seg.drop { animation: none !important; } }

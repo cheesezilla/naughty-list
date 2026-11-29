@@ -356,10 +356,10 @@ To enter a new area you need **rank, gold fee and the boss key** of the area bef
 
 ## Cheer Meter
 
-A streak meter on the Hunt screen. When it fills, you pick **1 of 3 random boons**.
+A streak meter built into the **Hunt button**: ten segments along its bottom edge fill as you catch. Boons in play sit as small chips on top of the button (hunts or uses left); tap the meter or a chip for details. When it fills, you pick **1 of 3 random boons**.
 
 - **Fills:** +1 pip per catch, +2 for a rare, mini boss or boss. **Escape:** −3 pips (never below 0).
-- **Full at 10:** press **Cash in** to draw 3 boons (Common 70%, Rare 25%, Legendary 5%). Boons last a number of *hunts* and different boons stack. The boon you just took cannot appear next time.
+- **Full at 10:** the button splits and you press **Cash in** to draw 3 boons (Common 70%, Rare 25%, Legendary 5%). Boons last a number of *hunts* and different boons stack. The boon you just took cannot appear next time.
 - **Pity:** after 3 draws with no rare or better one is guaranteed; after 8 draws with no legendary one is guaranteed.
 - **Overcharge:** instead of cashing in, **Hold** the charge up to 15 pips for a better draw (Warm 11-12, Hot 13-14, Blazing 15 with 4 cards and a reroll). While held, an escape costs −5.
 - **Cheer charms** (Cheer Bauble, Tinsel, Gold Star) fill the meter faster.
@@ -398,7 +398,7 @@ After a hunt there is a 1.5% chance of a gift from **Santa or Mrs. Claus** (none
 
 #### Grand Gifts (rare, free, no choice)
 
-Each gift has a 12% chance to be a Grand Gift instead. Every gift that is not one adds 6% to that chance (so about 3 gifts on average before a Grand Gift), and it drops back to 12% after you get one. The **Santa's favour** bar shows it.
+Each gift has a 12% chance to be a Grand Gift instead. Every gift that is not one adds 6% to that chance (so about 3 gifts on average before a Grand Gift), and it drops back to 12% after you get one. Tap the Cheer meter to see Santa's mood (Cold, Warm, Merry, Glowing) in the details.
 
 | Grand Gift                      | From      | Effect                                                                     |
 |---------------------------------|-----------|----------------------------------------------------------------------------|
