@@ -219,7 +219,8 @@ const ROLE_HELP = {
 /** Admin-only dev card: says whether this area is a farm or a sink, which bait suits each half of the loop, and when the area has stopped paying. */
 function StageCard() {
   const { data, player, user } = useGame();
-  if (!user.isAdmin) return null;
+  const prefs = usePrefs();
+  if (!user.isAdmin || !prefs.showStageCard) return null;
   const location = data.locations.get(player.location)!;
   if (!location.role) return null;
   const baits = (location.baits ?? []).map((id) => data.items.get(id)).filter((b) => b?.kind === 'bait');
@@ -240,7 +241,8 @@ function StageCard() {
 /** Admin-only dev card. Gold this session: earned, spent on bait, upkeep and pillage, net, and net per hunt. */
 function SessionCard() {
   const { session, resetSession, user } = useGame();
-  if (!user.isAdmin || session.hunts === 0) return null;
+  const prefs = usePrefs();
+  if (!user.isAdmin || !prefs.showGoldSession || session.hunts === 0) return null;
   const net = session.earned - session.spent;
   const per = net / session.hunts;
   const sign = (n: number) => `${n >= 0 ? '+' : '−'}${num(Math.abs(Math.round(n)))}`;
