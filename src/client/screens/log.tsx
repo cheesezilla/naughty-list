@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { GameEvent, JournalEntry, JournalRow, Pillage } from '../../engine/index.js';
 import { api } from '../api.js';
-import { huntNet, useGame } from '../game.js';
+import { useGame } from '../game.js';
 import { Art } from '../lib/art.js';
 import { dayLabel, num, TIER_NAME, when } from '../lib/format.js';
 import { usePrefs } from '../lib/prefs.js';
@@ -97,7 +97,6 @@ function HuntRow({ row }: { row: JournalRow & { kind: 'hunt' } }) {
               : e.wrongBait
                 ? <>Escaped. The {e.baitLeft ? itemName(e.baitLeft.item) : 'bait'} doesn't tempt elves here, so the catch could not happen.</>
                 : <>Escaped. {rateText(e.catchChance ?? 0)} chance</>}
-          {e.baitCost || e.gold ? <div class="muted small">Net {huntNet(e) >= 0 ? '+' : '−'}{num(Math.abs(huntNet(e)))} gold ({num(e.baitCost ?? 0)} bait)</div> : null}
           {e.objective && <ObjectiveNote o={e.objective} itemName={itemName} />}
           <HuntExtras e={e} />
           <BaitLeft e={e} itemName={itemName} />
