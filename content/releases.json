@@ -1,5 +1,49 @@
 [
   {
+    "version": "1.1.0",
+    "date": "2026-11-29",
+    "title": "Area baits and a new Hunt dock",
+    "summary": "Every area now has its own bait, gold has a farm-and-push loop, and the Cheer Meter moves onto the Hunt button.",
+    "sections": [
+      {
+        "heading": "Bait and gold",
+        "items": [
+          "Each area only works with its own bait: the wrong bait is used up and the catch fails.",
+          "Cheap bait for steady gold, pricey bait for pushing at rares and bosses, and free Pantry Crumbs if you run out.",
+          "A quick restock card buys more bait in one tap, and shops show only your current area's bait.",
+          "One-time: saved gold and points are lowered to match the new economy. Rank, gear, catches and badges are kept."
+        ]
+      },
+      {
+        "heading": "Sleigh run",
+        "items": [
+          "No more gold charged every hunt. Hot Cocoa costs 2,000, and the sleigh thief takes 4,000 gold when an elf escapes on Hay Biscuit.",
+          "Catches during a run pay full gold."
+        ]
+      },
+      {
+        "heading": "Allure",
+        "items": [
+          "Attraction is now Allure. The Jingle Bell Charm adds +0.5 Allure, so rare elves and bosses visit about half again as often."
+        ]
+      },
+      {
+        "heading": "Cheer Meter and Hunt screen",
+        "items": [
+          "The Cheer Meter, boons and Santa's favour live on the pinned Hunt button.",
+          "Boons are weaker while farming and stronger (and can Surge) while pushing.",
+          "Catch is now Effectiveness, with a tip when you tap a stat."
+        ]
+      },
+      {
+        "heading": "New gear",
+        "items": [
+          "Cinderhoof can drop a Steam Pearl for the sealed Tide trap, the Tidepool Pail."
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.0.3",
     "date": "2026-11-28",
     "title": "Patch",

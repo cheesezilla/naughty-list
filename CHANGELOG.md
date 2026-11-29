@@ -6,20 +6,44 @@ Each version's section is also the text of its GitHub Release, so write it for p
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-29
+
+A big economy and balance release: every area now has its own bait, gold has a farm-and-push loop, and the Hunt screen gets a new dock.
+
+### Bait and gold
+- **Every area has its own bait.** Bait only works in its own area; the wrong bait is used up and the catch always fails. The Hunt screen, bait sheet and travel warn you about a wrong bait. New baits: Glitter Gumdrop, Honey Lozenge, Gingersnap, Hay Biscuit and Spiced Honey Drop, and several prices changed.
+- **Farm and push.** Each area has a cheap bait for steady gold and a pricey bait for pushing at rares and bosses. If you run out, the free **Pantry Crumbs** keep you hunting. Costs and gold scale with rank, and five rare elves now drop gold jackpots.
+- **Quick restock:** when your bait runs out, a card on the Hunt screen buys more and arms it in one tap.
+- The Elf Emporium and the bait pickers show only the bait that works in your current area. Tick "Show baits for other areas" to see all of it.
+- **One-time gold and points cap.** Saved gold and points are lowered once by this update to match the new economy. Your rank, gear, items, catches and badges are kept, and nobody drops a rank.
+
+### Sleigh run
+- A sleigh run no longer charges gold every hunt, and a run can be abandoned at any time.
+- Hot Cocoa now costs 2,000. Hunting a run with Hay Biscuit lets the sleigh thief take 4,000 gold whenever an elf escapes, and Hay Biscuit catches add 10% less Readiness.
+- Catches during a run pay full gold.
+- The Stables tips and the thief's log line were reworded.
+
 ### Allure
 - "Attraction" is now **Allure** everywhere. Item cards show an Allure rating (1.00 is neutral); standard gear tops out at 1.2.
 - The **Jingle Bell Charm** now adds +0.5 Allure on top, so rare elves, mini bosses and bosses visit about half again as often with any bait. Crafted baits (Fruitcake, Golden Bow Bonbon, Gilded Cocoa) have higher Allure than the shop baits.
 
-### Changed
-- The Elf Emporium and the bait pickers now show only the bait that works in your current area. Tick "Show baits for other areas" to see all of it.
+### Cheer Meter and Santa
+- The Cheer Meter, your boons and Santa's favour now live on the pinned **Hunt button**: tap anywhere on it to hunt, tap the Cheer label or a boon chip for details. Sheets open above it.
+- Boons are weaker while you farm and stronger when you push, and a boon picked with push bait can **Surge** for twice as long. Catches fill the meter twice as fast on a push, and a full meter waits for you without draining.
+- Santa's favour is more forgiving: Grand Gifts come a little sooner.
 
-### Balance
-- Catches during a sleigh run pay full gold again, not a quarter.
-- The sleigh run no longer charges gold every hunt. Hot Cocoa now costs 2,000, and hunting a run with Hay Biscuit lets the sleigh thief take 4,000 gold whenever an elf escapes, and Hay Biscuit catches add 10% less readiness.
-- Saved gold and points are capped once by the update, to match the new farm and sink economy. Your rank, gear, items, catches and badges are kept, and nobody drops a rank.
+### Hunt screen
+- **Catch** is now **Effectiveness**, and tapping a stat shows a short tip about it.
+
+### Cinderhoof and new gear
+- Cinderhoof can drop a **Steam Pearl**. Three pearls, 2 Silver Sleighbell, a Snow Globe Prison and 20,000 gold craft the **Tidepool Pail**, a trap of the new **Tide** type. It is sealed until a future area can use it.
 
 ### Art
-- New pictures for the Glitter Gumdrop, Honey Lozenge, Gingersnap, Hay Biscuit, Spiced Honey Drop, Pantry Crumbs, Gilded Cocoa, the three Cheer charms, the Steam Pearl, the Tidepool Pail and the Tide badge.
+- New pictures for the new baits, Pantry Crumbs, Gilded Cocoa, the three Cheer charms, the Steam Pearl, the Tidepool Pail and the Tide badge.
+
+### For admins
+- More > Admin can hide the "Gold this session" and stage cards. The simulator now plays the farm and push loop, and the balance check reports net gold per hunt by bait.
+- Each deployment can have its own login cookie name (`COOKIE_NAME`), so the main and test projects no longer log each other out.
 
 ## [1.0.3] - 2026-11-28
 
@@ -92,6 +116,9 @@ The first full release. The big change since the earlier builds: **there are no 
 - A strategy **walkthrough** (docs/WIKI.md) takes you from the Cookie Pantry to the last boss.
 - The simulator now reports how many hunts it takes to reach rank 5 **and** to catch every elf (about 1,250 hunts for a full collection).
 
-[Unreleased]: https://github.com/cheesezilla/naughty-list/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/cheesezilla/naughty-list/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/cheesezilla/naughty-list/compare/v1.0.3...v1.1.0
+[1.0.3]: https://github.com/cheesezilla/naughty-list/compare/v1.0.2...v1.0.3
+[1.0.2]: https://github.com/cheesezilla/naughty-list/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/cheesezilla/naughty-list/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/cheesezilla/naughty-list/releases/tag/v1.0.0
