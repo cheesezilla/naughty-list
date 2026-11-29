@@ -84,7 +84,7 @@
       "bossAfterLaunches": 2, "minibossFrom": 50, "minibossWeight": 6,
       "launchGold": 8000, "launchItems": { "silver_sleighbell": 1 },
       "failGoldPerReadiness": 30,
-      "catchGoldMult": 1, "thiefGold": 4000,
+      "catchGoldMult": 1, "thiefGold": 4000, "budgetGainMult": 0.9,
       "miniboss": "antler_ripper", "boss": "cinderhoof"
     },
     "imps": [

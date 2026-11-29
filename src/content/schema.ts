@@ -102,6 +102,8 @@ export const Objective = z.discriminatedUnion('type', [
     catchGoldMult: z.number().min(0).max(1).default(1),
     /** While a run is on, a hunt with a budget (non-push) bait loses this much gold to the thief on every escape (taken from what the player has). */
     thiefGold: z.number().int().nonnegative().default(0),
+    /** While a run is on, a catch hunted with budget (non-push) bait adds this share of its Readiness (budget bait only draws small fry). */
+    budgetGainMult: z.number().min(0).max(1).default(1),
     miniboss: id,
     boss: id,
   }),

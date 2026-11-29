@@ -136,8 +136,16 @@ Net gold per hunt = expected gold from catches (encounter weight x catch rate x 
 | Gear | Setup used | Gold / hunt, ride off | Gold / hunt, ride on (after thief) | On vs off | Hunts per run | Runs that launch | Net per hunt after bait (off / on) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1. Beginner | Snow Globe Prison + Yule Log Base | 1250 | 1335 | +7% | 38.6 | 20% | -750 / -665 |
-| 2. Recommended | Sleigh-Bell Snapper + Gingerbread Cottage | 1369 | 17 | -99% | 37.1 | 40% | 919 / -433 |
-| 3. Endgame | Sleigh-Bell Snapper + Gingerbread Cottage | 1369 | 17 | -99% | 37.1 | 40% | 919 / -433 |
+| 2. Recommended | Sleigh-Bell Snapper + Gingerbread Cottage | 1369 | 12 | -99% | 37.3 | 37% | 919 / -438 |
+| 3. Endgame | Sleigh-Bell Snapper + Gingerbread Cottage | 1369 | 12 | -99% | 37.3 | 37% | 919 / -438 |
+**Cost per launch by bait.** Net per hunt on a run, the hunts a run lasts, and the gold lost per launch (negative net per hunt x hunts per run / launches per run; launch payouts are already in the net). The bait with the lower cost per launch is the better run bait.
+
+| Gear | Bait | Setup | Net per hunt on a run | Hunts per run | Runs that launch | Gold lost per launch |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2. Recommended | hot_cocoa | Snow Globe Prison + Gingerbread Cottage | -440 | 36.2 | 47% | 34060 |
+| 2. Recommended | hay_biscuit | Sleigh-Bell Snapper + Gingerbread Cottage | -438 | 37.3 | 37% | 44115 |
+| 3. Endgame | hot_cocoa | Snow Globe Prison + Gingerbread Cottage | -440 | 36.2 | 47% | 34060 |
+| 3. Endgame | hay_biscuit | Sleigh-Bell Snapper + Gingerbread Cottage | -438 | 37.3 | 37% | 44115 |
 
 ### 1e. Farm and push: the loop in every area
 
@@ -273,6 +281,10 @@ Attraction and Cheer charms (Jingle Bell, Cheer charms) do not change catch chan
 Written for eddy. Findings and recommendations first, numbers second. Report 1 used `npm run simulate -- --players 1000 --seeds 5` (5,000 virtual hunters). Report 2 uses 1,000 players, seed 1 per scenario (eddy asked to cut the run time); the baseline there is 1,286 against 1,291 above, so the two agree within 0.5%. Tuning is a separate task: nothing in `content/` changed.
 
 **Standard game-length metrics (eddy, 27 Nov): every report states both.** (1) Median hunts to rank 5. (2) Hunts to catch every elf, 100% of the Naughty List portraits, Carol Loft and bosses included. The simulator prints both at the top of every run, with the mean, p10, p90 and the share of players who finish (cap 20,000 hunts, `--max-collect-hunts`).
+
+### Report 20: Hay Biscuit draws small fry on a sleigh run (200 players, seed 1, Cheer and events on)
+
+eddy: instead of a bigger thief, make Hay Biscuit attract elves that add little sleigh readiness, keep the thief at 4,000, so players with few escapes prefer Hay Biscuit and players on Recommended gear prefer Hot Cocoa. Built as `budgetGainMult` on the run: catches on budget bait add that share of their Readiness (rounded, at least 1). Balance 1d now prints cost per launch by bait (net per hunt x hunts per run / launches per run). Swept 0.6, 0.8, 0.9, 1: at 0.6 Hay Biscuit never launches, at 0.8 it launches 10% of runs (about 190,000 gold lost per launch), at 0.9 it launches 37% (44,115 per launch against 34,060 on Hot Cocoa), at 1 it is 40,497. Chosen 0.9. Finding: the crossover eddy wants does not appear, because the best gear in the model is the same for Recommended and Endgame at the Stables (Snow Globe Prison + Gingerbread Cottage, or Sleigh-Bell Snapper for Hay Biscuit); escape rates stay near a third even with the best gear, so Hot Cocoa is cheaper per launch for both. It only appears if endgame gear catches commons better. **Target for later endgame gear (eddy: keep 0.9 and leave room):** I scaled the Stables elves' power down to find where Hay Biscuit becomes the cheaper run bait per launch (Recommended-style gear, thief 4,000, gain 0.9). At 100% power Hot Cocoa 34,060 vs Hay Biscuit 44,115; at 95% power 27,385 vs 29,848 (Hot Cocoa still ahead; commons 70.8% Recommended / 73.6% Endgame); at 90% power Hay Biscuit wins, 18,500 vs 21,811 (commons 72.0% / 74.7%); at 85% 9,436 vs 16,732; at 80% 2,153 vs 12,482. So the flip is at about 92% power, roughly 71.5 to 72% commons with the run gear (today 69.6% Recommended, 72.5% Endgame). To get the intended split, Recommended gear must stay under about 71% and a new endgame trap or base must lift commons to 75% or more (about +3 points on today's Endgame, equal to about -10% elf power). At 80% power the gap is large (2,153 against 12,482 a launch), so do not push far past that. Sim: median 1,693 hunts to rank 5, median 1,727 to catch every elf (197 of 200 catch all). Flags unchanged at 9.
 
 ### Report 19: sleigh run catches pay full gold (200 players, seed 1, Cheer and events on)
 
