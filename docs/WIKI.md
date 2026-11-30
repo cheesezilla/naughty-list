@@ -50,7 +50,7 @@ Everything about the game for players: every area, elf, item and rule, with a fu
 
 You arm a **trap**, a **base**, a **bait** and optionally a **charm**, then press **Hunt**. **There is no wait timer**: every press is a hunt, and bait (gold) is the only pacing. Gold buys better gear, points raise your rank, and each area's boss drops a key and crafting parts for the next step. The first release covers ranks 1 to 5 and four main areas plus one side area.
 
-Shops: the **Elf Emporium** sells gear and bait. **Santa's Workshop** crafts what bosses and elves drop. The **Naughty List** screen is the collection of every elf you have caught.
+Shops: the **Elf Emporium** sells gear and bait. **HQ** (the old Santa's Workshop) crafts what bosses and elves drop and holds the Guild Hall. The **Naughty List** screen is the collection of every elf you have caught.
 
 ## Locations
 
@@ -426,7 +426,7 @@ After level 5, every further 900 trust in that area brings another Grand Gift. E
 
 ## Elf Guilds
 
-When you catch **Madame Shredwell**, the elves you freed go home to their trade guilds, and the **Guild Hall** opens (Santa's Workshop, second tab). There are five guilds. You wear **one badge at a time** and get only that guild's perks, but every guild levels up side by side from its **contracts**. Switching badges is free, then you wait 25 hunts before the next switch. Levels are never lost.
+When you catch **Madame Shredwell**, the elves you freed go home to their trade guilds, and the **Guild Hall** opens (HQ, second tab). There are five guilds. You wear **one badge at a time** and get only that guild's perks, but every guild levels up side by side from its **contracts**. Switching badges is free, then you wait 25 hunts before the next switch. Levels are never lost.
 
 | Guild | Build | What it gives while worn |
 |-------|-------|--------------------------|
@@ -441,7 +441,9 @@ When you catch **Madame Shredwell**, the elves you freed go home to their trade 
 - **Contracts**: each guild posts one small job in your current area (shown on the Hunt screen). Finishing one pays a little XP (6 to 11) to that guild even when you are not wearing it. After 40 hunts the guild posts a different random one, again and again.
 - **Trials**: hard feats (hold 250,000 gold, complete the Naughty List, catch Cinderhoof five times with Frost traps...). Each pays 420 XP, and the first time you pass one you also earn its title. A guild posts one trial at a time; 400 hunts after you pass it, it posts another at random. A trial you passed before can come back as a fresh count (for example, catch 50 more rares); one-off feats such as completing the Naughty List do not.
 - **Hunting with the badge on**: 0.7 XP a catch, and a bonus for each repeat mini boss or boss catch, doubled when the catch suits the guild.
-- **Donations**: pay gold for XP at the Guild Hall. At most half of a guild's XP can be bought.
+- **Welcome story**: the first time you open each guild, a popup tells its story and why you might wear its badge.
+- **Master collection and benches**: the Tinkers' screen holds the master trap shelf, and its five benches sit in tabs (one per power type, a star marks your focus).
+- **Donations**: pay gold for XP; the donate card is the first thing on each guild's screen. At most half of a guild's XP can be bought.
 
 **The Tinkers' benches.** Wear the Tinkers and pick a **focus** bench: Clockwork, Starlight, Frost or Carol (Tide waits for a later area). The bench levels from catches with traps of its type. Every level adds power with that type; level 3 unlocks **Tuning** (+8% power on a trap, permanent); level 6 eases boss resistance to the type; level 8 adds power against bosses; level 10 wakes the bench's signature effect on master traps.
 
@@ -461,7 +463,7 @@ First steps (6)
 - **Slippery Little Thing** bronze: An elf escapes your trap for the first time.
 - **Elf Emporium Regular** bronze: Buy your first item in the Elf Emporium.
 - **New Trap Smell** bronze: Equip a trap other than the starter Starlit Stocking.
-- **Workshop Apprentice** bronze: Craft your first item in Santa's Workshop.
+- **Workshop Apprentice** bronze: Craft your first item at HQ.
 - **Deeper into the Lair** bronze: Unlock and travel to a second location.
 
 Hunting (12)

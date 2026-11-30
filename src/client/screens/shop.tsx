@@ -115,7 +115,7 @@ export function EmporiumScreen({ tab }: { tab: ShopTab }) {
           </div>
         )) : tab !== 'sell' && forSale.map((i) => <BuyCard key={i.id} item={i} />)}
         {tab !== 'sell' && craftedOnly.length > 0 && (
-          <p class="note">{craftedOnly.map((i) => i.name).join(' and ')} {craftedOnly.length === 1 ? "isn't" : "aren't"} sold in the Emporium. Craft {craftedOnly.length === 1 ? 'it' : 'them'} in <button class="link" onClick={() => go('workshop')}>Santa's Workshop</button>.</p>
+          <p class="note">{craftedOnly.map((i) => i.name).join(' and ')} {craftedOnly.length === 1 ? "isn't" : "aren't"} sold in the Emporium. Craft {craftedOnly.length === 1 ? 'it' : 'them'} in <button class="link" onClick={() => go('workshop')}>HQ</button>.</p>
         )}
         {tab === 'sell' && (
           <>
@@ -149,8 +149,8 @@ export function WorkshopScreen({ focus }: { focus?: string }) {
     <MainScreen tab="workshop">
       <div class="pad stack">
         <div>
-          <h1 class="screen-title">Santa's Workshop</h1>
-          <p class="sub">Elves turn loot into gear</p>
+          <h1 class="screen-title">HQ</h1>
+          <p class="sub">Craft gear from loot, or join an elf guild</p>
         </div>
         {!focused && content.guilds && <WorkshopTabs value="recipes" />}
         {focused ? (

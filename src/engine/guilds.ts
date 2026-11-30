@@ -12,6 +12,8 @@ export interface GuildState {
   active?: string | null;
   /** Hunt number of the last guild switch. */
   switchedAt?: number;
+  /** Guilds whose welcome story was shown (the first visit to each guild's screen). */
+  visited?: string[];
   /** The Tinkers' focus bench, and the hunt of the last focus change. */
   focus?: PowerType | null;
   focusAt?: number;

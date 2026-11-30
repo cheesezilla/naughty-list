@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs';
 import { randomInt } from 'node:crypto';
 import type { Content, PowerType } from '../content/schema.js';
 import {
-  addItem, adminGuildLevel, buy, checkAchievements, cheerAction, cheerFill, craft, equip, eventAction, eventChoiceText, forceEvent, forgeMaster, gameData, grantKeys, guildDonate, guildFocus, guildSwitch, guildTune, hunt, newPlayer, objectiveAction, rankFor, sell, travel,
+  addItem, adminGuildLevel, buy, checkAchievements, cheerAction, cheerFill, craft, equip, eventAction, eventChoiceText, forceEvent, forgeMaster, gameData, grantKeys, guildDonate, guildFocus, guildsOf, guildSwitch, guildTune, hunt, newPlayer, objectiveAction, rankFor, sell, travel,
   type ActionResult, type CheerAction, type EventAction, type JournalRow, type PlayerState, type Rng, type Setup,
 } from '../engine/index.js';
 import { Store, type GameEvent, type HistoryFilter, type UserRow } from './db.js';
@@ -225,6 +225,20 @@ export async function buildApp(opts: AppOptions): Promise<FastifyInstance> {
       if (p.welcomeSeen === false) {
         p.welcomeSeen = true;
         store.savePlayer(req.user!.id, p, now());
+      }
+      return { player: p };
+    });
+
+    // A guild's welcome story was closed: remember the guild.
+    game.post('/api/guild-visited', async (req) => {
+      const p = loadPlayer(req.user!.id);
+      const id = str((req.body as Record<string, unknown> | undefined)?.guild);
+      if (content.guilds?.guilds.some((d) => d.id === id)) {
+        const s = guildsOf(p);
+        if (!(s.visited ??= []).includes(id)) {
+          s.visited.push(id);
+          store.savePlayer(req.user!.id, p, now());
+        }
       }
       return { player: p };
     });

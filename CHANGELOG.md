@@ -9,6 +9,7 @@ Each version's section is also the text of its GitHub Release, so write it for p
 ### Added
 
 - Elf Guilds: catch Madame Shredwell and five guilds open in a new Guild Hall tab in Santa's Workshop. Wear one badge at a time, finish contracts and trials to level every guild, and pick a build: Provisioners, Lantern Watch, Tinkers, Curio Society or Merrymakers.
+- The Workshop tab is now HQ. Each guild has a story, and a welcome popup the first time you visit it. Donating is the first thing on a guild screen, and the Tinkers' master collection and benches (now in tabs) live on their own screen.
 - The Tinkers' benches, Tuning, and a master version of every trap.
 
 ## [1.1.2] - 2026-11-30

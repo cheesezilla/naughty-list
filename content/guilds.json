@@ -38,7 +38,7 @@
    "name": "The Provisioners' Guild",
    "short": "Provisioners",
    "build": "Farmer",
-   "blurb": "Pantry cooks who stretch every push bait. More boss attempts from each expensive bait, never more gold.",
+   "blurb": "Cooks of the Cookie Pantry who make every scrap of push bait go further. More boss attempts from each costly bait, never more gold.",
    "fit": "the catch was made on push bait",
    "perLevel": "+2.5% chance to keep your push bait when an elf escapes (25% at level 10)",
    "perks": [
@@ -57,14 +57,17 @@
      "name": "Second Helping",
      "text": "Every 5th boss escape always keeps your push bait."
     }
-   ]
+   ],
+   "tagline": "Every crumb counts.",
+   "story": "Behind the Cookie Pantry's flour sacks, the Provisioners run the cold larders that kept the lair fed through every Scrinch winter. They know to the crumb what a night of hexed raiding costs, and they have never forgiven a single stolen ginger loaf.",
+   "why": "Wear the badge and the larder fights for you. When an elf slips the trap, the Provisioners often keep your push bait on the shelf, and the next raid takes less. It never makes you richer, it just makes every pricey bait last for more boss attempts."
   },
   {
    "id": "lantern",
    "name": "The Lantern Watch",
    "short": "Lantern Watch",
    "build": "Portrait collector",
-   "blurb": "Lamplighters and scouts who find the elves you have not met yet.",
+   "blurb": "Lamplighters and scouts who lead you to the elves you have not met yet. Better Allure, more new portraits.",
    "fit": "the catch was made on a bait with Allure above 1",
    "perLevel": "+1.5% Allure (+15% at level 10)",
    "perks": [
@@ -84,24 +87,30 @@
      "name": "Watchfire",
      "text": "A rare, mini boss or boss shows up at least once every 12 hunts."
     }
-   ]
+   ],
+   "tagline": "Light finds the lost.",
+   "story": "The Lantern Watch walks the dark corridors of the lair at dusk, trimming wicks and counting faces. Every freed elf they have not yet met is a lamp left unlit, and they have never been able to leave a lamp unlit.",
+   "why": "Wear the badge and the Watch hangs lanterns on your bait. Allure rises, and elves whose portraits are still blank are met more often. If you are chasing the full Naughty List, this is the badge to wear."
   },
   {
    "id": "tinkers",
    "name": "The Tinkers' Guild",
    "short": "Tinkers",
    "build": "Trapping specialist",
-   "blurb": "Toymakers with a bench for every power type. Level a bench, then forge master traps no other build can get.",
+   "blurb": "Toymakers with a bench for every power type. Level a bench, then forge master traps no other badge can get.",
    "fit": "the catch was made with your focus bench type",
    "perLevel": "Five bench tracks, one per power type. See Benches.",
-   "perks": []
+   "perks": [],
+   "tagline": "Every trap deserves a better trap.",
+   "story": "The Tinkers took over the back benches of the Workshop long before Santa came to the North Pole. Each bench belongs to one power type, and each bench keeps one secret: the master trap, a trap rebuilt so well that nothing else can touch it.",
+   "why": "Wear the badge, pick a bench to focus, and its power type hits harder. Level a bench high enough and the Tinkers will forge the master version of your trap, which is stronger than anything the Emporium sells. Masters stay yours under any badge."
   },
   {
    "id": "curio",
    "name": "The Curio Society",
    "short": "Curio Society",
    "build": "Artifact collector",
-   "blurb": "Archivists who always find a little more in the loot.",
+   "blurb": "Archivists who sift every loot pile twice. More crafting parts from each catch, so recipes fill faster.",
    "fit": "the catch dropped a crafting part",
    "perLevel": "+3% loot drop chance (+30% at level 10)",
    "perks": [
@@ -120,14 +129,17 @@
      "name": "Appraiser",
      "text": "Rare drops roll twice."
     }
-   ]
+   ],
+   "tagline": "There is always a little more.",
+   "story": "The Curio Society sorts, labels and shelves everything the elves leave behind: buttons, bells, bent reeds, odd gears. They will tell you that no loot pile is ever really empty, only searched by someone in a hurry.",
+   "why": "Wear the badge and the archivists go through the pile with you. Elves drop crafting parts more often, so Workshop recipes fill up faster. Pick this badge when you are short of parts for the next craft."
   },
   {
    "id": "merrymakers",
    "name": "The Merrymakers",
    "short": "Merrymakers",
    "build": "Cheer",
-   "blurb": "Carollers who feed Santa's trust. They amplify the trust perks you have earned in an area and earn trust faster. Never power, so Boss Duel is unaffected.",
+   "blurb": "Carollers who feed Santa's trust. Trust grows faster and earned trust perks are amplified. Never power.",
    "fit": "a boon was active during the catch",
    "perLevel": "+4% Santa's trust from catches (+40% at level 10)",
    "perks": [
@@ -176,7 +188,10 @@
      "name": "Encore",
      "text": "One free Overcharge menu each visit to an area at trust 5, and Cheer Master's +1 pip also counts on uncommon catches."
     }
-   ]
+   ],
+   "tagline": "Sing it so Santa hears.",
+   "story": "The Merrymakers carol from room to room, and wherever they sing, Santa's trust in that area grows a little faster. They claim the elves hex less when they are being serenaded, and nobody has found proof that they are wrong.",
+   "why": "Wear the badge and every catch earns Santa's trust faster, and the trust perks you have already earned are amplified. It never adds power, so Boss Duel is unaffected. This is the badge for a Cheer build."
   }
  ],
  "benches": [
