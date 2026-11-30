@@ -145,7 +145,6 @@ export function eventText(ev: GameEvent, itemName: (id: string) => string, locNa
       }
       if (ev.action === 'anchor') return <>Dropped the <b>Ice-Anchor</b></>;
       if (ev.action === 'vent') return <>Vented <b>steam</b></>;
-      if (ev.action.startsWith('pipe_')) return <>Opened the <b>{ev.action.slice(5)} pipe</b></>;
       if (ev.action.startsWith('stance_')) return <>Set the vault to <b>{ev.action === 'stance_sluice' ? 'Tide Sluice' : 'Sunken Chime'}</b></>;
       return ev.action === 'start_run' ? <>Started a <b>sleigh run</b></> : ev.action === 'abandon_run' ? <>Abandoned the <b>sleigh run</b></> : <>Took a <b>Rush order</b></>;
     }

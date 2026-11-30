@@ -8,8 +8,8 @@ export type PhaseObjective = Extract<Objective, { type: 'tidal_cycle' | 'pressur
 export type PhaseState =
   | { type: 'tidal_cycle'; step: number; anchor: number; cycles: number; forced?: string }
   | { type: 'pressure_boiler'; pressure: number; ventWait: number; blowouts: number; forced?: string }
-  | { type: 'choir_board'; lit: string[]; carols: number; forced?: string }
-  | { type: 'pipe_board'; pipe: string; notes: number; used: string[]; chordDone: boolean; resonance: number; chords: number; forced?: string }
+  | { type: 'choir_board'; lit: string[]; carols: number; grands: number; forced?: string }
+  | { type: 'pipe_board'; pipe: string; notes: Record<string, number>; used: string[]; chordDone: boolean; resonance: number; chords: number; grands: number; forced?: string }
   | { type: 'resonator'; stance: string; lock: number; forced?: string };
 
 export const VOICES = ['strings', 'bell', 'brass', 'vocal'] as const;
@@ -24,8 +24,8 @@ export function freshPhaseState(o: PhaseObjective): PhaseState {
   switch (o.type) {
     case 'tidal_cycle': return { type: 'tidal_cycle', step: 0, anchor: 0, cycles: 0 };
     case 'pressure_boiler': return { type: 'pressure_boiler', pressure: 0, ventWait: 0, blowouts: 0 };
-    case 'choir_board': return { type: 'choir_board', lit: [], carols: 0 };
-    case 'pipe_board': return { type: 'pipe_board', pipe: 'bass', notes: 0, used: [], chordDone: false, resonance: 0, chords: 0 };
+    case 'choir_board': return { type: 'choir_board', lit: [], carols: 0, grands: 0 };
+    case 'pipe_board': return { type: 'pipe_board', pipe: '', notes: { bass: 0, treble: 0, chime: 0 }, used: [], chordDone: false, resonance: 0, chords: 0, grands: 0 };
     case 'resonator': return { type: 'resonator', stance: 'sluice', lock: 0 };
   }
 }
@@ -42,7 +42,7 @@ export function activePhases(o: PhaseObjective, s: PhaseState): string[] {
   if (o.type === 'tidal_cycle' && s.type === 'tidal_cycle') return [entryAt(o.phases, s.step)];
   if (o.type === 'pressure_boiler' && s.type === 'pressure_boiler') return [entryAt(o.bands, s.pressure)];
   if (o.type === 'choir_board' && s.type === 'choir_board') return [s.lit.length >= o.finaleAt ? 'finale' : 'opening'];
-  if (o.type === 'pipe_board' && s.type === 'pipe_board') return [s.pipe];
+  if (o.type === 'pipe_board' && s.type === 'pipe_board') return s.pipe ? [s.pipe] : [];
   if (o.type === 'resonator' && s.type === 'resonator') return [s.stance, ...(s.lock >= o.lockedAt ? ['locked'] : [])];
   return [];
 }
@@ -95,8 +95,8 @@ export function phaseStake(o: PhaseObjective, s: PhaseState): number {
   if (s.forced === o.boss) return 1;
   if (o.type === 'tidal_cycle' && s.type === 'tidal_cycle') return activePhases(o, s)[0] === o.phases.at(-1)!.id ? 1 : 0.4;
   if (o.type === 'pressure_boiler' && s.type === 'pressure_boiler') return Math.min(1, s.pressure / 100);
-  if (o.type === 'choir_board' && s.type === 'choir_board') return Math.min(1, (s.carols + s.lit.length / VOICES.length) / o.bossAfter);
-  if (o.type === 'pipe_board' && s.type === 'pipe_board') return Math.min(1, s.notes / o.need);
+  if (o.type === 'choir_board' && s.type === 'choir_board') return Math.min(1, (s.carols + s.lit.length / VOICES.length) / o.grandAfter);
+  if (o.type === 'pipe_board' && s.type === 'pipe_board') return Math.min(1, PIPES.reduce((n, k) => n + (s.notes[k] ?? 0), 0) / (PIPES.length * o.need));
   if (o.type === 'resonator' && s.type === 'resonator') return Math.min(1, s.lock / 100);
   return 0;
 }
@@ -166,7 +166,6 @@ export function phaseAfterHunt(
   }
 
   if (o.type === 'choir_board' && s.type === 'choir_board') {
-    if (s.forced === imp.id) delete s.forced;
     if (!caught) return;
     if (imp.lights) {
       const dark = VOICES.filter((v) => !s.lit.includes(v));
@@ -191,20 +190,23 @@ export function phaseAfterHunt(
     }
     if (carols > 0) {
       s.carols += carols;
-      // Once the boss has been caught the encore takes twice as long, so a player who already holds the key is not dragged back into it.
-      if (s.carols >= o.bossAfter * ((p.catches[o.boss] ?? 0) > 0 ? 2 : 1)) { s.carols = 0; s.forced = o.boss; out.notes.push(`The Grand Performance is complete! ${name(o.boss)} storms in.`); }
-      else { s.forced = o.miniboss; out.notes.push(`${name(o.miniboss)} is coming (Grand Performance ${s.carols} of ${o.bossAfter}).`); }
+      if (s.carols >= o.grandAfter) {
+        s.carols -= o.grandAfter;
+        s.grands += 1;
+        addItem(p, o.grand.item, o.grand.amount);
+        (out.items ??= []).push({ item: o.grand.item, amount: o.grand.amount });
+        bump(p, 'grandPerformances');
+        out.notes.push(`The Grand Performance is complete! The Choir hands you ${o.grand.amount} ${name(o.grand.item)}: the bait that draws ${name(o.boss)}.`);
+      } else out.notes.push(`Grand Performance ${s.carols} of ${o.grandAfter} Full Carols.`);
     }
     return;
   }
 
   if (o.type === 'pipe_board' && s.type === 'pipe_board') {
     if (s.resonance > 0) s.resonance -= 1;
-    if (s.forced === imp.id) { delete s.forced; s.notes = 0; s.used = []; s.chordDone = false; }
-    if (!caught) return;
+    if (!caught || !s.pipe) return;
     const pipe = s.pipe as 'bass' | 'treble' | 'chime';
-    let gain = pipe === 'chime' && big ? o.notes.big : o.notes[pipe];
-    gain += imp.bonus?.progress ?? 0;
+    let gain = (big ? o.big : o.gain) + (imp.bonus?.progress ?? 0);
     if (!s.used.includes(pipe)) s.used.push(pipe);
     if (!s.chordDone && s.used.length >= PIPES.length) {
       s.chordDone = true;
@@ -214,10 +216,18 @@ export function phaseAfterHunt(
       bump(p, 'grandChords');
       out.notes.push(`GRAND CHORD! +${o.chord.notes} Notes and Resonance for ${o.chord.hunts} hunts`);
     }
-    const need = o.need * ((p.catches[o.boss] ?? 0) > 0 ? 2 : 1);
-    s.notes = Math.min(need, s.notes + gain);
-    out.notes.push(`Harmony Notes ${s.notes} of ${need}`);
-    if (s.notes >= need && !s.forced) { s.forced = o.boss; out.notes.push(`${name(o.boss)} answers the chord!`); }
+    s.notes[pipe] = Math.min(o.need, (s.notes[pipe] ?? 0) + gain);
+    out.notes.push(`${pipe[0]!.toUpperCase()}${pipe.slice(1)} Notes ${s.notes[pipe]} of ${o.need}`);
+    if (PIPES.every((k) => (s.notes[k] ?? 0) >= o.need)) {
+      s.notes = { bass: 0, treble: 0, chime: 0 };
+      s.used = [];
+      s.chordDone = false;
+      s.grands += 1;
+      addItem(p, o.grand.item, o.grand.amount);
+      (out.items ??= []).push({ item: o.grand.item, amount: o.grand.amount });
+      bump(p, 'grandScores');
+      out.notes.push(`GRAND SCORE! All three pipes are full: ${o.grand.amount} ${name(o.grand.item)}, the bait that draws ${name(o.boss)}.`);
+    }
     return;
   }
 
@@ -237,8 +247,8 @@ export function phaseAfterHunt(
 /** Seals: a Seal is the set of keys of one branch. */
 export const hasKeys = (p: PlayerState, keys: string[]) => keys.every((k) => (p.keys ?? []).includes(k));
 
-export type PhaseAction = 'anchor' | 'vent' | 'pipe_bass' | 'pipe_treble' | 'pipe_chime' | 'stance_sluice' | 'stance_chime';
-export const phaseActions: string[] = ['anchor', 'vent', 'pipe_bass', 'pipe_treble', 'pipe_chime', 'stance_sluice', 'stance_chime'];
+export type PhaseAction = 'anchor' | 'vent' | 'stance_sluice' | 'stance_chime';
+export const phaseActions: string[] = ['anchor', 'vent', 'stance_sluice', 'stance_chime'];
 
 /** Player actions on an Act II loop: drop the Ice-Anchor, vent steam, pick a pipe or a vault stance. */
 export function phaseAction(content: Content, p: PlayerState, o: PhaseObjective, s: PhaseState, action: PhaseAction): ActionResult {
@@ -258,10 +268,6 @@ export function phaseAction(content: Content, p: PlayerState, o: PhaseObjective,
     s.ventWait = o.vent.cooldown;
     return { ok: true, player: p };
   }
-  if (action.startsWith('pipe_') && o.type === 'pipe_board' && s.type === 'pipe_board') {
-    s.pipe = action.slice(5);
-    return { ok: true, player: p };
-  }
   if (action.startsWith('stance_') && o.type === 'resonator' && s.type === 'resonator') {
     const st = action.slice(7) as 'sluice' | 'chime';
     if (!hasKeys(p, o.seals[st])) return fail(st === 'sluice' ? 'The Tide Seal opens the Sluice.' : 'The Carol Seal opens the Sunken Chime.');
@@ -274,4 +280,12 @@ export function phaseAction(content: Content, p: PlayerState, o: PhaseObjective,
 /** The stance the vault starts in: the one a held Seal allows. */
 export function defaultStance(o: Extract<PhaseObjective, { type: 'resonator' }>, p: PlayerState): string {
   return hasKeys(p, o.seals.sluice) || !hasKeys(p, o.seals.chime) ? 'sluice' : 'chime';
+}
+
+/** The armed bait is the pipe: a pipe bait plays its own pipe, any other bait plays none. */
+export function syncPipe(location: Location, p: PlayerState, s: PhaseState): void {
+  const o = location.objective;
+  if (o?.type !== 'pipe_board' || s.type !== 'pipe_board') return;
+  const bait = p.setup.bait;
+  s.pipe = (Object.entries(o.pipeBaits).find(([, id]) => id === bait)?.[0]) ?? '';
 }

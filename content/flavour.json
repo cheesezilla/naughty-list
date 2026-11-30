@@ -375,6 +375,26 @@
       "description": "A tart glazed with silver resin and organ reed. The strongest push bait in the Carol branch.",
       "backstory": "A tart glazed with silver resin and organ reed. The strongest push bait in the Carol branch. Every elf in the area has a favourite, and this is the one hunters carry."
     },
+    "silver_tongue_lozenge": {
+      "tagline": "A lozenge that coaxes a Cantor out.",
+      "description": "A silvered lozenge that draws the Cantor and the Bell-Ringer. Won by Grand Performances.",
+      "backstory": "A silvered lozenge that draws the Cantor and the Bell-Ringer. Won by Grand Performances. Every elf in the area has a favourite, and this is the one hunters carry."
+    },
+    "bass_pipe_bait": {
+      "tagline": "A bait that rumbles like a pipe.",
+      "description": "A low, rumbling bait. Armed, it plays the Bass pipe and earns Bass Harmony Notes.",
+      "backstory": "A low, rumbling bait. Armed, it plays the Bass pipe and earns Bass Harmony Notes. Every elf in the area has a favourite, and this is the one hunters carry."
+    },
+    "treble_pipe_bait": {
+      "tagline": "A bait that sings high and thin.",
+      "description": "A thin, bright bait. Armed, it plays the Treble pipe and earns Treble Harmony Notes.",
+      "backstory": "A thin, bright bait. Armed, it plays the Treble pipe and earns Treble Harmony Notes. Every elf in the area has a favourite, and this is the one hunters carry."
+    },
+    "chime_pipe_bait": {
+      "tagline": "A bait that rings when bitten.",
+      "description": "A glassy bait that rings. Armed, it plays the Chime pipe and earns Chime Harmony Notes.",
+      "backstory": "A glassy bait that rings. Armed, it plays the Chime pipe and earns Chime Harmony Notes. Every elf in the area has a favourite, and this is the one hunters carry."
+    },
     "bell_rope_biscuit": {
       "tagline": "A tough biscuit that soaks up the sea.",
       "description": "A biscuit baked hard as bell-rope. The Vault's farm bait.",

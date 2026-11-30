@@ -532,7 +532,7 @@ function planLoop(p: PlayerState, log: Log, huntNo: number): PlayerState {
       const l = data.locations.get(id)!;
       const t = l.objective?.type;
       const boss = l.imps.find((m) => m.tier === 'boss');
-      return (t === 'choir_board' || t === 'pipe_board' || t === 'resonator') && boss && (p.catches[boss.id] ?? 0) === 0 && bestSetup(p, id, true, 'farm').net >= 0;
+      return (t === 'resonator') && boss && (p.catches[boss.id] ?? 0) === 0 && bestSetup(p, id, true, 'farm').net >= 0;
     });
     if (boards.length) farmLoc = boards[0]!;
   }
@@ -739,7 +739,7 @@ function playObjective(p: PlayerState, rng: Rng, log: Log): PlayerState {
   }
   // Act II loops: the bot vents steam to stay in a band, opens the pipe a wanted elf needs (else rotates), and drops the anchor
   // on a phase a wanted elf is waiting for.
-  if (s && (s.type === 'pressure_boiler' || s.type === 'pipe_board' || s.type === 'tidal_cycle')) {
+  if (s && (s.type === 'pressure_boiler' || s.type === 'tidal_cycle')) {
     const wantNow = wantedElves(p);
     const wanted = loc.imps.filter((i) => wantNow.has(i.id) && (p.catches[i.id] ?? 0) === 0 && i.phases);
     if (s.type === 'pressure_boiler') {
@@ -750,10 +750,6 @@ function playObjective(p: PlayerState, rng: Rng, log: Log): PlayerState {
       const want = wanted.find((i) => i.phases!.includes('simmering'));
       const toSimmer = want && !pushing ? 34 : limit;
       if (s.pressure >= toSimmer && s.ventWait === 0) { const r = objectiveAction(content, p, 'vent', rng); if (r.ok) p = r.player; }
-    } else if (s.type === 'pipe_board') {
-      const need = wanted.find((i) => i.phases!.some((ph) => ['bass', 'treble', 'chime'].includes(ph)));
-      const pipe = need ? need.phases![0]! : (['chime', 'bass', 'treble'] as const)[Math.floor(log.hunts / 4) % 3]!;
-      if (pipe !== s.pipe) { const r = objectiveAction(content, p, `pipe_${pipe}` as never, rng); if (r.ok) p = r.player; }
     } else if (s.type === 'tidal_cycle') {
       const o = loc.objective as Extract<NonNullable<typeof loc.objective>, { type: 'tidal_cycle' }>;
       const phaseNow = [...o.phases].reverse().find((ph) => s.step >= ph.from)!.id;

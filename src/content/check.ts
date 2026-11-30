@@ -48,7 +48,8 @@ export function checkReferences(c: Content): string[] {
       for (const k of Object.keys(o.fx)) if (!fxKeys.has(k)) problems.push(`location ${loc.id} fx "${k}" is not a phase of its loop`);
       if (o.type === 'resonator') for (const k of [...o.seals.sluice, ...o.seals.chime]) if (!keyIds.has(k)) problems.push(`location ${loc.id} seal needs unknown key "${k}"`);
       if (o.type === 'tidal_cycle') need(o.anchorItem, `location ${loc.id} anchor`);
-      if (o.type === 'choir_board') need(o.gift.item, `location ${loc.id} choir gift`);
+      if (o.type === 'choir_board') { need(o.gift.item, `location ${loc.id} choir gift`); need(o.grand.item, `location ${loc.id} grand performance`); }
+      if (o.type === 'pipe_board') { need(o.grand.item, `location ${loc.id} grand score`); for (const b of Object.values(o.pipeBaits)) { need(b, `location ${loc.id} pipe bait`); if (!(loc.baits ?? []).includes(b)) problems.push(`location ${loc.id} pipe bait "${b}" is not one of its baits`); } }
     }
     if (o.type === 'bait_ladder') {
       imp(o.boss, 'boss');

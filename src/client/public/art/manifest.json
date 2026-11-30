@@ -693,6 +693,50 @@
       "prompt": "Chord-Glazed Tart: A tart glazed with silver resin and organ reed. The strongest push bait in the Carol branch.. Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
     },
     {
+      "id": "silver_tongue_lozenge",
+      "slot": "baits",
+      "file": "baits/silver_tongue_lozenge.svg",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "generated",
+      "description": "Silver-Tongue Lozenge: A silvered lozenge that draws the Cantor and the Bell-Ringer. Won by Grand Performances.",
+      "prompt": "Silver-Tongue Lozenge: A silvered lozenge that draws the Cantor and the Bell-Ringer. Won by Grand Performances.. Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+    },
+    {
+      "id": "bass_pipe_bait",
+      "slot": "baits",
+      "file": "baits/bass_pipe_bait.svg",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "generated",
+      "description": "Bass Pipe-Drop: A low, rumbling bait. Armed, it plays the Bass pipe and earns Bass Harmony Notes.",
+      "prompt": "Bass Pipe-Drop: A low, rumbling bait. Armed, it plays the Bass pipe and earns Bass Harmony Notes.. Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+    },
+    {
+      "id": "treble_pipe_bait",
+      "slot": "baits",
+      "file": "baits/treble_pipe_bait.svg",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "generated",
+      "description": "Treble Pipe-Drop: A thin, bright bait. Armed, it plays the Treble pipe and earns Treble Harmony Notes.",
+      "prompt": "Treble Pipe-Drop: A thin, bright bait. Armed, it plays the Treble pipe and earns Treble Harmony Notes.. Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+    },
+    {
+      "id": "chime_pipe_bait",
+      "slot": "baits",
+      "file": "baits/chime_pipe_bait.svg",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "generated",
+      "description": "Chime Pipe-Drop: A glassy bait that rings. Armed, it plays the Chime pipe and earns Chime Harmony Notes.",
+      "prompt": "Chime Pipe-Drop: A glassy bait that rings. Armed, it plays the Chime pipe and earns Chime Harmony Notes.. Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+    },
+    {
       "id": "bell_rope_biscuit",
       "slot": "baits",
       "file": "baits/bell_rope_biscuit.svg",

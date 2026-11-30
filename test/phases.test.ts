@@ -109,7 +109,7 @@ describe('Choir, organ and vault', () => {
     const s = freshPhaseState(o);
     if (s.type !== 'pipe_board') throw new Error('state');
     for (const pipe of ['bass', 'treble', 'chime']) {
-      expect(phaseAction(content, p, o, s, `pipe_${pipe}` as never).ok).toBe(true);
+      s.pipe = pipe as 'bass';
       phaseAfterHunt(content, p, loc('great_organ_spire'), o, s, imp('great_organ_spire', 'pedal_stomper'), true, fx, result());
     }
     expect(s.chords).toBe(1);

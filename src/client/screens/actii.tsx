@@ -77,7 +77,7 @@ export function PhasePanel({ o, s, location }: { o: Act2; s?: PhaseState; locati
               <li class={s.lit.includes(v) ? 'done' : ''}><b>{v[0]!.toUpperCase() + v.slice(1)}</b><span>{FX_TEXT[v]}</span></li>
             ))}
           </ol>
-          <p class="panel-line">Grand Performance: <b>{s.carols} of {o.bossAfter * encore}</b> Full Carols. Misses never put a Voice out. A Full Carol pays {num(o.gift.gold)} gold, {o.gift.trust} trust and calls {name(o.miniboss)}.</p>
+          <p class="panel-line">Grand Performance: <b>{s.carols} of {o.grandAfter * encore}</b> Full Carols. Misses never put a Voice out. A Full Carol pays {num(o.gift.gold)} gold and {o.gift.trust} trust. {name(o.miniboss)} and {name(o.boss)} are drawn by better bait, not forced.</p>
         </>
       )}
       {s && o.type === 'pipe_board' && s.type === 'pipe_board' && (
@@ -85,14 +85,12 @@ export function PhasePanel({ o, s, location }: { o: Act2; s?: PhaseState; locati
           <ol class="order-slots voices">
             {(['bass', 'treble', 'chime'] as const).map((p) => (
               <li class={s.pipe === p ? 'done' : ''}>
-                <button type="button" class="pipe-btn" aria-pressed={s.pipe === p} onClick={() => s.pipe !== p && run(`pipe_${p}`, `${p[0]!.toUpperCase() + p.slice(1)} pipe open.`)}>
-                  <b>{p[0]!.toUpperCase() + p.slice(1)}{s.used.includes(p) ? ' ✓' : ''}</b><span>{FX_TEXT[p]}</span>
-                </button>
+                <b>{p[0]!.toUpperCase() + p.slice(1)} {s.notes[p] ?? 0} / {need}{s.used.includes(p) ? ' ✓' : ''}</b><span>{name(o.pipeBaits[p])} · {FX_TEXT[p]}</span>
+                <div class="readiness" role="img" aria-label={`${p} Notes ${s.notes[p]} of ${need}`}><div class="fill" style={{ width: `${Math.min(100, ((s.notes[p] ?? 0) / need) * 100)}%` }} /></div>
               </li>
             ))}
           </ol>
-          <div class="readiness" role="img" aria-label={`Harmony Notes ${s.notes} of ${need}`}><div class="fill" style={{ width: `${(s.notes / need) * 100}%` }} /></div>
-          <p class="panel-line"><b>Harmony Notes {s.notes}</b> / {need}{s.forced ? ` · ${name(s.forced)} is coming!` : ` for ${name(o.boss)}`}. Catch on all three pipes in one cycle for a Grand Chord (+{o.chord.notes} Notes, Resonance {o.chord.hunts} hunts){s.resonance > 0 ? ` · Resonance: ${s.resonance} left` : ''}.</p>
+          <p class="panel-line">Spire commons drop the three pipe baits. Arm one: it plays its pipe and earns that pipe's Harmony Notes. Fill all three for a Grand Score ({s.grands} so far). Catch on all three pipes in one cycle for a Grand Chord (+{o.chord.notes} Notes, Resonance {o.chord.hunts} hunts){s.resonance > 0 ? ` · Resonance: ${s.resonance} left` : ''}. {name(o.miniboss)} and {name(o.boss)} answer to better bait.</p>
         </>
       )}
       {s && o.type === 'resonator' && s.type === 'resonator' && (

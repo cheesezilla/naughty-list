@@ -158,23 +158,29 @@ export const Objective = z.discriminatedUnion('type', [
     blowout: z.object({ reset: z.number().int().nonnegative(), goldCap: z.number().nonnegative() }),
     fx: fxMap, ...bossPair,
   }),
-  /** Chime Gallery: four Choir Voices light as elves are caught; a Full Carol pays a gift and calls a mini boss. Misses never undo a Voice. */
+  /** Chime Gallery: four Choir Voices light as elves are caught; a Full Carol pays a gift, and enough Full Carols (a Grand Performance) pay the bait that draws the boss. Misses never undo a Voice. */
   z.object({
     type: z.literal('choir_board'),
     /** Voices lit that open the Finale phase. */
     finaleAt: z.number().int().positive(),
     fx: fxMap,
     gift: z.object({ gold: z.number().int().nonnegative(), trust: z.number().int().nonnegative(), item: id, amount: z.number().int().positive() }),
-    /** Full Carols before the boss comes. */
-    bossAfter: z.number().int().positive(),
+    /** Full Carols per Grand Performance, and what it pays (the top bait that draws the boss). */
+    grandAfter: z.number().int().positive(),
+    grand: z.object({ item: id, amount: z.number().int().positive() }),
     ...bossPair,
   }),
-  /** Organ Spire: pick one pipe (a stance); catches add Harmony Notes toward the boss. Catching on all three pipes in a cycle plays a Grand Chord. */
+  /** Organ Spire: the armed bait is the pipe. Bass, Treble and Chime baits (dropped by commons) add Harmony Notes to their own pipe when they catch; when all three pipes are full, a Grand Score pays the bait that draws the boss. Catching on all three pipes in a cycle plays a Grand Chord. */
   z.object({
     type: z.literal('pipe_board'),
-    notes: z.object({ bass: z.number().int(), treble: z.number().int(), chime: z.number().int(), big: z.number().int() }),
+    /** Which bait plays which pipe. */
+    pipeBaits: z.object({ bass: id, treble: id, chime: id }),
+    /** Notes a catch adds to its pipe, and for a rare, mini boss or boss. */
+    gain: z.number().int().positive(), big: z.number().int().positive(),
+    /** Notes each pipe needs. */
     need: z.number().int().positive(),
     chord: z.object({ notes: z.number().int().nonnegative(), hunts: z.number().int().positive() }),
+    grand: z.object({ item: id, amount: z.number().int().positive() }),
     fx: fxMap, ...bossPair,
   }),
   /** Sunken Bell-Vault: a stance (Tide Sluice or Sunken Chime, by the Seal held) fills the Vault Lock; a full Lock calls the boss. */

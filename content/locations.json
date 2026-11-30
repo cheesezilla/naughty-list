@@ -128,17 +128,17 @@
     "unlockCost": 15000,
     "requires": { "anyOf": [["glacier_crest"]] },
     "key": { "id": "glacier_rudder_key", "name": "Glacier Rudder Key", "description": "A rudder carved from blue glacier ice, dropped by Lady Rime-Tide. It is the first half of the Tide Seal." },
-    "objective": { "type": "tidal_cycle", "length": 12, "phases": [{ "id": "low", "name": "Low Tide", "from": 0 }, { "id": "rising", "name": "Rising Tide", "from": 4 }, { "id": "high", "name": "High Tide", "from": 8 }], "anchorItem": "sea_salt_crystal", "anchorHunts": 5, "shiftPips": 1, "fx": {}, "miniboss": "squall_caller_pip", "boss": "lady_rime_tide" },
+    "objective": { "type": "tidal_cycle", "length": 12, "phases": [{ "id": "low", "name": "Low Tide", "from": 0 }, { "id": "rising", "name": "Rising Tide", "from": 4 }, { "id": "high", "name": "High Tide", "from": 8 }], "anchorItem": "sea_salt_crystal", "anchorHunts": 5, "shiftPips": 1, "fx": { "rising": { "loot": 1.5 }, "high": { "loot": 2 } }, "miniboss": "squall_caller_pip", "boss": "lady_rime_tide" },
     "imps": [
-      { "id": "slush_skimmer", "name": "Slush Skimmer", "tier": "common", "power": 4750, "gold": 4160, "points": 1245, "weight": 36, "effectiveness": { "tide": 1.5, "starlight": 0.5 }, "loot": [{ "item": "sea_salt_crystal", "chance": 0.25 }] },
-      { "id": "barnacle_biter", "name": "Barnacle Biter", "tier": "common", "power": 6200, "gold": 5200, "points": 1500, "weight": 30, "effectiveness": { "tide": 1.5, "clockwork": 1.5, "starlight": 0.5 }, "loot": [{ "item": "sea_salt_crystal", "chance": 0.25 }] },
-      { "id": "kelp_tangler", "name": "Kelp Tangler", "tier": "common", "power": 7700, "gold": 6135, "points": 1710, "weight": 25, "effectiveness": { "tide": 1.5, "frost": 1.5, "starlight": 0.5 }, "loot": [{ "item": "frost_kelp", "chance": 0.25 }, { "item": "sea_salt_crystal", "chance": 0.1 }], "pillage": { "chance": 1, "takes": ["bait"], "kinds": 1, "bait": [1, 1] } },
+      { "id": "slush_skimmer", "name": "Slush Skimmer", "tier": "common", "power": 4750, "gold": 4160, "points": 1245, "weight": 36, "effectiveness": { "tide": 1.5, "starlight": 0.5 }, "loot": [{ "item": "sea_salt_crystal", "chance": 0.3 }, { "item": "frost_kelp", "chance": 0.1 }] },
+      { "id": "barnacle_biter", "name": "Barnacle Biter", "tier": "common", "power": 6200, "gold": 5200, "points": 1500, "weight": 30, "effectiveness": { "tide": 1.5, "clockwork": 1.5, "starlight": 0.5 }, "loot": [{ "item": "sea_salt_crystal", "chance": 0.3 }, { "item": "frost_kelp", "chance": 0.15 }] },
+      { "id": "kelp_tangler", "name": "Kelp Tangler", "tier": "common", "power": 7700, "gold": 6135, "points": 1710, "weight": 25, "effectiveness": { "tide": 1.5, "frost": 1.5, "starlight": 0.5 }, "loot": [{ "item": "frost_kelp", "chance": 0.3 }, { "item": "sea_salt_crystal", "chance": 0.15 }], "pillage": { "chance": 1, "takes": ["bait"], "kinds": 1, "bait": [1, 1] } },
       { "id": "pearl_diver", "jackpot": true, "name": "Pearl Diver", "tier": "rare", "power": 5600, "gold": 15600, "points": 2100, "weight": 4, "effectiveness": { "tide": 1.5, "starlight": 0.5 }, "loot": [{ "item": "tideglass_shard", "chance": 0.5 }, { "item": "steam_pearl", "chance": 0.08 }] },
       { "id": "tidepool_mimic", "name": "Tidepool Mimic", "tier": "rare", "power": 6200, "gold": 8320, "points": 2700, "weight": 6, "phases": ["low"], "effectiveness": { "tide": 1.5, "clockwork": 1.5, "starlight": 0.5 }, "loot": [{ "item": "clam_shell_ward", "chance": 1 }, { "item": "starfish_taffy", "chance": 1, "amount": 2 }, { "item": "nacre_relic", "chance": 1 }] },
       { "id": "lantern_jelly_herald", "name": "Lantern-Jelly Herald", "tier": "rare", "power": 6500, "gold": 11440, "points": 2700, "weight": 6, "phases": ["rising"], "bonus": { "pips": 2 }, "effectiveness": { "tide": 1.5, "starlight": 1.5, "frost": 0.5 }, "loot": [{ "item": "jelly_lantern_oil", "chance": 1 }, { "item": "starfish_taffy", "chance": 1, "amount": 2 }] },
       { "id": "rime_shark_skiff", "name": "Rime-Shark Skiff", "tier": "rare", "power": 7750, "gold": 9360, "points": 3300, "weight": 6, "phases": ["high"], "effectiveness": { "tide": 1.5, "frost": 0.5, "clockwork": 0.5 }, "loot": [{ "item": "frozen_conch_shard", "chance": 1 }, { "item": "frost_brine_jelly", "chance": 1 }] },
-      { "id": "squall_caller_pip", "name": "Squall-Caller Pip", "tier": "miniboss", "power": 10550, "gold": 10920, "points": 4350, "weight": 3, "phases": ["high"], "effectiveness": { "tide": 1.5, "frost": 0.5, "starlight": 0.5 }, "loot": [{ "item": "frozen_conch", "chance": 1 }] },
-      { "id": "lady_rime_tide", "name": "Lady Rime-Tide", "tier": "boss", "power": 70000, "gold": 20800, "points": 11100, "weight": 1.2, "phases": ["high"], "effectiveness": { "tide": 1.5, "clockwork": 0.5, "starlight": 0.5 }, "loot": [{ "item": "abyssal_ice_core", "chance": 1 }] }
+      { "id": "squall_caller_pip", "name": "Squall-Caller Pip", "tier": "miniboss", "power": 10550, "gold": 10920, "points": 4350, "weight": 3, "phases": ["high"], "effectiveness": { "tide": 1.5, "frost": 0.5, "starlight": 0.5 }, "loot": [{ "item": "frozen_conch", "chance": 0.2 }, { "item": "spiced_kelp_chowder", "chance": 0.5, "amount": 5 }] },
+      { "id": "lady_rime_tide", "name": "Lady Rime-Tide", "tier": "boss", "power": 70000, "gold": 20800, "points": 11100, "weight": 1.2, "phases": ["high"], "effectiveness": { "tide": 1.5, "clockwork": 0.5, "starlight": 0.5 }, "loot": [{ "item": "abyssal_ice_core", "chance": 0.15 }, { "item": "salted_brine_broth", "chance": 0.5, "amount": 5 }] }
     ]
   },
   {
@@ -171,15 +171,15 @@
     "id": "chime_gallery",
     "role": "farm",
     "branch": "carol",
-    "baits": ["peppermint_lozenge", "spiced_throat_drop"],
+    "baits": ["peppermint_lozenge", "spiced_throat_drop", "silver_tongue_lozenge"],
     "homeTypes": ["carol"],
     "name": "The Chime Gallery",
-    "description": "Frozen rafters above the Carol Loft, hung with icicle chimes. Light the four Choir Voices and the hexed musicians cannot stop a Full Carol.",
+    "description": "Frozen rafters above the Carol Loft, hung with icicle chimes. Light the four Choir Voices for Full Carols, and enough of them win the bait that draws the Cantor.",
     "rank": 5,
     "unlockCost": 15000,
     "requires": { "anyOf": [["glacier_crest"]] },
     "key": { "id": "chime_masters_key", "name": "Chime-Master's Key", "description": "A tuning-fork key, dropped by Cantor Frostnote. It is the first half of the Carol Seal." },
-    "objective": { "type": "choir_board", "finaleAt": 3, "fx": { "strings": { "gold": 1.15 }, "bell": { "trust": 2 }, "brass": { "loot": 1.2 }, "vocal": { "allure": 0.25 } }, "gift": { "gold": 12000, "trust": 5, "item": "spiced_throat_drop", "amount": 3 }, "bossAfter": 13, "miniboss": "bell_ringer_bellows", "boss": "cantor_frostnote" },
+    "objective": { "type": "choir_board", "finaleAt": 3, "fx": { "strings": { "gold": 1.15 }, "bell": { "trust": 2 }, "brass": { "loot": 1.2 }, "vocal": { "allure": 0.25 } }, "gift": { "gold": 12000, "trust": 5, "item": "spiced_throat_drop", "amount": 3 }, "grandAfter": 26, "grand": { "item": "silver_tongue_lozenge", "amount": 4 }, "miniboss": "bell_ringer_bellows", "boss": "cantor_frostnote" },
     "imps": [
       { "id": "flat_note_fiddler", "name": "Flat-Note Fiddler", "tier": "common", "power": 4750, "gold": 4160, "points": 1577, "weight": 36, "lights": "strings", "effectiveness": { "carol": 1.5, "clockwork": 1.5, "frost": 0.5 }, "loot": [{ "item": "silver_resin", "chance": 0.25 }] },
       { "id": "chime_tapper", "name": "Chime-Tapper", "tier": "common", "power": 6200, "gold": 5200, "points": 1900, "weight": 30, "lights": "bell", "effectiveness": { "carol": 1.5, "starlight": 1.5, "frost": 0.5 }, "loot": [{ "item": "silver_resin", "chance": 0.25 }] },
@@ -187,34 +187,34 @@
       { "id": "gilded_songbird_elf", "jackpot": true, "name": "Gilded Songbird-Elf", "tier": "rare", "power": 5600, "gold": 15600, "points": 2660, "weight": 4, "lights": "any", "effectiveness": { "carol": 1.5, "frost": 0.5 }, "loot": [{ "item": "golden_tuning_fork", "chance": 0.5 }] },
       { "id": "glass_harmonica_imp", "name": "Glass-Harmonica Imp", "tier": "rare", "power": 6200, "gold": 9360, "points": 3420, "weight": 6, "phases": ["opening"], "lights": "any", "bonus": { "trust": 6 }, "effectiveness": { "carol": 1.5, "starlight": 1.5, "frost": 0.5 }, "loot": [{ "item": "spiced_throat_drop", "chance": 1, "amount": 2 }, { "item": "crystal_bowl", "chance": 1 }] },
       { "id": "grand_finale_prima", "name": "Grand Finale Prima", "tier": "rare", "power": 7450, "gold": 11440, "points": 4180, "weight": 6, "phases": ["finale"], "bonus": { "progress": 1 }, "effectiveness": { "carol": 1.5, "frost": 0.5, "clockwork": 0.5 }, "loot": [{ "item": "primas_sheet_music", "chance": 1 }, { "item": "spiced_throat_drop", "chance": 1, "amount": 2 }, { "item": "golden_tuning_fork", "chance": 0.5 }] },
-      { "id": "bell_ringer_bellows", "name": "Bell-Ringer Bellows", "tier": "miniboss", "power": 10550, "gold": 10920, "points": 5510, "weight": 0, "effectiveness": { "carol": 1.5, "frost": 0.5, "clockwork": 0.5 }, "loot": [{ "item": "brass_clapper", "chance": 1 }] },
-      { "id": "cantor_frostnote", "name": "Cantor Frostnote", "tier": "boss", "power": 52000, "gold": 20800, "points": 14060, "weight": 0, "effectiveness": { "carol": 1.5, "frost": 0.5, "starlight": 0.5 }, "loot": [{ "item": "resonant_crystal", "chance": 1 }] }
+      { "id": "bell_ringer_bellows", "name": "Bell-Ringer Bellows", "tier": "miniboss", "power": 10550, "gold": 10920, "points": 5510, "weight": 0, "effectiveness": { "carol": 1.5, "frost": 0.5, "clockwork": 0.5 }, "loot": [{ "item": "brass_clapper", "chance": 1 }], "baitWeights": { "spiced_throat_drop": 6, "silver_tongue_lozenge": 6 } },
+      { "id": "cantor_frostnote", "name": "Cantor Frostnote", "tier": "boss", "power": 52000, "gold": 20800, "points": 14060, "weight": 0, "effectiveness": { "carol": 1.5, "frost": 0.5, "starlight": 0.5 }, "loot": [{ "item": "resonant_crystal", "chance": 1 }], "baitWeights": { "silver_tongue_lozenge": 12 } }
     ]
   },
   {
     "id": "great_organ_spire",
     "role": "sink",
     "branch": "carol",
-    "baits": ["hymn_gumdrop", "brass_cough_drop", "chord_glazed_tart"],
+    "baits": ["hymn_gumdrop", "brass_cough_drop", "chord_glazed_tart", "bass_pipe_bait", "treble_pipe_bait", "chime_pipe_bait"],
     "homeTypes": ["carol"],
     "name": "The Great Organ Spire",
-    "description": "The sky-pipe loft of the great organ. Open one pipe at a time, play all three in a cycle for a Grand Chord, and fill twelve Harmony Notes to call the Maestro.",
+    "description": "The sky-pipe loft of the great organ. Commons drop Bass, Treble and Chime baits: play each pipe to fill its Harmony Notes, and a full score wins the bait that draws the Maestro.",
     "rank": 5,
     "unlockCost": 20000,
     "after": "chime_gallery",
     "requires": { "anyOf": [["glacier_crest"]] },
     "key": { "id": "grand_organ_key", "name": "Grand Organ Key", "description": "A pipe-organ key as long as an arm, dropped by Maestro Brimchime. It is the second half of the Carol Seal." },
-    "objective": { "type": "pipe_board", "notes": { "bass": 2, "treble": 1, "chime": 1, "big": 3 }, "need": 76, "chord": { "notes": 4, "hunts": 3 }, "fx": { "bass": { "impPower": 1.15, "gold": 1.3 }, "treble": { "impPower": 0.9, "luck": 1.5, "loot": 2 }, "chime": { "allure": 0.4, "rare": 2 }, "resonance": { "power": 1.25, "luck": 1.25 } }, "miniboss": "conductor_discordia", "boss": "maestro_brimchime" },
+    "objective": { "type": "pipe_board", "pipeBaits": { "bass": "bass_pipe_bait", "treble": "treble_pipe_bait", "chime": "chime_pipe_bait" }, "gain": 1, "big": 3, "need": 52, "grand": { "item": "chord_glazed_tart", "amount": 4 }, "chord": { "notes": 2, "hunts": 3 }, "fx": { "bass": { "impPower": 1.15, "gold": 1.3 }, "treble": { "impPower": 0.9, "luck": 1.5, "loot": 2 }, "chime": { "allure": 0.4, "rare": 2 }, "resonance": { "power": 1.25, "luck": 1.25 } }, "miniboss": "conductor_discordia", "boss": "maestro_brimchime" },
     "imps": [
-      { "id": "pedal_stomper", "name": "Pedal Stomper", "tier": "common", "power": 9600, "gold": 6080, "points": 2490, "weight": 36, "effectiveness": { "carol": 1.5, "starlight": 1.5, "clockwork": 0.5 }, "loot": [{ "item": "organ_reed", "chance": 0.25 }] },
-      { "id": "bellows_imp", "name": "Bellows Imp", "tier": "common", "power": 12500, "gold": 7600, "points": 3000, "weight": 30, "effectiveness": { "carol": 1.5, "clockwork": 0.5 }, "loot": [{ "item": "organ_reed", "chance": 0.25 }] },
-      { "id": "shatter_glass_soloist", "name": "Shatter-Glass Soloist", "tier": "common", "power": 15500, "gold": 8970, "points": 3420, "weight": 25, "effectiveness": { "carol": 1.5, "starlight": 0.5, "clockwork": 0.5 }, "loot": [{ "item": "organ_reed", "chance": 0.2 }] },
+      { "id": "pedal_stomper", "name": "Pedal Stomper", "tier": "common", "power": 9600, "gold": 6080, "points": 2490, "weight": 36, "effectiveness": { "carol": 1.5, "starlight": 1.5, "clockwork": 0.5 }, "loot": [{ "item": "organ_reed", "chance": 0.25 }, { "item": "bass_pipe_bait", "chance": 0.15 }, { "item": "treble_pipe_bait", "chance": 0.15 }, { "item": "chime_pipe_bait", "chance": 0.15 }] },
+      { "id": "bellows_imp", "name": "Bellows Imp", "tier": "common", "power": 12500, "gold": 7600, "points": 3000, "weight": 30, "effectiveness": { "carol": 1.5, "clockwork": 0.5 }, "loot": [{ "item": "organ_reed", "chance": 0.25 }, { "item": "bass_pipe_bait", "chance": 0.15 }, { "item": "treble_pipe_bait", "chance": 0.15 }, { "item": "chime_pipe_bait", "chance": 0.15 }] },
+      { "id": "shatter_glass_soloist", "name": "Shatter-Glass Soloist", "tier": "common", "power": 15500, "gold": 8970, "points": 3420, "weight": 25, "effectiveness": { "carol": 1.5, "starlight": 0.5, "clockwork": 0.5 }, "loot": [{ "item": "organ_reed", "chance": 0.2 }, { "item": "bass_pipe_bait", "chance": 0.15 }, { "item": "treble_pipe_bait", "chance": 0.15 }, { "item": "chime_pipe_bait", "chance": 0.15 }] },
       { "id": "phantom_organist", "jackpot": true, "name": "Phantom Organist", "tier": "rare", "power": 11250, "gold": 22800, "points": 4200, "weight": 4, "effectiveness": { "carol": 1.5, "clockwork": 0.0 }, "loot": [{ "item": "stained_glass_shard", "chance": 0.5 }] },
       { "id": "bass_boomer_imp", "name": "Bass-Boomer Imp", "tier": "rare", "power": 13750, "gold": 13680, "points": 5700, "weight": 6, "phases": ["bass"], "bonus": { "progress": 3 }, "effectiveness": { "carol": 1.5, "clockwork": 0.5, "frost": 0.5 }, "loot": [{ "item": "resonant_lead_weight", "chance": 1 }] },
       { "id": "echo_glass_choirboy", "name": "Echo-Glass Choirboy", "tier": "rare", "power": 12500, "gold": 13680, "points": 5700, "weight": 6, "phases": ["treble"], "effectiveness": { "carol": 1.5, "clockwork": 0.5 }, "loot": [{ "item": "stained_glass_shard", "chance": 1, "amount": 2 }, { "item": "crystal_tuning_fork", "chance": 1 }] },
       { "id": "rose_window_seraph", "name": "Rose-Window Seraph", "tier": "rare", "power": 15000, "gold": 18240, "points": 7200, "weight": 6, "phases": ["chime"], "bonus": { "trust": 15 }, "effectiveness": { "carol": 1.5, "starlight": 1.5, "clockwork": 0.5 }, "loot": [{ "item": "star_chime_charm", "chance": 1 }, { "item": "chord_glazed_tart", "chance": 1 }] },
-      { "id": "conductor_discordia", "name": "Conductor Discordia", "tier": "miniboss", "power": 21250, "gold": 15960, "points": 8700, "weight": 3, "effectiveness": { "carol": 1.5, "clockwork": 0.5 }, "loot": [{ "item": "silver_organ_pipe", "chance": 1 }] },
-      { "id": "maestro_brimchime", "name": "Maestro Brimchime", "tier": "boss", "power": 80000, "gold": 30400, "points": 22200, "weight": 0, "effectiveness": { "carol": 1.5, "clockwork": 0.0, "frost": 0.5 }, "loot": [{ "item": "maestros_baton", "chance": 1 }, { "item": "chord_ruby", "chance": 1 }] }
+      { "id": "conductor_discordia", "name": "Conductor Discordia", "tier": "miniboss", "power": 21250, "gold": 15960, "points": 8700, "weight": 0, "effectiveness": { "carol": 1.5, "clockwork": 0.5 }, "loot": [{ "item": "silver_organ_pipe", "chance": 1 }], "baitWeights": { "brass_cough_drop": 6, "chord_glazed_tart": 6 } },
+      { "id": "maestro_brimchime", "name": "Maestro Brimchime", "tier": "boss", "power": 80000, "gold": 30400, "points": 22200, "weight": 0, "effectiveness": { "carol": 1.5, "clockwork": 0.0, "frost": 0.5 }, "loot": [{ "item": "maestros_baton", "chance": 1 }, { "item": "chord_ruby", "chance": 1 }], "baitWeights": { "chord_glazed_tart": 12 } }
     ]
   },
   {
