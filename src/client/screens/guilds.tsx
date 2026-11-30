@@ -52,7 +52,7 @@ export function GuildHallScreen() {
       <div class="pad stack">
         <div>
           <h1 class="screen-title">HQ</h1>
-          <p class="sub">Join a guild and wear its badge</p>
+          <p class="sub">Join a guild and wear its badge to level it up.</p>
         </div>
         <WorkshopTabs value="guilds" />
         {!g ? <p class="muted center-pad">There are no guilds yet.</p> : !player.guilds?.open ? (
@@ -63,7 +63,7 @@ export function GuildHallScreen() {
         ) : (
           <>
             <div class="card">
-              <p><b>One badge at a time.</b> Every guild levels up from its contracts, but you only get the perks of the guild you wear. {wait > 0 ? <>Next switch in <b>{wait}</b> hunt{wait === 1 ? '' : 's'}.</> : 'You can switch now (then a 25-hunt cooldown).'}</p>
+              <p><b>One badge at a time.</b> Every guild levels up from its contracts, but you only get the perks of the guild you wear. Earn guild exp for the badge you're wearing when hunting {wait > 0 ? <>Next switch in <b>{wait}</b> hunt{wait === 1 ? '' : 's'}.</> : 'You can switch now (then a 25-hunt cooldown).'}</p>
             </div>
             {g.guilds.map((def) => <GuildCard def={def} />)}
           </>
