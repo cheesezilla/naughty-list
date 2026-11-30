@@ -1,5 +1,29 @@
 [
   {
+    "version": "1.1.1",
+    "date": "2026-11-30",
+    "title": "Boss Duel and Santa's trust",
+    "summary": "The Boss Bell becomes a gear-only Boss Duel, and Santa's trust grows per area with Cheer perks.",
+    "sections": [
+      {
+        "heading": "Boss Duel",
+        "items": [
+          "The Boss Bell is now the Boss Duel: the area's boss is enraged at 2x power and duels you on your next hunt.",
+          "Temporary power boons and event buffs are ignored, so only your gear counts.",
+          "A duel resets the area's objective progress win or lose, has a 30-hunt cooldown, and only appears when enough of the boss chain is at stake."
+        ]
+      },
+      {
+        "heading": "Santa's trust",
+        "items": [
+          "Santa's trust replaces Santa's favour: every area has its own trust bar with five slow levels.",
+          "Perks work only in that area: a starting Cheer pip, Gentle Hands (a miss may save a pip), Steady Cheer, longer boons, bonus pips on rare catches and a Grand Gift at the top.",
+          "Santa and Mrs. Claus visits give boons only. Tap the trust strip under the Hunt header to see the ladder."
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.1.0",
     "date": "2026-11-29",
     "title": "Area baits and a new Hunt dock",
