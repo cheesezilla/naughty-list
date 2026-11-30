@@ -12,7 +12,7 @@ const TABS: { id: Tab; label: string; icon: string; path: string }[] = [
   { id: 'hunt', label: 'Hunt', icon: 'nav_hunt', path: 'hunt' },
   { id: 'list', label: 'Naughty List', icon: 'nav_naughty_list', path: 'list' },
   { id: 'emporium', label: 'Emporium', icon: 'nav_emporium', path: 'emporium' },
-  { id: 'workshop', label: 'Workshop', icon: 'nav_workshop', path: 'workshop' },
+  { id: 'workshop', label: 'HQ', icon: 'nav_workshop', path: 'workshop' },
   { id: 'more', label: 'More', icon: 'nav_more', path: 'more' },
 ];
 

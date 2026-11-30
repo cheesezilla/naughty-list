@@ -1,9 +1,11 @@
 import { useState } from 'preact/hooks';
+import { api } from '../api.js';
 import {
   benchKey, benchLevel, contractProgress, contractWait, count, currentContract, currentTrial, trialWait, donationPrice, donationRoom, focusWait, guildLevel, guildPerks, levelProgress, switchWait,
   trialProgress, tuneCost, type GuildNote,
 } from '../../engine/index.js';
 import type { Content, PowerType } from '../../content/schema.js';
+import type { PlayerState } from '../../engine/index.js';
 import { useGame } from '../game.js';
 import { Art } from '../lib/art.js';
 import { num } from '../lib/format.js';
@@ -14,11 +16,11 @@ import { ItemThumb } from './gear.js';
 
 type GuildDef = NonNullable<Content['guilds']>['guilds'][number];
 
-/** The Workshop's two tabs: recipes and the Guild Hall. */
+/** HQ's two tabs: recipes and the Guild Hall. */
 export function WorkshopTabs({ value }: { value: 'recipes' | 'guilds' }) {
   const { player } = useGame();
   return (
-    <Tabs label="Workshop" value={value} onChange={(t) => go(t === 'guilds' ? 'guilds' : 'workshop', true)}
+    <Tabs label="HQ" value={value} onChange={(t) => go(t === 'guilds' ? 'guilds' : 'workshop', true)}
       tabs={[{ id: 'recipes', label: 'Recipes' }, { id: 'guilds', label: <>Guild Hall{player.guilds?.open ? '' : ' 🔒'}</> }]} />
   );
 }
@@ -49,8 +51,8 @@ export function GuildHallScreen() {
     <MainScreen tab="workshop">
       <div class="pad stack">
         <div>
-          <h1 class="screen-title">Santa's Workshop</h1>
-          <p class="sub">Elves turn loot into gear</p>
+          <h1 class="screen-title">HQ</h1>
+          <p class="sub">Join a guild and wear its badge</p>
         </div>
         <WorkshopTabs value="guilds" />
         {!g ? <p class="muted center-pad">There are no guilds yet.</p> : !player.guilds?.open ? (
@@ -64,7 +66,6 @@ export function GuildHallScreen() {
               <p><b>One badge at a time.</b> Every guild levels up from its contracts, but you only get the perks of the guild you wear. {wait > 0 ? <>Next switch in <b>{wait}</b> hunt{wait === 1 ? '' : 's'}.</> : 'You can switch now (then a 25-hunt cooldown).'}</p>
             </div>
             {g.guilds.map((def) => <GuildCard def={def} />)}
-            <MasterShelf />
           </>
         )}
       </div>
@@ -84,7 +85,7 @@ function GuildCard({ def }: { def: GuildDef }) {
     <button class={`card guild-card ${active ? 'worn' : ''}`} onClick={() => go(`guild/${def.id}`)}>
       <div class="guild-head">
         <GuildBadge id={def.id} />
-        <span><b>{def.name}</b><br /><small class="muted">{def.build}</small></span>
+        <span><b>{def.name}</b><br /><small class="muted">{def.build} · {def.tagline}</small></span>
         {active && <span class="pill gold">Worn</span>}
       </div>
       <XpBar xp={xp} />
@@ -99,7 +100,7 @@ export function GuildBadge({ id, size = 40 }: { id: string; size?: number }) {
 }
 
 /** Master traps: owned ones shine, the rest show what unlocks them. */
-function MasterShelf() {
+function MasterShelf({ onPick }: { onPick: (type: string) => void }) {
   const { content, data, player } = useGame();
   const ms = content.guilds!.masters;
   return (
@@ -110,7 +111,7 @@ function MasterShelf() {
           const owned = count(player, m.id) > 0;
           const item = data.items.get(m.id)!;
           return (
-            <button class={`master-tile ${owned ? 'owned' : ''}`} onClick={() => go(`guild/tinkers`)}>
+            <button class={`master-tile ${owned ? 'owned' : ''}`} onClick={() => onPick(m.type)}>
               <span class="master-frame"><ItemThumb item={item} class="thumb" /></span>
               <b>{owned ? m.name : '???'}</b>
               <small class="muted">{owned ? 'Master trap' : `${content.guilds!.benches.find((b) => b.type === m.type)?.name} Lv ${m.level}`}</small>
@@ -124,7 +125,7 @@ function MasterShelf() {
 
 /** One guild: the badge, perks, contracts, trials and donations. The Tinkers add their benches. */
 export function GuildScreen({ id }: { id: string }) {
-  const { content, player, act } = useGame();
+  const { content, player, act, setPlayer } = useGame();
   const g = content.guilds;
   const def = g?.guilds.find((x) => x.id === id);
   if (!g || !def) return <FullScreen><div class="pad"><BackRow to="guilds" title="Guild" /><p class="muted">No such guild.</p></div></FullScreen>;
@@ -137,14 +138,18 @@ export function GuildScreen({ id }: { id: string }) {
   const xp = id === 'tinkers' ? Math.max(0, ...g.benches.map((b) => s?.xp[benchKey(b.type)] ?? 0)) : s?.xp[id] ?? 0;
   const areas = [...new Set(g.contracts.filter((c) => c.guild === id).map((c) => c.location))];
   const trials = g.trials.filter((t) => t.guild === id);
+  const [benchTab, setBenchTab] = useState<string | null>(null);
   const cur = currentTrial(content, player, id);
   const curProg = cur ? trialProgress(content, player, cur) : null;
+  const welcome = open && !s?.visited?.includes(id);
   return (
     <FullScreen>
       <div class="pad stack">
-        <BackRow to="guilds" title={def.name} sub={def.build} />
+        {welcome && <GuildWelcomePopup def={def} onClose={() => api<{ player: PlayerState }>('POST', '/api/guild-visited', { guild: id }).then((r) => setPlayer(r.player)).catch(() => {})} />}
+        <BackRow to="guilds" title={def.name} sub={`${def.build} · ${def.tagline}`} />
         <div class="card stack">
           <div class="guild-head"><GuildBadge id={id} size={52} /><p>{def.blurb}</p></div>
+          <p class="small muted">{def.story}</p>
           {open && <XpBar xp={xp} />}
           {!open ? <p class="muted">Opens when you catch the first boss.</p> : active ? (
             <p><span class="pill gold">Badge worn</span> Its perks are active now.</p>
@@ -158,6 +163,8 @@ export function GuildScreen({ id }: { id: string }) {
           )}
         </div>
 
+        {open && key && <Donate keyName={key} label={def.short} />}
+
         <div class="section-head"><h2>Perks</h2><span>{def.perLevel}</span></div>
         <div class="card stack">
           {id === 'tinkers' ? g.mastery.map((m) => (
@@ -169,7 +176,7 @@ export function GuildScreen({ id }: { id: string }) {
           ))}
         </div>
 
-        {id === 'tinkers' && open && <Benches />}
+        {id === 'tinkers' && open && <Benches tab={benchTab} setTab={setBenchTab} />}
 
         {open && (
           <>
@@ -189,7 +196,6 @@ export function GuildScreen({ id }: { id: string }) {
               ))}
               {!trials.some((t) => s!.trials.includes(t.id)) && <small class="muted">No titles yet.</small>}
             </div>
-            {key && <Donate keyName={key} label={def.short} />}
           </>
         )}
       </div>
@@ -270,16 +276,20 @@ function Donate({ keyName, label }: { keyName: string; label: string }) {
 }
 
 /** The Tinkers' five benches: focus, mastery, tuning and master forging. */
-function Benches() {
+function Benches({ tab, setTab }: { tab: string | null; setTab: (t: string) => void }) {
   const { content, data, player, act } = useGame();
   const g = content.guilds!;
   const s = player.guilds!;
   const wait = focusWait(content, player);
   const [forged, setForged] = useState<string | null>(null);
+  const shown = g.benches.find((b) => b.type === tab) ?? g.benches.find((b) => b.type === s.focus) ?? g.benches[0]!;
   return (
     <>
+      <MasterShelf onPick={setTab} />
       <div class="section-head"><h2>Benches</h2><span>pick one to focus</span></div>
-      {g.benches.map((b) => {
+      <Tabs label="Benches" value={shown.type} onChange={setTab}
+        tabs={g.benches.map((b) => ({ id: b.type, label: <><TypeMedal type={b.type as PowerType} size={18} /> {b.name.replace(' Bench', '')}{s.focus === b.type ? ' ★' : ''}</> }))} />
+      {[shown].map((b) => {
         const xp = s.xp[benchKey(b.type)] ?? 0;
         const L = benchLevel(content, player, b.type);
         const focused = s.focus === b.type;
@@ -359,6 +369,22 @@ export function MasterForgedPopup({ id, onClose }: { id: string; onClose: () => 
 }
 
 /** Shown once, when the first boss falls and the guilds open. */
+/** Shown the first time a player enters a guild: its story and why to wear its badge. */
+export function GuildWelcomePopup({ def, onClose }: { def: GuildDef; onClose: () => void }) {
+  return (
+    <div class="popup-backdrop" onClick={onClose}>
+      <div class="popup guilds-popup" role="dialog" aria-modal="true" aria-label={`Welcome to ${def.name}`} onClick={(e) => e.stopPropagation()}>
+        <GuildBadge id={def.id} size={64} />
+        <h2>{def.name}</h2>
+        <p><i>{def.tagline}</i></p>
+        <p>{def.story}</p>
+        <p><b>Why wear the badge?</b> {def.why}</p>
+        <button class="hunt-btn wide" onClick={onClose}>Enter the guild</button>
+      </div>
+    </div>
+  );
+}
+
 export function GuildsOpenPopup({ onClose }: { onClose: () => void }) {
   const { content } = useGame();
   return (

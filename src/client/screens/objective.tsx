@@ -20,7 +20,7 @@ export function HintSheet({ location, onClose }: { location: Location; onClose: 
         <ol>{text?.hint.map((h) => <li>{h}</li>)}</ol>
         {text && <div class="hint-about"><b>About this room</b><p>{text.intro}</p></div>}
         <div class="hint-buttons">
-          {ladder && <button class="outline-btn" onClick={() => { onClose(); go('workshop'); }}>Open Workshop</button>}
+          {ladder && <button class="outline-btn" onClick={() => { onClose(); go('workshop'); }}>Open HQ</button>}
           <button class="primary-btn" onClick={onClose}>Close</button>
         </div>
       </div>

@@ -69,7 +69,7 @@ export function itemStatRows(item: AnyItem, exact: boolean): [string, string][] 
   return rows;
 }
 
-/** Power type medal(s) then stat rows. Shared by the Emporium and Santa's Workshop so both look the same. */
+/** Power type medal(s) then stat rows. Shared by the Emporium and HQ so both look the same. */
 export function ItemStatBlock({ item, exact }: { item: AnyItem; exact: boolean }) {
   if (item.kind === 'material') return <small class="muted">Sells for {num(item.sellPrice)} gold</small>;
   const types = item.kind === 'trap' ? [item.type] : item.kind === 'base' ? item.affinity?.types ?? [] : [];
@@ -203,7 +203,7 @@ export function ItemScreen({ id }: { id: string }) {
   const slot = item.kind === 'material' ? null : item.kind;
   const equipped = slot ? player.setup[slot] === id : false;
   const kindName = { trap: 'Trap', base: 'Base', bait: 'Bait', charm: 'Charm', material: 'Material' }[item.kind];
-  const where = price !== null ? `from the Elf Emporium, ${num(price)} gold` : recipe ? "crafted in Santa's Workshop" : item.kind === 'material' ? 'dropped by hexed elves' : 'starter gear from Santa';
+  const where = price !== null ? `from the Elf Emporium, ${num(price)} gold` : recipe ? "crafted at HQ" : item.kind === 'material' ? 'dropped by hexed elves' : 'starter gear from Santa';
   const sealed = !!(item as { sealed?: boolean }).sealed;
   const big = (label: string, value: string) => <div><b>{value}</b><span>{label}</span></div>;
 
@@ -232,7 +232,7 @@ export function ItemScreen({ id }: { id: string }) {
             <p class="backstory">{item.flavour.backstory}</p>
           </div>
         )}
-        {usedIn.length > 0 && <p class="small">Used in Santa's Workshop for {usedIn.map((r) => data.items.get(r.output.item)?.name).join(', ')}.</p>}
+        {usedIn.length > 0 && <p class="small">Used in HQ crafting for {usedIn.map((r) => data.items.get(r.output.item)?.name).join(', ')}.</p>}
       </div>
       {slot && (
         <div class="dock">
@@ -242,7 +242,7 @@ export function ItemScreen({ id }: { id: string }) {
               ? <button class="primary-btn" disabled={equipped || sealed} onClick={() => act('/api/setup', { slot, item: id }, `Equipped ${item.name}.`)}>{equipped ? 'Equipped' : sealed ? 'Not usable yet' : 'Equip'}</button>
               : price !== null
                 ? <button class="primary-btn" onClick={() => go(`emporium/${slot === 'bait' ? 'bait' : `${slot}s`}`)}>Buy in the Emporium</button>
-                : <button class="primary-btn" onClick={() => go('workshop')}>Open the Workshop</button>}
+                : <button class="primary-btn" onClick={() => go('workshop')}>Open HQ</button>}
           </div>
         </div>
       )}

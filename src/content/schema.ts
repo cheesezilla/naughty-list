@@ -411,7 +411,7 @@ export const GuildsFile = z.object({
   /** The part a Curio Society shard is, by location. */
   shards: z.record(z.string(), z.string()),
   guilds: z.array(z.object({
-    id: z.string(), name: z.string(), short: z.string(), build: z.string(), blurb: z.string(), fit: z.string(), perLevel: z.string(),
+    id: z.string(), name: z.string(), short: z.string(), build: z.string(), blurb: z.string(), tagline: z.string(), story: z.string(), why: z.string(), fit: z.string(), perLevel: z.string(),
     perks: z.array(z.object({ level: z.number().int().positive(), name: z.string(), text: z.string(), locked: z.string().optional() })),
   })).length(5),
   benches: z.array(z.object({ type: PowerType, name: z.string(), sig: z.string(), sigText: z.string(), locked: z.string().optional() })),
