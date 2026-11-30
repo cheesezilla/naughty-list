@@ -436,11 +436,11 @@ When you catch **Madame Shredwell**, the elves you freed go home to their trade 
 | The Curio Society | Artifact collector | More loot, spare shards from commons, a second part from bosses, rare drops roll twice. |
 | The Merrymakers | Cheer | Boost Santa's trust perks in the area you are in and earn trust faster. Never power, so Boss Duel is unaffected. |
 
-**Levels** run 1 to 10 and need 12,500 XP in all, so level 10 is an optional endgame grind (roughly 6,000 hunts with the badge worn). XP comes from:
+**Levels** run 1 to 10 and need 12,500 XP in all, so level 10 is an optional endgame grind (roughly 8,500 hunts with the badge worn). XP comes from:
 
-- **Contracts**: each guild posts one small job in your current area (shown on the Hunt screen). Finishing one pays a little XP (8 to 16) to that guild even when you are not wearing it. After 40 hunts the guild posts a different random one, again and again.
-- **Trials**: hard feats (hold 250,000 gold, complete the Naughty List, catch Cinderhoof five times with Frost traps...). Each pays 600 XP, and the first time you pass one you also earn its title. A guild posts one trial at a time; 400 hunts after you pass it, it posts another at random. A trial you passed before can come back as a fresh count (for example, catch 50 more rares); one-off feats such as completing the Naughty List do not.
-- **Hunting with the badge on**: 1 XP a catch, and a bonus for each repeat mini boss or boss catch, doubled when the catch suits the guild.
+- **Contracts**: each guild posts one small job in your current area (shown on the Hunt screen). Finishing one pays a little XP (6 to 11) to that guild even when you are not wearing it. After 40 hunts the guild posts a different random one, again and again.
+- **Trials**: hard feats (hold 250,000 gold, complete the Naughty List, catch Cinderhoof five times with Frost traps...). Each pays 420 XP, and the first time you pass one you also earn its title. A guild posts one trial at a time; 400 hunts after you pass it, it posts another at random. A trial you passed before can come back as a fresh count (for example, catch 50 more rares); one-off feats such as completing the Naughty List do not.
+- **Hunting with the badge on**: 0.7 XP a catch, and a bonus for each repeat mini boss or boss catch, doubled when the catch suits the guild.
 - **Donations**: pay gold for XP at the Guild Hall. At most half of a guild's XP can be bought.
 
 **The Tinkers' benches.** Wear the Tinkers and pick a **focus** bench: Clockwork, Starlight, Frost or Carol (Tide waits for a later area). The bench levels from catches with traps of its type. Every level adds power with that type; level 3 unlocks **Tuning** (+8% power on a trap, permanent); level 6 eases boss resistance to the type; level 8 adds power against bosses; level 10 wakes the bench's signature effect on master traps.

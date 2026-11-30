@@ -72,7 +72,7 @@ describe('Elf Guilds', () => {
     const { c, notes } = finishLantern(p);
     expect(notes.some((n) => n.type === 'contract' && n.guild === 'lantern')).toBe(true);
     expect(p.guilds!.xp.lantern).toBeGreaterThanOrEqual(c.xp);
-    expect(c.xp).toBeLessThanOrEqual(16);
+    expect(c.xp).toBeLessThanOrEqual(11);
     expect(p.guilds!.contracts[c.id]).toBeUndefined();
   });
 
@@ -98,7 +98,7 @@ describe('Elf Guilds', () => {
     s.trials = ['tr_mm1'];
     s.tslots = { merrymakers: { n: 0, last: 'x', at: 0 } };
     const t = currentTrial(content, p, 'merrymakers')!;
-    expect(t.xp).toBeGreaterThanOrEqual(600);
+    expect(t.xp).toBeGreaterThanOrEqual(420);
     expect(t.id).not.toBe('tr_mm1'); // a passed milestone does not come back
     // Repeatable trial that was passed before: counts from the totals when it is posted.
     s.trials.push(t.id);
@@ -140,15 +140,15 @@ describe('Elf Guilds', () => {
     expect(bench.ok && levelFor(content, bench.player.guilds!.xp['tinkers:frost']!)).toBe(10);
   });
 
-  it('the worn guild earns 1 XP a catch and 25 (x2 when it fits) for a repeat boss catch', () => {
+  it('the worn guild earns 0.7 XP a catch and 17.5 (x2 when it fits) for a repeat boss catch', () => {
     const p = opened();
     wear(p, 'provisioners', 0);
     guildAfterHunt(content, p, ctx());
-    expect(p.guilds!.xp.provisioners).toBe(1);
+    expect(p.guilds!.xp.provisioners).toBeCloseTo(0.7);
     guildAfterHunt(content, p, ctx({ imp: imp('spoolwick') }));
-    expect(p.guilds!.xp.provisioners).toBe(1 + 1 + 25);
+    expect(p.guilds!.xp.provisioners).toBeCloseTo(0.7 + 0.7 + 17.5);
     guildAfterHunt(content, p, ctx({ imp: imp('spoolwick'), pushing: true }));
-    expect(p.guilds!.xp.provisioners).toBe(27 + 1 + 50);
+    expect(p.guilds!.xp.provisioners).toBeCloseTo(18.9 + 0.7 + 35);
   });
 
   it('Tinkers earn bench XP only for catches with the focus type', () => {
@@ -157,7 +157,7 @@ describe('Elf Guilds', () => {
     guildAfterHunt(content, p, ctx({ trapType: 'starlight' }));
     expect(p.guilds!.xp[benchKey('frost')]).toBe(0);
     guildAfterHunt(content, p, ctx({ trapType: 'frost' }));
-    expect(p.guilds!.xp[benchKey('frost')]).toBe(1);
+    expect(p.guilds!.xp[benchKey('frost')]).toBeCloseTo(0.7);
   });
 
   it('switching is free with a 25-hunt cooldown; levels are kept', () => {

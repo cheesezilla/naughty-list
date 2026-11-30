@@ -16,8 +16,8 @@
  "trialCooldown": 400,
  "switchCooldown": 25,
  "xp": {
-  "catch": 1,
-  "freedBoss": 25,
+  "catch": 0.7,
+  "freedBoss": 17.5,
   "fitMult": 2,
   "secondBench": 1.2
  },
@@ -359,7 +359,7 @@
    "guild": "provisioners",
    "location": "wrapping_room",
    "name": "Fill the larder",
-   "xp": 8,
+   "xp": 6,
    "rule": {
     "type": "gold",
     "n": 1500
@@ -370,7 +370,7 @@
    "guild": "provisioners",
    "location": "wrapping_room",
    "name": "Push for it",
-   "xp": 10,
+   "xp": 7,
    "rule": {
     "type": "catch",
     "n": 20,
@@ -382,7 +382,7 @@
    "guild": "provisioners",
    "location": "wrapping_room",
    "name": "Spoolwick, twice",
-   "xp": 12,
+   "xp": 8,
    "rule": {
     "type": "catch",
     "n": 2,
@@ -394,7 +394,7 @@
    "guild": "provisioners",
    "location": "toy_workshop",
    "name": "A full pantry",
-   "xp": 10,
+   "xp": 7,
    "rule": {
     "type": "gold",
     "n": 12000
@@ -405,7 +405,7 @@
    "guild": "provisioners",
    "location": "toy_workshop",
    "name": "Push harder",
-   "xp": 12,
+   "xp": 8,
    "rule": {
     "type": "catch",
     "n": 25,
@@ -417,7 +417,7 @@
    "guild": "provisioners",
    "location": "toy_workshop",
    "name": "Hammerhand, thrice",
-   "xp": 14,
+   "xp": 10,
    "rule": {
     "type": "catch",
     "n": 3,
@@ -429,7 +429,7 @@
    "guild": "provisioners",
    "location": "reindeer_stables",
    "name": "Stock the stables",
-   "xp": 12,
+   "xp": 8,
    "rule": {
     "type": "gold",
     "n": 60000
@@ -440,7 +440,7 @@
    "guild": "provisioners",
    "location": "reindeer_stables",
    "name": "Push through the cold",
-   "xp": 14,
+   "xp": 10,
    "rule": {
     "type": "catch",
     "n": 30,
@@ -452,7 +452,7 @@
    "guild": "provisioners",
    "location": "reindeer_stables",
    "name": "Antler Ripper, thrice",
-   "xp": 16,
+   "xp": 11,
    "rule": {
     "type": "catch",
     "n": 3,
@@ -464,7 +464,7 @@
    "guild": "lantern",
    "location": "wrapping_room",
    "name": "A glint in the dark",
-   "xp": 8,
+   "xp": 6,
    "rule": {
     "type": "catch",
     "n": 2,
@@ -476,7 +476,7 @@
    "guild": "lantern",
    "location": "wrapping_room",
    "name": "Rare finds",
-   "xp": 10,
+   "xp": 7,
    "rule": {
     "type": "catch",
     "n": 3,
@@ -488,7 +488,7 @@
    "guild": "lantern",
    "location": "wrapping_room",
    "name": "Spoolwick on the list",
-   "xp": 12,
+   "xp": 8,
    "rule": {
     "type": "catch",
     "n": 1,
@@ -500,7 +500,7 @@
    "guild": "lantern",
    "location": "toy_workshop",
    "name": "Catch the Wind-up Elf",
-   "xp": 12,
+   "xp": 8,
    "rule": {
     "type": "catch",
     "n": 3,
@@ -512,7 +512,7 @@
    "guild": "lantern",
    "location": "toy_workshop",
    "name": "Rare finds, again",
-   "xp": 12,
+   "xp": 8,
    "rule": {
     "type": "catch",
     "n": 5,
@@ -524,7 +524,7 @@
    "guild": "lantern",
    "location": "toy_workshop",
    "name": "Hammerhand on the list",
-   "xp": 14,
+   "xp": 10,
    "rule": {
     "type": "catch",
     "n": 2,
@@ -536,7 +536,7 @@
    "guild": "lantern",
    "location": "reindeer_stables",
    "name": "The Carrot Crook",
-   "xp": 14,
+   "xp": 10,
    "rule": {
     "type": "catch",
     "n": 3,
@@ -548,7 +548,7 @@
    "guild": "lantern",
    "location": "reindeer_stables",
    "name": "Rare finds in the cold",
-   "xp": 14,
+   "xp": 10,
    "rule": {
     "type": "catch",
     "n": 6,
@@ -560,7 +560,7 @@
    "guild": "lantern",
    "location": "reindeer_stables",
    "name": "Antler Ripper on the list",
-   "xp": 16,
+   "xp": 11,
    "rule": {
     "type": "catch",
     "n": 2,
@@ -572,7 +572,7 @@
    "guild": "tinkers",
    "location": "wrapping_room",
    "name": "Starlight practice",
-   "xp": 8,
+   "xp": 6,
    "rule": {
     "type": "catch",
     "n": 30,
@@ -585,7 +585,7 @@
    "guild": "tinkers",
    "location": "wrapping_room",
    "name": "Clockwork practice",
-   "xp": 8,
+   "xp": 6,
    "rule": {
     "type": "catch",
     "n": 20,
@@ -598,7 +598,7 @@
    "guild": "tinkers",
    "location": "wrapping_room",
    "name": "Carol against Shredwell",
-   "xp": 16,
+   "xp": 11,
    "rule": {
     "type": "catch",
     "n": 1,
@@ -612,7 +612,7 @@
    "guild": "tinkers",
    "location": "toy_workshop",
    "name": "Grimbolt, no charm",
-   "xp": 16,
+   "xp": 11,
    "rule": {
     "type": "catch",
     "n": 1,
@@ -627,7 +627,7 @@
    "guild": "tinkers",
    "location": "toy_workshop",
    "name": "Starlight rares",
-   "xp": 12,
+   "xp": 8,
    "rule": {
     "type": "catch",
     "n": 3,
@@ -641,7 +641,7 @@
    "guild": "tinkers",
    "location": "toy_workshop",
    "name": "Frost practice",
-   "xp": 10,
+   "xp": 7,
    "rule": {
     "type": "catch",
     "n": 30,
@@ -654,7 +654,7 @@
    "guild": "tinkers",
    "location": "reindeer_stables",
    "name": "Antler Ripper on ice",
-   "xp": 16,
+   "xp": 11,
    "rule": {
     "type": "catch",
     "n": 3,
@@ -668,7 +668,7 @@
    "guild": "tinkers",
    "location": "reindeer_stables",
    "name": "Clockwork rares",
-   "xp": 12,
+   "xp": 8,
    "rule": {
     "type": "catch",
     "n": 3,
@@ -682,7 +682,7 @@
    "guild": "tinkers",
    "location": "reindeer_stables",
    "name": "Starlight practice, again",
-   "xp": 10,
+   "xp": 7,
    "rule": {
     "type": "catch",
     "n": 40,
@@ -695,7 +695,7 @@
    "guild": "curio",
    "location": "wrapping_room",
    "name": "Sugar twists",
-   "xp": 8,
+   "xp": 6,
    "rule": {
     "type": "loot",
     "item": "sugar_twist",
@@ -707,7 +707,7 @@
    "guild": "curio",
    "location": "wrapping_room",
    "name": "Golden ribbon",
-   "xp": 10,
+   "xp": 7,
    "rule": {
     "type": "loot",
     "item": "golden_ribbon",
@@ -719,7 +719,7 @@
    "guild": "curio",
    "location": "wrapping_room",
    "name": "Enchanted wrapping",
-   "xp": 12,
+   "xp": 8,
    "rule": {
     "type": "loot",
     "item": "enchanted_wrapping",
@@ -731,7 +731,7 @@
    "guild": "curio",
    "location": "toy_workshop",
    "name": "Sugar glass",
-   "xp": 10,
+   "xp": 7,
    "rule": {
     "type": "loot",
     "item": "sugar_glass",
@@ -743,7 +743,7 @@
    "guild": "curio",
    "location": "toy_workshop",
    "name": "Toymaker's Gears",
-   "xp": 12,
+   "xp": 8,
    "rule": {
     "type": "loot",
     "item": "toymakers_gear",
@@ -755,7 +755,7 @@
    "guild": "curio",
    "location": "toy_workshop",
    "name": "A Clockwork Heart",
-   "xp": 14,
+   "xp": 10,
    "rule": {
     "type": "loot",
     "item": "clockwork_heart",
@@ -767,7 +767,7 @@
    "guild": "curio",
    "location": "reindeer_stables",
    "name": "Silver sleighbells",
-   "xp": 12,
+   "xp": 8,
    "rule": {
     "type": "loot",
     "item": "silver_sleighbell",
@@ -779,7 +779,7 @@
    "guild": "curio",
    "location": "reindeer_stables",
    "name": "A Steam Pearl",
-   "xp": 14,
+   "xp": 10,
    "rule": {
     "type": "loot",
     "item": "steam_pearl",
@@ -791,7 +791,7 @@
    "guild": "curio",
    "location": "reindeer_stables",
    "name": "Brimstone coal",
-   "xp": 16,
+   "xp": 11,
    "rule": {
     "type": "loot",
     "item": "brimstone_coal",
@@ -803,7 +803,7 @@
    "guild": "merrymakers",
    "location": "wrapping_room",
    "name": "Raise Santa's trust",
-   "xp": 12,
+   "xp": 8,
    "rule": {
     "type": "trust_up"
    }
@@ -813,7 +813,7 @@
    "guild": "merrymakers",
    "location": "wrapping_room",
    "name": "Two boons at once",
-   "xp": 12,
+   "xp": 8,
    "rule": {
     "type": "boons",
     "n": 2
@@ -824,7 +824,7 @@
    "guild": "merrymakers",
    "location": "wrapping_room",
    "name": "Cheerful catches",
-   "xp": 10,
+   "xp": 7,
    "rule": {
     "type": "catch",
     "n": 30,
@@ -836,7 +836,7 @@
    "guild": "merrymakers",
    "location": "toy_workshop",
    "name": "Raise Santa's trust",
-   "xp": 14,
+   "xp": 10,
    "rule": {
     "type": "trust_up"
    }
@@ -846,7 +846,7 @@
    "guild": "merrymakers",
    "location": "toy_workshop",
    "name": "Two boons at once",
-   "xp": 14,
+   "xp": 10,
    "rule": {
     "type": "boons",
     "n": 2
@@ -857,7 +857,7 @@
    "guild": "merrymakers",
    "location": "toy_workshop",
    "name": "Cheerful catches",
-   "xp": 12,
+   "xp": 8,
    "rule": {
     "type": "catch",
     "n": 30,
@@ -869,7 +869,7 @@
    "guild": "merrymakers",
    "location": "reindeer_stables",
    "name": "Raise Santa's trust",
-   "xp": 16,
+   "xp": 11,
    "rule": {
     "type": "trust_up"
    }
@@ -879,7 +879,7 @@
    "guild": "merrymakers",
    "location": "reindeer_stables",
    "name": "Two boons at once",
-   "xp": 16,
+   "xp": 11,
    "rule": {
     "type": "boons",
     "n": 2
@@ -890,7 +890,7 @@
    "guild": "merrymakers",
    "location": "reindeer_stables",
    "name": "Cheerful catches",
-   "xp": 14,
+   "xp": 10,
    "rule": {
     "type": "catch",
     "n": 30,
@@ -904,7 +904,7 @@
    "guild": "provisioners",
    "name": "Deep Pockets",
    "title": "Pantry Baron",
-   "xp": 600,
+   "xp": 420,
    "rule": {
     "type": "hold_gold",
     "n": 250000
@@ -915,7 +915,7 @@
    "guild": "provisioners",
    "name": "Waste Not",
    "title": "Thrifty Cook",
-   "xp": 600,
+   "xp": 420,
    "rule": {
     "type": "stat",
     "stat": "kept",
@@ -928,7 +928,7 @@
    "guild": "provisioners",
    "name": "A Fortune in Cookies",
    "title": "Golden Spoon",
-   "xp": 600,
+   "xp": 420,
    "rule": {
     "type": "stat",
     "stat": "goldEarned",
@@ -940,7 +940,7 @@
    "guild": "lantern",
    "name": "Every Face",
    "title": "Keeper of Portraits",
-   "xp": 600,
+   "xp": 420,
    "rule": {
     "type": "portraits"
    }
@@ -950,7 +950,7 @@
    "guild": "lantern",
    "name": "Rare Eyes",
    "title": "Sharp-Eyed",
-   "xp": 600,
+   "xp": 420,
    "rule": {
     "type": "stat",
     "stat": "rares",
@@ -963,7 +963,7 @@
    "guild": "lantern",
    "name": "Boss Spotter",
    "title": "Boss Watcher",
-   "xp": 600,
+   "xp": 420,
    "rule": {
     "type": "stat",
     "stat": "bossesCaught",
@@ -975,7 +975,7 @@
    "guild": "curio",
    "name": "Master Crafter",
    "title": "Curator",
-   "xp": 600,
+   "xp": 420,
    "rule": {
     "type": "craft_all_traps"
    }
@@ -985,7 +985,7 @@
    "guild": "curio",
    "name": "Busy Hands",
    "title": "Tireless Crafter",
-   "xp": 600,
+   "xp": 420,
    "rule": {
     "type": "stat",
     "stat": "crafted",
@@ -997,7 +997,7 @@
    "guild": "curio",
    "name": "Forged in Glory",
    "title": "Master Forger",
-   "xp": 600,
+   "xp": 420,
    "rule": {
     "type": "stat",
     "stat": "forged",
@@ -1011,7 +1011,7 @@
    "guild": "merrymakers",
    "name": "Welcome Everywhere",
    "title": "Santa's Friend",
-   "xp": 600,
+   "xp": 420,
    "rule": {
     "type": "trust_areas",
     "level": 3,
@@ -1023,7 +1023,7 @@
    "guild": "merrymakers",
    "name": "Merry Picker",
    "title": "Chorus Leader",
-   "xp": 600,
+   "xp": 420,
    "rule": {
     "type": "stat",
     "stat": "boonsPicked",
@@ -1036,7 +1036,7 @@
    "guild": "merrymakers",
    "name": "Santa's Pet Project",
    "title": "Gift Bearer",
-   "xp": 600,
+   "xp": 420,
    "rule": {
     "type": "stat",
     "stat": "grands",
@@ -1050,7 +1050,7 @@
    "bench": "clockwork",
    "name": "Grimbolt Breaker",
    "title": "Master Clockmaker",
-   "xp": 600,
+   "xp": 420,
    "rule": {
     "type": "catch_with",
     "imp": "general_grimbolt",
@@ -1064,7 +1064,7 @@
    "bench": "starlight",
    "name": "Shredwell Slayer",
    "title": "Starlit Tinker",
-   "xp": 600,
+   "xp": 420,
    "rule": {
     "type": "catch_with",
     "imp": "madame_shredwell",
@@ -1078,7 +1078,7 @@
    "bench": "frost",
    "name": "Cinderhoof Chiller",
    "title": "Frost Master",
-   "xp": 600,
+   "xp": 420,
    "rule": {
     "type": "catch_with",
     "imp": "cinderhoof",
@@ -1092,7 +1092,7 @@
    "bench": "carol",
    "name": "Sing Down Shredwell",
    "title": "Carol Master",
-   "xp": 600,
+   "xp": 420,
    "rule": {
     "type": "catch_with",
     "imp": "madame_shredwell",
