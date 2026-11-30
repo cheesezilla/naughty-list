@@ -88,11 +88,11 @@ export function tickBoons(p: PlayerState): void {
   p.cheer.active = p.cheer.active.filter((a) => a.hunts > 0);
 }
 
-/** Boons that can be drawn right now: Boss Bell needs a mini boss or boss in the current location. */
+/** Boons that can be drawn right now: Boss Bell needs a mini boss in the current location and is not already in play. */
 function eligible(content: Content, p: PlayerState): Boon[] {
   const loc = gameData(content).locations.get(p.location);
-  const hasBoss = !!loc?.imps.some((i) => i.tier === 'miniboss' || i.tier === 'boss');
-  return content.boons.filter((b) => b.id !== p.cheer?.lastPicked && (!b.effect.bossBell || hasBoss));
+  const hasBoss = !!loc?.imps.some((i) => i.tier === 'miniboss');
+  return content.boons.filter((b) => b.id !== p.cheer?.lastPicked && (!b.effect.bossBell || (hasBoss && !p.cheer?.active.some((a) => a.id === b.id))));
 }
 
 /** Draws the cards for the meter's current pips, with the pity rules, and updates the pity counters on `p`. */

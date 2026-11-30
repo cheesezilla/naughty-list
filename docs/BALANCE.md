@@ -282,6 +282,10 @@ Written for eddy. Findings and recommendations first, numbers second. Report 1 u
 
 **Standard game-length metrics (eddy, 27 Nov): every report states both.** (1) Median hunts to rank 5. (2) Hunts to catch every elf, 100% of the Naughty List portraits, Carol Loft and bosses included. The simulator prints both at the top of every run, with the mean, p10, p90 and the share of players who finish (cap 20,000 hunts, `--max-collect-hunts`).
 
+### Report 22: Boss Bell summons the mini boss only (200 players, seed 1, Cheer and events on)
+
+eddy: Boss Bell skipped the area objective, so it now meets the strongest mini boss, never the boss, and cannot fire on two hunts in a row. Before the change, with Recommended gear, Bell plus Santa's Blessing (x3.25 power with premium bait) took boss catch rates to Shredwell 54% (32% normal), Grimbolt 60% (37%) and Cinderhoof 47% (26%), and boss loot dropped on every catch. A mini boss under Bell plus Blessing is Spoolwick 79%, Hammerhand 83%, Antler Ripper 83%. Simulator Cheer table: Boss Bell offered 2.0 and picked 1.1 times per player over a full game (69% pick rate), so it is one use per game and rank pace is not expected to move (I did not capture the headline medians from this run). `npm run balance` does not model boons: unchanged. Workshop crate check, Recommended gear: 201 net gold per hunt without crates, 438 with one trap type and 596 with all three, against 920 for Stables without a sleigh run.
+
 ### Report 21: Allure rework and Jingle Bell Charm (200 players, seed 1, Cheer and events on)
 
 eddy: attraction became Allure; shop baits keep their strength (0.88 to 1.15), crafted baits are higher (1.2 to 1.6), standard setups cap at 1.2 and the Jingle Bell Charm adds +0.5 after the cap. Median hunts to rank 5 went 1,693 to 1,628 (-4%), hunts to catch every elf 1,727 to 1,719 (198 of 200 finish); ranks 3 and 4 each about 2% faster. `npm run balance` unchanged: 9 flags before and after, since it does not model Allure.

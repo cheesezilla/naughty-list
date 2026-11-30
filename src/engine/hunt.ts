@@ -146,10 +146,13 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
 
   p.stats.attracted += 1;
   const idx = pickWeighted(objectiveWeights(p, location, impWeights(data, location, p.setup.bait, boost?.odds ? 1 : stats.allure * mods.allureMult)), rng);
-  // Boss Bell: this hunt meets the area's boss, or its strongest mini boss.
-  const bellImp = mods.bossBell
-    ? location.imps.find((i) => i.tier === 'boss') ?? location.imps.filter((i) => i.tier === 'miniboss').sort((a, b) => b.power - a.power)[0]
+  // Boss Bell: this hunt meets the area's strongest mini boss (never the boss, which stays objective-only).
+  // It cannot fire on two hunts in a row, whatever else is in play (longer boons, a second pick, stacked cards).
+  const bellReady = mods.bossBell && (p.tally?.bossBellHunt ?? -1) !== p.stats.hunts - 1;
+  const bellImp = bellReady
+    ? location.imps.filter((i) => i.tier === 'miniboss').sort((a, b) => b.power - a.power)[0]
     : undefined;
+  if (bellImp) (p.tally ??= {}).bossBellHunt = p.stats.hunts;
   const imp = bellImp ?? location.imps[Math.max(0, idx)]!;
   const isBoss = imp.tier === 'miniboss' || imp.tier === 'boss';
   entry.imp = imp.id;

@@ -151,14 +151,20 @@ describe('cheer meter', () => {
     expect(r.player.cheer!.active).toEqual([{ id: 'double_haul', hunts: 1 }]);
   });
 
-  it('Santa\'s Blessing multiplies trap power by 2.5 and Boss Bell meets the boss', () => {
+  it('Santa\'s Blessing multiplies trap power by 2.5 and Boss Bell meets the mini boss', () => {
     const p = fresh((q) => { cheerOf(q).active = [{ id: 'santas_blessing', hunts: 3 }, { id: 'steady_hands', hunts: 3 }]; });
     expect(modsOf(content, p).powerMult).toBeCloseTo(1.75 * 1.15); // farming: boon bonuses count at half
     p.setup.bait = 'sugar_cookie';
     expect(modsOf(content, p).powerMult).toBeCloseTo((1 + 1.5 * 1.5) * (1 + 0.3 * 1.5)); // pushing: half again as strong
     const q = fresh((s) => { s.location = 'toy_workshop'; cheerOf(s).active = [{ id: 'boss_bell', hunts: 1 }]; });
     const r = hunt(content, q, () => 0.99);
-    expect(r.ok && r.entry.imp).toBe(content.locations.find((l) => l.id === 'toy_workshop')!.imps.find((i) => i.tier === 'boss')!.id);
+    expect(r.ok && r.entry.imp).toBe('hammerhand');
+    // Never twice in a row, even when a longer boon keeps it active.
+    const q2 = fresh((s) => { s.location = 'toy_workshop'; cheerOf(s).active = [{ id: 'boss_bell', hunts: 2 }]; });
+    const a = hunt(content, q2, () => 0.99);
+    const b = hunt(content, a.ok ? a.player : q2, () => 0);
+    expect(a.ok && a.entry.imp).toBe('hammerhand');
+    expect(b.ok && b.entry.imp).not.toBe('hammerhand');
   });
 
   it('Mulligan rerolls an escape once', () => {
