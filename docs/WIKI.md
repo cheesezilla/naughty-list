@@ -411,7 +411,7 @@ Gifts from random visits are always a choice of two. Grand Gifts come only from 
 
 ### Santa's trust
 
-A slow track, one per area, that never goes down. **Every catch in an area earns trust there**: common 1, uncommon 2, rare 5, mini boss 15, boss 25 (repeat catches count, escapes earn nothing). Each level adds a **Cheer perk that works only in that area**, so farming an easy room cannot help you in a harder one. Tap the Cheer meter to see the area's level, its progress bar and the perks.
+A slow track, one per area, that never goes down. **Every catch in an area earns trust there**: common 1, uncommon 2, rare 5, mini boss 15, boss 25 (repeat catches count, escapes earn nothing). Each level adds a **Cheer perk that works only in that area**, so farming an easy room cannot help you in a harder one. A slim strip under the header on the Hunt screen shows the area's level and progress; tap it (or the Cheer meter) to see the full ladder and perks.
 
 | Level | Trust | Perk (in that area)                                                                                          |
 |-------|-------|--------------------------------------------------------------------------------------------------------------|
