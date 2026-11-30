@@ -117,7 +117,7 @@ function CheerDetails({ onClose, onCashIn }: { onClose: () => void; onCashIn: ()
         <div class="boon-chips" aria-label="Active effects">
           {boons.map((a) => {
             const b = content.boons.find((x) => x.id === a.id);
-            return <span class={`boon-chip boon-effect ${b?.rarity}`}><b>{b?.name}{a.surge ? ' · Surge!' : ''} · {left(a.hunts, 'hunt')}</b><small>{b?.text}</small></span>;
+            return <span class={`boon-chip boon-effect ${b?.rarity}`}><b>{b?.name}{a.surge ? ' · Surge!' : ''} · {left(a.hunts, 'hunt')}</b><small style={{ whiteSpace: 'pre-line' }}>{b?.text}</small></span>;
           })}
           {buffs.map((b) => (
             <span class="boon-chip gift">
@@ -150,7 +150,7 @@ function CheerSheet({ onClose }: { onClose: () => void }) {
           <button class={`boon-card ${b.rarity}`} onClick={async () => { if (await act('/api/cheer', { action: 'pick', boon: b.id }) && (draw.picks ?? 1) <= 1) onClose(); }}>
             <small>{RARITY[b.rarity]}</small>
             <b>{b.name}</b>
-            <span>{b.text}</span>
+            <span style={{ whiteSpace: 'pre-line' }}>{b.text}</span>
             <small>{b.hunts} {b.hunts === 1 ? 'hunt' : 'hunts'}</small>
           </button>
         ))}
