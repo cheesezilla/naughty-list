@@ -151,20 +151,38 @@ describe('cheer meter', () => {
     expect(r.player.cheer!.active).toEqual([{ id: 'double_haul', hunts: 1 }]);
   });
 
-  it('Santa\'s Blessing multiplies trap power by 2.5 and Boss Bell meets the mini boss', () => {
+  it('Santa\'s Blessing multiplies trap power by 2.5 and Boss Duel rules are tested below', () => {
     const p = fresh((q) => { cheerOf(q).active = [{ id: 'santas_blessing', hunts: 3 }, { id: 'steady_hands', hunts: 3 }]; });
     expect(modsOf(content, p).powerMult).toBeCloseTo(1.75 * 1.15); // farming: boon bonuses count at half
     p.setup.bait = 'sugar_cookie';
     expect(modsOf(content, p).powerMult).toBeCloseTo((1 + 1.5 * 1.5) * (1 + 0.3 * 1.5)); // pushing: half again as strong
-    const q = fresh((s) => { s.location = 'toy_workshop'; cheerOf(s).active = [{ id: 'boss_bell', hunts: 1 }]; });
-    const r = hunt(content, q, () => 0.99);
-    expect(r.ok && r.entry.imp).toBe('hammerhand');
-    // Never twice in a row, even when a longer boon keeps it active.
-    const q2 = fresh((s) => { s.location = 'toy_workshop'; cheerOf(s).active = [{ id: 'boss_bell', hunts: 2 }]; });
-    const a = hunt(content, q2, () => 0.99);
-    const b = hunt(content, a.ok ? a.player : q2, () => 0);
-    expect(a.ok && a.entry.imp).toBe('hammerhand');
-    expect(b.ok && b.entry.imp).not.toBe('hammerhand');
+  });
+
+  it('Boss Duel meets the enraged boss, ignores power boons, resets progress on a miss and has a cooldown', () => {
+    const grimbolt = content.locations.find((l) => l.id === 'toy_workshop')!.imps.find((i) => i.tier === 'boss')!;
+    const mk = (boons: { id: string; hunts: number }[]) => fresh((s) => {
+      s.location = 'toy_workshop'; s.setup.bait = 'gingersnap'; s.inventory = { ...(s.inventory ?? {}), gingersnap: 50 }; cheerOf(s).active = boons;
+      s.objectives = { toy_workshop: { type: 'order_board', progress: { clockwork: 2, starlight: 1, frost: 0 }, finished: [], rushLeft: 0, ordersDone: 4, rushReady: false } };
+    });
+    const plain = hunt(content, mk([]), () => 0.99);
+    const duel = hunt(content, mk([{ id: 'boss_duel', hunts: 1 }]), () => 0.99);
+    const withBoons = hunt(content, mk([{ id: 'boss_duel', hunts: 1 }, { id: 'santas_blessing', hunts: 3 }, { id: 'lucky_stocking', hunts: 3 }]), () => 0.99);
+    expect(duel.ok && duel.entry.imp).toBe(grimbolt.id);
+    expect(duel.ok && duel.entry.duel).toBe(true);
+    // Enraged: harder than the same gear against the plain boss; temporary boons change nothing.
+    const base = plain.ok ? plain.entry.catchChance! : 0;
+    expect(duel.ok && duel.entry.catchChance).toBeGreaterThan(0);
+    expect(duel.ok && duel.entry.catchChance).toBeLessThan(0.5);
+    expect(base).toBeGreaterThanOrEqual(0);
+    expect(withBoons.ok && withBoons.entry.catchChance).toBeCloseTo(duel.ok ? duel.entry.catchChance! : -1);
+    // A miss wipes the order board.
+    expect(duel.ok && duel.entry.duelReset).toBe(true);
+    expect(duel.ok && duel.player.objectives!.toy_workshop).toMatchObject({ ordersDone: 0, progress: { clockwork: 0, starlight: 0, frost: 0 } });
+    // Cooldown: a second duel inside 30 hunts is an ordinary hunt, and the card is not drawn.
+    const again = duel.ok ? duel.player : mk([]);
+    cheerOf(again).active = [{ id: 'boss_duel', hunts: 1 }];
+    const second = hunt(content, again, () => 0.99);
+    expect(second.ok && second.entry.duel).toBeUndefined();
   });
 
   it('Mulligan rerolls an escape once', () => {

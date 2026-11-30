@@ -205,3 +205,15 @@ export function objectiveAction(content: Content, player: PlayerState, action: O
   }
   return { ok: false, error: 'You can\'t do that here.' };
 }
+
+/** Sends the location's loop back to the start (a lost Boss Duel). Returns whether there was progress to wipe; bait ladders have none. */
+export function resetObjective(p: PlayerState, location: Location): boolean {
+  const o = location.objective;
+  const s = p.objectives?.[location.id];
+  if (!o || o.type === 'bait_ladder' || !s) return false;
+  const all = p.objectives!;
+  all[location.id] = s.type === 'order_board'
+    ? { type: 'order_board', progress: { clockwork: 0, starlight: 0, frost: 0 }, finished: [], rushLeft: 0, ordersDone: 0, rushReady: false }
+    : { type: 'sleigh_run', active: false, left: 0, readiness: 0, launches: 0 };
+  return true;
+}

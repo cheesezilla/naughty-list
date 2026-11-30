@@ -339,7 +339,7 @@ export const BoonEffect = z.object({
   goldMult: z.number().optional(), pointsMult: z.number().optional(), freeBait: z.boolean().optional(),
   powerMult: z.number().optional(), luckAdd: z.number().optional(), allureBonus: z.number().optional(),
   noPillage: z.boolean().optional(), rareMult: z.number().optional(), lootMult: z.number().optional(), minLoot: z.number().int().optional(),
-  mulligan: z.boolean().optional(), bossBell: z.boolean().optional(), pipMult: z.number().optional(), freeEscape: z.boolean().optional(),
+  mulligan: z.boolean().optional(), bossDuel: z.object({ power: z.number().positive(), cooldown: z.number().int().nonnegative() }).optional(), pipMult: z.number().optional(), freeEscape: z.boolean().optional(),
 }).strict();
 export const Boon = z.object({
   id, name: z.string(), rarity: z.enum(['common', 'rare', 'legendary']), hunts: z.number().int().positive(),
