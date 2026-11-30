@@ -6,6 +6,10 @@ Each version's section is also the text of its GitHub Release, so write it for p
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-11-30
+
+Slower Santa's trust and clearer sleigh log entries.
+
 - Santa's trust levels now take three times as many catches: 300, 750, 1,350, 2,100 and 3,000 trust, with a Grand Gift every 900 trust after level 5.
 - The hunt log shows a sleigh launch or a failed sleigh run as its own entry instead of text on the elf catch.
 
@@ -136,7 +140,8 @@ The first full release. The big change since the earlier builds: **there are no 
 - A strategy **walkthrough** (docs/WIKI.md) takes you from the Cookie Pantry to the last boss.
 - The simulator now reports how many hunts it takes to reach rank 5 **and** to catch every elf (about 1,250 hunts for a full collection).
 
-[Unreleased]: https://github.com/cheesezilla/naughty-list/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/cheesezilla/naughty-list/compare/v1.1.2...HEAD
+[1.1.2]: https://github.com/cheesezilla/naughty-list/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/cheesezilla/naughty-list/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/cheesezilla/naughty-list/compare/v1.0.3...v1.1.0
 [1.0.3]: https://github.com/cheesezilla/naughty-list/compare/v1.0.2...v1.0.3
