@@ -166,6 +166,8 @@ describe('Reindeer Stables sleigh run', () => {
     expect(r.player.objectives?.reindeer_stables).toMatchObject({ active: false, launches: 2, forced: 'cinderhoof' });
     expect(r.player.inventory.silver_sleighbell).toBe(1);
     expect(r.entry.objective?.gold).toBe(8000);
+    expect(r.entry.objective?.sleigh).toMatchObject({ result: 'launch', launches: 2, boss: 'Cinderhoof', gold: 8000 });
+    expect(r.entry.objective?.notes.join(' ')).not.toMatch(/launches/i);
     expect(objectiveAction(content, r.player, 'start_run', scripted(0)).ok).toBe(false);
     const boss = ok(hunt(content, r.player, scripted(0, 0, 0.999, 0.999)));
     expect(boss.entry.imp).toBe('cinderhoof');
