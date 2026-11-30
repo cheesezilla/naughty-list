@@ -804,8 +804,3 @@ body.pillaged .hunt-btn { animation: pillage-shake 0.45s ease-in-out; }
 
 .hot-cocoa-red { color: var(--red); font-weight: 700; }
 .log-row .thief-line { color: var(--red); }
-
-.trust-strip { display: flex; align-items: center; gap: 8px; width: 100%; box-sizing: border-box; padding: 4px 12px; min-height: 28px; border: 0; background: #1b4d3b; color: #fdf8ef; font: inherit; font-size: 12px; cursor: pointer; text-align: left; }
-.trust-strip-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.trust-strip-lv { font-weight: 800; color: #ffd76a; }
-.trust-strip-bar { flex: none; width: 90px; height: 8px !important; background: rgba(255,255,255,.25); }

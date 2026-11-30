@@ -10,7 +10,7 @@ import { PowerBar, useExactOdds, useRateText } from '../lib/effectiveness.js';
 import { LogRow } from './log.js';
 import { HintSheet, ObjectivePanel } from './objective.js';
 import { TypeMedal } from '../lib/medal.js';
-import { HuntDock, TrustStrip } from './cheer.js';
+import { HuntDock } from './cheer.js';
 import { TYPE_NAME } from '../lib/format.js';
 
 /** Catch chance once an imp is attracted, averaged over the imps this bait draws. */
@@ -108,7 +108,6 @@ export function HuntScreen() {
   return (
     <div class="screen">
       <TopHeader />
-      <TrustStrip />
       <div class="scroll hunt-scroll">
         <div class="banner">
           <Art slot="locations" id={location.id} class="banner-art" />
