@@ -35,6 +35,21 @@ export interface ObjectiveResult {
   items?: { item: string; amount: number }[];
   /** Order-board catches counted by this hunt (they add Cheer pips). */
   orders?: number;
+  /** A sleigh run ended this hunt. The hunt log shows it as its own entry, so the note text stays out of the catch row. */
+  sleigh?: SleighEnd;
+}
+
+/** How a sleigh run ended: a launch (with how many so far, and the boss when it comes next) or time running out. */
+export interface SleighEnd {
+  result: 'launch' | 'fail';
+  readiness: number;
+  launches: number;
+  /** Launches needed before the boss comes. */
+  of: number;
+  /** The boss's name, set when it attacks next. */
+  boss?: string;
+  gold: number;
+  items?: { item: string; amount: number }[];
 }
 
 export type CoreType = 'clockwork' | 'starlight' | 'frost';
@@ -163,16 +178,16 @@ export function afterHunt(
       p.gold += o.launchGold;
       out.gold = o.launchGold;
       for (const [item, amount] of Object.entries(o.launchItems)) give(item, amount);
-      out.notes.push(s.forced ? `The sleigh launches! ${name(o.boss)} attacks it.` : `The sleigh launches! Launch ${s.launches} of ${o.bossAfterLaunches} before ${name(o.boss)} shows up.`);
+      out.sleigh = { result: 'launch', readiness: 100, launches: s.launches, of: o.bossAfterLaunches, boss: s.forced ? name(o.boss) : undefined, gold: o.launchGold, items: out.items };
     } else if (s.left <= 0) {
       s.active = false;
       bump(p, 'sleighFails');
       const gold = Math.round(s.readiness * o.failGoldPerReadiness);
       p.gold += gold;
       out.gold = gold;
-      out.notes.push(`Out of time at ${s.readiness} Readiness. The elves pay you for the work done.`);
+      out.sleigh = { result: 'fail', readiness: s.readiness, launches: s.launches, of: o.bossAfterLaunches, gold };
     }
-    return out.notes.length ? out : undefined;
+    return out.notes.length || out.sleigh ? out : undefined;
   }
   return undefined;
 }
