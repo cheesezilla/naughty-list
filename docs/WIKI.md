@@ -379,7 +379,7 @@ A streak meter built into the **Hunt button**: ten segments along its bottom edg
 | **Points Parade**    | Rare      | 5 hunts | Rank points from catches x2.                                                       |
 | **Mulligan**         | Rare      | 5 hunts | An escape is rolled again once; the better result counts.                          |
 | **Santa's Blessing** | Legendary | 3 hunts | A huge trap power boost (x2.5). Strong gear and the right power type still matter. |
-| **Boss Duel**        | Legendary | 1 hunt | The next hunt is a duel with this area's boss, enraged (2x power). Only gear counts: no temporary power boons. Win or lose, your orders or sleigh run in this area reset to 0. 30-hunt cooldown. |
+| **Boss Duel**        | Legendary | 1 hunt | The next hunt is a duel with this area's boss, enraged (2x power). Only gear counts: no temporary power boons. Win or lose, your orders or sleigh run in this area reset to 0. It only shows up when you have built real progress (about a third of the way to the boss) or, in the Wrapping Room, have a crafted ladder bait armed. 30-hunt cooldown. |
 | **Cheer Surge**      | Legendary | 5 hunts | Meter pips from catches x2 and escapes cost nothing.                               |
 
 ## Random events
@@ -671,7 +671,7 @@ Commons: Hay Hoarder and Bell Thief (weak Frost), Harness Snipper (weak Clockwor
 - Catches fill pips (1 each, 2 for a rare, mini boss or boss). An escape costs 3. At 10 pips, cash in: pick 1 of 3 boons.
 - **Usually cash in at 10.** Lucky Stocking, Sweet Tooth, Double Haul and Free Bait suit steady gold hunting.
 - **Hold only just before a boss attempt.** Hold to 13 or more, then cash in right before Shredwell, Grimbolt or Cinderhoof. Hot and Blazing draws favour rares and legendaries (Santa's Blessing x2.5 power for 3 hunts, Cocoa Rush x1.5). At 15 you get 2 rare or legendary cards, a reroll and a perk such as two Santa's Blessings back to back (six boss hunts at x2.5). While held above 10, an escape costs 5, so do not hold while farming hard commons.
-- **Boss Duel** is a gamble: the boss is enraged (2x power) and no temporary power boons help, only your gear. Win and you get the boss prize and key without the objective, but win or lose this area's orders or sleigh progress go back to 0 (the Bonbon ladder has none to lose). It has a 30-hunt cooldown. Bring your best trap, base and charm and a good bait.
+- **Boss Duel** is a gamble: the boss is enraged (2x power) and no temporary power boons help, only your gear. Win and you get the boss prize and key without the objective, but win or lose this area's orders or sleigh progress go back to 0 (the Bonbon ladder has none to lose). It only appears when you have real progress to lose and has a 30-hunt cooldown. Bring your best trap, base and charm and a good bait.
 - Cheer charms (Cheer Bauble, Tinsel, Gold Star) fill the meter faster but use the charm slot: wear one for everyday hunting, then swap back to the Wind-up Key Charm for bosses.
 
 ### The last elves

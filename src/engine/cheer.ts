@@ -1,6 +1,7 @@
 import type { Boon, Content, Imp } from '../content/schema.js';
 import { gameData, itemOfKind } from './data.js';
 import { isPushing, type Mods } from './mods.js';
+import { duelStake } from './objectives.js';
 import type { ActionResult, PlayerState } from './player.js';
 import { pickWeighted, type Rng } from './rng.js';
 
@@ -97,7 +98,7 @@ function eligible(content: Content, p: PlayerState): Boon[] {
     if (b.id === p.cheer?.lastPicked) return false;
     const d = b.effect.bossDuel;
     if (!d) return true;
-    return hasBoss && !p.cheer?.active.some((a) => a.id === b.id) && (last === undefined || p.stats.hunts - last > d.cooldown);
+    return hasBoss && !!loc && duelStake(content, p, loc) >= content.constants.cheer.duelMinStake && !p.cheer?.active.some((a) => a.id === b.id) && (last === undefined || p.stats.hunts - last > d.cooldown);
   });
 }
 

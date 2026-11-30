@@ -1,3 +1,4 @@
+import { duelStake } from '../src/engine/objectives.js';
 import { describe, expect, it } from 'vitest';
 import { cheerAddPips, cheerAction, cheerAfterHunt, cheerOf, drawCards, eventAction, eventsAfterHunt, eventsOf, forceEvent, hunt, modsOf, newPlayer, seededRng, unitH, type PlayerState } from '../src/engine/index.js';
 import { travel } from '../src/engine/index.js';
@@ -181,6 +182,12 @@ describe('cheer meter', () => {
     const won = hunt(content, mk([{ id: 'boss_duel', hunts: 1 }]), () => 0);
     expect(won.ok && won.entry.outcome).toBe('catch');
     expect(won.ok && won.entry.duelReset).toBe(true);
+    // No stake, no duel: with the order board at 0 the card is not drawn and does not fire.
+    const empty = fresh((s) => { s.location = 'toy_workshop'; s.setup.bait = 'gingersnap'; s.inventory = { ...(s.inventory ?? {}), gingersnap: 50 }; cheerOf(s).active = [{ id: 'boss_duel', hunts: 1 }]; });
+    const none = hunt(content, empty, () => 0.99);
+    expect(none.ok && none.entry.duel).toBeUndefined();
+    expect(duelStake(content, empty, content.locations.find((l) => l.id === 'toy_workshop')!)).toBe(0);
+    expect(duelStake(content, duel.ok ? mk([]) : mk([]), content.locations.find((l) => l.id === 'toy_workshop')!)).toBeGreaterThanOrEqual(0.3);
     // Cooldown: a second duel inside 30 hunts is an ordinary hunt, and the card is not drawn.
     const again = duel.ok ? duel.player : mk([]);
     cheerOf(again).active = [{ id: 'boss_duel', hunts: 1 }];

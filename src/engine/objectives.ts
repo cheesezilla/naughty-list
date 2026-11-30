@@ -217,3 +217,31 @@ export function resetObjective(p: PlayerState, location: Location): boolean {
     : { type: 'sleigh_run', active: false, left: 0, readiness: 0, launches: 0 };
   return true;
 }
+
+/**
+ * How much of the location's boss chain the player has built and would lose to a Boss Duel, from 0 to 1.
+ * Each objective type describes its own chain; one that does not is 0, so a Duel is off there until it does.
+ *  - Order board: catches since the last Inspection over a full cycle; 1 once a Rush order is on offer or running.
+ *  - Sleigh run: launches (plus the Readiness of a run in progress) over the launches the boss needs; 1 while the boss is due.
+ *  - Bait ladder: 1 while the armed bait is one of the ladder's crafted tiers (the bait at risk), otherwise 0.
+ */
+export function duelStake(content: Content, p: PlayerState, location: Location): number {
+  const o = location.objective;
+  if (!o) return 0;
+  if (o.type === 'bait_ladder') {
+    const crafted = o.tiers.slice(1).flatMap((t) => t.baits);
+    return p.setup.bait && crafted.includes(p.setup.bait) ? 1 : 0;
+  }
+  const s = p.objectives?.[location.id];
+  if (!s) return 0;
+  if (o.type === 'order_board' && s.type === 'order_board') {
+    if (s.rushLeft > 0 || s.rushReady || s.forced === o.boss) return 1;
+    const caught = (s.ordersDone % o.inspectionEvery) * o.slots + coreTypes.reduce((n, t) => n + s.progress[t], 0);
+    return Math.min(1, caught / (o.inspectionEvery * o.slots));
+  }
+  if (o.type === 'sleigh_run' && s.type === 'sleigh_run') {
+    if (s.forced === o.boss) return 1;
+    return Math.min(1, (s.launches + (s.active ? Math.min(1, s.readiness / 100) : 0)) / o.bossAfterLaunches);
+  }
+  return 0;
+}

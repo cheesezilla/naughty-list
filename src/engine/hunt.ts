@@ -3,7 +3,7 @@ import { baitGoldValue, gameData, itemOfKind } from './data.js';
 import { baitWorksHere, catchChance, effectiveness, impWeights, luckFactor, setupStats } from './odds.js';
 import { addItem, bump, count, rankFor, type PlayerState } from './player.js';
 import { pickWeighted, type Rng } from './rng.js';
-import { afterHunt, objectiveState, objectiveWeights, resetObjective, type ObjectiveResult } from './objectives.js';
+import { afterHunt, objectiveState, duelStake, objectiveWeights, resetObjective, type ObjectiveResult } from './objectives.js';
 import { modsOf } from './mods.js';
 import { cheerAddPips, cheerAfterHunt, tickBoons, type CheerNote } from './cheer.js';
 import { eventsAfterHunt, tickBuffs, useBuff, type EventNote } from './events.js';
@@ -130,7 +130,7 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
   // area's objective progress.
   const bossOf = location.imps.find((i) => i.tier === 'boss');
   const last = p.tally?.bossDuelHunt;
-  const duel = !!(mods.bossDuel && bossOf && (last === undefined || p.stats.hunts - last > mods.bossDuel.cooldown));
+  const duel = !!(mods.bossDuel && bossOf && (last === undefined || p.stats.hunts - last > mods.bossDuel.cooldown) && duelStake(content, p, location) >= c.cheer.duelMinStake);
   if (duel) {
     (p.tally ??= {}).bossDuelHunt = p.stats.hunts;
     mods.powerMult = mods.hex;
