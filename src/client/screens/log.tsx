@@ -36,6 +36,8 @@ export function pillageText(p: Pillage, itemName: (id: string) => string): strin
 
 function ObjectiveNote({ o, itemName }: { o: NonNullable<JournalEntry['objective']>; itemName: (id: string) => string }) {
   const reward = [o.gold ? `+${num(o.gold)} gold` : '', ...(o.items ?? []).map((i) => `+${num(i.amount)} ${itemName(i.item)}`)].filter(Boolean).join(', ');
+  // A finished sleigh run has its own log entry, with the reward.
+  if (o.sleigh) return o.notes.length ? <div class="objective-note">{o.notes.join('. ')}</div> : null;
   return <div class="objective-note">{o.notes.join('. ')}{reward && `: ${reward}`}</div>;
 }
 
@@ -131,7 +133,15 @@ export function eventText(ev: GameEvent, itemName: (id: string) => string, locNa
     case 'event_answer': return <><b>{ev.name}</b>: {ev.text}</>;
     case 'achievement': return <>Achievement{ev.ids.length > 1 ? 's' : ''}</>;
     case 'arrival': return <>Arrived in the <b>{locName(ev.location)}</b></>;
-    case 'objective': return ev.action === 'start_run' ? <>Started a <b>sleigh run</b></> : ev.action === 'abandon_run' ? <>Abandoned the <b>sleigh run</b></> : <>Took a <b>Rush order</b></>;
+    case 'objective': {
+      if (ev.action === 'launch' || ev.action === 'fail') {
+        const reward = [ev.gold ? `+${num(ev.gold)} gold` : '', ...(ev.items ?? []).map((i) => `+${num(i.amount)} ${itemName(i.item)}`)].filter(Boolean).join(', ');
+        return ev.action === 'launch'
+          ? <><b>The sleigh launches!</b> {ev.boss ? `${ev.boss} attacks it.` : `Launch ${ev.launches} of ${ev.of} before the boss shows up.`}{reward && ` ${reward}.`}</>
+          : <><b>The sleigh run failed.</b> Out of time at {ev.readiness} Readiness, so the elves paid you for the work done{reward && `: ${reward}`}.</>;
+      }
+      return ev.action === 'start_run' ? <>Started a <b>sleigh run</b></> : ev.action === 'abandon_run' ? <>Abandoned the <b>sleigh run</b></> : <>Took a <b>Rush order</b></>;
+    }
     case 'travel': return <>Travelled to the <b>{locName(ev.location)}</b>{ev.unlockCost > 0 && ` and unlocked it for ${num(ev.unlockCost)} gold`}{ev.cheerReset && <> · the Cheer Meter starts fresh{ev.cheerReset.boons > 0 && ` and ${ev.cheerReset.boons === 1 ? 'a boon' : `${ev.cheerReset.boons} boons`} ended`}</>}</>;
     case 'equip':
       if (!ev.item) return <>Took off {ev.previous ? itemName(ev.previous) : 'your'} {ev.slot}</>;
