@@ -158,7 +158,7 @@ describe('cheer meter', () => {
     expect(modsOf(content, p).powerMult).toBeCloseTo((1 + 1.5 * 1.5) * (1 + 0.3 * 1.5)); // pushing: half again as strong
   });
 
-  it('Boss Duel meets the enraged boss, ignores power boons, resets progress on a miss and has a cooldown', () => {
+  it('Boss Duel meets the enraged boss, ignores power boons, resets progress win or lose and has a cooldown', () => {
     const grimbolt = content.locations.find((l) => l.id === 'toy_workshop')!.imps.find((i) => i.tier === 'boss')!;
     const mk = (boons: { id: string; hunts: number }[]) => fresh((s) => {
       s.location = 'toy_workshop'; s.setup.bait = 'gingersnap'; s.inventory = { ...(s.inventory ?? {}), gingersnap: 50 }; cheerOf(s).active = boons;
@@ -175,9 +175,12 @@ describe('cheer meter', () => {
     expect(duel.ok && duel.entry.catchChance).toBeLessThan(0.5);
     expect(base).toBeGreaterThanOrEqual(0);
     expect(withBoons.ok && withBoons.entry.catchChance).toBeCloseTo(duel.ok ? duel.entry.catchChance! : -1);
-    // A miss wipes the order board.
+    // Win or lose, the duel wipes the order board.
     expect(duel.ok && duel.entry.duelReset).toBe(true);
     expect(duel.ok && duel.player.objectives!.toy_workshop).toMatchObject({ ordersDone: 0, progress: { clockwork: 0, starlight: 0, frost: 0 } });
+    const won = hunt(content, mk([{ id: 'boss_duel', hunts: 1 }]), () => 0);
+    expect(won.ok && won.entry.outcome).toBe('catch');
+    expect(won.ok && won.entry.duelReset).toBe(true);
     // Cooldown: a second duel inside 30 hunts is an ordinary hunt, and the card is not drawn.
     const again = duel.ok ? duel.player : mk([]);
     cheerOf(again).active = [{ id: 'boss_duel', hunts: 1 }];

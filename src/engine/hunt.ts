@@ -43,7 +43,7 @@ export interface JournalEntry {
   cheer?: CheerNote;
   /** Events this hunt set off or ended: boon cards and Grand Gifts. */
   events?: EventNote[];
-  /** A Boss Duel hunt: the boss was enraged. `duelReset` is set when a miss reset the area's objective progress. */
+  /** A Boss Duel hunt: the boss was enraged. `duelReset` is set when the duel reset the area's objective progress. */
   duel?: boolean;
   duelReset?: boolean;
   /** A Mulligan boon turned an escape into a catch. */
@@ -256,9 +256,9 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
       }
     } else if (mods.shield && !mods.noPillage && !shielded) useBuff(p, 'noPillage');
     track(imp, false);
-    // A lost Boss Duel wipes the area's own loop (orders, sleigh run) back to the start.
-    if (duel && resetObjective(p, location)) entry.duelReset = true;
   }
+  // Win or lose, a Boss Duel wipes the area's own loop (orders, sleigh run) back to the start.
+  if (duel && resetObjective(p, location)) entry.duelReset = true;
   if (shielded) useBuff(p, 'bossShield');
 
   // Cheer Meter and events: after the hunt, boons and buffs count down, then the meter moves and events roll.

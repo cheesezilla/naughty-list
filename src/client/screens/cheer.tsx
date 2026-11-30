@@ -193,7 +193,7 @@ export function HuntExtras({ e }: { e: JournalEntry }) {
   const notes: EventNote[] = e.events ?? [];
   return (
     <>
-      {e.duel && <div class="event-note cheer">Boss Duel! The boss was enraged (2x power) and only gear counted.{e.duelReset ? ' You lost, so this area\'s progress is back to 0.' : ''}</div>}
+      {e.duel && <div class="event-note cheer">Boss Duel! The boss was enraged (2x power) and only gear counted.{e.duelReset ? ' This area\'s progress is back to 0, win or lose.' : ''}</div>}
       {e.mulligan && <div class="event-note cheer">Mulligan! The escape was rolled again and the elf is caught.</div>}
       {e.cheer && (e.cheer.gained > 0 || e.cheer.lost > 0 || e.cheer.full) && (
         <div class="event-note cheer">Cheer {e.cheer.gained > 0 ? `+${e.cheer.gained}` : e.cheer.lost > 0 ? `−${e.cheer.lost}` : ''} ({e.cheer.pips}){e.cheer.full ? ' · meter full, cash in!' : ''}</div>
