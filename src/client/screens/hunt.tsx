@@ -11,6 +11,7 @@ import { LogRow } from './log.js';
 import { HintSheet, ObjectivePanel } from './objective.js';
 import { TypeMedal } from '../lib/medal.js';
 import { HuntDock, TrustStrip } from './cheer.js';
+import { GuildCard_Hunt } from './guilds.js';
 import { TYPE_NAME } from '../lib/format.js';
 
 /** Catch chance once an imp is attracted, averaged over the imps this bait draws. */
@@ -45,7 +46,7 @@ export function StatTip({ text }: { text: string }) {
 
 export function StatRow({ setup }: { setup: Setup }) {
   const { content, player } = useGame();
-  const odds = huntOdds(content, setup, player.location);
+  const odds = huntOdds(content, setup, player.location, player);
   return (
     <div class="stat-row">
       <div><b>{num(odds.stats.power)}</b><span>Power<StatTip text={TIPS.power} /></span></div>
@@ -57,7 +58,7 @@ export function StatRow({ setup }: { setup: Setup }) {
 /** Attraction and catch chance as five-tier power bars; exact rates stay hidden from players. */
 export function RateBars({ setup }: { setup: Setup }) {
   const { content, player } = useGame();
-  const odds = huntOdds(content, setup, player.location);
+  const odds = huntOdds(content, setup, player.location, player);
   return (
     <div class="rate-bars">
       <div><span>Allure<StatTip text={TIPS.allure} /></span><PowerBar rate={allureRate(odds.stats.allure)} /></div>
@@ -169,6 +170,7 @@ export function HuntScreen() {
           <StageCard />
           <SessionCard />
           <ObjectivePanel location={location} onHint={() => setHint(true)} />
+          <GuildCard_Hunt />
 
           <div class="section-head"><h2>Hunt log</h2><span>newest first</span></div>
           <div class="log">
@@ -331,8 +333,8 @@ function BaitSheet({ initial, onClose }: { initial: 'bait' | 'charm'; onClose: (
     .filter((i) => count(player, i.id) > 0 && (tab !== 'bait' || prefs.showAllBaits || !here?.baits || here.baits.includes(i.id) || i.id === current));
   const chosen = pick === undefined ? current : pick;
   const item = chosen ? data.items.get(chosen) : undefined;
-  const before = huntOdds(content, player.setup, player.location);
-  const after = huntOdds(content, { ...player.setup, [tab]: chosen }, player.location);
+  const before = huntOdds(content, player.setup, player.location, player);
+  const after = huntOdds(content, { ...player.setup, [tab]: chosen }, player.location, player);
   const rare = item?.kind === 'bait' && item.price === null;
   const wrongHere = (id: string | null) => tab === 'bait' && !!here?.baits && !(id && here.baits.includes(id));
   const goodNames = here?.baits?.map((id) => data.items.get(id)?.name ?? id).join(' or ');

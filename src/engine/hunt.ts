@@ -4,10 +4,11 @@ import { baitWorksHere, catchChance, effectiveness, impWeights, luckFactor, setu
 import { addItem, bump, count, rankFor, type PlayerState } from './player.js';
 import { pickWeighted, type Rng } from './rng.js';
 import { afterHunt, objectiveState, duelStake, objectiveWeights, resetObjective, type ObjectiveResult } from './objectives.js';
-import { modsOf } from './mods.js';
+import { isPushing, modsOf } from './mods.js';
 import { cheerAddPips, cheerAfterHunt, tickBoons, type CheerNote } from './cheer.js';
 import { trustAfterCatch } from './trust.js';
 import { eventsAfterHunt, tickBuffs, useBuff, type EventNote } from './events.js';
+import { fightMods, guildAfterHunt, guildCounters, guildPerks, guildWeights, signature, type GuildNote } from './guilds.js';
 
 export interface JournalEntry {
   outcome: 'quiet' | 'catch' | 'escape';
@@ -47,6 +48,8 @@ export interface JournalEntry {
   /** A Boss Duel hunt: the boss was enraged. `duelReset` is set when the duel reset the area's objective progress. */
   duel?: boolean;
   duelReset?: boolean;
+  /** What the Elf Guilds did on this hunt: contracts, trials, levels and kept bait. */
+  guild?: GuildNote[];
   /** A Mulligan boon turned an escape into a catch. */
   mulligan?: boolean;
   /** Boons and event buffs that changed this hunt, by label. */
@@ -126,6 +129,10 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
 
   p.stats.hunts += 1;
   const mods = modsOf(content, p);
+  const perks = guildPerks(content, p);
+  const sig = signature(content, p);
+  const hadBoon = (p.cheer?.active.length ?? 0) > 0;
+  const guildNotes: GuildNote[] = [];
   // Boss Duel: this hunt meets the area's boss, enraged. No temporary power boons count (Cheer boons, event buffs, a
   // Snow Globe), only gear, hexes and permanent effects. It has a cooldown, so it cannot chain, and a miss resets the
   // area's objective progress.
@@ -162,7 +169,7 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
   };
 
   p.stats.attracted += 1;
-  const idx = pickWeighted(objectiveWeights(p, location, impWeights(data, location, p.setup.bait, boost?.odds ? 1 : stats.allure * mods.allureMult)), rng);
+  const idx = pickWeighted(guildWeights(content, p, location.imps, objectiveWeights(p, location, impWeights(data, location, p.setup.bait, boost?.odds ? 1 : stats.allure * mods.allureMult))), rng);
   const imp = (duel ? bossOf : undefined) ?? location.imps[Math.max(0, idx)]!;
   const isBoss = imp.tier === 'miniboss' || imp.tier === 'boss';
   entry.imp = imp.id;
@@ -186,9 +193,11 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
   }
 
   const wrongBait = !baitWorksHere(location, bait);
-  const fought = duel ? { ...imp, power: imp.power * mods.bossDuel!.power } : imp;
+  // The Tinkers' benches and tuning change the fight; they are permanent, so they count in a Boss Duel too.
+  const fm = fightMods(content, p, imp);
+  const fought = duel ? { ...fm.imp, power: imp.power * mods.bossDuel!.power } : fm.imp;
   if (duel) entry.duel = true;
-  let chance = boost?.odds ? 1 : wrongBait ? 0 : catchChance(stats, fought, c.catchCap, luckFactor(c, imp));
+  let chance = boost?.odds ? 1 : wrongBait ? 0 : catchChance({ ...stats, power: stats.power * fm.power }, fought, c.catchCap, luckFactor(c, imp) * fm.luck);
   if (wrongBait) entry.wrongBait = true;
   const shielded = isBoss && mods.bossShield > 0;
   if (shielded && chance > 0) chance = Math.min(c.catchCap, chance + mods.bossShield);
@@ -197,6 +206,8 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
   let won = rng() < chance;
   // Mulligan: an escape is rolled again once.
   if (!won && mods.mulligan) { won = rng() < chance; if (won) entry.mulligan = true; }
+  // Second Light (Starlight bench 10): an escape may get a free second roll.
+  if (!won && sig === 'starlight' && rng() < 0.25) { won = rng() < chance; if (won) entry.mulligan = true; }
   if (won) {
     entry.outcome = 'catch';
     const ticket = mods.ticket > 1;
@@ -209,6 +220,7 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
     p.stats.goldEarned = (p.stats.goldEarned ?? 0) + entry.gold;
     if (!p.catches[imp.id]) entry.firstCatch = true;
     streak('Catch');
+    if (p.guilds?.chill?.imp === imp.id) delete p.guilds.chill;
     if (stats.type) bump(p, `catches_${stats.type}`);
     if (effectiveness(imp, stats.type) > 1) bump(p, 'weaknessCatches');
     if ((imp.tier === 'miniboss' || imp.tier === 'boss') && p.setup.trap === c.startingSetup.trap) bump(p, 'starterBoss');
@@ -218,11 +230,24 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
       entry.key = location.key.id;
     }
     for (const l of imp.loot ?? []) {
-      if (boost?.odds || rng() < l.chance) {
+      const ch = Math.min(1, l.chance * perks.loot);
+      // Appraiser (Curio Society 10): rare drops roll twice.
+      const twice = perks.appraiser && ch < 1 && imp.tier !== 'common' && imp.tier !== 'uncommon';
+      if (boost?.odds || rng() < ch || (twice && rng() < ch)) {
         const amount = (l.amount ?? 1) * mods.lootMult;
         addItem(p, l.item, amount);
         entry.loot.push({ item: l.item, amount });
       }
+    }
+    // Curio Society: spare shards from commons, and a second part from bosses.
+    if (perks.shard && imp.tier === 'common' && rng() < 0.3) {
+      const shard = content.guilds?.shards[location.id];
+      if (shard) { addItem(p, shard, 1); entry.loot.push({ item: shard, amount: 1 }); }
+    }
+    if (perks.secondPart && imp.tier === 'boss' && imp.loot?.length && rng() < 0.25) {
+      const l = imp.loot[Math.floor(rng() * imp.loot.length)]!;
+      addItem(p, l.item, 1);
+      entry.loot.push({ item: l.item, amount: 1 });
     }
     // Full Sack: every catch drops at least one material.
     if (mods.minLoot > 0 && entry.loot.length === 0 && imp.loot?.length) {
@@ -243,8 +268,10 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
     // Cosy Mittens, a hunt shield and a Snow Globe (on a mini boss or boss) each stop the pillage.
     const hunted = mods.noPillage || mods.shield || shielded;
     if (!hunted) {
-      const pillage = rollPillage(content, p, imp, bait, rng);
+      const pillage = rollPillage(content, p, imp, bait, rng, { chance: perks.pillageChance, take: perks.pillageTake });
       if (pillage) entry.pillage = pillage;
+      // Undertow (Tide bench 10): half the gold lost to pillage washes back.
+      if (pillage && sig === 'tide' && pillage.gold > 0) { const back = Math.floor(pillage.gold / 2); p.gold += back; pillage.gold -= back; }
       // Hunting a run on a budget bait: the sleigh thief takes gold on every escape (never below the gold floor).
       if (runOn && sleighOb!.thiefGold > 0 && itemOfKind(data, bait, 'bait')?.role !== 'push') {
         const take = Math.max(0, Math.min(sleighOb!.thiefGold, p.gold - c.pillage.goldFloor));
@@ -256,6 +283,24 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
         }
       }
     } else if (mods.shield && !mods.noPillage && !shielded) useBuff(p, 'noPillage');
+    // Provisioners: a miss on push bait may keep the bait. Every 5th boss escape always does at level 10.
+    if (itemOfKind(data, bait, 'bait')?.role === 'push' && baitTaken > 0) {
+      let keep = false;
+      if (perks.secondHelping && imp.tier === 'boss') { bump(p, 'bossEscape'); keep = (p.tally!.bossEscape ?? 0) % 5 === 0; }
+      if (!keep && perks.keepPush > 0 && rng() < perks.keepPush) keep = true;
+      if (keep) {
+        addItem(p, bait, baitTaken);
+        entry.baitUsed = 0;
+        entry.baitCost = 0;
+        bump(p, 'kept');
+        guildNotes.push({ type: 'keep', text: `Your push bait was kept (${data.items.get(bait)?.name ?? bait})` });
+      }
+    }
+    // Deep Freeze (Frost bench 10): an escaped boss is chilled for the next attempt.
+    if (sig === 'frost' && imp.tier === 'boss') {
+      const g = (p.guilds ??= { xp: {}, donated: {}, contracts: {}, cbase: {}, done: [], trials: [], tuned: [] });
+      g.chill = { imp: imp.id, n: Math.min(2, (g.chill?.imp === imp.id ? g.chill.n : 0) + 1) };
+    }
     track(imp, false);
   }
   // Win or lose, a Boss Duel wipes the area's own loop (orders, sleigh run) back to the start.
@@ -277,6 +322,12 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
   tickBuffs(p);
   const notes = [...(caught ? trustAfterCatch(content, p, imp, rng) : []), ...eventsAfterHunt(content, p, { imp, caught, trapType: stats.type }, rng)];
   if (notes.length) entry.events = notes;
+  guildCounters(content, p, imp, caught, stats.type);
+  guildNotes.push(...guildAfterHunt(content, p, {
+    imp, caught, first: !!entry.firstCatch, pushing: isPushing(content, p), charmUsed: entry.charmUsed, gold: entry.gold, loot: entry.loot,
+    boon: hadBoon, allured: baseStats.allure > 1, trapType: stats.type,
+  }));
+  if (guildNotes.length) entry.guild = guildNotes;
   if (p.setup.bait) entry.baitLeft = { item: p.setup.bait, amount: count(p, p.setup.bait) };
   return { ok: true, player: p, entry };
 }
@@ -285,10 +336,10 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
  * Rolls whether an escaped imp pillages, and applies it. Safety rails: gold never drops below
  * `goldFloor`, points never drop below the current rank's threshold, and only the armed bait is taken.
  */
-export function rollPillage(content: Content, p: PlayerState, imp: Imp, bait: string, rng: Rng): Pillage | undefined {
+export function rollPillage(content: Content, p: PlayerState, imp: Imp, bait: string, rng: Rng, cut = { chance: 1, take: 1 }): Pillage | undefined {
   const cfg = content.constants.pillage;
   const rule = imp.pillage ?? cfg.tiers[imp.tier];
-  if (rng() >= rule.chance) return undefined;
+  if (rng() >= rule.chance * cut.chance) return undefined;
 
   const pool = [...rule.takes];
   const kinds: PillageKind[] = [];
@@ -299,8 +350,8 @@ export function rollPillage(content: Content, p: PlayerState, imp: Imp, bait: st
   for (const kind of kinds) {
     if (kind === 'gold') {
       const want = rule.goldPct !== undefined
-        ? Math.min(Math.round(p.gold * rule.goldPct), Math.round(imp.gold * (rule.goldCap ?? Infinity)))
-        : Math.round(imp.gold * (rule.goldCap ?? 1));
+        ? Math.min(Math.round(p.gold * rule.goldPct * cut.take), Math.round(imp.gold * (rule.goldCap ?? Infinity) * cut.take))
+        : Math.round(imp.gold * (rule.goldCap ?? 1) * cut.take);
       const take = Math.max(0, Math.min(want, p.gold - cfg.goldFloor));
       p.gold -= take;
       out.gold = take;
@@ -315,7 +366,7 @@ export function rollPillage(content: Content, p: PlayerState, imp: Imp, bait: st
       if (take === 0) safe.push('points');
     } else {
       const [min, max] = rule.bait ?? [1, 1];
-      const want = min + Math.floor(rng() * (max - min + 1));
+      const want = Math.max(1, Math.round((min + Math.floor(rng() * (max - min + 1))) * cut.take));
       // Bait the player crafted is hardest to steal; thieves often come away empty-handed.
       const crafted = content.recipes.some((r) => r.output.item === bait);
       const saved = rng() < (crafted ? cfg.baitSave.crafted : cfg.baitSave.bought);

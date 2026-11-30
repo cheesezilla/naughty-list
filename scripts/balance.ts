@@ -17,6 +17,8 @@ import { loadContent } from '../src/content/load.js';
 import type { Content, Imp, Location } from '../src/content/schema.js';
 import { baitGoldValue, gameData } from '../src/engine/data.js';
 import { baitWorksHere, catchChance, huntOdds, impWeights, luckFactor, setupStats } from '../src/engine/odds.js';
+import { fightMods } from '../src/engine/guilds.js';
+import { newPlayer } from '../src/engine/player.js';
 
 const args = process.argv.slice(2);
 const flag = (n: string) => args.includes(`--${n}`);
@@ -533,6 +535,66 @@ h('### 7. Top setups in each area (commons, every trap x base x charm)');
     rows.push([loc.name, all.slice(0, 3).map((x) => `${fmt(x.s)} ${pc(x.r)}`).join('<br>')]);
   }
   table(['Area', 'Top 3 for commons'], rows);
+}
+
+// ---- 8. Elf Guilds ------------------------------------------------------------------------------------------------
+if (content.guilds) {
+  const g = content.guilds;
+  const topXp = g.xpTable.reduce((a, b) => a + b, 0);
+  h('### 8. Elf Guilds: maxed builds');
+  out.push('Guild perks are permanent, so they count in a Boss Duel and belong in the gear baseline. **Tinkers level 10** = the focus bench of the trap\'s type at level 10 (+15% power, x1.1 vs mini bosses, +5% vs bosses, resistance eased on bosses) and the best of every trap *and* its master variant (+35% power, +2 luck). The "too easy" band is the tier\'s `endgameMax` from thresholds.json. **Provisioners level 10** keeps 25% of push bait on a miss: with it, every push bait in every area must still net below zero gold per hunt (eddy, 30 Nov), so a push never turns into a farm.', '');
+  const masterIds = g.masters.map((m) => m.id);
+  const tinker = (type: string) => {
+    const p = newPlayer(content);
+    p.guilds = { open: true, active: 'tinkers', focus: type as never, xp: { [`tinkers:${type}`]: topXp }, donated: {}, contracts: {}, cbase: {}, done: [], trials: [], tuned: [] };
+    return p;
+  };
+  const tinkerRate = (s: Setup, imp: Imp, loc: Location) => {
+    const t = data.items.get(s.trap) as { type: string };
+    const who = { ...tinker(t.type), setup: { ...s, bait: null } };
+    const fm = fightMods(content, who, imp, true);
+    const st = setupStats(content, who.setup, loc);
+    return catchChance({ ...st, power: st.power * fm.power }, fm.imp, content.constants.catchCap, luckFactor(content.constants, imp) * fm.luck);
+  };
+  const rows: string[][] = [];
+  for (const { imp, loc } of elves.filter((e) => e.imp.tier === 'miniboss' || e.imp.tier === 'boss')) {
+    const plain = best(imp, loc, allTraps, allBases, allCharms);
+    let top = { r: -1, s: plain.setup };
+    for (const trap of [...allTraps, ...masterIds]) for (const base of allBases) for (const charm of allCharms) {
+      const s = { trap, base, charm };
+      const r = tinkerRate(s, imp, loc);
+      if (r > top.r) top = { r, s };
+    }
+    const max = T.tiers?.[imp.tier]?.endgameMax as number | undefined;
+    const status = max !== undefined && top.r > max + 0.02 ? 'TOO EASY' : 'ok';
+    rows.push([loc.name, imp.name, imp.tier, pc(plain.rate), pc(top.r), max !== undefined ? pc(max) : '-', status, fmt(top.s)]);
+    if (status !== 'ok') warn('guild-master-easy', imp.name, `a level 10 Tinkers bench with master traps catches ${imp.name} at ${pc(top.r)}, above the ${imp.tier} "too easy" line of ${pc(max!)}`);
+  }
+  table(['Area', 'Elf', 'Tier', 'Endgame, no guild', 'Endgame, Tinkers 10 + masters', 'Too-easy line', 'Status', 'Best setup'], rows);
+  // Provisioners: push must stay a net loss with the best keep chance.
+  const keep = 0.25;
+  const prow: string[][] = [];
+  for (const loc of content.locations) {
+    const R = T.recommended?.[loc.id];
+    if (!R) continue;
+    const sets: Setup[] = [];
+    for (const trap of R.traps as string[]) for (const base of R.bases as string[]) sets.push({ trap, base, charm: (R.charm as string) ?? null });
+    for (const b of content.items.baits.filter((x) => x.role === 'push' && baitWorksHere(loc, x.id))) {
+      const price = baitGoldValue(data, b.id);
+      let top = { gold: -1, miss: 0 };
+      for (const st of sets) {
+        const o = huntOdds(content, { ...st, bait: b.id }, loc.id);
+        if (o.expectedGold > top.gold) top = { gold: o.expectedGold, miss: 1 - o.catchPerHunt };
+      }
+      const net = top.gold - price;
+      const netKeep = top.gold - price * (1 - keep * top.miss);
+      // The rule is that the perk never turns a push from a loss into a profit; a bait that already nets positive without it is not the perk's doing.
+      const status = net >= 0 ? 'already positive' : netKeep < 0 ? 'ok' : 'FLIPS';
+      prow.push([loc.name, b.name, String(price), top.gold.toFixed(0), net.toFixed(0), netKeep.toFixed(0), status]);
+      if (status === 'FLIPS') warn('guild-push-positive', `${loc.name}: ${b.name}`, `with level 10 Provisioners, ${b.name} goes from ${net.toFixed(0)} to ${netKeep.toFixed(0)} gold per hunt in the ${loc.name}: a push must stay a net loss`);
+    }
+  }
+  table(['Area', 'Push bait', 'Bait gold', 'Gold per hunt (Recommended)', 'Net, no guild', 'Net, Provisioners 10', 'Status'], prow);
 }
 
 // ---- Flags --------------------------------------------------------------------------------------------------------

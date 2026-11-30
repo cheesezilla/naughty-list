@@ -88,7 +88,7 @@ export function ItemStatBlock({ item, exact }: { item: AnyItem; exact: boolean }
 }
 
 export function ItemThumb({ item, class: cls = 'thumb' }: { item: AnyItem; class?: string }) {
-  if (item.kind === 'trap') return <span class={`${cls} gear-thumb`}><Art slot="traps" id={item.id} alt={item.name} /></span>;
+  if (item.kind === 'trap') return <span class={`${cls} gear-thumb${item.masterOf ? ' master-thumb' : ''}`}><Art slot="traps" id={item.id} alt={item.name} /></span>;
   if (item.kind === 'base') return <span class={`${cls} gear-thumb`}><Art slot="bases" id={item.id} alt={item.name} /></span>;
   return <Art slot={itemSlot(item.kind)} id={item.id} alt={item.name} class={cls} />;
 }
@@ -96,8 +96,8 @@ export function ItemThumb({ item, class: cls = 'thumb' }: { item: AnyItem; class
 function Compare({ setup }: { setup: Setup }) {
   const { content, player } = useGame();
   const rateText = useRateText();
-  const a = huntOdds(content, player.setup, player.location);
-  const b = huntOdds(content, setup, player.location);
+  const a = huntOdds(content, player.setup, player.location, player);
+  const b = huntOdds(content, setup, player.location, player);
   const line = (label: string, x: number, y: number, f: (n: number) => string) => (
     <div class="cmp"><span>{label}</span><b>{f(x)} <span class={y > x + 1e-9 ? 'up' : y < x - 1e-9 ? 'down' : ''}>→ {f(y)}</span></b></div>
   );

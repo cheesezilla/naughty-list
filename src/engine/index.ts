@@ -10,3 +10,4 @@ export * from './mods.js';
 export * from './cheer.js';
 export * from './events.js';
 export * from './trust.js';
+export * from './guilds.js';

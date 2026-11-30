@@ -48,6 +48,7 @@ Original review copy: https://claude.ai/artifact/VRKBh16CBkcZuN8FiqeWn9 (this fi
 | Farm and push loop (eddy, 28 Nov): every area is a farm or sink stage with a cheap farm bait and a pricey push bait; bait, gear and area gold all scale up with rank so a new area pays far more per catch even with the old trap; a free fallback bait (Pantry Crumbs); five existing rares reworked into gold jackpots; a Gilded Cocoa craft as the endgame gold sink; gold this session and net per hunt in the UI; farm, sink, arrival and jackpot bands in `npm run balance`; see [Farm and push loop](#farm-and-push-the-gold-loop-eddy-28-nov-2026-built-on-integration) | Built on `integration` | this PR |
 | Simulator plays the farm and push loop (`--bot loop`), stage and stale-stretch reports; see Balance notes Report 13 | Done | this PR |
 | Loop bot wears charms on pushes and sleigh runs and the walkthrough follows the new economy; see Balance notes Report 18 | Done | this PR |
+| Elf Guilds (eddy, 30 Nov): five guilds that open at the first Madame Shredwell catch, perk ladders, contracts and trials, donations, the Tinkers' five benches with Tuning and a master variant for every trap, Guild Hall in Santa's Workshop; see [Elf Guilds](#elf-guilds-built-on-integration) | Done | this PR |
 | 5. Tune from play-test | Planned | |
 | Daily branch cleanup: keeps the 10 most recently merged PR branches, deletes older merged ones (`cleanup-branches.yml`) | Done | this PR |
 | Versioned releases: semver in `package.json`, `CHANGELOG.md`, merging a new version into `main` publishes version-tagged Docker images, a `vX.Y.Z` tag and a GitHub Release, plus in-game release notes (`content/releases.json`, What's new popup and More screen); first release 1.0.0 (integration promoted to main); see [Deployment](#deployment) and [RELEASING.md](#releasing) | Done | this PR |
@@ -1414,6 +1415,46 @@ eddy (30 Nov 2026): the old Santa's favour was a hidden pity meter that paid a r
 - **UI:** a slim `TrustStrip` sits under the pinned header on the Hunt screen (area, level, slow bar); tapping it opens the Cheer details sheet, whose `TrustRow` replaces the Santa's mood row: area name, level, a slow bar toward the next level, and the perk list. No admin-only % is needed since the track is exact. Events no longer carry `grandBase` and `grandPerBoon`.
 - **Future:** this is the base for a Cheer-based meta build (eddy). More perks per level or a second track can reuse `constants.trust.levels`.
 
+## Elf Guilds (built on integration)
+
+eddy (29 to 30 Nov 2026), design in the "Next areas: Branching paths" proposal. A permanent meta layer on top of the current areas: **five guilds**, one **badge worn at a time**, every guild levels up side by side. No new hunting areas; anything that needs a future area (Tide bench, jackpot elves, Tide master) is left locked.
+
+- **Opening:** the first catch of Madame Shredwell (`guilds.opensOn`) opens the guilds (log line, a one-time popup, Guild Hall unlocks). Saves that already caught her open on their next hunt.
+- **Badge:** wear one guild; its perks apply. Switching is free with a 25-hunt cooldown (`guilds.switchCooldown`); levels and contract XP are always kept. The first badge has no cooldown.
+- **XP table** (`guilds.xpTable`): 100, 200, 350, 550, 800, 1,100, 1,500, 2,000, 2,600, 3,300 (12,500 to level 10).
+- **XP sources:** (1) **contracts**, 3 per guild per area (Wrapping Room, Toy Workshop, Reindeer Stables, 45 in all), one open per guild per area, 40 to 80 XP, paid to their own guild at once whatever badge is worn (Tinkers contracts name a bench); (2) **trials**, 16 one-time feats, 300 XP and a title; (3) **catches** on the worn badge: 1 XP, plus 25 for a repeat mini boss or boss catch ("freed elves"), doubled when the catch fits the guild (push bait, Allure above 1, a part dropped, a boon active, the focus bench's type); (4) **donations**: 50 XP chunks at 100 / 600 / 2,700 gold per XP by the highest main area reached (placeholders, about 2 hunts of income), at most half of a guild's XP can be bought (`donationRoom`).
+- **Perks** (`guildPerks` in `src/engine/guilds.ts`):
+
+| Guild | Every level | Level 3 | Level 6 | Level 10 |
+| --- | --- | --- | --- | --- |
+| Provisioners | +2.5% chance to keep push bait on a miss | Pillage chance x0.8 | Pillage takes 30% less gold and bait | Every 5th boss escape keeps push bait |
+| Lantern Watch | +1.5% Allure (on rare, mini boss, boss weights) | Unseen elves met 25% more | Jackpot elves (locked, no jackpot elves yet) | Watchfire: rare or better at least every 12 hunts |
+| Curio Society | +3% loot chance (x1.03 per level) | Commons: 30% chance of 1 spare shard | Bosses: 25% second part | Rare drops roll twice |
+| Merrymakers | +4% trust from catches | see below | see below | see below |
+| Tinkers | per bench, see below | | | |
+
+- **Merrymakers** (all read the trust of the area you are in, never carry trust across areas, add no power so Boss Duel is unaffected): L2 Warm Welcome starts at 2 pips; L3 the first 200 trust points of an area count double (scaled from 100 for the tripled thresholds); L4 Gentle Hands 50% to 75%; L5 each boon pick adds 9 trust there (scaled from 3; banked in `guilds.bonusTrust` and paid on the next catch so levels and Grand Gifts are never skipped); L6 boon draws show 1 more card in areas at trust 3+; L7 Steady Cheer +5 hunts at trust 3+; L8 Lasting Joy +25% to +40% at trust 4+; L9 overflow Grand Gift every 675 points instead of 900; L10 a free Overcharge menu each visit at trust 5 and Cheer Master's +1 pip also on uncommon catches. Code: `trustPerks` and `trustAfterCatch` in `trust.ts`, `drawCards` and the pick in `cheer.ts`.
+- **Tinkers' benches:** one track per power type (Clockwork, Starlight, Frost, Carol; Tide is locked). Wear the Tinkers and pick a focus bench (change is free then 25 hunts). The bench earns XP from catches with traps of its type and from its contracts and trials. While focused: +1.5% power a level with traps of the type; L3 x1.1 against mini bosses and Tuning unlocks; L6 a boss's resistance to the type eases by 0.15; L8 +5% power against bosses; L10 the signature effect on master variants of the type (Overwind: every 5th hunt double power; Second Light: 25% free second roll on a miss; Deep Freeze: an escaped boss is chilled, +20% power next attempt, 2 stacks; Harmony: luck counts double against commons and uncommons; Tide's Undertow is coded but locked). A second bench levels 20% faster once another bench is level 3. The Tinkers' level is the best bench. **Tuning** (bench L3, any badge): +8% power for good on one trap, costing 25% of its master's gold and one part. Code: `fightMods` (also used by `huntOdds` so the effectiveness bars include guild power).
+- **Master variants:** every non-sealed trap has one (`guilds.masters`): +35% power, +2 luck, forged at the bench from the trap itself, gold and parts. Unlock by trap rank: rank 1 at bench 4, 2 at 6, 3 at 8, 4 and later at 10. They are permanent and work under any badge; they live in `guilds.json` (not `items.json`) and `gameData` registers them as traps, so they are never for sale and need no art entry yet (the UI draws the base trap's picture in a gold frame until epic art is painted). **Content rule, enforced by `check-content`:** every new trap ships with a master variant at the right bench level. Master Collection shelf in the Guild Hall; "Master forged" popup. Tidepool Pail (sealed) has no master yet.
+
+| Trap | Master | Bench | Power | Forge cost |
+| --- | --- | --- | --- | --- |
+| Starlit Stocking | Comet-Tail Stocking | Starlight 4 | 81 | 2,500 g, 3 Sugar Glass, 1 Golden Ribbon |
+| Jack-in-the-Box | Grand Jack Automaton | Clockwork 4 | 203 | 3,000 g, 2 Brass Spring, 2 Sugar Glass |
+| Star Lantern | Lodestar Lantern | Starlight 6 | 405 | 8,000 g, 3 Golden Ribbon, 2 Enchanted Wrapping |
+| Carol Horn | Cathedral Bellows | Carol 6 | 810 | 8,000 g, 5 Hymn Reed, 2 Carol Songsheet |
+| Icicle Jar | Hoarfrost Reliquary | Frost 6 | 675 | 8,000 g, 3 Enchanted Wrapping, 3 Sugar Glass |
+| Nutcracker Jaws | Ironjaw Colossus | Clockwork 8 | 1,215 | 20,000 g, 4 Toymaker's Gear, 1 Clockwork Heart |
+| Constellation Wreath | Polaris Crown | Starlight 8 | 1,890 | 24,000 g, 4 Enchanted Wrapping, 3 Toymaker's Gear |
+| Snow Globe Prison | Glacier Heart | Frost 10 | 2,430 | 60,000 g, 3 Silver Sleighbell, 1 Steam Pearl |
+| Sleigh-Bell Snapper | Grand Escapement | Clockwork 10 | 3,510 | 70,000 g, 4 Silver Sleighbell, 2 Clockwork Heart |
+
+Forge costs, donation prices and contract targets are first drafts for tuning.
+
+- **Balance rules:** `npm run balance` section 8 tests a level 10 Tinkers build with every master variant against each mini boss and boss (three early bosses are accepted in `balance/thresholds.json`), and checks that level 10 Provisioners never flips a push bait from a loss to a profit (none do). `npm run simulate -- --guild <id> --guild-level N [--bench frost] [--trust N]` starts the bot wearing that badge at that level, and the report ends with a guild section (median XP and level per guild at rank 5, contracts and trials done).
+- **Code and API:** `src/engine/guilds.ts` (state, perks, `fightMods`, `guildAfterHunt` for XP, contracts, trials; `guildSwitch`, `guildFocus`, `guildDonate`, `guildTune`, `forgeMaster`), content in `content/guilds.json` (schema `GuildsFile`), hooks in `hunt.ts`, `mods.ts`, `odds.ts`, `trust.ts`, `cheer.ts`; `POST /api/guild` with `action` = `switch`, `focus`, `donate`, `tune`, `forge`; the hunt entry gets `guild` notes. UI: `src/client/screens/guilds.tsx` (Guild Hall as the Workshop's second tab, guild detail, benches, contracts card and badge chip on the Hunt screen, popups); canvas row "Elf Guilds" is marked built.
+- **Not built:** per-master epic art (10 images, one more per future trap), mastery doors, Shifting skies, Hexed wards, the phased final boss, the Tide bench and its master, jackpot elves for the Lantern's level 6 perk, and the simulator bot forging masters or switching badges on its own.
+
 ## Parked ideas (eddy, 26 Nov 2026: not now)
 
 Proposed in the "new mechanics" thread and parked. Revisit after random events are playtested.
@@ -1665,6 +1706,7 @@ To stay on a version or roll back, set the image line to `ghcr.io/cheesezilla/na
 
 | Date | PR | Change |
 | --- | --- | --- |
+| 2026-11-30 | #128 | **Elf Guilds.** Five guilds (Provisioners, Lantern Watch, Tinkers, Curio Society, Merrymakers) open at the first Madame Shredwell catch; one badge at a time with a 25-hunt switch cooldown; 45 contracts, 16 trials, donations; the Tinkers' benches, Tuning and a master variant for every trap; Merrymakers amplify Santa's trust per area. New `content/guilds.json`, `src/engine/guilds.ts`, `POST /api/guild`, Guild Hall tab in the Workshop. Simulator: no change without a badge (rank 5 at 1,652, every elf at 1,833); Balance notes Report 25 and section 8. No existing game number changed |
 | 2026-11-30 | this PR | **Release 1.1.2.** `package.json` and lockfile bumped; `CHANGELOG.md`, `content/releases.json` and the README What's new carry the 1.1.2 notes (everything on `integration` since 1.1.1: Santa's trust levels tripled, sleigh launch and failure log entries). No game numbers changed in this PR |
 | 2026-11-30 | this PR | **Release 1.1.1.** `package.json` and lockfile bumped; `CHANGELOG.md`, `content/releases.json` and the README What's new carry the 1.1.1 notes (everything on `integration` since 1.1.0: Boss Duel, Boss Duel card wording, Santa's trust with Gentle Hands and the trust strip). No game numbers changed in this PR |
 | 2026-11-30 | this PR | **Santa's trust levels tripled (eddy).** `constants.trust.levels` now at 300, 750, 1,350, 2,100 and 3,000 points per area (were 100, 250, 450, 700, 1,000) and `overflowEvery` 900 (was 300), to make the trust perks arrive slower. Content only, no engine change. Simulator (200 players, seed 1): median 1,640 hunts to rank 5 (1,628 before); all 28 elves median 1,733 hunts, 198 of 200 finish; ranks 137, 272, 544, 670, all ok. See Report 24 in `docs/BALANCE.md` |
