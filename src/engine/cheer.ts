@@ -45,7 +45,7 @@ export function drawTier(content: Content, pips: number) {
 }
 
 /** Updates the meter after a hunt. Returns what changed, or undefined when the meter is off. */
-export function cheerAfterHunt(content: Content, p: PlayerState, imp: Imp, caught: boolean, mods: Mods): CheerNote | undefined {
+export function cheerAfterHunt(content: Content, p: PlayerState, imp: Imp, caught: boolean, mods: Mods, rng?: Rng): CheerNote | undefined {
   const c = content.constants.cheer;
   if (!c.enabled) return undefined;
   const s = cheerOf(p);
@@ -65,7 +65,7 @@ export function cheerAfterHunt(content: Content, p: PlayerState, imp: Imp, caugh
       gained = s.pips - before;
     }
   } else if (!locked && !mods.freeEscape) {
-    const cost = Math.max(0, (s.held ? c.heldEscapePips : c.escapePips) - (charm?.escape ?? 0) - perks.escapeCut);
+    const cost = Math.max(0, (s.held ? c.heldEscapePips : c.escapePips) - (charm?.escape ?? 0) - (perks.escapeChance > 0 && rng && rng() < perks.escapeChance ? 1 : 0));
     s.pips = Math.max(0, s.pips - cost);
     lost = before - s.pips;
     if (s.pips < c.full) s.held = false;

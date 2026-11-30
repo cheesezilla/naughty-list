@@ -416,7 +416,7 @@ A slow track, one per area, that never goes down. **Every catch in an area earns
 | Level | Trust | Perk (in that area)                                                                                          |
 |-------|-------|--------------------------------------------------------------------------------------------------------------|
 | 1     | 100   | **Warm Welcome**: start every visit with 1 Cheer pip.                                                         |
-| 2     | 250   | **Gentle Hands**: a miss costs 1 less Cheer pip.                                                              |
+| 2     | 250   | **Gentle Hands**: a miss has a 50% chance to cost 1 less Cheer pip.                                                           |
 | 3     | 450   | **Steady Cheer**: after you pick a boon, misses cost no Cheer pips for 10 hunts.                              |
 | 4     | 700   | **Lasting Joy**: boons last 25% longer.                                                                       |
 | 5     | 1,000 | **Cheer Master**: rare, mini boss and boss catches add 1 more pip, Steady Cheer lasts 20 hunts, and Santa sends a Grand Gift. |

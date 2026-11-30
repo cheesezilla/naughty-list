@@ -256,8 +256,8 @@ export const Constants = z.object({
       at: z.number().int().positive(), name: z.string().min(1), text: z.string().min(1),
       /** Cheer pips the meter starts with on arriving in the area. */
       startPips: z.number().int().nonnegative().default(0),
-      /** Fewer pips lost to a miss. */
-      escapeCut: z.number().int().nonnegative().default(0),
+      /** Chance that a miss costs 1 less pip (levels add up, at most 1). */
+      escapeChance: z.number().min(0).max(1).default(0),
       /** After picking a boon, misses cost no pips for this many hunts (the longest level wins). */
       steady: z.number().int().nonnegative().default(0),
       /** Boons last this fraction longer. */

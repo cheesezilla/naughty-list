@@ -36,17 +36,20 @@ describe("Santa's trust", () => {
     const p = player(t.levels[3]!.at);
     const here = trustPerks(content, p, p.location);
     expect(here.startPips).toBe(1);
-    expect(here.escapeCut).toBe(1);
+    expect(here.escapeChance).toBe(0.5);
     expect(here.steady).toBe(10);
     expect(here.longer).toBeCloseTo(0.25);
-    expect(trustPerks(content, p, 'wrapping_room')).toEqual({ startPips: 0, escapeCut: 0, steady: 0, longer: 0, bigPips: 0 });
+    expect(trustPerks(content, p, 'wrapping_room')).toEqual({ startPips: 0, escapeChance: 0, steady: 0, longer: 0, bigPips: 0 });
   });
 
-  it('a miss costs less Cheer and Steady Cheer waives it for some hunts after a pick', () => {
+  it('a miss may cost less Cheer and Steady Cheer waives it for some hunts after a pick', () => {
     const p = player(t.levels[2]!.at);
     cheerOf(p).pips = 5;
-    cheerAfterHunt(content, p, common, false, modsOf(content, p));
+    cheerAfterHunt(content, p, common, false, modsOf(content, p), () => 0.1);
     expect(p.cheer!.pips).toBe(5 - (content.constants.cheer.escapePips - 1));
+    cheerOf(p).pips = 5;
+    cheerAfterHunt(content, p, common, false, modsOf(content, p), () => 0.9);
+    expect(p.cheer!.pips).toBe(5 - content.constants.cheer.escapePips);
     const q = player(t.levels[2]!.at);
     const s = cheerOf(q);
     s.pips = 10;

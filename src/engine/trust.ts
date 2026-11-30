@@ -7,9 +7,9 @@ import type { Rng } from './rng.js';
 export type TrustState = Record<string, number>;
 
 /** What the trust levels reached in one area add up to. */
-export interface TrustPerks { startPips: number; escapeCut: number; steady: number; longer: number; bigPips: number }
+export interface TrustPerks { startPips: number; escapeChance: number; steady: number; longer: number; bigPips: number }
 
-export const noPerks = (): TrustPerks => ({ startPips: 0, escapeCut: 0, steady: 0, longer: 0, bigPips: 0 });
+export const noPerks = (): TrustPerks => ({ startPips: 0, escapeChance: 0, steady: 0, longer: 0, bigPips: 0 });
 
 export const trustPoints = (p: PlayerState, locationId: string): number => p.trust?.[locationId] ?? 0;
 
@@ -28,7 +28,7 @@ export function trustPerks(content: Content, p: PlayerState, locationId: string)
   if (!t.enabled) return out;
   const { level } = trustLevel(content, trustPoints(p, locationId));
   for (const l of t.levels.slice(0, level)) {
-    out.startPips += l.startPips; out.escapeCut += l.escapeCut; out.longer += l.longer; out.bigPips += l.bigPips;
+    out.startPips += l.startPips; out.escapeChance = Math.min(1, out.escapeChance + l.escapeChance); out.longer += l.longer; out.bigPips += l.bigPips;
     out.steady = Math.max(out.steady, l.steady);
   }
   return out;

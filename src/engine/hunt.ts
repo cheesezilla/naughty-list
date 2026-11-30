@@ -264,7 +264,7 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
 
   // Cheer Meter and events: after the hunt, boons and buffs count down, then the meter moves and events roll.
   const caught = entry.outcome === 'catch';
-  const cheer = cheerAfterHunt(content, p, imp, caught, mods);
+  const cheer = cheerAfterHunt(content, p, imp, caught, mods, rng);
   if (cheer) entry.cheer = cheer;
   if (entry.objective?.orders && content.constants.cheer.enabled) {
     const extra = cheerAddPips(content, p, content.constants.cheer.orderPips * entry.objective.orders);
