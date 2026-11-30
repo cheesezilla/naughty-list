@@ -312,6 +312,88 @@ Written for eddy. Findings and recommendations first, numbers second. Report 1 u
 
 **Standard game-length metrics (eddy, 27 Nov): every report states both.** (1) Median hunts to rank 5. (2) Hunts to catch every elf, 100% of the Naughty List portraits, Carol Loft and bosses included. The simulator prints both at the top of every run, with the mean, p10, p90 and the share of players who finish (cap 20,000 hunts, `--max-collect-hunts`).
 
+### Report 26: playstyle archetypes and guild profiles (100 players per profile, seed 1; guild grid 30 players, seed 2; Cheer and events on)
+
+Simulator change only, no game number changed. The default `walkthrough` bot is the old loop bot, so the Report 25 numbers still hold (rank 5 median 1,672 here with 100 players against 1,652 in a 60-player run). Five more profiles share the same engine and the same bait rules, and differ in priorities: **economist** (big reserves, short pushes, no charms, gear only with a fat purse, boon holding), **speedrunner** (tiny reserves, long pushes, charms, big event picks, instant gear, donates for guild XP), **collector** (wants every portrait from the start), **optimiser** (best reach per gold, value per gold for gear, replans every 5 hunts) and **casual** (replans every 40 hunts, skips half the purchases and a third of the pushes, no charms, random boons). `npm run simulate -- --archetype all` prints these tables, `--archetype matrix` adds the guild grid, `--guild-profile auto|<id>` has a profile join a guild when they open. Bait rules are checked every hunt (no push on free bait, no push bait while farming outside a sleigh run): **0 breaks** across every profile and guild. Finding the check made: a sleigh run that ended left its Hot Cocoa armed for farm hunts, and a bot holding half a bait (fractional stock) kept trying to hunt with it; both fixed in the bot.
+
+**What it shows**
+- Every profile reaches rank 5 inside 3,200 hunts at P90, so ordinary and slow play is viable. Optimiser is fastest (median 1,573) and the economist slowest (2,140, P90 3,148), which is the intended trade: the economist sits on a bigger purse for a longer game. Speedrunner is not faster than the walkthrough (1,665 vs 1,672): the push stock is bait-limited, not gold-limited, so spending harder does not buy hunts.
+- Casual completes the game (rank 5 median 1,817) but only 71% have every elf by 8,000 hunts, because skipped pushes leave the rare and run-only elves for later. That is the case to watch if completion should be reachable for relaxed play.
+- **The purse is never spent.** Every profile carries 17,000 to 25,000 gold on average through the game (bait is the only real sink). Whatever new sink is added (guild donations, master forges, Gilded Cocoa) will find players with plenty of gold, so price it against that, not against per-hunt income.
+- Push hunts earn about zero net gold (walkthrough -7 per hunt) by design while farming nets 115 to 180, in every profile. Economist pushes lose the most (-79) because it pushes with dearer bait for fewer hunts.
+- Every profile ends on the same trap (Snow Globe Prison 53% to 99%): the optimiser is the most varied. Gear choices are not diverse at rank 5.
+- Guilds worn from the first Shredwell catch move the median by at most about 8% either way with 30 players, which is inside the noise (Curio's P90 spike of 4,200 to 4,600 for walkthrough and optimiser is two or three crafting-order outliers). Tinkers never spends more than 1 gold a hunt because bots rarely hold the parts for a master. Use the 100-player table for decisions; the grid shows only that no guild breaks a profile.
+
+
+Hunts to rank 5 and to catch every elf (P10 / P50 / P90, lower is faster):
+
+| Profile | Reached rank 5 | Hunts to rank 5 | Every elf caught | Hunts to every elf |
+| --- | --- | --- | --- | --- |
+| walkthrough | 100% | 1,364 / 1,672 / 2,323 | 100% | 1,398 / 1,721 / 2,477 |
+| economist | 100% | 1,594 / 2,140 / 3,148 | 98% | 1,681 / 2,224 / 3,546 |
+| speedrunner | 100% | 1,386 / 1,665 / 2,210 | 100% | 1,410 / 1,714 / 2,357 |
+| collector | 100% | 1,388 / 1,913 / 2,426 | 100% | 1,416 / 1,949 / 2,536 |
+| optimiser | 100% | 1,332 / 1,573 / 2,066 | 100% | 1,401 / 1,641 / 2,119 |
+| casual | 100% | 1,419 / 1,817 / 2,397 | 71% | 1,384 / 1,797 / 2,318 |
+
+Hunts spent in each rank, P50 (P10-P90):
+
+| Profile | Rank 1 | Rank 2 | Rank 3 | Opens Wrapping Room | Opens Toy Workshop | Opens Reindeer Stables |
+| --- | --- | --- | --- | --- | --- | --- |
+| walkthrough | 142 (116-171) | 268 (194-454) | 508 (391-828) | 149 | 775 | 1,320 |
+| economist | 155 (133-187) | 454 (265-582) | 641 (450-1,378) | 160 | 1,146 | 1,765 |
+| speedrunner | 128 (103-171) | 255 (194-382) | 545 (425-740) | 130 | 754 | 1,333 |
+| collector | 134 (117-165) | 307 (230-460) | 584 (414-895) | 140 | 972 | 1,576 |
+| optimiser | 136 (110-172) | 264 (193-420) | 516 (399-658) | 140 | 700 | 1,230 |
+| casual | 146 (120-179) | 288 (208-524) | 512 (384-679) | 159 | 715 | 1,396 |
+
+Economy per hunt (gold):
+
+| Profile | Earned | Bait used | Gear bought | Guild spend | Avg purse | Hunts on free bait | Push share | Farm catch / net | Push catch / net |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| walkthrough | 346 | 230 | 28 | 0 | 21,659 | 4% | 25% | 64% / 156 | 66% / -7 |
+| economist | 264 | 191 | 22 | 0 | 17,324 | 7% | 22% | 54% / 115 | 64% / -79 |
+| speedrunner | 350 | 230 | 29 | 0 | 21,822 | 1% | 26% | 67% / 162 | 66% / 2 |
+| collector | 314 | 209 | 26 | 0 | 18,290 | 4% | 23% | 62% / 137 | 66% / -3 |
+| optimiser | 382 | 252 | 32 | 0 | 21,774 | 2% | 25% | 66% / 179 | 67% / -15 |
+| casual | 332 | 200 | 28 | 0 | 25,384 | 3% | 26% | 63% / 167 | 70% / 32 |
+
+Play and builds (per player):
+
+| Profile | Boss catches | Orders | Sleigh runs | Pushes started | Badges | Most common final trap | Bait-rule breaks (push on cheap / farm on premium) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| walkthrough | 5.1 | 11.4 | 4.7 | 3.7 | 48 | snow_globe_prison 71% | 0 / 0 |
+| economist | 4.5 | 9.0 | 4.5 | 5.0 | 48 | snow_globe_prison 73% | 0 / 0 |
+| speedrunner | 5.3 | 10.7 | 4.6 | 5.1 | 48 | snow_globe_prison 66% | 0 / 0 |
+| collector | 5.3 | 10.4 | 4.5 | 4.2 | 48 | snow_globe_prison 67% | 0 / 0 |
+| optimiser | 4.9 | 10.4 | 4.7 | 4.7 | 48 | snow_globe_prison 53% | 0 / 0 |
+| casual | 5.8 | 12.0 | 3.7 | 4.2 | 47 | snow_globe_prison 72% | 0 / 0 |
+
+
+**Guild builds**: median hunts to rank 5 (P10-P90), and to every elf (median)
+
+| Archetype | none | provisioners | lantern | tinkers | curio | merrymakers |
+| --- | --- | --- | --- | --- | --- | --- |
+| walkthrough | 1,721 (1,359-2,361); 1,767 | 1,581 (1,320-2,258); 1,728 | 1,731 (1,456-2,321); 1,882 | 1,717 (1,388-2,342); 1,860 | 1,577 (1,297-4,207); 1,775 | 1,682 (1,404-2,309); 1,722 |
+| economist | 1,862 (1,581-2,939); 1,971 | 1,931 (1,577-2,893); 2,085 | 1,860 (1,564-2,939); 1,860 | 1,862 (1,573-2,939); 2,015 | 2,083 (1,642-2,948); 2,379 | 1,862 (1,624-2,939); 1,928 |
+| speedrunner | 1,703 (1,465-2,263); 1,787 | 1,770 (1,404-1,949); 1,822 | 1,702 (1,439-2,339); 1,741 | 1,729 (1,464-2,248); 1,789 | 1,657 (1,467-2,053); 1,729 | 1,739 (1,481-2,260); 1,787 |
+| collector | 1,761 (1,408-2,517); 1,779 | 1,706 (1,413-2,487); 1,803 | 1,807 (1,351-2,621); 1,842 | 1,767 (1,403-2,539); 1,767 | 1,836 (1,295-2,794); 1,875 | 1,830 (1,407-2,451); 1,891 |
+| optimiser | 1,651 (1,322-2,064); 1,706 | 1,658 (1,320-1,952); 1,719 | 1,541 (1,319-2,195); 1,667 | 1,660 (1,317-2,073); 1,695 | 1,646 (1,379-4,583); 1,675 | 1,626 (1,322-1,984); 1,651 |
+| casual | 1,681 (1,350-2,245); 1,765 | 1,604 (1,322-2,194); 1,650 | 1,668 (1,383-2,117); 1,716 | 1,629 (1,333-2,168); 1,762 | 1,639 (1,417-2,726); 1,796 | 1,656 (1,379-2,057); 1,778 |
+
+Gold per hunt earned / guild spend, and bait-rule breaks, per guild build:
+
+| Archetype | none | provisioners | lantern | tinkers | curio | merrymakers |
+| --- | --- | --- | --- | --- | --- | --- |
+| walkthrough | 352 / 0; 0 | 367 / 0; 0 | 335 / 0; 0 | 344 / 1; 0 | 273 / 0; 0 | 342 / 0; 0 |
+| economist | 300 / 0; 0 | 296 / 0; 0 | 299 / 0; 0 | 302 / 0; 0 | 251 / 0; 0 | 299 / 0; 0 |
+| speedrunner | 349 / 0; 0 | 365 / 0; 0 | 351 / 0; 0 | 350 / 1; 0 | 362 / 1; 0 | 345 / 0; 0 |
+| collector | 338 / 0; 0 | 341 / 0; 0 | 329 / 0; 0 | 339 / 1; 0 | 304 / 0; 0 | 322 / 0; 0 |
+| optimiser | 377 / 0; 0 | 368 / 0; 0 | 395 / 0; 0 | 377 / 2; 0 | 249 / 0; 0 | 379 / 1; 0 |
+| casual | 366 / 0; 0 | 388 / 0; 0 | 372 / 0; 0 | 372 / 1; 0 | 345 / 0; 0 | 385 / 0; 0 |
+
+
+
 ### Report 25: Elf Guilds (60 players per run, seed 1, Cheer and events on)
 
 New system, no existing number changed. Guilds only change a run when a badge is worn, so a game with no badge is identical to before: median hunts to rank 5 **1,652** and every elf caught at a median **1,833** with the guild content removed and with it present (same seed). `--guild <id> --guild-level 10` starts the bot with that badge at level 10 (a "maxed" build, about 7,000 hunts of work), the bot not forging masters or switching badges:
