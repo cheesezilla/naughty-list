@@ -40,6 +40,29 @@ function TrustRow() {
   );
 }
 
+/** A slim strip under the pinned header: the area's trust level and a slow bar toward the next level. Tap it for the Cheer and trust sheet. */
+export function TrustStrip() {
+  const { content, player, act } = useGame();
+  const [open, setOpen] = useState(false);
+  const t = content.constants.trust;
+  if (!t.enabled) return null;
+  const points = trustPoints(player, player.location);
+  const { level, next, from } = trustLevel(content, points);
+  const pct = next ? Math.round(((points - from) / (next - from)) * 100) : 100;
+  const area = content.locations.find((l) => l.id === player.location)?.name ?? '';
+  const label = `Santa's trust in ${area}: level ${level} of ${t.levels.length}${next ? `, ${next - points} more to level ${level + 1}` : ', top level'}`;
+  return (
+    <>
+      <button class="trust-strip" onClick={() => setOpen(true)} aria-label={`${label}. Open details`}>
+        <span class="trust-strip-name">Santa's trust · {area}</span>
+        <span class="trust-strip-lv">Lv {level}</span>
+        <span class="favour-bar trust-strip-bar"><i style={{ width: `${pct}%` }} /></span>
+      </button>
+      {open && <CheerDetails onClose={() => setOpen(false)} onCashIn={() => { setOpen(false); act('/api/cheer', { action: 'draw' }); }} />}
+    </>
+  );
+}
+
 /** The pinned bottom dock: the Hunt button is also the Cheer Meter. Segments sit along its bottom edge, active boons perch on top, and a full meter splits it into Hunt and Cash in. */
 export function HuntDock({ busy, onHunt }: { busy: boolean; onHunt: () => void }) {
   const { content, player, act } = useGame();
