@@ -93,5 +93,52 @@ export function checkReferences(c: Content): string[] {
     if (w.type === 'catch' && !w.imp && !w.tier) problems.push(`achievement ${a.id} catch rule needs an imp or a tier`);
     if (w.type === 'craft') need(w.item, `achievement ${a.id}`);
   }
+  const g = c.guilds;
+  if (g) {
+    const guildIds = new Set(g.guilds.map((x) => x.id));
+    const masterIds = new Set<string>();
+    if (!impIds.has(g.opensOn)) problems.push(`guilds.opensOn "${g.opensOn}" is unknown`);
+    if (g.xpTable.length !== 10) problems.push('guilds xpTable must have 10 levels');
+    // Content rule: every trap ships with its master variant, unlocked by the trap's rank (rank 1 at bench 4, 2 at 6, 3 at 8, 4 and later at 10).
+    for (const t of c.items.traps) {
+      if (t.sealed) continue;
+      const m = g.masters.find((x) => x.of === t.id);
+      if (!m) { problems.push(`trap "${t.id}" has no master variant in guilds.json`); continue; }
+      const level = Math.min(10, 2 + 2 * t.rank);
+      if (m.level !== level) problems.push(`master "${m.id}" must unlock at bench level ${level} (rank ${t.rank} trap)`);
+      if (m.type !== t.type) problems.push(`master "${m.id}" must have the type of "${t.id}"`);
+    }
+    for (const m of g.masters) {
+      if (!c.items.traps.some((t) => t.id === m.of)) problems.push(`master "${m.id}" is of unknown trap "${m.of}"`);
+      if (known.has(m.id) || masterIds.has(m.id)) problems.push(`duplicate item id "${m.id}"`);
+      masterIds.add(m.id);
+      for (const i of Object.keys(m.parts)) need(i, `master ${m.id} parts`);
+    }
+    const ruleCheck = (r: (typeof g.contracts)[number]['rule'], where: string) => {
+      if (r.type === 'catch' && r.imp && !impIds.has(r.imp)) problems.push(`${where} names unknown imp "${r.imp}"`);
+      if (r.type === 'catch_with' && !impIds.has(r.imp)) problems.push(`${where} names unknown imp "${r.imp}"`);
+      if (r.type === 'loot') need(r.item, where);
+    };
+    const ids = new Set<string>();
+    for (const k of g.contracts) {
+      if (ids.has(k.id)) problems.push(`duplicate guild id "${k.id}"`);
+      ids.add(k.id);
+      if (!guildIds.has(k.guild)) problems.push(`contract ${k.id} is for unknown guild "${k.guild}"`);
+      if (!locIds.has(k.location)) problems.push(`contract ${k.id} is in unknown location "${k.location}"`);
+      if (k.guild === 'tinkers' && !k.bench) problems.push(`Tinkers contract ${k.id} needs a bench`);
+      ruleCheck(k.rule, `contract ${k.id}`);
+    }
+    for (const k of g.trials) {
+      if (ids.has(k.id)) problems.push(`duplicate guild id "${k.id}"`);
+      ids.add(k.id);
+      if (!guildIds.has(k.guild)) problems.push(`trial ${k.id} is for unknown guild "${k.guild}"`);
+      if (k.guild === 'tinkers' && !k.bench) problems.push(`Tinkers trial ${k.id} needs a bench`);
+      ruleCheck(k.rule, `trial ${k.id}`);
+    }
+    for (const id of guildIds) for (const loc of new Set(g.contracts.map((k) => k.location))) {
+      const n = g.contracts.filter((k) => k.guild === id && k.location === loc).length;
+      if (n !== 3) problems.push(`guild ${id} has ${n} contracts in ${loc}; it needs 3`);
+    }
+  }
   return problems;
 }

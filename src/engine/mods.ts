@@ -1,5 +1,6 @@
 import type { Content } from '../content/schema.js';
 import type { PlayerState } from './player.js';
+import { guildPerks } from './guilds.js';
 
 /** Everything active boons and event buffs change about the next hunt. Built once at the start of a hunt. */
 export interface Mods {
@@ -94,6 +95,8 @@ export function modsOf(content: Content, p: PlayerState): Mods {
       case 'bossShield': m.bossShield = Math.max(m.bossShield, b.value); break;
     }
   }
+  // Lantern Watch: a permanent Allure bonus on rare, mini boss and boss weights.
+  m.allureMult *= guildPerks(content, p).allure;
   m.powerMult = Math.max(cheerPower, eventPower) * hex;
   m.hex = hex;
   return m;

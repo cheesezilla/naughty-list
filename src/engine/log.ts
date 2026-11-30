@@ -18,6 +18,8 @@ export type GameEvent =
   | { type: 'intro' }
   /** A Cheer boon picked from the draw. */
   | { type: 'cheer_pick'; boon: string }
+  /** A guild action at the Guild Hall or a bench. */
+  | { type: 'guild'; action: 'switch' | 'focus' | 'donate' | 'tune' | 'forge'; guild?: string; bench?: string; item?: string; gold?: number }
   /** An answer to a boon card (`text` says what was taken). */
   | { type: 'event_answer'; id: string; name: string; text: string };
 export type LogKind = 'hunt' | 'event';

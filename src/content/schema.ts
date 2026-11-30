@@ -377,6 +377,52 @@ export const Release = z.object({
   sections: z.array(z.object({ heading: z.string().min(1).max(60), items: z.array(z.string().min(1).max(300)).min(1).max(10) })).min(1).max(8),
 });
 
+/** content/guilds.json: the five Elf Guilds, their contracts and trials, and the Tinkers' benches and master traps. */
+const GuildRule = z.discriminatedUnion('type', [
+  /** Catch elves in the contract's area; filters narrow which catches count. */
+  z.object({ type: z.literal('catch'), n: z.number().int().positive(), imp: z.string().optional(), tier: ImpTier.optional(), trapType: PowerType.optional(), push: z.boolean().optional(), noCharm: z.boolean().optional(), boon: z.boolean().optional() }),
+  z.object({ type: z.literal('gold'), n: z.number().int().positive() }),
+  z.object({ type: z.literal('loot'), item: z.string(), n: z.number().int().positive() }),
+  z.object({ type: z.literal('trust_up') }),
+  z.object({ type: z.literal('boons'), n: z.number().int().positive() }),
+  z.object({ type: z.literal('hold_gold'), n: z.number().int().positive() }),
+  z.object({ type: z.literal('portraits') }),
+  z.object({ type: z.literal('craft_all_traps') }),
+  z.object({ type: z.literal('trust_areas'), level: z.number().int().positive(), n: z.number().int().positive() }),
+  z.object({ type: z.literal('catch_with'), imp: z.string(), trapType: PowerType, n: z.number().int().positive() }),
+  /** A lifetime counter: a player stat or a tally key. */
+  z.object({ type: z.literal('stat'), stat: z.string(), n: z.number().int().positive() }),
+]);
+export const GuildsFile = z.object({
+  /** The imp whose first catch opens the guilds. */
+  opensOn: z.string(),
+  /** XP for each level, level 1 first. */
+  xpTable: z.array(z.number().int().positive()).min(1),
+  /** Hunts between guild switches (and between bench focus changes). */
+  switchCooldown: z.number().int().nonnegative(),
+  xp: z.object({ catch: z.number(), freedBoss: z.number(), fitMult: z.number(), secondBench: z.number() }),
+  /** Donations: at most `maxShare` of a guild's XP can be bought, in chunks of `chunk` XP at `pricePerXp` gold by the highest area reached. */
+  donate: z.object({ maxShare: z.number(), chunk: z.number().int().positive(), pricePerXp: z.record(z.string(), z.number()) }),
+  tuneShare: z.number(), tuneBonus: z.number(),
+  /** The part a Curio Society shard is, by location. */
+  shards: z.record(z.string(), z.string()),
+  guilds: z.array(z.object({
+    id: z.string(), name: z.string(), short: z.string(), build: z.string(), blurb: z.string(), fit: z.string(), perLevel: z.string(),
+    perks: z.array(z.object({ level: z.number().int().positive(), name: z.string(), text: z.string(), locked: z.string().optional() })),
+  })).length(5),
+  benches: z.array(z.object({ type: PowerType, name: z.string(), sig: z.string(), sigText: z.string(), locked: z.string().optional() })),
+  mastery: z.array(z.object({ level: z.number().int().nonnegative(), text: z.string() })),
+  /** Every trap has a master variant: its own name, much higher stats, forged at the bench from the trap itself plus gold and parts. */
+  masters: z.array(z.object({
+    of: z.string(), id: z.string(), name: z.string(), type: PowerType, level: z.number().int().positive(),
+    power: z.number().positive(), gold: z.number().int().nonnegative(), parts: z.record(z.string(), z.number().int().positive()),
+  })),
+  contracts: z.array(z.object({ id: z.string(), guild: z.string(), location: z.string(), name: z.string(), xp: z.number().int().positive(), rule: GuildRule, bench: PowerType.optional() })),
+  trials: z.array(z.object({ id: z.string(), guild: z.string(), name: z.string(), title: z.string(), xp: z.number().int().positive(), rule: GuildRule, bench: PowerType.optional(), text: z.string().optional() })),
+});
+export type GuildsFile = z.infer<typeof GuildsFile>;
+export type GuildRule = z.infer<typeof GuildRule>;
+
 export const Content = z.object({
   constants: Constants,
   story: Story.optional(),
@@ -388,6 +434,7 @@ export const Content = z.object({
   achievements: z.array(Achievement).default([]),
   boons: z.array(Boon).default([]),
   events: EventsFile.default({ boons: [], grandGifts: [] }),
+  guilds: GuildsFile.optional(),
 });
 
 export type PowerType = z.infer<typeof PowerType>;

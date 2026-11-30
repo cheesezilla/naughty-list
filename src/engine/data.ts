@@ -2,7 +2,7 @@ import type { Bait, Base, Charm, Content, Imp, Location, Material, Recipe, Trap 
 
 export type ItemKind = 'trap' | 'base' | 'bait' | 'charm' | 'material';
 export type AnyItem =
-  | (Trap & { kind: 'trap' })
+  | (Trap & { kind: 'trap'; /** Set on a master variant: the trap it was forged from. */ masterOf?: string })
   | (Base & { kind: 'base' })
   | (Bait & { kind: 'bait' })
   | (Charm & { kind: 'charm' })
@@ -24,6 +24,11 @@ export function gameData(content: Content): GameData {
   if (hit) return hit;
   const items = new Map<string, AnyItem>();
   for (const t of content.items.traps) items.set(t.id, { ...t, kind: 'trap' });
+  // Master variants (guilds.json) are traps that are forged, never sold.
+  for (const m of content.guilds?.masters ?? []) {
+    const t = content.items.traps.find((x) => x.id === m.of);
+    if (t) items.set(m.id, { id: m.id, name: m.name, type: m.type, power: m.power, luck: t.luck + 2, allure: t.allure, rank: t.rank, price: null, kind: 'trap', masterOf: m.of });
+  }
   for (const b of content.items.bases) items.set(b.id, { ...b, kind: 'base' });
   for (const b of content.items.baits) items.set(b.id, { ...b, kind: 'bait' });
   for (const c of content.items.charms) items.set(c.id, { ...c, kind: 'charm' });

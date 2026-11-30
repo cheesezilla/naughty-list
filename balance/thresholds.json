@@ -76,6 +76,22 @@
     "minGearHunts": { "wrapping_room": 40, "toy_workshop": 40, "reindeer_stables": 40 }
   },
 
-  "accepted": [],
+  "accepted": [
+      {
+          "rule": "guild-master-easy",
+          "subject": "Spoolwick",
+          "why": "A maxed Tinkers build (bench level 10 plus master traps, about 7,000 focused hunts) returning to an early boss: a trophy build against the area's own endgame line, not the intended path. The real endgame boss, Cinderhoof, stays at about 34% (inside its band)."
+      },
+      {
+          "rule": "guild-master-easy",
+          "subject": "Madame Shredwell",
+          "why": "A maxed Tinkers build (bench level 10 plus master traps, about 7,000 focused hunts) returning to an early boss: a trophy build against the area's own endgame line, not the intended path. The real endgame boss, Cinderhoof, stays at about 34% (inside its band)."
+      },
+      {
+          "rule": "guild-master-easy",
+          "subject": "General Grimbolt",
+          "why": "A maxed Tinkers build (bench level 10 plus master traps, about 7,000 focused hunts) returning to an early boss: a trophy build against the area's own endgame line, not the intended path. The real endgame boss, Cinderhoof, stays at about 34% (inside its band)."
+      }
+  ],
   "_acceptedNote": "Flags eddy has reviewed and accepted: { \"rule\": \"cheese\", \"subject\": \"Carol Horn in Toy Workshop\", \"why\": \"...\" }. They are listed in the report but no longer warn in CI."
 }

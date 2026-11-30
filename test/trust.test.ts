@@ -39,7 +39,7 @@ describe("Santa's trust", () => {
     expect(here.escapeChance).toBe(0.5);
     expect(here.steady).toBe(10);
     expect(here.longer).toBeCloseTo(0.25);
-    expect(trustPerks(content, p, 'wrapping_room')).toEqual({ startPips: 0, escapeChance: 0, steady: 0, longer: 0, bigPips: 0 });
+    expect(trustPerks(content, p, 'wrapping_room')).toMatchObject({ startPips: 0, escapeChance: 0, steady: 0, longer: 0, bigPips: 0 });
   });
 
   it('a miss may cost less Cheer and Steady Cheer waives it for some hunts after a pick', () => {

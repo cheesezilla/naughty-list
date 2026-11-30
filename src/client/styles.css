@@ -809,3 +809,40 @@ body.pillaged .hunt-btn { animation: pillage-shake 0.45s ease-in-out; }
 .trust-strip-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .trust-strip-lv { font-weight: 800; color: #ffd76a; }
 .trust-strip-bar { flex: none; width: 90px; height: 8px !important; background: rgba(255,255,255,.25); }
+
+/* ---------- Elf Guilds ---------- */
+.guild-head { display: flex; align-items: center; gap: 10px; }
+.guild-head > p { flex: 1; margin: 0; }
+.guild-badge { display: inline-flex; align-items: center; justify-content: center; flex: none; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3c4, #e2b43a 70%, #a87a12); box-shadow: inset 0 -2px 3px rgba(0,0,0,.25), 0 1px 3px rgba(0,0,0,.3); line-height: 1; }
+.guild-card { width: 100%; text-align: left; display: flex; flex-direction: column; gap: 8px; border: 2px solid transparent; color: var(--ink); }
+.guild-card.worn, .bench.worn { border-color: var(--gold-2, #d9a21a); box-shadow: 0 0 0 2px rgba(217,162,26,.25); }
+.guild-card .guild-head .pill { margin-left: auto; }
+.guild-xp { display: flex; align-items: center; gap: 8px; }
+.guild-xp .favour-bar { flex: 1; }
+.guild-xp small { white-space: nowrap; color: var(--muted); }
+.perk, .contract, .trial { font-size: 14px; padding: 6px 8px; border-radius: 10px; background: #f1e8d6; opacity: .75; }
+.perk.on, .contract.open, .contract.done, .trial.done { opacity: 1; background: var(--green-soft); }
+.contract.open { background: var(--gold-soft); }
+.perk b { display: block; }
+.forge { display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 10px; background: #f1e8d6; }
+.forge > div { flex: 1; font-size: 13px; }
+.forge.owned { background: var(--green-soft); }
+.master-shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.master-tile { background: var(--cream); color: var(--ink); border-radius: 14px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; font-size: 12px; opacity: .7; }
+.master-tile.owned { opacity: 1; }
+.master-frame, .master-thumb { display: inline-block; border-radius: 14px; }
+.master-tile.owned .master-frame, .master-thumb, .master-frame.big { box-shadow: 0 0 0 2px #e2b43a, 0 0 12px rgba(255, 200, 60, .75); background: linear-gradient(145deg, rgba(255,243,196,.5), rgba(226,180,58,.18)); }
+.master-tile:not(.owned) .master-frame { filter: grayscale(1) brightness(.5); }
+.master-popup, .guilds-popup { padding: 22px 18px; text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.master-glow { padding: 14px; border-radius: 50%; background: radial-gradient(circle, rgba(255,226,120,.8), transparent 70%); }
+.guild-badges { display: flex; gap: 6px; justify-content: center; }
+.guild-hunt { display: flex; flex-direction: column; gap: 6px; }
+.guild-hunt .section-head h2 { font-size: 16px; color: var(--ink); }
+.chip-btn { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 3px 10px; background: var(--gold-soft); color: var(--ink); font-weight: 800; font-size: 13px; }
+.contract-row { display: flex; align-items: center; gap: 8px; text-align: left; color: var(--ink); padding: 4px 0; width: 100%; }
+.contract-row > span:nth-child(2) { flex: 1; font-size: 13px; line-height: 1.25; }
+.contract-prog { width: 70px; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.contract-prog .favour-bar { width: 100%; height: 8px; }
+.event-note.guild { background: #efe3ff; }
+.event-note.guild.level, .event-note.guild.open { background: #fff1c2; }
+.guild-locked h2 { margin: 0 0 6px; }

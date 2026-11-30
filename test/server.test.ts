@@ -545,4 +545,19 @@ describe('session cookie name', () => {
     app = await buildApp({ content, store, version: 'test', now: () => clock, rng: () => 0, cookieName: 'nl_session_test' });
     expect(await signup()).toMatch(/^nl_session_test=/);
   });
+  it('guild actions: closed until the first boss, then switch with a cooldown and log the event', async () => {
+    const cookie = await signupAdmin();
+    const closed = await post('/api/guild', { action: 'switch', guild: 'curio' }, cookie);
+    expect(closed.statusCode).toBe(400);
+    const me = (await get('/api/me', cookie)).json().player as PlayerState;
+    me.guilds = { open: true, active: null, xp: {}, donated: {}, contracts: {}, cbase: {}, done: [], trials: [], tuned: [] };
+    store.savePlayer(1, me, clock);
+    const ok = await post('/api/guild', { action: 'switch', guild: 'curio' }, cookie);
+    expect(ok.statusCode).toBe(200);
+    expect(ok.json().player.guilds.active).toBe('curio');
+    expect(ok.json().log).toMatchObject({ kind: 'event', entry: { type: 'guild', action: 'switch', guild: 'curio' } });
+    const again = await post('/api/guild', { action: 'switch', guild: 'lantern' }, cookie);
+    expect(again.statusCode).toBe(400);
+    expect(again.json().error).toMatch(/25 hunts/);
+  });
 });

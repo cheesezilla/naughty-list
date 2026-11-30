@@ -3,7 +3,7 @@ import type { Content } from '../content/schema.js';
 import { gameData, type JournalRow, type PlayerState } from '../engine/index.js';
 import { api, checkVersion, onStale, stale, type User } from './api.js';
 import { emptySession, GameContext, trimLog, type Game, type SessionStats } from './game.js';
-import { loadArt } from './lib/art.js';
+import { aliasArt, loadArt } from './lib/art.js';
 import { buzz, getPrefs, playSound } from './lib/prefs.js';
 import { AchievementBanner, AchievementPopup, ReleasePopup, WelcomePopup } from './screens/achievements.js';
 import { NewCatchPopup, NewCatchToast, type NewCatch } from './screens/newcatch.js';
@@ -15,6 +15,7 @@ import { ImpScreen, NaughtyListScreen } from './screens/list.js';
 import { HistoryScreen } from './screens/log.js';
 import { AccountScreen, AdminScreen, FeedbackScreen, HowToScreen, HuntersScreen, MoreMenu, ProfileScreen, SettingsScreen, TravelScreen, WhatsNewScreen } from './screens/more.js';
 import { EmporiumScreen, WorkshopScreen } from './screens/shop.js';
+import { GuildHallScreen, GuildScreen, GuildsOpenPopup } from './screens/guilds.js';
 
 export function App() {
   const [content, setContent] = useState<Content | null>(null);
@@ -71,6 +72,7 @@ type Toast = { message: string; kind: 'info' | 'good' | 'bad'; id: number };
 
 function Playing({ content, me, onLogout }: { content: Content; me: MeResponse; onLogout: () => void }) {
   const data = useMemo(() => gameData(content), [content]);
+  useMemo(() => { for (const m of content.guilds?.masters ?? []) aliasArt('traps', m.id, m.of); }, [content]);
   const [player, setPlayer] = useState(me.player);
   const [log, setLog] = useState(me.journal);
   const [busy, setBusy] = useState(false);
@@ -79,6 +81,7 @@ function Playing({ content, me, onLogout }: { content: Content; me: MeResponse; 
   const [newCatch, setNewCatch] = useState<(NewCatch & { quiet: boolean }) | null>(null);
   const [badges, setBadges] = useState<{ ids: string[]; backfill: boolean } | null>(
     me.backfill?.length ? { ids: me.backfill, backfill: true } : null);
+  const [guildsOpen, setGuildsOpen] = useState(false);
   const [welcome, setWelcome] = useState(me.player.welcomeSeen === false);
   // Start over gives a new game, and a new game opens with the welcome popup.
   useEffect(() => { if (player.welcomeSeen === false) setWelcome(true); }, [player.welcomeSeen]);
@@ -136,6 +139,7 @@ function Playing({ content, me, onLogout }: { content: Content; me: MeResponse; 
         const e = r.entry.entry;
         setSession((s) => ({ ...s, hunts: s.hunts + 1, earned: s.earned + e.gold, spent: s.spent + (e.baitCost ?? 0) + (e.pillage?.gold ?? 0) }));
         const imp = e.imp ? data.imps.get(e.imp) : undefined;
+        if (e.guild?.some((n) => n.type === 'open')) setGuildsOpen(true);
         if (e.outcome === 'catch' && e.firstCatch && e.imp) setNewCatch({ imp: e.imp, points: e.points ?? 0, quiet: !getPrefs().newCatchPopups });
         if (e.rankUp) {
           toast(`Rank up! You are now ${content.ranks[e.rankUp - 1]!.name}.`, 'good');
@@ -192,6 +196,7 @@ function Playing({ content, me, onLogout }: { content: Content; me: MeResponse; 
       {!welcome && badges && (badges.backfill
         ? (!newCatch || newCatch.quiet) && <AchievementPopup ids={badges.ids} backfill onClose={() => setBadges(null)} />
         : !(newCatch && newCatch.quiet) && <AchievementBanner ids={badges.ids} onClose={() => setBadges(null)} />)}
+      {!welcome && !notes && !newCatch && guildsOpen && <GuildsOpenPopup onClose={() => setGuildsOpen(false)} />}
       {toastState && (
         <div class={`toast ${toastState.kind}`} role="status" onClick={() => setToast(null)}>{toastState.message}</div>
       )}
@@ -212,6 +217,8 @@ function Router() {
     case 'item': return <ItemScreen id={a ?? ''} />;
     case 'emporium': return <EmporiumScreen tab={(['traps', 'bases', 'bait', 'charms', 'sell'].includes(a ?? '') ? a : 'traps') as 'traps'} />;
     case 'workshop': return <WorkshopScreen focus={a} />;
+    case 'guilds': return <GuildHallScreen />;
+    case 'guild': return <GuildScreen id={a ?? ''} />;
     case 'more':
       switch (a) {
         case 'travel': return <TravelScreen />;

@@ -3,9 +3,9 @@ import fastifyStatic from '@fastify/static';
 import fastifyCookie from '@fastify/cookie';
 import { existsSync } from 'node:fs';
 import { randomInt } from 'node:crypto';
-import type { Content } from '../content/schema.js';
+import type { Content, PowerType } from '../content/schema.js';
 import {
-  addItem, buy, checkAchievements, cheerAction, cheerFill, craft, equip, eventAction, eventChoiceText, forceEvent, gameData, grantKeys, hunt, newPlayer, objectiveAction, rankFor, sell, travel,
+  addItem, buy, checkAchievements, cheerAction, cheerFill, craft, equip, eventAction, eventChoiceText, forceEvent, forgeMaster, gameData, grantKeys, guildDonate, guildFocus, guildSwitch, guildTune, hunt, newPlayer, objectiveAction, rankFor, sell, travel,
   type ActionResult, type CheerAction, type EventAction, type JournalRow, type PlayerState, type Rng, type Setup,
 } from '../engine/index.js';
 import { Store, type GameEvent, type HistoryFilter, type UserRow } from './db.js';
@@ -364,6 +364,20 @@ export async function buildApp(opts: AppOptions): Promise<FastifyInstance> {
       if (!['draw', 'hold', 'reroll', 'pick', 'perk'].includes(action)) return { ok: false, error: 'Unknown Cheer action.' };
       return cheerAction(content, p, action as CheerAction, rng, str(b.boon));
     }, (_before, _after, b) => (str(b.action) === 'pick' ? { type: 'cheer_pick', boon: str(b.boon) } : null)));
+    // Elf Guilds: wear a badge, set the Tinkers' focus bench, donate for XP, tune a trap, forge a master trap.
+    game.post('/api/guild', playerAction((p, b) => {
+      switch (str(b.action)) {
+        case 'switch': return guildSwitch(content, p, str(b.guild), b.focus === undefined ? undefined : (str(b.focus) as PowerType));
+        case 'focus': return guildFocus(content, p, str(b.focus) as PowerType);
+        case 'donate': return guildDonate(content, p, str(b.key));
+        case 'tune': return guildTune(content, p, str(b.trap));
+        case 'forge': return forgeMaster(content, p, str(b.master));
+        default: return { ok: false, error: 'Unknown guild action.' };
+      }
+    }, (before, after, b) => ({
+      type: 'guild', action: str(b.action) as 'switch', guild: str(b.guild) || undefined, bench: str(b.focus) || (str(b.key).startsWith('tinkers:') ? str(b.key).slice(8) : undefined),
+      item: str(b.master) || str(b.trap) || undefined, gold: before.gold - after.gold || undefined,
+    })));
     // Random events: answer the boon card (a, b, decline).
     game.post('/api/event', playerAction((p, b) => {
       const action = str(b.action);

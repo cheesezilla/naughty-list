@@ -9,6 +9,7 @@ import { usePrefs } from '../lib/prefs.js';
 import { GoldCoin } from '../lib/medal.js';
 import { useExactOdds } from '../lib/effectiveness.js';
 import { ItemStatBlock, ItemThumb } from './gear.js';
+import { WorkshopTabs } from './guilds.js';
 
 type ShopTab = 'traps' | 'bases' | 'bait' | 'charms' | 'sell';
 const SHOP_TABS: { id: ShopTab; label: string }[] = [
@@ -151,6 +152,7 @@ export function WorkshopScreen({ focus }: { focus?: string }) {
           <h1 class="screen-title">Santa's Workshop</h1>
           <p class="sub">Elves turn loot into gear</p>
         </div>
+        {!focused && content.guilds && <WorkshopTabs value="recipes" />}
         {focused ? (
           <button class="link" onClick={() => go('workshop', true)}>← All recipes</button>
         ) : (

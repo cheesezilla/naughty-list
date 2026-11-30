@@ -54,6 +54,11 @@ const BOT = strOpt('bot', 'loop');
 const LOOP = BOT !== 'legacy';
 /** Hunts of push bait a player wants in hand before starting a push, and the cheapest they will continue on. */
 const PUSH_HUNTS = opt('push-hunts', 30);
+/** `--guild <id> --guild-level N [--bench frost] [--trust N]`: start with that badge worn at that level, and Santa's trust level N in every area (to measure a maxed build). */
+const GUILD = strOpt('guild');
+const GUILD_LEVEL = opt('guild-level', 0);
+const BENCH = strOpt('bench', 'frost');
+const START_TRUST = opt('trust', 0);
 const HAS_CHEER = true;
 const HAS_EVENTS = true;
 const traceLines: string[] = [];
@@ -177,6 +182,7 @@ interface Log {
   baitSpent: number;
   pillageLost: number;
   lootHunts: number;
+  guild?: { xp: Record<string, number>; contracts: number; trials: number };
   cheer: { fills: number[]; pipsGained: number; pipsLost: number; draws: number; held: number; heldPips: number[]; boonHunts: number; fullWait: number; picks: Record<string, number>; offered: Record<string, number>; rareDraws: number; legDraws: number; pityForced: number; drawsAt: Record<string, number>; goldUnder: number; goldOutside: number; huntsOutside: number; caughtUnder: number; caughtOutside: number; pointsUnder: number; pointsOutside: number };
   events: { n: number; byType: Record<string, number>; hunts: number[]; boonGold: number; boonsA: number; boonsB: number; declined: number };
 }
@@ -684,6 +690,11 @@ const lastFillOf = (log: Log) => log.cheer.fills.reduce((a, b) => a + b, 0);
 
 function play(rng: Rng, playerNo: number): Log {
   let p = newPlayer(content);
+  if (START_TRUST > 0) p.trust = Object.fromEntries(content.locations.map((l) => [l.id, content.constants.trust.levels[START_TRUST - 1]!.at]));
+  if (GUILD && content.guilds) {
+    const xp = content.guilds.xpTable.slice(0, GUILD_LEVEL).reduce((a, b) => a + b, 0);
+    p.guilds = { open: true, active: GUILD, xp: GUILD === 'tinkers' ? { [`tinkers:${BENCH}`]: xp } : { [GUILD]: xp }, donated: {}, contracts: {}, cbase: {}, done: [], trials: [], tuned: [], ...(GUILD === 'tinkers' ? { focus: BENCH as never } : {}) };
+  }
   const log: Log = { rankAt: { 1: 0 }, goldAtRank: {}, purchases: [], byLocation: {}, bossCatches: 0, finished: false, hunts: 0, objectives: { runs: 0, launches: 0, orders: 0 }, bosses: {}, badges: {}, tiers: {}, tiersAt: {}, worstEscapes: 0, firstCatch: {}, portraitDone: {}, goodAny: [], goodMilestone: [], goldIn: 0, stage: { farm: { hunts: 0, caught: 0, gold: 0, bait: 0, upkeep: 0, points: 0, jackpotGold: 0, firstCatches: 0, draws: 0, events: 0, eventHunts: 0 }, push: { hunts: 0, caught: 0, gold: 0, bait: 0, upkeep: 0, points: 0, jackpotGold: 0, firstCatches: 0, draws: 0, events: 0, eventHunts: 0 } }, pushRuns: 0, upkeepSpent: 0, stale: { hunts: 0, stretches: 0, longest: 0, jackpots: 0, events: 0, draws: 0, goldJackpot: 0, endedBy: {} }, floorHunts: 0, jackpotCatches: 0, jackpotGold: 0, baitSpent: 0, pillageLost: 0, lootHunts: 0, cheer: { fills: [], pipsGained: 0, pipsLost: 0, draws: 0, held: 0, heldPips: [], boonHunts: 0, fullWait: 0, picks: {}, offered: {}, rareDraws: 0, legDraws: 0, pityForced: 0, drawsAt: {}, goldUnder: 0, goldOutside: 0, huntsOutside: 0, caughtUnder: 0, caughtOutside: 0, pointsUnder: 0, pointsOutside: 0 }, events: { n: 0, byType: {}, hunts: [], boonGold: 0, boonsA: 0, boonsB: 0, declined: 0 } };
   let lastFill = 0;
   const traceMe = !!TRACE && playerNo < TRACE_PLAYERS;
@@ -804,6 +815,7 @@ function play(rng: Rng, playerNo: number): Log {
     }
     if (p.rank >= finalRank) { log.finished = true; break; }
   }
+  log.guild = { xp: { ...(p.guilds?.xp ?? {}) }, contracts: p.guilds?.done.length ?? 0, trials: p.guilds?.trials.length ?? 0 };
   log.final = { location: p.location, gold: p.gold, rank: p.rank, points: p.points, bait: p.setup.bait, trap: p.setup.trap, unlocked: [...p.unlocked] };
   log.badges = { ...p.achievements };
   // Second benchmark: keep hunting after the last rank until every elf is caught (or the cap). Stats above are frozen.
@@ -1038,6 +1050,14 @@ if (HAS_CHEER && !NO_CHEER) {
     const off = sumC((c) => c.offered[b.id] ?? 0), pk = sumC((c) => c.picks[b.id] ?? 0);
     console.log(`  ${b.name.padEnd(21)}${b.rarity.padEnd(11)}${fmt(off / TOTAL).padStart(7)}${(pk / TOTAL).toFixed(1).padStart(9)}   ${pct(pk / off)}`);
   }
+}
+if (content.guilds) {
+  const g = content.guilds;
+  const lvl = (xp: number) => g.xpTable.reduce((a, need, i, arr) => (xp >= arr.slice(0, i + 1).reduce((x, y) => x + y, 0) ? i + 1 : a), 0);
+  const keys = [...g.guilds.filter((x) => x.id !== 'tinkers').map((x) => x.id), ...g.benches.filter((b) => !b.locked).map((b) => `tinkers:${b.type}`)];
+  console.log(`\nElf Guilds${GUILD ? ` (worn: ${GUILD} level ${GUILD_LEVEL}${GUILD === 'tinkers' ? `, ${BENCH} bench` : ''}${START_TRUST ? `, trust ${START_TRUST} everywhere` : ''})` : ' (no badge worn: contracts only)'}`);
+  console.log(`  At the end of the run (rank ${finalRank}), median XP and level: ` + keys.map((k) => { const xs = logs.map((l) => l.guild?.xp[k] ?? 0); return `${k} ${fmt(quant(xs, 0.5))} (Lv ${lvl(quant(xs, 0.5))})`; }).join(', '));
+  console.log(`  Contracts done per player ${(logs.reduce((a, l) => a + (l.guild?.contracts ?? 0), 0) / TOTAL).toFixed(1)} of ${g.contracts.length}, trials ${(logs.reduce((a, l) => a + (l.guild?.trials ?? 0), 0) / TOTAL).toFixed(1)} of ${g.trials.length}`);
 }
 if (HAS_EVENTS && !NO_EVENTS) {
   const sumE = (f: (e: Log['events']) => number) => logs.reduce((a, l) => a + f(l.events), 0);

@@ -4,6 +4,7 @@ import type { ObjectiveState } from './objectives.js';
 import { resetCheerOnTravel, type CheerState } from './cheer.js';
 import { applyTrustOnArrival } from './trust.js';
 import type { EventsState } from './events.js';
+import type { GuildState } from './guilds.js';
 
 export interface Setup {
   trap: string;
@@ -50,6 +51,8 @@ export interface PlayerState {
   events?: EventsState;
   /** Santa's trust: points earned in each area, by location id. Missing in older saves. */
   trust?: Record<string, number>;
+  /** Elf Guilds: the badge worn, XP, contracts and trials. Missing in older saves. */
+  guilds?: GuildState;
   /** Admin speed-run settings. Only honoured for admin accounts, and only the admin endpoint sets it. */
   speedRun?: { reward: number; odds: boolean };
 }

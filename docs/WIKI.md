@@ -29,6 +29,7 @@ Everything about the game for players: every area, elf, item and rule, with a fu
 - [Cheer Meter](#cheer-meter)
 - [Random events](#random-events)
   - [Santa's trust](#santas-trust)
+- [Elf Guilds](#elf-guilds)
 - [Scrinch](#scrinch)
 - [Achievements](#achievements)
 - [Goals and tips](#goals-and-tips)
@@ -423,6 +424,29 @@ A slow track, one per area, that never goes down. **Every catch in an area earns
 
 After level 5, every further 900 trust in that area brings another Grand Gift. Expect level 1, and maybe 2, in the areas you spend a long time in, and level 5 only in an area you keep coming back to.
 
+## Elf Guilds
+
+When you catch **Madame Shredwell**, the elves you freed go home to their trade guilds, and the **Guild Hall** opens (Santa's Workshop, second tab). There are five guilds. You wear **one badge at a time** and get only that guild's perks, but every guild levels up side by side from its **contracts**. Switching badges is free, then you wait 25 hunts before the next switch. Levels are never lost.
+
+| Guild | Build | What it gives while worn |
+|-------|-------|--------------------------|
+| The Provisioners' Guild | Farmer | A chance to keep your push bait when an elf escapes (up to 25%), less pillage. Never extra gold. |
+| The Lantern Watch | Portrait collector | More Allure, meet elves you have no portrait of more often, a guaranteed rare or better every 12 hunts at level 10. |
+| The Tinkers' Guild | Trapping specialist | Five benches (one per power type). Power for your focus type, Tuning, and **master traps**. |
+| The Curio Society | Artifact collector | More loot, spare shards from commons, a second part from bosses, rare drops roll twice. |
+| The Merrymakers | Cheer | Boost Santa's trust perks in the area you are in and earn trust faster. Never power, so Boss Duel is unaffected. |
+
+**Levels** run 1 to 10 and need 12,500 XP in all, so a first level 10 is a long commitment (thousands of hunts). XP comes from:
+
+- **Contracts**: each guild posts three in each area (Wrapping Room, Toy Workshop, Reindeer Stables), one at a time, shown on the Hunt screen. Finishing one pays XP to that guild even when you are not wearing it.
+- **Trials**: hard one-time feats (hold 250,000 gold, complete the Naughty List, catch Cinderhoof five times with Frost traps...). 300 XP and a title.
+- **Hunting with the badge on**: 1 XP a catch, and a bonus for each repeat mini boss or boss catch, doubled when the catch suits the guild.
+- **Donations**: pay gold for XP at the Guild Hall. At most half of a guild's XP can be bought.
+
+**The Tinkers' benches.** Wear the Tinkers and pick a **focus** bench: Clockwork, Starlight, Frost or Carol (Tide waits for a later area). The bench levels from catches with traps of its type. Every level adds power with that type; level 3 unlocks **Tuning** (+8% power on a trap, permanent); level 6 eases boss resistance to the type; level 8 adds power against bosses; level 10 wakes the bench's signature effect on master traps.
+
+**Master traps.** Every trap has a master version with its own name and about 35% more power and 2 more luck. At the bench you spend the trap itself, gold and parts. Rank 1 traps need bench level 4, rank 2 level 6, rank 3 level 8, and later traps level 10. Masters work under any badge and are shown on the Master Collection shelf.
+
 ## Scrinch
 
 **Scrinch** is the horned devil who rules the hexed elves. He is the story villain only: there are no Scrinch challenges, tolls or penalties in random events.
@@ -542,6 +566,9 @@ The shop.
 Grand Gift  
 A rare, free, powerful reward from Santa or Mrs. Claus.
 
+Guild  
+One of five trade guilds of freed elves. You wear one badge at a time; contracts level all of them.
+
 H  
 Average gold of an area's commons; the unit events pay in.
 
@@ -553,6 +580,9 @@ The power type an area's elves are mostly weak to.
 
 Hunt log  
 The running record of everything that happens.
+
+Master trap  
+A stronger version of a trap, forged at a Tinkers' bench from the trap itself, gold and parts.
 
 Naughty List  
 Both the collection of caught elves and a top-tier gear name.
