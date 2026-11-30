@@ -78,6 +78,8 @@ export function modsOf(content: Content, p: PlayerState): Mods {
     if (e.pipMult) m.pipMult *= e.pipMult;
     if (e.freeEscape) m.freeEscape = true;
   }
+  // Steady Cheer (Santa's trust): misses cost no pips for a while after a pick.
+  if ((p.cheer?.steady ?? 0) > 0) m.freeEscape = true;
   let eventPower = 1;
   let hex = 1;
   for (const b of p.events?.buffs ?? []) {

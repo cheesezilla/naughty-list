@@ -1,5 +1,5 @@
 import { useRef, useState } from 'preact/hooks';
-import { type EventNote, type JournalEntry } from '../../engine/index.js';
+import { trustLevel, trustPoints, type EventNote, type JournalEntry } from '../../engine/index.js';
 import type { Boon } from '../../content/schema.js';
 import { useGame } from '../game.js';
 import { num } from '../lib/format.js';
@@ -14,15 +14,28 @@ function useDelta(value: number) {
   return r.current.prev;
 }
 
-/** Santa's favour in the details sheet. Self-contained so the display can be swapped (word, bar or number) without touching the dock. */
-function FavourRow({ favour, move }: { favour: number; move: string }) {
-  const { user } = useGame();
-  const mood = favour < 0.15 ? 'Cold' : favour < 0.3 ? 'Warm' : favour < 0.5 ? 'Merry' : 'Glowing';
+/** Santa's trust in the details sheet: the area's slow track, its next level, and the Cheer perks reached. Self-contained so the display can be swapped without touching the dock. */
+function TrustRow() {
+  const { content, player } = useGame();
+  const t = content.constants.trust;
+  const points = trustPoints(player, player.location);
+  const prev = useDelta(points);
+  const move = points > prev ? 'up' : '';
+  const { level, next, from } = trustLevel(content, points);
+  const area = content.locations.find((l) => l.id === player.location)?.name ?? 'this area';
+  const pct = next ? Math.round(((points - from) / (next - from)) * 100) : 100;
   return (
-    <div class="favour" title="Every boon from Santa or Mrs. Claus has a chance to be a free Grand Gift.">
-      <span>Santa's mood</span>
-      <b class={`favour-mood ${move}`}>{mood}</b>
-      {user.isAdmin && <span class="muted">{Math.round(favour * 100)}%</span>}
+    <div class="trust">
+      <div class="favour" title="Catches in this area slowly earn Santa's trust. Each level adds a Cheer perk that works only here.">
+        <span>Santa's trust · {area} · level {level}/{t.levels.length}</span>
+        <span class={`favour-bar ${move}`}><i style={{ width: `${pct}%` }} /></span>
+        <b>{next ? `${points}/${next}` : 'Max'}</b>
+      </div>
+      <ul class="trust-perks">
+        {t.levels.map((l, i) => (
+          <li class={i < level ? 'on' : ''}><b>{i < level ? '✓' : `${l.at}`}</b> {l.name}: {l.text}</li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -97,9 +110,6 @@ function CheerDetails({ onClose, onCashIn }: { onClose: () => void; onCashIn: ()
   const draw = s?.draw;
   const boons = c.enabled ? s?.active ?? [] : [];
   const buffs = player.events?.buffs ?? [];
-  const favour = player.events?.grand ?? content.constants.events.grandBase;
-  const prevFavour = useDelta(favour);
-  const move = favour > prevFavour ? 'up' : favour < prevFavour ? 'down' : '';
   return (
     <Sheet title="Cheer and boons" onClose={onClose}>
       {c.enabled && (
@@ -126,7 +136,7 @@ function CheerDetails({ onClose, onCashIn }: { onClose: () => void; onCashIn: ()
           ))}
         </div>
       )}
-      {content.constants.events.enabled && <FavourRow favour={favour} move={move} />}
+      {content.constants.trust.enabled && <TrustRow />}
       {c.enabled && (
         <div class="cheer-actions">
           <button class="outline-btn dark" disabled={!full || !!draw || !!s?.held} onClick={() => act('/api/cheer', { action: 'hold' })}>Hold the charge</button>

@@ -38,8 +38,19 @@
     ]
   },
   "events": {
-    "enabled": true, "chancePerHunt": 0.015, "minHunts": 30, "minGap": 20,
-    "grandBase": 0.12, "grandPerBoon": 0.06
+    "enabled": true, "chancePerHunt": 0.015, "minHunts": 30, "minGap": 20
+  },
+  "trust": {
+    "enabled": true,
+    "points": { "common": 1, "uncommon": 2, "rare": 5, "miniboss": 15, "boss": 25 },
+    "levels": [
+      { "at": 100, "name": "Warm Welcome", "text": "Start every visit with 1 Cheer pip.", "startPips": 1 },
+      { "at": 250, "name": "Gentle Hands", "text": "A miss costs 1 less Cheer pip.", "escapeCut": 1 },
+      { "at": 450, "name": "Steady Cheer", "text": "After you pick a boon, misses cost no Cheer pips for 10 hunts.", "steady": 10 },
+      { "at": 700, "name": "Lasting Joy", "text": "Boons last 25% longer.", "longer": 0.25 },
+      { "at": 1000, "name": "Cheer Master", "text": "Rare, mini boss and boss catches add 1 more Cheer pip, Steady Cheer lasts 20 hunts, and Santa sends a Grand Gift.", "bigPips": 1, "steady": 20, "grand": true }
+    ],
+    "overflowEvery": 300
   },
   "stamina": { "enabled": false, "name": "Cocoa", "max": 100, "costPerHunt": 1, "refillPerMinute": 1, "buyPrice": 5 }
 }

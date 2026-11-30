@@ -28,6 +28,7 @@ Everything about the game for players: every area, elf, item and rule, with a fu
 - [Keys and unlocks](#keys-and-unlocks)
 - [Cheer Meter](#cheer-meter)
 - [Random events](#random-events)
+  - [Santa's trust](#santas-trust)
 - [Scrinch](#scrinch)
 - [Achievements](#achievements)
 - [Goals and tips](#goals-and-tips)
@@ -398,7 +399,7 @@ After a hunt there is a 1.5% chance of a gift from **Santa or Mrs. Claus** (none
 
 #### Grand Gifts (rare, free, no choice)
 
-Each gift has a 12% chance to be a Grand Gift instead. Every gift that is not one adds 6% to that chance (so about 3 gifts on average before a Grand Gift), and it drops back to 12% after you get one. Tap the Cheer meter to see Santa's mood (Cold, Warm, Merry, Glowing) in the details.
+Gifts from random visits are always a choice of two. Grand Gifts come only from [Santa's trust](#santas-trust), when you reach an area's top level. One of these is picked at random:
 
 | Grand Gift                      | From      | Effect                                                                     |
 |---------------------------------|-----------|----------------------------------------------------------------------------|
@@ -407,6 +408,20 @@ Each gift has a 12% chance to be a Grand Gift instead. Every gift that is not on
 | **Santa's Golden Ticket**       | Santa     | The next 5 catches pay triple gold and points.                             |
 | **Winter Wonder**               | Mrs Claus | The lair glitters and rare elves come out to look.                         |
 | **Sparkling Snow Globe**        | Santa     | The next mini boss or boss you meet cannot pillage and is easier to catch. |
+
+### Santa's trust
+
+A slow track, one per area, that never goes down. **Every catch in an area earns trust there**: common 1, uncommon 2, rare 5, mini boss 15, boss 25 (repeat catches count, escapes earn nothing). Each level adds a **Cheer perk that works only in that area**, so farming an easy room cannot help you in a harder one. Tap the Cheer meter to see the area's level, its progress bar and the perks.
+
+| Level | Trust | Perk (in that area)                                                                                          |
+|-------|-------|--------------------------------------------------------------------------------------------------------------|
+| 1     | 100   | **Warm Welcome**: start every visit with 1 Cheer pip.                                                         |
+| 2     | 250   | **Gentle Hands**: a miss costs 1 less Cheer pip.                                                              |
+| 3     | 450   | **Steady Cheer**: after you pick a boon, misses cost no Cheer pips for 10 hunts.                              |
+| 4     | 700   | **Lasting Joy**: boons last 25% longer.                                                                       |
+| 5     | 1,000 | **Cheer Master**: rare, mini boss and boss catches add 1 more pip, Steady Cheer lasts 20 hunts, and Santa sends a Grand Gift. |
+
+After level 5, every further 300 trust in that area brings another Grand Gift. Expect levels 1 and 2 in each area as you play through, and level 5 only where you stay for a long time.
 
 ## Scrinch
 

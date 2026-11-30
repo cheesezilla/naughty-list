@@ -9,3 +9,4 @@ export * from './achievements.js';
 export * from './mods.js';
 export * from './cheer.js';
 export * from './events.js';
+export * from './trust.js';

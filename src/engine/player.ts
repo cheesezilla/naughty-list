@@ -2,6 +2,7 @@ import type { Content } from '../content/schema.js';
 import { gameData, itemOfKind, priceOf, sellValue } from './data.js';
 import type { ObjectiveState } from './objectives.js';
 import { resetCheerOnTravel, type CheerState } from './cheer.js';
+import { applyTrustOnArrival } from './trust.js';
 import type { EventsState } from './events.js';
 
 export interface Setup {
@@ -47,6 +48,8 @@ export interface PlayerState {
   cheer?: CheerState;
   /** Random events: Santa's favour, the open boon card, and event buffs. Missing in older saves. */
   events?: EventsState;
+  /** Santa's trust: points earned in each area, by location id. Missing in older saves. */
+  trust?: Record<string, number>;
   /** Admin speed-run settings. Only honoured for admin accounts, and only the admin endpoint sets it. */
   speedRun?: { reward: number; odds: boolean };
 }
@@ -226,7 +229,7 @@ export function travel(content: Content, player: PlayerState, locationId: string
     p.gold -= loc.unlockCost;
     p.unlocked.push(locationId);
   }
-  if (p.location !== locationId) resetCheerOnTravel(p);
+  if (p.location !== locationId) { resetCheerOnTravel(p); applyTrustOnArrival(content, p, locationId); }
   p.location = locationId;
   return { ok: true, player: p };
 }

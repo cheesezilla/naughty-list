@@ -650,6 +650,11 @@ body.pillaged .hunt-btn { animation: pillage-shake 0.45s ease-in-out; }
 .event-note { margin-top: 4px; font-size: 13px; padding: 4px 8px; border-radius: 8px; background: var(--gold-soft); }
 .event-note.cheer { background: var(--green-soft); }
 .event-note.grand { background: #fff1c2; }
+.event-note.trust { background: var(--green-soft); }
+.trust-perks { list-style: none; margin: 6px 0 0; padding: 0; font-size: 12px; color: #6b5a44; }
+.trust-perks li { padding: 2px 0; opacity: .7; }
+.trust-perks li.on { opacity: 1; color: #2f6b3a; }
+.trust-perks li b { display: inline-block; min-width: 34px; }
 
 /* ---------- UI polish: early shimmer, ladder layout, meters, boon auras ---------- */
 .nc-frame { position: relative; overflow: hidden; }
