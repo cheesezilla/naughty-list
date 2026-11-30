@@ -3,9 +3,10 @@ import { baitGoldValue, gameData, itemOfKind } from './data.js';
 import { baitWorksHere, catchChance, effectiveness, impWeights, luckFactor, setupStats } from './odds.js';
 import { addItem, bump, count, rankFor, type PlayerState } from './player.js';
 import { pickWeighted, type Rng } from './rng.js';
-import { afterHunt, objectiveState, objectiveWeights, type ObjectiveResult } from './objectives.js';
+import { afterHunt, objectiveState, duelStake, objectiveWeights, resetObjective, type ObjectiveResult } from './objectives.js';
 import { modsOf } from './mods.js';
 import { cheerAddPips, cheerAfterHunt, tickBoons, type CheerNote } from './cheer.js';
+import { trustAfterCatch } from './trust.js';
 import { eventsAfterHunt, tickBuffs, useBuff, type EventNote } from './events.js';
 
 export interface JournalEntry {
@@ -43,6 +44,9 @@ export interface JournalEntry {
   cheer?: CheerNote;
   /** Events this hunt set off or ended: boon cards and Grand Gifts. */
   events?: EventNote[];
+  /** A Boss Duel hunt: the boss was enraged. `duelReset` is set when the duel reset the area's objective progress. */
+  duel?: boolean;
+  duelReset?: boolean;
   /** A Mulligan boon turned an escape into a catch. */
   mulligan?: boolean;
   /** Boons and event buffs that changed this hunt, by label. */
@@ -122,6 +126,19 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
 
   p.stats.hunts += 1;
   const mods = modsOf(content, p);
+  // Boss Duel: this hunt meets the area's boss, enraged. No temporary power boons count (Cheer boons, event buffs, a
+  // Snow Globe), only gear, hexes and permanent effects. It has a cooldown, so it cannot chain, and a miss resets the
+  // area's objective progress.
+  const bossOf = location.imps.find((i) => i.tier === 'boss');
+  const last = p.tally?.bossDuelHunt;
+  const duel = !!(mods.bossDuel && bossOf && (last === undefined || p.stats.hunts - last > mods.bossDuel.cooldown) && duelStake(content, p, location) >= c.cheer.duelMinStake);
+  if (duel) {
+    (p.tally ??= {}).bossDuelHunt = p.stats.hunts;
+    mods.powerMult = mods.hex;
+    mods.luckAdd = 0;
+    mods.luckMult = 1;
+    mods.bossShield = 0;
+  }
   const baseStats = setupStats(content, p.setup, location, mods.allureBonus);
   const stats = { ...baseStats, power: baseStats.power * mods.powerMult, luck: (baseStats.luck + mods.luckAdd) * mods.luckMult };
   const entry: JournalEntry = { outcome: 'quiet', location: location.id, gold: 0, points: 0, loot: [], baitUsed: 0, charmUsed: false };
@@ -146,11 +163,7 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
 
   p.stats.attracted += 1;
   const idx = pickWeighted(objectiveWeights(p, location, impWeights(data, location, p.setup.bait, boost?.odds ? 1 : stats.allure * mods.allureMult)), rng);
-  // Boss Bell: this hunt meets the area's boss, or its strongest mini boss.
-  const bellImp = mods.bossBell
-    ? location.imps.find((i) => i.tier === 'boss') ?? location.imps.filter((i) => i.tier === 'miniboss').sort((a, b) => b.power - a.power)[0]
-    : undefined;
-  const imp = bellImp ?? location.imps[Math.max(0, idx)]!;
+  const imp = (duel ? bossOf : undefined) ?? location.imps[Math.max(0, idx)]!;
   const isBoss = imp.tier === 'miniboss' || imp.tier === 'boss';
   entry.imp = imp.id;
   if (location.objective?.type === 'bait_ladder' && imp.id === location.objective.boss) bump(p, 'ladderBoss');
@@ -173,7 +186,9 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
   }
 
   const wrongBait = !baitWorksHere(location, bait);
-  let chance = boost?.odds ? 1 : wrongBait ? 0 : catchChance(stats, imp, c.catchCap, luckFactor(c, imp));
+  const fought = duel ? { ...imp, power: imp.power * mods.bossDuel!.power } : imp;
+  if (duel) entry.duel = true;
+  let chance = boost?.odds ? 1 : wrongBait ? 0 : catchChance(stats, fought, c.catchCap, luckFactor(c, imp));
   if (wrongBait) entry.wrongBait = true;
   const shielded = isBoss && mods.bossShield > 0;
   if (shielded && chance > 0) chance = Math.min(c.catchCap, chance + mods.bossShield);
@@ -243,11 +258,13 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
     } else if (mods.shield && !mods.noPillage && !shielded) useBuff(p, 'noPillage');
     track(imp, false);
   }
+  // Win or lose, a Boss Duel wipes the area's own loop (orders, sleigh run) back to the start.
+  if (duel && resetObjective(p, location)) entry.duelReset = true;
   if (shielded) useBuff(p, 'bossShield');
 
   // Cheer Meter and events: after the hunt, boons and buffs count down, then the meter moves and events roll.
   const caught = entry.outcome === 'catch';
-  const cheer = cheerAfterHunt(content, p, imp, caught, mods);
+  const cheer = cheerAfterHunt(content, p, imp, caught, mods, rng);
   if (cheer) entry.cheer = cheer;
   if (entry.objective?.orders && content.constants.cheer.enabled) {
     const extra = cheerAddPips(content, p, content.constants.cheer.orderPips * entry.objective.orders);
@@ -258,7 +275,7 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
   }
   tickBoons(p);
   tickBuffs(p);
-  const notes = eventsAfterHunt(content, p, { imp, caught, trapType: stats.type }, rng);
+  const notes = [...(caught ? trustAfterCatch(content, p, imp, rng) : []), ...eventsAfterHunt(content, p, { imp, caught, trapType: stats.type }, rng)];
   if (notes.length) entry.events = notes;
   if (p.setup.bait) entry.baitLeft = { item: p.setup.bait, amount: count(p, p.setup.bait) };
   return { ok: true, player: p, entry };

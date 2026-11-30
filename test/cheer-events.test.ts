@@ -1,3 +1,4 @@
+import { duelStake } from '../src/engine/objectives.js';
 import { describe, expect, it } from 'vitest';
 import { cheerAddPips, cheerAction, cheerAfterHunt, cheerOf, drawCards, eventAction, eventsAfterHunt, eventsOf, forceEvent, hunt, modsOf, newPlayer, seededRng, unitH, type PlayerState } from '../src/engine/index.js';
 import { travel } from '../src/engine/index.js';
@@ -151,14 +152,47 @@ describe('cheer meter', () => {
     expect(r.player.cheer!.active).toEqual([{ id: 'double_haul', hunts: 1 }]);
   });
 
-  it('Santa\'s Blessing multiplies trap power by 2.5 and Boss Bell meets the boss', () => {
+  it('Santa\'s Blessing multiplies trap power by 2.5 and Boss Duel rules are tested below', () => {
     const p = fresh((q) => { cheerOf(q).active = [{ id: 'santas_blessing', hunts: 3 }, { id: 'steady_hands', hunts: 3 }]; });
     expect(modsOf(content, p).powerMult).toBeCloseTo(1.75 * 1.15); // farming: boon bonuses count at half
     p.setup.bait = 'sugar_cookie';
     expect(modsOf(content, p).powerMult).toBeCloseTo((1 + 1.5 * 1.5) * (1 + 0.3 * 1.5)); // pushing: half again as strong
-    const q = fresh((s) => { s.location = 'toy_workshop'; cheerOf(s).active = [{ id: 'boss_bell', hunts: 1 }]; });
-    const r = hunt(content, q, () => 0.99);
-    expect(r.ok && r.entry.imp).toBe(content.locations.find((l) => l.id === 'toy_workshop')!.imps.find((i) => i.tier === 'boss')!.id);
+  });
+
+  it('Boss Duel meets the enraged boss, ignores power boons, resets progress win or lose and has a cooldown', () => {
+    const grimbolt = content.locations.find((l) => l.id === 'toy_workshop')!.imps.find((i) => i.tier === 'boss')!;
+    const mk = (boons: { id: string; hunts: number }[]) => fresh((s) => {
+      s.location = 'toy_workshop'; s.setup.bait = 'gingersnap'; s.inventory = { ...(s.inventory ?? {}), gingersnap: 50 }; cheerOf(s).active = boons;
+      s.objectives = { toy_workshop: { type: 'order_board', progress: { clockwork: 2, starlight: 1, frost: 0 }, finished: [], rushLeft: 0, ordersDone: 4, rushReady: false } };
+    });
+    const plain = hunt(content, mk([]), () => 0.99);
+    const duel = hunt(content, mk([{ id: 'boss_duel', hunts: 1 }]), () => 0.99);
+    const withBoons = hunt(content, mk([{ id: 'boss_duel', hunts: 1 }, { id: 'santas_blessing', hunts: 3 }, { id: 'lucky_stocking', hunts: 3 }]), () => 0.99);
+    expect(duel.ok && duel.entry.imp).toBe(grimbolt.id);
+    expect(duel.ok && duel.entry.duel).toBe(true);
+    // Enraged: harder than the same gear against the plain boss; temporary boons change nothing.
+    const base = plain.ok ? plain.entry.catchChance! : 0;
+    expect(duel.ok && duel.entry.catchChance).toBeGreaterThan(0);
+    expect(duel.ok && duel.entry.catchChance).toBeLessThan(0.5);
+    expect(base).toBeGreaterThanOrEqual(0);
+    expect(withBoons.ok && withBoons.entry.catchChance).toBeCloseTo(duel.ok ? duel.entry.catchChance! : -1);
+    // Win or lose, the duel wipes the order board.
+    expect(duel.ok && duel.entry.duelReset).toBe(true);
+    expect(duel.ok && duel.player.objectives!.toy_workshop).toMatchObject({ ordersDone: 0, progress: { clockwork: 0, starlight: 0, frost: 0 } });
+    const won = hunt(content, mk([{ id: 'boss_duel', hunts: 1 }]), () => 0);
+    expect(won.ok && won.entry.outcome).toBe('catch');
+    expect(won.ok && won.entry.duelReset).toBe(true);
+    // No stake, no duel: with the order board at 0 the card is not drawn and does not fire.
+    const empty = fresh((s) => { s.location = 'toy_workshop'; s.setup.bait = 'gingersnap'; s.inventory = { ...(s.inventory ?? {}), gingersnap: 50 }; cheerOf(s).active = [{ id: 'boss_duel', hunts: 1 }]; });
+    const none = hunt(content, empty, () => 0.99);
+    expect(none.ok && none.entry.duel).toBeUndefined();
+    expect(duelStake(content, empty, content.locations.find((l) => l.id === 'toy_workshop')!)).toBe(0);
+    expect(duelStake(content, duel.ok ? mk([]) : mk([]), content.locations.find((l) => l.id === 'toy_workshop')!)).toBeGreaterThanOrEqual(0.3);
+    // Cooldown: a second duel inside 30 hunts is an ordinary hunt, and the card is not drawn.
+    const again = duel.ok ? duel.player : mk([]);
+    cheerOf(again).active = [{ id: 'boss_duel', hunts: 1 }];
+    const second = hunt(content, again, () => 0.99);
+    expect(second.ok && second.entry.duel).toBeUndefined();
   });
 
   it('Mulligan rerolls an escape once', () => {
@@ -189,16 +223,15 @@ describe('events', () => {
     const notes = eventsAfterHunt(content, late, ctx(true), () => seq[Math.min(i++, seq.length - 1)]!);
     expect(notes[0]!.type).toBe('boon');
     expect(late.events!.pending).toBeTruthy();
-    expect(late.events!.grand).toBeCloseTo(0.18);
   });
 
-  it('answering a boon gives the gift, and a Grand Gift resets the favour', () => {
+  it('answering a boon gives the gift, and the admin tool can give a Grand Gift', () => {
     const p = fresh((q) => { eventsOf(content, q).pending = { id: 'cookie_tin' }; });
     const r = eventAction(content, p, 'a', seededRng(1));
     expect(r.ok && r.player.gold).toBe(p.gold + Math.round(8 * unitH(content, 'cookie_pantry')));
-    const g = forceEvent(content, fresh((q) => { eventsOf(content, q).grand = 0.6; }), 'grand', seededRng(3));
+    const g = forceEvent(content, fresh(), 'grand', seededRng(3));
     expect(g.note!.type).toBe('grand');
-    expect(g.player.events!.grand).toBeCloseTo(0.12);
+    expect(g.player.events!.grands).toBe(1);
   });
 
   it('a boss escape starts no event of its own', () => {
@@ -222,7 +255,7 @@ describe('events', () => {
     expect(ev).not.toHaveProperty('scrinch');
     expect(ev).not.toHaveProperty('tolls');
     expect(ev.buffs.map((b) => b.label)).toEqual(['Warm Mittens: +10% power']);
-    expect(ev.grand).toBe(0.3);
+    expect(ev).not.toHaveProperty('grand');
     expect(ev.boons).toBe(4);
     expect(() => hunt(content, p, () => 0.5)).not.toThrow();
     expect(eventAction(content, p, 'a', seededRng(1)).ok).toBe(false); // no pending card

@@ -25,7 +25,10 @@ export interface Mods {
   /** A Snow Globe is held: the next mini boss or boss cannot pillage and is easier to catch by this much. */
   bossShield: number;
   mulligan: boolean;
-  bossBell: boolean;
+  /** Boss Duel is in play: the enrage power multiplier and the cooldown in hunts. */
+  bossDuel: { power: number; cooldown: number } | null;
+  /** Hexes on trap power (below 1); they still apply in a Boss Duel. */
+  hex: number;
   pipMult: number;
   freeEscape: boolean;
 }
@@ -33,7 +36,7 @@ export interface Mods {
 export const noMods = (): Mods => ({
   powerMult: 1, luckAdd: 0, luckMult: 1, allureBonus: 0, allureMult: 1, goldMult: 1, pointsMult: 1, ticket: 1,
   lootMult: 1, minLoot: 0, freeBait: false, baitCost: 1, noPillage: false, shield: false, bossShield: 0,
-  mulligan: false, bossBell: false, pipMult: 1, freeEscape: false,
+  mulligan: false, bossDuel: null, hex: 1, pipMult: 1, freeEscape: false,
 });
 
 /** Whether the player is pushing: hunting with push-role bait. Anything else (farm bait, floor bait, no bait) is farming. */
@@ -71,10 +74,12 @@ export function modsOf(content: Content, p: PlayerState): Mods {
     if (e.lootMult) m.lootMult *= sc(e.lootMult);
     if (e.minLoot) m.minLoot = Math.max(m.minLoot, e.minLoot);
     if (e.mulligan) m.mulligan = true;
-    if (e.bossBell) m.bossBell = true;
+    if (e.bossDuel) m.bossDuel = e.bossDuel;
     if (e.pipMult) m.pipMult *= e.pipMult;
     if (e.freeEscape) m.freeEscape = true;
   }
+  // Steady Cheer (Santa's trust): misses cost no pips for a while after a pick.
+  if ((p.cheer?.steady ?? 0) > 0) m.freeEscape = true;
   let eventPower = 1;
   let hex = 1;
   for (const b of p.events?.buffs ?? []) {
@@ -90,5 +95,6 @@ export function modsOf(content: Content, p: PlayerState): Mods {
     }
   }
   m.powerMult = Math.max(cheerPower, eventPower) * hex;
+  m.hex = hex;
   return m;
 }

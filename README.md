@@ -7,11 +7,16 @@ A Christmas elf-trapping browser game for eddy and friends. Scrinch, a horned de
 - Every hunt meets an elf (Allure), a Cheer Meter gives pick-1-of-3 boons, and Santa and Mrs. Claus drop in with gifts. Achievements, badges and a hunters' leaderboard keep friends competing.
 - Phone-first web page with original art, accounts with open sign-up, server-side hunts and SQLite saves.
 
-## Current version: 1.1.0
+## Current version: 1.1.1
 
 Release notes for every version are in [CHANGELOG.md](CHANGELOG.md). The version lives in `package.json`.
 
 ### What's new
+
+1.1.1 (2026-11-30), Boss Duel and Santa's trust:
+
+- The Boss Bell is now the Boss Duel: an enraged 2x boss, gear only, resets area progress win or lose, 30-hunt cooldown.
+- Santa's trust replaces Santa's favour: per-area trust levels with Cheer perks, shown on a strip under the Hunt header.
 
 1.1.0 (2026-11-29), economy and balance:
 

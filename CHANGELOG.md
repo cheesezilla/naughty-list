@@ -6,6 +6,23 @@ Each version's section is also the text of its GitHub Release, so write it for p
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-11-30
+
+Boss Duel replaces the Boss Bell, and Santa's trust replaces Santa's favour.
+
+### Boss Duel
+- The **Boss Bell** boon is now the **Boss Duel**. The area's boss is enraged at 2x power and challenges you to a duel on your next hunt.
+- Temporary power boons and event buffs are ignored during a duel, so only your gear counts. Win for the full prize.
+- A duel resets the area's objective progress (order board or sleigh run), win or lose, and has a 30-hunt cooldown.
+- It only appears when at least 30% of the area's boss chain is at stake, so it cannot be farmed with nothing to lose.
+- The Boss Duel card was reworded to say all of this plainly.
+
+### Santa's trust
+- **Santa's trust replaces Santa's favour.** Each area has its own trust bar with five slow levels. Every catch earns trust in the area you are hunting.
+- Cheer-focused perks, only in that area: start with 1 Cheer pip, **Gentle Hands** (a miss has a 50% chance to cost 1 less pip), Steady Cheer, boons 25% longer, +1 pip on rare and bigger catches, and a Grand Gift at the top level.
+- Santa and Mrs. Claus visits now give boons only. The free Grand Gift pity bar is gone.
+- A slim trust strip sits under the Hunt header; tap it to open the Cheer sheet with the trust ladder, level names and the next perk.
+
 ## [1.1.0] - 2026-11-29
 
 A big economy and balance release: every area now has its own bait, gold has a farm-and-push loop, and the Hunt screen gets a new dock.
@@ -116,7 +133,8 @@ The first full release. The big change since the earlier builds: **there are no 
 - A strategy **walkthrough** (docs/WIKI.md) takes you from the Cookie Pantry to the last boss.
 - The simulator now reports how many hunts it takes to reach rank 5 **and** to catch every elf (about 1,250 hunts for a full collection).
 
-[Unreleased]: https://github.com/cheesezilla/naughty-list/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/cheesezilla/naughty-list/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/cheesezilla/naughty-list/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/cheesezilla/naughty-list/compare/v1.0.3...v1.1.0
 [1.0.3]: https://github.com/cheesezilla/naughty-list/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/cheesezilla/naughty-list/compare/v1.0.1...v1.0.2

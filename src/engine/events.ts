@@ -14,8 +14,6 @@ export interface Buff {
 
 /** Random events, saved per player. */
 export interface EventsState {
-  /** Chance that the next boon is a Grand Gift (Santa's favour). */
-  grand: number;
   /** Hunt number of the last event, for the minimum gap. */
   lastEvent: number;
   /** A boon card waiting for an answer. */
@@ -31,14 +29,14 @@ export interface EventsState {
  * and penalty buffs: they are dropped here, so old saves load cleanly.
  */
 export const eventsOf = (content: Content, p: PlayerState): EventsState => {
-  const ev = (p.events ??= { grand: content.constants.events.grandBase, lastEvent: 0, buffs: [], boons: 0, grands: 0 });
+  const ev = (p.events ??= { lastEvent: 0, buffs: [], boons: 0, grands: 0 });
   stripScrinch(ev);
   return ev;
 };
 
 /** One line in the hunt log about an event. */
 export interface EventNote {
-  type: 'boon' | 'grand';
+  type: 'boon' | 'grand' | 'trust';
   id: string;
   name: string;
   text: string;
@@ -58,8 +56,8 @@ const isPenalty = (b: Buff) => b.stat === 'baitCost' || (/Mult$/.test(b.stat) &&
 
 /** Removes what Scrinch's retired random events left in a saved events state. */
 function stripScrinch(ev: EventsState): void {
-  const old = ev as EventsState & { scrinch?: unknown; escapeImp?: unknown; escapeCount?: unknown; wins?: unknown; fails?: unknown; tolls?: unknown };
-  delete old.scrinch; delete old.escapeImp; delete old.escapeCount; delete old.wins; delete old.fails; delete old.tolls;
+  const old = ev as EventsState & { grand?: unknown; scrinch?: unknown; escapeImp?: unknown; escapeCount?: unknown; wins?: unknown; fails?: unknown; tolls?: unknown };
+  delete old.scrinch; delete old.grand; delete old.escapeImp; delete old.escapeCount; delete old.wins; delete old.fails; delete old.tolls;
   if (ev.buffs.some(isPenalty)) ev.buffs = ev.buffs.filter((b) => !isPenalty(b));
 }
 
@@ -112,22 +110,23 @@ export function useBuff(p: PlayerState, stat: Buff['stat']): void {
 
 const pick = <T,>(list: T[], rng: Rng): T => list[Math.floor(rng() * list.length)]!;
 
-/** Santa or Mrs. Claus show up: a Grand Gift with the favour chance, otherwise a boon card with two gifts. */
-function offerBoon(content: Content, p: PlayerState, rng: Rng, forceGrand?: boolean): EventNote | undefined {
-  const c = content.constants.events;
+/** A free Grand Gift from Santa or Mrs. Claus, applied at once. Santa's trust pays these; the random visits are plain boons. */
+export function grantGrandGift(content: Content, p: PlayerState, rng: Rng): EventNote | undefined {
+  if (!content.events.grandGifts.length) return undefined;
+  const ev = eventsOf(content, p);
+  const g = pick(content.events.grandGifts, rng);
+  const got = applyEffects(content, p, g.effects, rng);
+  ev.grands += 1;
+  return { type: 'grand', id: g.id, name: g.name, text: `${g.text} ${got.join(', ')}` };
+}
+
+/** Santa or Mrs. Claus show up with a boon card of two gifts. */
+function offerBoon(content: Content, p: PlayerState, rng: Rng): EventNote | undefined {
   const ev = eventsOf(content, p);
   ev.lastEvent = p.stats.hunts;
-  if (content.events.grandGifts.length && (forceGrand || rng() < ev.grand)) {
-    const g = pick(content.events.grandGifts, rng);
-    const got = applyEffects(content, p, g.effects, rng);
-    ev.grand = c.grandBase;
-    ev.grands += 1;
-    return { type: 'grand', id: g.id, name: g.name, text: `${g.text} ${got.join(', ')}` };
-  }
   if (!content.events.boons.length) return undefined;
   const b = pick(content.events.boons, rng);
   ev.pending = { id: b.id };
-  ev.grand = Math.min(1, ev.grand + c.grandPerBoon);
   return { type: 'boon', id: b.id, name: b.name, text: 'Pick a gift, or say no thanks.' };
 }
 
@@ -180,6 +179,6 @@ export function forceEvent(content: Content, player: PlayerState, kind: 'boon' |
   const p = structuredClone(player);
   const ev = eventsOf(content, p);
   ev.pending = undefined;
-  const note = offerBoon(content, p, rng, kind === 'grand');
+  const note = kind === 'grand' ? grantGrandGift(content, p, rng) : offerBoon(content, p, rng);
   return { player: p, note };
 }
