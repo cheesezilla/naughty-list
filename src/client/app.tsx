@@ -13,7 +13,7 @@ import { AuthScreen } from './screens/auth.js';
 import { HuntScreen } from './screens/hunt.js';
 import { ImpScreen, NaughtyListScreen } from './screens/list.js';
 import { HistoryScreen } from './screens/log.js';
-import { AccountScreen, AdminScreen, FeedbackScreen, HowToScreen, HuntersScreen, MoreMenu, ProfileScreen, SettingsScreen, TravelScreen, WhatsNewScreen } from './screens/more.js';
+import { AccountScreen, AdminScreen, FeedbackScreen, HowToScreen, HunterProfileScreen, HuntersScreen, MoreMenu, ProfileScreen, SettingsScreen, TravelScreen, WhatsNewScreen } from './screens/more.js';
 import { EmporiumScreen, WorkshopScreen } from './screens/shop.js';
 import { GuildHallScreen, GuildScreen, GuildsOpenPopup } from './screens/guilds.js';
 
@@ -223,6 +223,7 @@ function Router() {
       switch (a) {
         case 'travel': return <TravelScreen />;
         case 'hunters': return <HuntersScreen />;
+        case 'hunter': return <HunterProfileScreen name={decodeURIComponent(b ?? '')} />;
         case 'stats': return <ProfileScreen tab="stats" />;
         case 'profile': return <ProfileScreen tab={b === 'achievements' ? 'achievements' : 'stats'} openId={c} />;
         case 'howto': return <HowToScreen />;

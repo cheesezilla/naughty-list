@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs';
 import { randomInt } from 'node:crypto';
 import type { Content, PowerType } from '../content/schema.js';
 import {
-  addItem, adminGuildLevel, buy, checkAchievements, cheerAction, cheerFill, craft, equip, eventAction, eventChoiceText, forceEvent, forgeMaster, gameData, grantKeys, guildDonate, guildFocus, guildSwitch, guildTune, hunt, newPlayer, objectiveAction, rankFor, sell, travel,
+  addItem, adminGuildLevel, buy, checkAchievements, cheerAction, cheerFill, craft, equip, eventAction, eventChoiceText, forceEvent, forgeMaster, gameData, grantKeys, guildDonate, guildLevel, guildFocus, guildSwitch, guildTune, hunt, newPlayer, objectiveAction, rankFor, sell, travel,
   type ActionResult, type CheerAction, type EventAction, type JournalRow, type PlayerState, type Rng, type Setup,
 } from '../engine/index.js';
 import { Store, type GameEvent, type HistoryFilter, type UserRow } from './db.js';
@@ -263,6 +263,22 @@ export async function buildApp(opts: AppOptions): Promise<FastifyInstance> {
           : r.entry,
       })),
     }));
+
+    // One hunter's public profile: rank, loadout, location and the guild badge worn. No gold, inventory or progress details.
+    game.get<{ Params: { username: string } }>('/api/hunters/:username', async (req, reply) => {
+      const u = store.userByName(req.params.username);
+      const st = u ? store.player(u.id) : undefined;
+      if (!u || !st) return reply.code(404).send({ error: 'No hunter by that name.' });
+      const g = st.guilds;
+      const guild = g?.open && g.active && content.guilds?.guilds.some((d) => d.id === g.active)
+        ? { id: g.active, level: guildLevel(content, st, g.active) } : null;
+      return {
+        username: u.username, you: u.id === req.user!.id, joinedAt: u.created_at,
+        rank: st.rank, points: st.points, impsOnList: Object.keys(st.catches).length,
+        hunts: st.stats.hunts, caught: st.stats.caught, badges: Object.keys(st.achievements ?? {}).length,
+        location: st.location, setup: st.setup, guild,
+      };
+    });
 
     game.post('/api/account/password', async (req, reply) => {
       const { current, next } = (req.body ?? {}) as Record<string, unknown>;
