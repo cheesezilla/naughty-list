@@ -7,11 +7,16 @@ A Christmas elf-trapping browser game for eddy and friends. Scrinch, a horned de
 - Every hunt meets an elf (Allure), a Cheer Meter gives pick-1-of-3 boons, and Santa and Mrs. Claus drop in with gifts. Achievements, badges and a hunters' leaderboard keep friends competing.
 - Phone-first web page with original art, accounts with open sign-up, server-side hunts and SQLite saves.
 
-## Current version: 1.1.1
+## Current version: 1.1.2
 
 Release notes for every version are in [CHANGELOG.md](CHANGELOG.md). The version lives in `package.json`.
 
 ### What's new
+
+1.1.2 (2026-11-30), patch:
+
+- Santa's trust takes three times as many catches per level (300, 750, 1,350, 2,100, 3,000), with a Grand Gift every 900 trust after level 5.
+- The hunt log shows a sleigh launch or a failed sleigh run as its own entry.
 
 1.1.1 (2026-11-30), Boss Duel and Santa's trust:
 
