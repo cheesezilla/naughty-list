@@ -30,6 +30,7 @@ Everything about the game for players: every area, elf, item and rule, with a fu
 - [Random events](#random-events)
   - [Santa's trust](#santas-trust)
 - [Elf Guilds](#elf-guilds)
+- [Hunters and profiles](#hunters-and-profiles)
 - [Scrinch](#scrinch)
 - [Achievements](#achievements)
 - [Goals and tips](#goals-and-tips)
@@ -448,6 +449,10 @@ When you catch **Madame Shredwell**, the elves you freed go home to their trade 
 **The Tinkers' benches.** Wear the Tinkers and pick a **focus** bench: Clockwork, Starlight, Frost or Carol (Tide waits for a later area). The bench levels from catches with traps of its type. Every level adds power with that type; level 3 unlocks **Tuning** (+8% power on a trap, permanent); level 6 eases boss resistance to the type; level 8 adds power against bosses; level 10 wakes the bench's signature effect on master traps.
 
 **Master traps.** Every trap has a master version with its own name and about 35% more power and 2 more luck. At the bench you spend the trap itself, gold and parts. Rank 1 traps need bench level 4, rank 2 level 6, rank 3 level 8, and later traps level 10. Masters work under any badge and are shown on the Master Collection shelf.
+
+## Hunters and profiles
+
+**More > Hunters** ranks everyone in the lair by points or by Naughty List size, with a feed of rare and boss catches below. Tap a hunter to open their profile: their rank, the **guild badge** they wear and its level, where they are hunting right now, their **trap loadout** (trap, bait, base and charm), and their totals for hunts, catches, elves on the list and badges. Profiles show only public things. Gold, the inventory and your own Naughty List details stay private.
 
 ## Scrinch
 

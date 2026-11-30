@@ -8,6 +8,8 @@ import { setPref, usePrefs } from '../lib/prefs.js';
 import { go } from '../lib/route.js';
 import { BackRow, Loading, MainScreen, RankProgress, Tabs, Toggle, useAsync } from '../ui.js';
 import { ImpThumb, StoryCard } from './log.js';
+import { ItemThumb } from './gear.js';
+import { GuildBadge } from './guilds.js';
 import { AchievementsTab, ReleaseNotes } from './achievements.js';
 import { BadgeMedal, TypeMedal } from '../lib/medal.js';
 
@@ -122,6 +124,80 @@ interface Hunters {
   players: { username: string; rank: number; points: number; impsOnList: number; you: boolean }[];
   feed: ({ id: number; at: number; username: string } & ({ kind: 'hunt'; entry: JournalEntry } | { kind: 'event'; entry: GameEvent }))[];
 }
+interface HunterProfile {
+  username: string; you: boolean; joinedAt: number; rank: number; points: number; impsOnList: number; hunts: number; caught: number; badges: number;
+  location: string; setup: { trap: string; base: string; bait: string | null; charm: string | null };
+  guild: { id: string; level: number } | null;
+}
+
+/** Another hunter's public profile: rank, guild badge worn, trap loadout and where they are hunting. No gold or inventory. */
+export function HunterProfileScreen({ name }: { name: string }) {
+  const { content, data } = useGame();
+  const r = useAsync(() => api<HunterProfile>('GET', `/api/hunters/${encodeURIComponent(name)}`), [name]);
+  const h = r.data;
+  const rank = h ? content.ranks[h.rank - 1] : undefined;
+  const guild = h?.guild ? content.guilds?.guilds.find((g) => g.id === h.guild!.id) : undefined;
+  const loc = h ? data.locations.get(h.location) : undefined;
+  const tile = (value: string, label: string) => <div class="tile"><b>{value}</b><span>{label}</span></div>;
+  const slot = (label: string, id: string | null) => {
+    const item = id ? data.items.get(id) : undefined;
+    return (
+      <div class="loadout-slot">
+        {item ? <ItemThumb item={item} class="thumb" /> : <span class="thumb empty" aria-hidden="true" />}
+        <span><small>{label}</small><br /><b>{item?.name ?? 'None'}</b></span>
+      </div>
+    );
+  };
+  return (
+    <MainScreen tab="more">
+      <BackRow to="more/hunters" title={name} sub={h ? `Hunter since ${date(h.joinedAt)}` : undefined} />
+      <div class="pad stack">
+        {!h && !r.error && <Loading />}
+        {r.error && <p class="error">{r.error}</p>}
+        {h && (
+          <>
+            <section class="rank-hero" aria-label="Rank">
+              <Art slot="ranks" id={`rank_${h.rank}`} alt={`Rank ${h.rank}: ${rank?.name}`} class="rank-hero-art" />
+              <div class="rank-hero-info">
+                <b class="rank-hero-name">{h.username}{h.you && ' (you)'}</b>
+                <span class="rank-hero-rank">{rank?.name}</span>
+                <span class="rank-hero-pts">{num(h.points)} points</span>
+              </div>
+            </section>
+            <div class="card guild-card">
+              <small class="muted">Guild badge worn</small>
+              {guild && h.guild ? (
+                <div class="guild-head">
+                  <GuildBadge id={guild.id} />
+                  <span><b>{guild.name}</b><br /><small class="muted">{guild.build}</small></span>
+                  <span class="pill gold">Lv {h.guild.level}</span>
+                </div>
+              ) : <p class="muted">No guild badge yet.</p>}
+            </div>
+            <div class="card">
+              <small class="muted">Currently hunting in</small>
+              <p><b>{loc?.name ?? h.location}</b></p>
+            </div>
+            <h2 class="list-head">Trap loadout</h2>
+            <div class="card loadout">
+              {slot('Trap', h.setup.trap)}
+              {slot('Bait', h.setup.bait)}
+              {slot('Base', h.setup.base)}
+              {slot('Charm', h.setup.charm)}
+            </div>
+            <div class="tiles">
+              {tile(num(h.hunts), 'Hunts')}
+              {tile(num(h.caught), 'Catches')}
+              {tile(`${h.impsOnList}`, 'Elves on list')}
+              {tile(num(h.badges), 'Badges')}
+            </div>
+          </>
+        )}
+      </div>
+    </MainScreen>
+  );
+}
+
 export function HuntersScreen() {
   const { content, data } = useGame();
   const prefs = usePrefs();
@@ -138,10 +214,13 @@ export function HuntersScreen() {
         <ol class="leaderboard">
           {players.map((p, i) => (
             <li class={p.you ? 'you' : ''}>
-              <span class="place">{i + 1}</span>
-              <Art slot="ranks" id={`rank_${p.rank}`} class="thumb small" />
-              <span class="lb-name"><b>{p.username}{p.you && ' (you)'}</b><small>{content.ranks[p.rank - 1]?.name}</small></span>
-              <b class="lb-score">{by === 'points' ? num(p.points) : `${p.impsOnList} elves`}</b>
+              <button class="lb-open" onClick={() => go(`more/hunter/${encodeURIComponent(p.username)}`)} aria-label={`Open ${p.username}'s profile`}>
+                <span class="place">{i + 1}</span>
+                <Art slot="ranks" id={`rank_${p.rank}`} class="thumb small" />
+                <span class="lb-name"><b>{p.username}{p.you && ' (you)'}</b><small>{content.ranks[p.rank - 1]?.name}</small></span>
+                <b class="lb-score">{by === 'points' ? num(p.points) : `${p.impsOnList} elves`}</b>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
             </li>
           ))}
         </ol>
