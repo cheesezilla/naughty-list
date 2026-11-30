@@ -312,6 +312,10 @@ Written for eddy. Findings and recommendations first, numbers second. Report 1 u
 
 **Standard game-length metrics (eddy, 27 Nov): every report states both.** (1) Median hunts to rank 5. (2) Hunts to catch every elf, 100% of the Naughty List portraits, Carol Loft and bosses included. The simulator prints both at the top of every run, with the mean, p10, p90 and the share of players who finish (cap 20,000 hunts, `--max-collect-hunts`).
 
+### Report 26: repeatable guild contracts and trials (200 players, seed 1, Cheer and events on)
+
+Contracts now pay 8 to 16 XP with a 40-hunt cooldown before the next random one; trials pay 600 XP with a 400-hunt cooldown. No hunting number changed, so pace is unchanged: median hunts to rank 5 **1,635** and every elf caught at a median **1,683** (Lantern Watch worn from level 0). By rank 5 the bot finished 22.1 contracts and 2.1 trials per player across all five guilds, and the worn Lantern Watch reached level 5 (2,545 XP, mostly catches, repeat bosses and one trial). The sim stops at rank 5, so the level 10 pace is an estimate, not a run: worn guild about 1.2 XP a hunt from catches and repeat bosses, about 0.9 from trials (600 XP per roughly 650-hunt cycle), under 0.1 from contracts, so **about 6,000 hunts to level 10** (12,500 XP) with the badge worn, about 14,000 for a guild you do not wear. Donations (half of the XP at most, 135,000 gold per 50 XP in the Stables) can shave this for a rich player. `npm run balance`: no gear, price or catch number changed, so flags are unchanged.
+
 ### Report 25: Elf Guilds (60 players per run, seed 1, Cheer and events on)
 
 New system, no existing number changed. Guilds only change a run when a badge is worn, so a game with no badge is identical to before: median hunts to rank 5 **1,652** and every elf caught at a median **1,833** with the guild content removed and with it present (same seed). `--guild <id> --guild-level 10` starts the bot with that badge at level 10 (a "maxed" build, about 7,000 hunts of work), the bot not forging masters or switching badges:

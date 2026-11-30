@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import {
-  benchKey, benchLevel, contractProgress, count, currentContract, donationPrice, donationRoom, focusWait, guildLevel, guildPerks, levelProgress, switchWait,
+  benchKey, benchLevel, contractProgress, contractWait, count, currentContract, currentTrial, trialWait, donationPrice, donationRoom, focusWait, guildLevel, guildPerks, levelProgress, switchWait,
   trialProgress, tuneCost, type GuildNote,
 } from '../../engine/index.js';
 import type { Content, PowerType } from '../../content/schema.js';
@@ -88,7 +88,7 @@ function GuildCard({ def }: { def: GuildDef }) {
         {active && <span class="pill gold">Worn</span>}
       </div>
       <XpBar xp={xp} />
-      {c && prog ? <small>Contract here: <b>{c.name}</b> {prog.have}/{prog.need} · +{c.xp} XP</small> : <small class="muted">No contracts posted in this area.</small>}
+      {c && prog ? <small>Contract here: <b>{c.name}</b> {prog.have}/{prog.need} · +{c.xp} XP</small> : <small class="muted">{waitText(contractWait(content, player, def.id, loc), 'New contract')}</small>}
     </button>
   );
 }
@@ -137,6 +137,8 @@ export function GuildScreen({ id }: { id: string }) {
   const xp = id === 'tinkers' ? Math.max(0, ...g.benches.map((b) => s?.xp[benchKey(b.type)] ?? 0)) : s?.xp[id] ?? 0;
   const areas = [...new Set(g.contracts.filter((c) => c.guild === id).map((c) => c.location))];
   const trials = g.trials.filter((t) => t.guild === id);
+  const cur = currentTrial(content, player, id);
+  const curProg = cur ? trialProgress(content, player, cur) : null;
   return (
     <FullScreen>
       <div class="pad stack">
@@ -171,20 +173,21 @@ export function GuildScreen({ id }: { id: string }) {
 
         {open && (
           <>
-            <div class="section-head"><h2>Contracts</h2><span>3 per area, XP goes to this guild at once</span></div>
+            <div class="section-head"><h2>Contracts</h2><span>small XP, a new random one after {g.contractCooldown} hunts</span></div>
             {areas.map((loc) => <ContractList guild={id} location={loc} />)}
-            <div class="section-head"><h2>Trials</h2><span>one time each</span></div>
+            <div class="section-head"><h2>Trials</h2><span>big XP, a new random one after {g.trialCooldown} hunts</span></div>
             <div class="card stack">
-              {trials.map((t) => {
-                const done = s!.trials.includes(t.id);
-                const pr = trialProgress(content, player, t);
-                return (
-                  <div class={`trial ${done ? 'done' : ''}`}>
-                    <b>{done ? '✓ ' : ''}{t.name}</b> <small class="muted">+{t.xp} XP · title: {t.title}</small>
-                    <div><small>{trialText(content, t)}{!done && ` (${num(pr.have)}/${num(pr.need)})`}</small></div>
-                  </div>
-                );
-              })}
+              {cur ? (
+                <div class="trial open">
+                  <b>{cur.name}</b> <small class="muted">+{cur.xp} XP{s!.trials.includes(cur.id) ? '' : ` · title: ${cur.title}`}</small>
+                  <div><small>{trialText(content, cur)} ({num(curProg!.have)}/{num(curProg!.need)})</small></div>
+                </div>
+              ) : <small class="muted">{waitText(trialWait(content, player, id), 'New trial')}</small>}
+              <b>Passed</b>
+              {trials.filter((t) => s!.trials.includes(t.id)).map((t) => (
+                <div class="trial done"><b>✓ {t.name}</b> <small class="muted">title: {t.title}</small></div>
+              ))}
+              {!trials.some((t) => s!.trials.includes(t.id)) && <small class="muted">No titles yet.</small>}
             </div>
             {key && <Donate keyName={key} label={def.short} />}
           </>
@@ -228,25 +231,24 @@ export function contractText(content: Content, c: NonNullable<Content['guilds']>
   }
 }
 
+const waitText = (hunts: number, what: string) => (hunts > 0 ? `${what} in ${num(hunts)} hunt${hunts === 1 ? '' : 's'}.` : 'No contracts posted in this area.');
+
 function ContractList({ guild, location }: { guild: string; location: string }) {
   const { content, data, player } = useGame();
   const s = player.guilds!;
-  const list = content.guilds!.contracts.filter((c) => c.guild === guild && c.location === location);
   const cur = currentContract(content, player, guild, location);
+  const pr = cur ? contractProgress(content, player, cur) : null;
+  const finished = s.slots?.[`${guild}:${location}`]?.n ?? 0;
   return (
     <div class="card stack">
       <b>{data.locations.get(location)?.name}</b>
-      {list.map((c) => {
-        const done = s.done.includes(c.id);
-        const pr = contractProgress(content, player, c);
-        const here = cur?.id === c.id;
-        return (
-          <div class={`contract ${done ? 'done' : here ? 'open' : 'later'}`}>
-            <div><b>{done ? '✓ ' : ''}{c.name}</b> <small class="muted">+{c.xp} XP{c.bench ? ` · ${content.guilds!.benches.find((b) => b.type === c.bench)?.name}` : ''}</small></div>
-            <small>{contractText(content, c)}{here && ` (${num(pr.have)}/${num(pr.need)})`}</small>
-          </div>
-        );
-      })}
+      {cur && pr ? (
+        <div class="contract open">
+          <div><b>{cur.name}</b> <small class="muted">+{cur.xp} XP{cur.bench ? ` · ${content.guilds!.benches.find((b) => b.type === cur.bench)?.name}` : ''}</small></div>
+          <small>{contractText(content, cur)} ({num(pr.have)}/{num(pr.need)})</small>
+        </div>
+      ) : <small class="muted">{waitText(contractWait(content, player, guild, location), 'New contract')}</small>}
+      {finished > 0 && <small class="muted">{finished} finished here</small>}
     </div>
   );
 }

@@ -398,6 +398,10 @@ export const GuildsFile = z.object({
   opensOn: z.string(),
   /** XP for each level, level 1 first. */
   xpTable: z.array(z.number().int().positive()).min(1),
+  /** Hunts before a guild posts its next contract in an area, after one is finished. */
+  contractCooldown: z.number().int().positive(),
+  /** Hunts before a guild posts its next trial. */
+  trialCooldown: z.number().int().positive(),
   /** Hunts between guild switches (and between bench focus changes). */
   switchCooldown: z.number().int().nonnegative(),
   xp: z.object({ catch: z.number(), freedBoss: z.number(), fitMult: z.number(), secondBench: z.number() }),
@@ -418,7 +422,7 @@ export const GuildsFile = z.object({
     power: z.number().positive(), gold: z.number().int().nonnegative(), parts: z.record(z.string(), z.number().int().positive()),
   })),
   contracts: z.array(z.object({ id: z.string(), guild: z.string(), location: z.string(), name: z.string(), xp: z.number().int().positive(), rule: GuildRule, bench: PowerType.optional() })),
-  trials: z.array(z.object({ id: z.string(), guild: z.string(), name: z.string(), title: z.string(), xp: z.number().int().positive(), rule: GuildRule, bench: PowerType.optional(), text: z.string().optional() })),
+  trials: z.array(z.object({ id: z.string(), guild: z.string(), name: z.string(), title: z.string(), xp: z.number().int().positive(), rule: GuildRule, bench: PowerType.optional(), text: z.string().optional(), repeat: z.boolean().optional() })),
 });
 export type GuildsFile = z.infer<typeof GuildsFile>;
 export type GuildRule = z.infer<typeof GuildRule>;

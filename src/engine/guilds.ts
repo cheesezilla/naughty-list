@@ -23,16 +23,24 @@ export interface GuildState {
   contracts: Record<string, number>;
   /** Trust level when a trust contract started. */
   cbase: Record<string, number>;
-  /** Contracts and trials finished. */
+  /** Contracts finished (repeats included) and trials passed at least once (these earned their title). */
   done: string[];
   trials: string[];
   /** Traps tuned at a bench. */
   tuned: string[];
+  /** Contract slots (`guild:location`): how many were finished, the last one, and the hunt of the last finish (it starts the cooldown). */
+  slots?: Record<string, SlotState>;
+  /** The same for trials, by guild id. */
+  tslots?: Record<string, SlotState>;
+  /** A trial posted again counts from the totals when it was posted. */
+  tbase?: Record<string, number>;
   /** Trust from Carol of Thanks, paid out on the next catch in that area. */
   bonusTrust?: Record<string, number>;
   /** Deep Freeze: the boss that escaped and how many chills it carries. */
   chill?: { imp: string; n: number };
 }
+
+export interface SlotState { n: number; last: string; at: number }
 
 export const guildsOf = (p: PlayerState): GuildState =>
   (p.guilds ??= { xp: {}, donated: {}, contracts: {}, cbase: {}, done: [], trials: [], tuned: [] });
@@ -230,9 +238,52 @@ export interface GuildHuntContext {
   trapType: string | null;
 }
 
-/** The next unfinished contract a guild posts in a location. */
+/** A stable pseudo-random number from a key and a count, so a posting never changes between screens and hunts. */
+function roll(key: string, n: number): number {
+  let h = 2166136261 ^ n;
+  for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 16777619);
+  h = Math.imul(h ^ (h >>> 15), 2246822507);
+  return ((h ^ (h >>> 13)) >>> 0) / 4294967296;
+}
+
+const contractSlot = (guild: string, location: string) => `${guild}:${location}`;
+
+/** Hunts until a guild posts its next contract in an area (0 when one is posted). */
+export function contractWait(content: Content, p: PlayerState, guild: string, location: string): number {
+  const sl = p.guilds?.slots?.[contractSlot(guild, location)];
+  if (!sl || !content.guilds) return 0;
+  return Math.max(0, sl.at + content.guilds.contractCooldown - p.stats.hunts);
+}
+
+/** The contract a guild has posted in a location: a random one from its pool, a new one after each finish and a cooldown. */
 export function currentContract(content: Content, p: PlayerState, guild: string, location: string) {
-  return content.guilds?.contracts.find((c) => c.guild === guild && c.location === location && !p.guilds?.done.includes(c.id));
+  if (contractWait(content, p, guild, location) > 0) return undefined;
+  const pool = content.guilds?.contracts.filter((c) => c.guild === guild && c.location === location) ?? [];
+  const key = contractSlot(guild, location);
+  const sl = p.guilds?.slots?.[key];
+  const from = pool.length > 1 ? pool.filter((c) => c.id !== sl?.last) : pool;
+  return from[Math.floor(roll(key, sl?.n ?? 0) * from.length)];
+}
+
+type Trial = NonNullable<Content['guilds']>['trials'][number];
+
+/** A trial that was passed can be posted again only if it counts a stretch of play, not a one-off milestone. */
+const repeatable = (t: Trial) => t.repeat ?? (t.rule.type === 'stat' || t.rule.type === 'catch_with');
+
+/** Hunts until a guild posts its next trial (0 when one is posted). */
+export function trialWait(content: Content, p: PlayerState, guild: string): number {
+  const sl = p.guilds?.tslots?.[guild];
+  if (!sl || !content.guilds) return 0;
+  return Math.max(0, sl.at + content.guilds.trialCooldown - p.stats.hunts);
+}
+
+/** The trial a guild has posted: random among those not passed yet and the repeatable ones, never the same twice in a row. */
+export function currentTrial(content: Content, p: PlayerState, guild: string): Trial | undefined {
+  if (trialWait(content, p, guild) > 0) return undefined;
+  const sl = p.guilds?.tslots?.[guild];
+  const all = content.guilds?.trials.filter((t) => t.guild === guild && (!p.guilds?.trials.includes(t.id) || repeatable(t))) ?? [];
+  const from = all.length > 1 ? all.filter((t) => t.id !== sl?.last) : all;
+  return from[Math.floor(roll(`trial:${guild}`, sl?.n ?? 0) * from.length)];
 }
 
 function ruleMet(rule: GuildRule, ctx: GuildHuntContext): boolean {
@@ -256,11 +307,18 @@ export function contractProgress(content: Content, p: PlayerState, c: NonNullabl
   }
 }
 
-type Trial = NonNullable<Content['guilds']>['trials'][number];
+/** The lifetime total a counting trial reads (0 for the others). */
+function trialTotal(content: Content, p: PlayerState, t: Trial): number {
+  const r = t.rule;
+  if (r.type === 'catch_with') return (p.tally ?? {})[`cw:${r.imp}:${r.trapType}`] ?? 0;
+  if (r.type === 'stat') return r.stat === 'grands' ? (p.events?.grands ?? 0) : statValue(content, p, r.stat as never);
+  return 0;
+}
 
-/** Progress on a trial: lifetime counters and live values. */
+/** Progress on a trial: lifetime counters and live values. A trial passed before counts from when it was posted again. */
 export function trialProgress(content: Content, p: PlayerState, t: Trial): { have: number; need: number } {
   const r = t.rule;
+  const base = p.guilds?.trials.includes(t.id) ? p.guilds.tbase?.[t.id] ?? trialTotal(content, p, t) : 0;
   const data = gameData(content);
   const tl = p.tally ?? {};
   const cap = (have: number, need: number) => ({ have: Math.min(need, have), need });
@@ -275,8 +333,8 @@ export function trialProgress(content: Content, p: PlayerState, t: Trial): { hav
       return { have: traps.filter((i) => (tl[`craft:${i!.id}`] ?? 0) > 0).length, need: traps.length };
     }
     case 'trust_areas': return cap(content.locations.filter((l) => trustLevel(content, trustPoints(p, l.id)).level >= r.level).length, r.n);
-    case 'catch_with': return cap(tl[`cw:${r.imp}:${r.trapType}`] ?? 0, r.n);
-    case 'stat': return cap(r.stat === 'grands' ? (p.events?.grands ?? 0) : statValue(content, p, r.stat as never), r.n);
+    case 'catch_with': return cap(trialTotal(content, p, t) - base, r.n);
+    case 'stat': return cap(trialTotal(content, p, t) - base, r.n);
     default: return { have: 0, need: 1 };
   }
 }
@@ -333,18 +391,27 @@ export function guildAfterHunt(content: Content, p: PlayerState, ctx: GuildHuntC
     }
     if (done) {
       s.done.push(c.id);
+      delete s.contracts[c.id];
+      delete s.cbase[c.id];
+      const slot = contractSlot(c.guild, c.location);
+      (s.slots ??= {})[slot] = { n: (s.slots[slot]?.n ?? 0) + 1, last: c.id, at: p.stats.hunts };
       gain(content, s, keyOf(c.guild, c.bench), c.xp, notes);
       notes.push({ type: 'contract', id: c.id, guild: c.guild, xp: c.xp, text: `${nameOf(content, c.guild)} contract done: ${c.name}` });
     }
   }
-  // Trials.
-  for (const t of g.trials) {
-    if (s.trials.includes(t.id)) continue;
+  // Trials: one posted per guild, a new random one after a long cooldown.
+  for (const guild of g.guilds) {
+    const t = currentTrial(content, p, guild.id);
+    if (!t) continue;
+    const again = s.trials.includes(t.id);
+    if (again) (s.tbase ??= {})[t.id] ??= trialTotal(content, p, t);
     const { have, need } = trialProgress(content, p, t);
     if (have < need) continue;
-    s.trials.push(t.id);
+    if (!again) s.trials.push(t.id);
+    if (s.tbase) delete s.tbase[t.id];
+    (s.tslots ??= {})[guild.id] = { n: (s.tslots[guild.id]?.n ?? 0) + 1, last: t.id, at: p.stats.hunts };
     gain(content, s, keyOf(t.guild, t.bench), t.xp, notes);
-    notes.push({ type: 'trial', id: t.id, guild: t.guild, xp: t.xp, text: `${nameOf(content, t.guild)} trial passed: ${t.name}. Title earned: ${t.title}` });
+    notes.push({ type: 'trial', id: t.id, guild: t.guild, xp: t.xp, text: `${nameOf(content, t.guild)} trial passed: ${t.name}.${again ? '' : ` Title earned: ${t.title}`}` });
   }
   return notes;
 }
@@ -511,5 +578,20 @@ export function forgeMaster(content: Content, player: PlayerState, masterId: str
   const s = guildsOf(p);
   s.tuned = s.tuned.filter((x) => x !== m.of);
   bump(p, 'forged');
+  return { ok: true, player: p };
+}
+
+/** Admin testing tool: sets a guild (or one Tinkers bench) to an exact level by setting its XP to that level's threshold. */
+export function adminGuildLevel(content: Content, player: PlayerState, key: string, level: number): ActionResult {
+  const g = content.guilds;
+  if (!g) return fail('There are no guilds yet.');
+  const valid = g.guilds.some((x) => x.id === key && x.id !== 'tinkers') || g.benches.some((b) => !b.locked && benchKey(b.type) === key);
+  if (!valid) return fail('No such guild.');
+  if (!Number.isInteger(level) || level < 0 || level > g.xpTable.length) return fail(`Pick a level from 0 to ${g.xpTable.length}.`);
+  const p = structuredClone(player);
+  const s = guildsOf(p);
+  if (!s.open) { s.open = true; }
+  s.xp[key] = g.xpTable.slice(0, level).reduce((a, b) => a + b, 0);
+  s.donated[key] = 0;
   return { ok: true, player: p };
 }
