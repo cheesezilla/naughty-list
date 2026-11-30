@@ -247,7 +247,27 @@ export const Constants = z.object({
   events: z.object({
     enabled: z.boolean(),
     chancePerHunt: chance, minHunts: z.number().int().nonnegative(), minGap: z.number().int().nonnegative(),
-    grandBase: chance, grandPerBoon: chance,
+  }),
+  /** Santa's trust: a slow track per area, filled by catches there. Each level adds a Cheer perk that works only in that area; the last level also pays a Grand Gift, and every `overflowEvery` points after it pays another. */
+  trust: z.object({
+    enabled: z.boolean(),
+    points: z.object({ common: z.number().nonnegative(), uncommon: z.number().nonnegative(), rare: z.number().nonnegative(), miniboss: z.number().nonnegative(), boss: z.number().nonnegative() }),
+    levels: z.array(z.object({
+      at: z.number().int().positive(), name: z.string().min(1), text: z.string().min(1),
+      /** Cheer pips the meter starts with on arriving in the area. */
+      startPips: z.number().int().nonnegative().default(0),
+      /** Chance that a miss costs 1 less pip (levels add up, at most 1). */
+      escapeChance: z.number().min(0).max(1).default(0),
+      /** After picking a boon, misses cost no pips for this many hunts (the longest level wins). */
+      steady: z.number().int().nonnegative().default(0),
+      /** Boons last this fraction longer. */
+      longer: z.number().nonnegative().default(0),
+      /** Extra pips on rare, mini boss and boss catches. */
+      bigPips: z.number().int().nonnegative().default(0),
+      /** Reaching this level also pays a Grand Gift. */
+      grand: z.boolean().default(false),
+    })).min(1),
+    overflowEvery: z.number().int().positive(),
   }),
   stamina: z.object({
     enabled: z.boolean(), name: z.string(), max: z.number().int().positive(), costPerHunt: z.number().int().nonnegative(),

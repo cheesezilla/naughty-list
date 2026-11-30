@@ -223,16 +223,15 @@ describe('events', () => {
     const notes = eventsAfterHunt(content, late, ctx(true), () => seq[Math.min(i++, seq.length - 1)]!);
     expect(notes[0]!.type).toBe('boon');
     expect(late.events!.pending).toBeTruthy();
-    expect(late.events!.grand).toBeCloseTo(0.18);
   });
 
-  it('answering a boon gives the gift, and a Grand Gift resets the favour', () => {
+  it('answering a boon gives the gift, and the admin tool can give a Grand Gift', () => {
     const p = fresh((q) => { eventsOf(content, q).pending = { id: 'cookie_tin' }; });
     const r = eventAction(content, p, 'a', seededRng(1));
     expect(r.ok && r.player.gold).toBe(p.gold + Math.round(8 * unitH(content, 'cookie_pantry')));
-    const g = forceEvent(content, fresh((q) => { eventsOf(content, q).grand = 0.6; }), 'grand', seededRng(3));
+    const g = forceEvent(content, fresh(), 'grand', seededRng(3));
     expect(g.note!.type).toBe('grand');
-    expect(g.player.events!.grand).toBeCloseTo(0.12);
+    expect(g.player.events!.grands).toBe(1);
   });
 
   it('a boss escape starts no event of its own', () => {
@@ -256,7 +255,7 @@ describe('events', () => {
     expect(ev).not.toHaveProperty('scrinch');
     expect(ev).not.toHaveProperty('tolls');
     expect(ev.buffs.map((b) => b.label)).toEqual(['Warm Mittens: +10% power']);
-    expect(ev.grand).toBe(0.3);
+    expect(ev).not.toHaveProperty('grand');
     expect(ev.boons).toBe(4);
     expect(() => hunt(content, p, () => 0.5)).not.toThrow();
     expect(eventAction(content, p, 'a', seededRng(1)).ok).toBe(false); // no pending card

@@ -3,6 +3,7 @@ import { gameData, itemOfKind } from './data.js';
 import { isPushing, type Mods } from './mods.js';
 import { duelStake } from './objectives.js';
 import type { ActionResult, PlayerState } from './player.js';
+import { trustPerks } from './trust.js';
 import { pickWeighted, type Rng } from './rng.js';
 
 /** The Cheer Meter, saved per player. Created on first use; a Start over wipes it with the rest of the save. */
@@ -17,6 +18,8 @@ export interface CheerState {
   /** Draws since one showed a rare or better / a legendary, for the pity rules. */
   sinceRare: number;
   sinceLegendary: number;
+  /** Hunts left of Steady Cheer (Santa's trust): misses cost no pips. */
+  steady?: number;
   /** The boon picked last time cannot appear in the next draw. */
   lastPicked?: string;
   /** An open draw: the cards are saved until one is picked. */
@@ -42,12 +45,13 @@ export function drawTier(content: Content, pips: number) {
 }
 
 /** Updates the meter after a hunt. Returns what changed, or undefined when the meter is off. */
-export function cheerAfterHunt(content: Content, p: PlayerState, imp: Imp, caught: boolean, mods: Mods): CheerNote | undefined {
+export function cheerAfterHunt(content: Content, p: PlayerState, imp: Imp, caught: boolean, mods: Mods, rng?: Rng): CheerNote | undefined {
   const c = content.constants.cheer;
   if (!c.enabled) return undefined;
   const s = cheerOf(p);
   const charm = itemOfKind(gameData(content), p.setup.charm, 'charm')?.cheer;
   const before = s.pips;
+  const perks = trustPerks(content, p, p.location);
   // A full meter waits for a cash-in; an open draw waits for a pick. Neither fills or drains.
   const locked = !!s.draw || (s.pips >= c.full && !s.held);
   let gained = 0, lost = 0;
@@ -55,13 +59,13 @@ export function cheerAfterHunt(content: Content, p: PlayerState, imp: Imp, caugh
     if (!locked) {
       // A Cheer charm adds at most one pip; Cheer Surge doubles the total.
       const add = Math.min(1, Math.max(charm?.all ?? 0, isBig(imp) ? charm?.rare ?? 0 : 0));
-      const total = s.pips + ((isBig(imp) ? c.bigCatchPips : c.catchPips) + add) * mods.pipMult * (isPushing(content, p) ? c.pushPipMult : 1);
+      const total = s.pips + ((isBig(imp) ? c.bigCatchPips + perks.bigPips : c.catchPips) + add) * mods.pipMult * (isPushing(content, p) ? c.pushPipMult : 1);
       s.pips = Math.min(s.held ? c.max : c.full, total);
       if (!s.held && total > c.full) s.carry += total - c.full;
       gained = s.pips - before;
     }
   } else if (!locked && !mods.freeEscape) {
-    const cost = Math.max(0, (s.held ? c.heldEscapePips : c.escapePips) - (charm?.escape ?? 0));
+    const cost = Math.max(0, (s.held ? c.heldEscapePips : c.escapePips) - (charm?.escape ?? 0) - (perks.escapeChance > 0 && rng && rng() < perks.escapeChance ? 1 : 0));
     s.pips = Math.max(0, s.pips - cost);
     lost = before - s.pips;
     if (s.pips < c.full) s.held = false;
@@ -77,7 +81,8 @@ export function resetCheerOnTravel(p: PlayerState): { pips: number; boons: numbe
   const s = p.cheer;
   if (!s) return null;
   const lost = { pips: s.pips, boons: s.active.length };
-  if (!lost.pips && !lost.boons && !s.held && !s.carry && !s.draw) return null;
+  if (!lost.pips && !lost.boons && !s.held && !s.carry && !s.draw && !s.steady) return null;
+  s.steady = 0;
   s.pips = 0; s.held = false; s.carry = 0; s.active = []; delete s.draw;
   return lost;
 }
@@ -86,6 +91,7 @@ export function resetCheerOnTravel(p: PlayerState): { pips: number; boons: numbe
 export function tickBoons(p: PlayerState): void {
   if (!p.cheer) return;
   for (const a of p.cheer.active) a.hunts -= 1;
+  if (p.cheer.steady) p.cheer.steady = Math.max(0, p.cheer.steady - 1);
   p.cheer.active = p.cheer.active.filter((a) => a.hunts > 0);
 }
 
@@ -181,11 +187,13 @@ export function cheerAction(content: Content, player: PlayerState, action: Cheer
       if (!boon || !s.draw.cards.includes(boon.id)) return { ok: false, error: 'Pick one of the cards on offer.' };
       // A boon picked while pushing may Surge and last much longer. One roll per pick, so the rng stream is untouched elsewhere.
       const surge = c.surgeChance > 0 && isPushing(content, p) && !boon.effect.bossDuel && rng() < c.surgeChance;
-      const base = (s.draw.longer ? Math.ceil(boon.hunts * (1 + c.longBoons)) : boon.hunts) * (s.draw.copies ?? 1);
+      const perks = trustPerks(content, p, p.location);
+      const base = Math.ceil(boon.hunts * (1 + (s.draw.longer ? c.longBoons : 0) + perks.longer)) * (s.draw.copies ?? 1);
       const hunts = surge ? Math.ceil(base * c.surgeMult) : base;
       const have = s.active.find((a) => a.id === boon.id);
       if (have) { have.hunts = hunts; if (surge) have.surge = true; else delete have.surge; } else s.active.push({ id: boon.id, hunts, ...(surge ? { surge: true } : {}) });
       s.lastPicked = boon.id;
+      if (perks.steady > 0) s.steady = Math.max(s.steady ?? 0, perks.steady);
       if ((s.draw.picks ?? 1) > 1) {
         // Overcharge: keep picking from what is left.
         s.draw = { ...s.draw, cards: s.draw.cards.filter((x) => x !== boon.id), picks: (s.draw.picks ?? 1) - 1 };

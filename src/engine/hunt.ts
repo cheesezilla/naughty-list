@@ -6,6 +6,7 @@ import { pickWeighted, type Rng } from './rng.js';
 import { afterHunt, objectiveState, duelStake, objectiveWeights, resetObjective, type ObjectiveResult } from './objectives.js';
 import { modsOf } from './mods.js';
 import { cheerAddPips, cheerAfterHunt, tickBoons, type CheerNote } from './cheer.js';
+import { trustAfterCatch } from './trust.js';
 import { eventsAfterHunt, tickBuffs, useBuff, type EventNote } from './events.js';
 
 export interface JournalEntry {
@@ -263,7 +264,7 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
 
   // Cheer Meter and events: after the hunt, boons and buffs count down, then the meter moves and events roll.
   const caught = entry.outcome === 'catch';
-  const cheer = cheerAfterHunt(content, p, imp, caught, mods);
+  const cheer = cheerAfterHunt(content, p, imp, caught, mods, rng);
   if (cheer) entry.cheer = cheer;
   if (entry.objective?.orders && content.constants.cheer.enabled) {
     const extra = cheerAddPips(content, p, content.constants.cheer.orderPips * entry.objective.orders);
@@ -274,7 +275,7 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
   }
   tickBoons(p);
   tickBuffs(p);
-  const notes = eventsAfterHunt(content, p, { imp, caught, trapType: stats.type }, rng);
+  const notes = [...(caught ? trustAfterCatch(content, p, imp, rng) : []), ...eventsAfterHunt(content, p, { imp, caught, trapType: stats.type }, rng)];
   if (notes.length) entry.events = notes;
   if (p.setup.bait) entry.baitLeft = { item: p.setup.bait, amount: count(p, p.setup.bait) };
   return { ok: true, player: p, entry };

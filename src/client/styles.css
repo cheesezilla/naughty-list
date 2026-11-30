@@ -650,6 +650,13 @@ body.pillaged .hunt-btn { animation: pillage-shake 0.45s ease-in-out; }
 .event-note { margin-top: 4px; font-size: 13px; padding: 4px 8px; border-radius: 8px; background: var(--gold-soft); }
 .event-note.cheer { background: var(--green-soft); }
 .event-note.grand { background: #fff1c2; }
+.event-note.trust { background: var(--green-soft); }
+.trust-perks { list-style: none; margin: 6px 0 0; padding: 0; font-size: 12px; color: #6b5a44; }
+.trust-perks li { padding: 2px 0; opacity: .7; }
+.trust-perks li.on { opacity: 1; color: #2f6b3a; }
+.trust-perks li b { display: inline-block; min-width: 34px; }
+.trust-perks li.next { opacity: 1; color: #2b1d14; background: #fff3cf; border-radius: 6px; padding: 3px 4px; }
+.trust-next { margin: 0 4px; font-size: 10px; font-weight: 800; background: #e0b64a; color: #2b1d14; border-radius: 8px; padding: 1px 5px; }
 
 /* ---------- UI polish: early shimmer, ladder layout, meters, boon auras ---------- */
 .nc-frame { position: relative; overflow: hidden; }
@@ -797,3 +804,8 @@ body.pillaged .hunt-btn { animation: pillage-shake 0.45s ease-in-out; }
 
 .hot-cocoa-red { color: var(--red); font-weight: 700; }
 .log-row .thief-line { color: var(--red); }
+
+.trust-strip { display: flex; align-items: center; gap: 8px; width: 100%; box-sizing: border-box; padding: 4px 12px; min-height: 28px; border: 0; background: #1b4d3b; color: #fdf8ef; font: inherit; font-size: 12px; cursor: pointer; text-align: left; }
+.trust-strip-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trust-strip-lv { font-weight: 800; color: #ffd76a; }
+.trust-strip-bar { flex: none; width: 90px; height: 8px !important; background: rgba(255,255,255,.25); }
