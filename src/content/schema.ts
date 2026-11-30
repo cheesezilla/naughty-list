@@ -229,6 +229,8 @@ export const Constants = z.object({
     surgeChance: chance.default(0), surgeMult: z.number().positive().default(1),
     /** Meter pips from a catch count this many times over while pushing, so a push can fill the meter. */
     pushPipMult: z.number().positive().default(1),
+    /** Boss Duel needs at least this much of the area's objective at stake (0 to 1) to be drawn and to fire. */
+    duelMinStake: z.number().min(0).max(1).default(0),
     /** Draws without a rare (or better) / without a legendary before one card is forced. */
     pity: z.object({ rare: z.number().int().positive(), legendary: z.number().int().positive() }),
     /** Draw table by pips: the last row whose `from` is at most the meter's pips applies. */
@@ -339,7 +341,7 @@ export const BoonEffect = z.object({
   goldMult: z.number().optional(), pointsMult: z.number().optional(), freeBait: z.boolean().optional(),
   powerMult: z.number().optional(), luckAdd: z.number().optional(), allureBonus: z.number().optional(),
   noPillage: z.boolean().optional(), rareMult: z.number().optional(), lootMult: z.number().optional(), minLoot: z.number().int().optional(),
-  mulligan: z.boolean().optional(), bossBell: z.boolean().optional(), pipMult: z.number().optional(), freeEscape: z.boolean().optional(),
+  mulligan: z.boolean().optional(), bossDuel: z.object({ power: z.number().positive(), cooldown: z.number().int().nonnegative() }).optional(), pipMult: z.number().optional(), freeEscape: z.boolean().optional(),
 }).strict();
 export const Boon = z.object({
   id, name: z.string(), rarity: z.enum(['common', 'rare', 'legendary']), hunts: z.number().int().positive(),

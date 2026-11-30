@@ -100,7 +100,7 @@ Elves: Tin Whistler, Hoarse Caroller, Mistletoe Mumbler, Silver Piper, Choirmast
 
 ## Elves and bosses
 
-Tiers: **common** and **uncommon** fill most hunts, **rare** elves are about 5%, **mini bosses** and **bosses** only appear through each area's objective (or Boss Bell). Effectiveness: weak ×1.5, resists ×0.5, immune ×0 (cannot be caught by that type); unlisted types are normal.
+Tiers: **common** and **uncommon** fill most hunts, **rare** elves are about 5%, **mini bosses** and **bosses** only appear through each area's objective (or Boss Duel for bosses). Effectiveness: weak ×1.5, resists ×0.5, immune ×0 (cannot be caught by that type); unlisted types are normal.
 
 ### Cookie Pantry
 
@@ -363,7 +363,7 @@ A streak meter built into the **Hunt button**: ten segments along its bottom edg
 - **Pity:** after 3 draws with no rare or better one is guaranteed; after 8 draws with no legendary one is guaranteed.
 - **Overcharge:** instead of cashing in, **Hold** the charge up to 15 pips for a better draw (Warm 11-12, Hot 13-14, Blazing 15 with 4 cards and a reroll). While held, an escape costs −5.
 - **Cheer charms** (Cheer Bauble, Tinsel, Gold Star) fill the meter faster.
-- **Bait matters:** boons are built for your big hunts. With **premium bait** armed their bonuses count at **150%** and catches fill the meter **twice as fast**; with budget bait they count at **50%**. A boon you pick with premium bait armed has a **25% chance to Surge** and last twice as many hunts. A full meter waits for you, so you can bank it and cash in as you start using premium bait. Boons that just switch something on (Free Bait, Cosy Mittens, Mulligan, Boss Bell) are not scaled. The table shows the base values: a +30% boon is +45% with premium bait and +15% with budget bait.
+- **Bait matters:** boons are built for your big hunts. With **premium bait** armed their bonuses count at **150%** and catches fill the meter **twice as fast**; with budget bait they count at **50%**. A boon you pick with premium bait armed has a **25% chance to Surge** and last twice as many hunts. A full meter waits for you, so you can bank it and cash in as you start using premium bait. Boons that just switch something on (Free Bait, Cosy Mittens, Mulligan, Boss Duel) are not scaled. The table shows the base values: a +30% boon is +45% with premium bait and +15% with budget bait.
 
 | Boon                 | Rarity    | Lasts   | Effect                                                                             |
 |----------------------|-----------|---------|------------------------------------------------------------------------------------|
@@ -379,7 +379,7 @@ A streak meter built into the **Hunt button**: ten segments along its bottom edg
 | **Points Parade**    | Rare      | 5 hunts | Rank points from catches x2.                                                       |
 | **Mulligan**         | Rare      | 5 hunts | An escape is rolled again once; the better result counts.                          |
 | **Santa's Blessing** | Legendary | 3 hunts | A huge trap power boost (x2.5). Strong gear and the right power type still matter. |
-| **Boss Bell**        | Legendary | 1 hunts | The next hunt meets this area's boss (or its strongest mini boss).                 |
+| **Boss Duel**        | Legendary | 1 hunt | The next hunt is a duel with this area's boss, enraged (2x power). Only gear counts: no temporary power boons. Win or lose, your orders or sleigh run in this area reset to 0. It only shows up when you have built real progress (about a third of the way to the boss) or, in the Wrapping Room, have a crafted ladder bait armed. 30-hunt cooldown. |
 | **Cheer Surge**      | Legendary | 5 hunts | Meter pips from catches x2 and escapes cost nothing.                               |
 
 ## Random events
@@ -615,7 +615,7 @@ Commons: Ribbon Tangler (weak Frost), Tape Biter and Bow Burglar (weak Starlight
 | Bait tier 1 | Glitter Gumdrop (24 g), the Wrapping Room's budget bait. Commons drop Sugar Twist and Candied Peel. |
 | Bait tier 2 | 2 Sugar Twist + 1 Candied Peel + 90 g = 3 **Ribbon Candy**. Draws Glitterbug (Sugar Glass 50%) and Spoolwick (always a Golden Ribbon). |
 | Bait tier 3 | 1 Sugar Glass + 1 Golden Ribbon + 200 g = 2 **Golden Bow Bonbons**. The only bait that draws Shredwell (half of visits). Craft 4 to 6, because she steals bait when she escapes. |
-| Boss gear | Madame Shredwell is tough without Carol. With the rank 2 setup (Star Lantern or Icicle Jar on a Candy Cane Platform) she is about 10 to 13%. A Carol Horn on the same platform gives about 30%, 31% with a Mistletoe Charm; a Toffee Anvil base adds a couple of points. Use a Cheer boon (Santa's Blessing, Boss Bell) and craft plenty of Bonbons, because she steals bait when she escapes.
+| Boss gear | Madame Shredwell is tough without Carol. With the rank 2 setup (Star Lantern or Icicle Jar on a Candy Cane Platform) she is about 10 to 13%. A Carol Horn on the same platform gives about 30%, 31% with a Mistletoe Charm; a Toffee Anvil base adds a couple of points. Use a Cheer boon (Santa's Blessing) and craft plenty of Bonbons, because she steals bait when she escapes.
 ### 3. Toy Workshop (rank 3)
 
 Commons: Cog Pincher and Stuffing Ripper (weak Clockwork), Paint Smudger (weak Starlight). Rare Wind-up Elf (weak Clockwork, immune to Frost). Mini boss Hammerhand and boss General Grimbolt come through the order board. Farm with Gingersnap (150 g); Peppermint Bark (450 g) is the premium bait for pushes.
@@ -670,8 +670,8 @@ Commons: Hay Hoarder and Bell Thief (weak Frost), Harness Snipper (weak Clockwor
 
 - Catches fill pips (1 each, 2 for a rare, mini boss or boss). An escape costs 3. At 10 pips, cash in: pick 1 of 3 boons.
 - **Usually cash in at 10.** Lucky Stocking, Sweet Tooth, Double Haul and Free Bait suit steady gold hunting.
-- **Hold only just before a boss attempt.** Hold to 13 or more, then cash in right before Shredwell, Grimbolt or Cinderhoof. Hot and Blazing draws favour rares and legendaries (Santa's Blessing x2.5 power for 3 hunts, Cocoa Rush x1.5, Boss Bell). At 15 you get 2 rare or legendary cards, a reroll and a perk such as two Santa's Blessings back to back (six boss hunts at x2.5). While held above 10, an escape costs 5, so do not hold while farming hard commons.
-- **Boss Bell** makes the next hunt the room's boss. It skips the Bonbon ladder, the Rush order and the Sleigh Run, so save it for a boss and pair it with a Blessing.
+- **Hold only just before a boss attempt.** Hold to 13 or more, then cash in right before Shredwell, Grimbolt or Cinderhoof. Hot and Blazing draws favour rares and legendaries (Santa's Blessing x2.5 power for 3 hunts, Cocoa Rush x1.5). At 15 you get 2 rare or legendary cards, a reroll and a perk such as two Santa's Blessings back to back (six boss hunts at x2.5). While held above 10, an escape costs 5, so do not hold while farming hard commons.
+- **Boss Duel** is a gamble: the boss is enraged (2x power) and no temporary power boons help, only your gear. Win and you get the boss prize and key without the objective, but win or lose this area's orders or sleigh progress go back to 0 (the Bonbon ladder has none to lose). It only appears when you have real progress to lose and has a 30-hunt cooldown. Bring your best trap, base and charm and a good bait.
 - Cheer charms (Cheer Bauble, Tinsel, Gold Star) fill the meter faster but use the charm slot: wear one for everyday hunting, then swap back to the Wind-up Key Charm for bosses.
 
 ### The last elves

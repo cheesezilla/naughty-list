@@ -1,6 +1,7 @@
 import type { Boon, Content, Imp } from '../content/schema.js';
 import { gameData, itemOfKind } from './data.js';
 import { isPushing, type Mods } from './mods.js';
+import { duelStake } from './objectives.js';
 import type { ActionResult, PlayerState } from './player.js';
 import { pickWeighted, type Rng } from './rng.js';
 
@@ -88,11 +89,17 @@ export function tickBoons(p: PlayerState): void {
   p.cheer.active = p.cheer.active.filter((a) => a.hunts > 0);
 }
 
-/** Boons that can be drawn right now: Boss Bell needs a mini boss or boss in the current location. */
+/** Boons that can be drawn right now: Boss Duel needs a boss in the current location, is not already in play and is not cooling down. */
 function eligible(content: Content, p: PlayerState): Boon[] {
   const loc = gameData(content).locations.get(p.location);
-  const hasBoss = !!loc?.imps.some((i) => i.tier === 'miniboss' || i.tier === 'boss');
-  return content.boons.filter((b) => b.id !== p.cheer?.lastPicked && (!b.effect.bossBell || hasBoss));
+  const hasBoss = !!loc?.imps.some((i) => i.tier === 'boss');
+  const last = p.tally?.bossDuelHunt;
+  return content.boons.filter((b) => {
+    if (b.id === p.cheer?.lastPicked) return false;
+    const d = b.effect.bossDuel;
+    if (!d) return true;
+    return hasBoss && !!loc && duelStake(content, p, loc) >= content.constants.cheer.duelMinStake && !p.cheer?.active.some((a) => a.id === b.id) && (last === undefined || p.stats.hunts - last > d.cooldown);
+  });
 }
 
 /** Draws the cards for the meter's current pips, with the pity rules, and updates the pity counters on `p`. */
@@ -173,7 +180,7 @@ export function cheerAction(content: Content, player: PlayerState, action: Cheer
       const boon = content.boons.find((b) => b.id === boonId);
       if (!boon || !s.draw.cards.includes(boon.id)) return { ok: false, error: 'Pick one of the cards on offer.' };
       // A boon picked while pushing may Surge and last much longer. One roll per pick, so the rng stream is untouched elsewhere.
-      const surge = c.surgeChance > 0 && isPushing(content, p) && !boon.effect.bossBell && rng() < c.surgeChance;
+      const surge = c.surgeChance > 0 && isPushing(content, p) && !boon.effect.bossDuel && rng() < c.surgeChance;
       const base = (s.draw.longer ? Math.ceil(boon.hunts * (1 + c.longBoons)) : boon.hunts) * (s.draw.copies ?? 1);
       const hunts = surge ? Math.ceil(base * c.surgeMult) : base;
       const have = s.active.find((a) => a.id === boon.id);
