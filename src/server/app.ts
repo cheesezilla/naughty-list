@@ -288,6 +288,8 @@ export async function buildApp(opts: AppOptions): Promise<FastifyInstance> {
       const rows = store.tx(() => {
         store.savePlayer(userId, r.player, t);
         const out: JournalRow[] = [store.addJournal(userId, r.player.stats.hunts, r.entry, t)];
+        const sl = r.entry.objective?.sleigh;
+        if (sl) out.push(store.addJournal(userId, r.player.stats.hunts, { type: 'objective', location: r.player.location, action: sl.result, readiness: sl.readiness, launches: sl.launches, of: sl.of, boss: sl.boss, gold: sl.gold, items: sl.items }, t, 'event'));
         if (earned) out.push(store.addJournal(userId, r.player.stats.hunts, earned, t, 'event'));
         return out;
       });

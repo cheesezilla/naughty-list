@@ -10,6 +10,8 @@ export type GameEvent =
   | { type: 'arrival'; location: string }
   /** A player action on a location's loop. */
   | { type: 'objective'; location: string; action: 'start_run' | 'abandon_run' | 'rush_order' }
+  /** A sleigh run ended: it launched (`boss` is set when the boss attacks next) or ran out of time. */
+  | { type: 'objective'; location: string; action: 'launch' | 'fail'; readiness: number; launches: number; /** Launches needed before the boss comes. */ of: number; /** The boss's name, set when it attacks next. */ boss?: string; gold: number; items?: { item: string; amount: number }[] }
   /** Achievements earned by the hunt or action just before it. `backfill` marks badges awarded to a save from before achievements. */
   | { type: 'achievement'; ids: string[]; backfill?: boolean; /** Free items the badges gave (item id → amount). */ rewards?: Record<string, number> }
   /** The intro letter (content/story.json), logged when a game starts: sign-up and Start over. */

@@ -6,6 +6,8 @@ Each version's section is also the text of its GitHub Release, so write it for p
 
 ## [Unreleased]
 
+- The hunt log shows a sleigh launch or a failed sleigh run as its own entry instead of text on the elf catch.
+
 ## [1.1.1] - 2026-11-30
 
 Boss Duel replaces the Boss Bell, and Santa's trust replaces Santa's favour.
