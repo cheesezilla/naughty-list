@@ -415,13 +415,13 @@ A slow track, one per area, that never goes down. **Every catch in an area earns
 
 | Level | Trust | Perk (in that area)                                                                                          |
 |-------|-------|--------------------------------------------------------------------------------------------------------------|
-| 1     | 100   | **Warm Welcome**: start every visit with 1 Cheer pip.                                                         |
-| 2     | 250   | **Gentle Hands**: a miss has a 50% chance to cost 1 less Cheer pip.                                                           |
-| 3     | 450   | **Steady Cheer**: after you pick a boon, misses cost no Cheer pips for 10 hunts.                              |
-| 4     | 700   | **Lasting Joy**: boons last 25% longer.                                                                       |
-| 5     | 1,000 | **Cheer Master**: rare, mini boss and boss catches add 1 more pip, Steady Cheer lasts 20 hunts, and Santa sends a Grand Gift. |
+| 1     | 300   | **Warm Welcome**: start every visit with 1 Cheer pip.                                                         |
+| 2     | 750   | **Gentle Hands**: a miss has a 50% chance to cost 1 less Cheer pip.                                                           |
+| 3     | 1,350 | **Steady Cheer**: after you pick a boon, misses cost no Cheer pips for 10 hunts.                              |
+| 4     | 2,100 | **Lasting Joy**: boons last 25% longer.                                                                       |
+| 5     | 3,000 | **Cheer Master**: rare, mini boss and boss catches add 1 more pip, Steady Cheer lasts 20 hunts, and Santa sends a Grand Gift. |
 
-After level 5, every further 300 trust in that area brings another Grand Gift. Expect levels 1 and 2 in each area as you play through, and level 5 only where you stay for a long time.
+After level 5, every further 900 trust in that area brings another Grand Gift. Expect level 1, and maybe 2, in the areas you spend a long time in, and level 5 only in an area you keep coming back to.
 
 ## Scrinch
 

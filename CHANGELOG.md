@@ -6,6 +6,8 @@ Each version's section is also the text of its GitHub Release, so write it for p
 
 ## [Unreleased]
 
+- Santa's trust levels now take three times as many catches: 300, 750, 1,350, 2,100 and 3,000 trust, with a Grand Gift every 900 trust after level 5.
+
 ## [1.1.1] - 2026-11-30
 
 Boss Duel replaces the Boss Bell, and Santa's trust replaces Santa's favour.
