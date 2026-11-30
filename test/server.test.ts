@@ -170,6 +170,21 @@ describe('server', () => {
     expect(r.feed).toEqual([]);
   });
 
+  it('shows another hunter\'s public profile with loadout, location and guild, and nothing private', async () => {
+    const admin = await signupAdmin();
+    await post('/api/hunt', {}, admin);
+    const sam = cookieOf(await post('/api/auth/signup', { username: 'sam', password: 'snowball99' }));
+    const r = await get('/api/hunters/eddy', sam);
+    expect(r.statusCode).toBe(200);
+    const p = r.json();
+    expect(p).toMatchObject({ username: 'eddy', you: false, rank: 1, points: 27, impsOnList: 1, guild: null });
+    expect(p.setup).toHaveProperty('trap');
+    expect(typeof p.location).toBe('string');
+    for (const k of ['gold', 'inventory', 'catches', 'password_hash']) expect(p).not.toHaveProperty(k);
+    expect((await get('/api/hunters/nobody', sam)).statusCode).toBe(404);
+    expect((await get('/api/hunters/eddy')).statusCode).toBe(401);
+  });
+
   it('keeps the speed-run tools admin-only and applies boosts only to the admin', async () => {
     const admin = await signupAdmin();
     const sam = cookieOf(await post('/api/auth/signup', { username: 'sam', password: 'snowball99' }));
