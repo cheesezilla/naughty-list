@@ -79,6 +79,12 @@ export function TravelScreen() {
           const missingKey = !open && needKey && !(player.keys ?? []).includes(needKey.id) ? needKey : undefined;
           const afterLoc = l.after ? content.locations.find((x) => x.id === l.after) : undefined;
           const needAfter = !open && afterLoc && !player.unlocked.includes(afterLoc.id) ? afterLoc : undefined;
+          // Act II: a branch area needs its key sets (a Seal is the set of both keys of a branch).
+          const keyName = (id: string) => content.locations.find((x) => x.key?.id === id)?.key?.name ?? id;
+          const seals = l.requires && l.requires.anyOf.length > 1 ? l.requires.anyOf.map((set, i) => ({ label: i === 0 ? 'Tide Seal' : 'Carol Seal', ok: set.every((k) => (player.keys ?? []).includes(k)), set })) : [];
+          const reqOk = !l.requires || l.requires.anyOf.some((set) => set.every((k) => (player.keys ?? []).includes(k)));
+          const missingReq = !open && !reqOk;
+          const baitsOwned = l.baits ? l.baits.reduce((n, id) => n + (player.inventory[id] ?? 0), 0) : 0;
           const bossName = needKey ? content.locations.find((x) => x.key?.id === needKey.id)?.imps.find((m) => m.tier === 'boss')?.name : undefined;
           return (
             <div class={`card loc-card ${here ? 'here' : ''} ${l.rank > player.rank ? 'locked' : ''}`}>
@@ -92,12 +98,18 @@ export function TravelScreen() {
                 {needAfter && <small>Opens once you have unlocked the {needAfter.name}.</small>}
                 {!open && l.rank > player.rank && <small><b>Needs rank {rankName}</b> ({num((content.ranks[l.rank - 1]?.points ?? 0) - player.points)} more points).{needKey && !missingKey ? ` You already have the ${needKey.name}.` : ''}</small>}
                 {needKey && <small>{missingKey ? `Needs the ${needKey.name}: catch ${bossName} to get it.` : `${needKey.name} found.`}</small>}
+                {l.branch && <small><b>{l.branch === 'tide' ? 'Under-Ice (Tide branch)' : l.branch === 'carol' ? 'Frost-Chime Spire (Carol branch)' : 'The Sunken Bell-Vault (both branches meet)'}</b></small>}
+                {seals.length > 0 && <small>{seals.map((x) => `${x.label} ${x.ok ? '✓' : '✗'}`).join(' · ')}: unlock with either Seal.</small>}
+                {l.requires && seals.length === 0 && !open && <small>{reqOk ? 'The Glacier Crest is yours.' : `Needs the ${keyName(l.requires.anyOf[0]![0]!)}: catch Cinderhoof to get it.`}</small>}
+                {l.requires && seals.length > 0 && !open && !reqOk && <small>A Seal is both boss keys of a branch: {l.requires.anyOf.map((set) => set.map(keyName).join(' + ')).join(', or ')}.</small>}
+                {l.baits && l.id !== 'cookie_pantry' && <small>You own {num(baitsOwned)} of this area's bait.</small>}
                 {l.baits && <small>Bait that works here: <b>{l.baits.map((id) => data.items.get(id)?.name ?? id).join(', ')}</b>. Any other bait always fails.</small>}
                 <span class="weak-row"><small>Best traps</small>{l.homeTypes.map((t) => <TypeMedal type={t} size={22} />)}</span>
               </div>
               {here ? <span class="pill gold">You are here</span>
                 : l.rank > player.rank ? <span class="small muted">Needs {rankName}</span>
                 : missingKey ? <span class="small muted">Needs key</span>
+                : missingReq ? <span class="small muted">Needs {seals.length ? 'a Seal' : 'the Crest'}</span>
                 : needAfter ? <span class="small muted">Needs {needAfter.name}</span>
                 : <button class="primary-btn" disabled={!open && player.gold < l.unlockCost}
                     onClick={async () => {

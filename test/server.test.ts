@@ -45,7 +45,7 @@ describe('server', () => {
     const h = await get('/api/health');
     expect(h.json()).toEqual({ ok: true, version: 'test' });
     expect(h.headers['x-app-version']).toBe('test');
-    expect((await get('/api/content')).json().locations).toHaveLength(5);
+    expect((await get('/api/content')).json().locations).toHaveLength(10);
     expect((await get('/api/setup-status')).json()).toEqual({ needsAdmin: true, signupsOpen: true });
   });
 
@@ -377,7 +377,7 @@ describe('economy reset', () => {
     expect(s.applyEconomyReset(reset, content.ranks)).toEqual({ capped: 2 });
     const after = s.player(rich)!;
     expect(after.gold).toBe(reset.goldByRank[3]);
-    expect(after.points).toBe(217000);
+    expect(after.points).toBe(217000 + Math.floor(reset.pointsGapShare * (content.ranks[5]!.points - 217000)));
     expect({ ...after, gold: 0, points: 0 }).toEqual({ ...before, gold: 0, points: 0 });
     expect(rankFor(content, after.points)).toBe(5);
     expect(s.player(mid)).toMatchObject({ gold: 100, points: 13_000 });

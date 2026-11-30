@@ -57,10 +57,40 @@ export const Imp = z.object({
   baitWeights: z.record(id, z.number().nonnegative()).optional(),
   effectiveness: z.partialRecord(PowerType, z.number().nonnegative()).optional(),
   loot: z.array(z.object({ item: id, chance, amount: z.number().int().positive().optional() })).optional(),
+  /** Only met while the area's own loop is in one of these phases (a tide, a pressure band, a pipe...). Missing: always. */
+  phases: z.array(id).optional(),
+  /** Choir Gallery: the Voice this elf lights when caught (`any` lights Vocal, or whichever Voice is still dark). */
+  lights: z.enum(['strings', 'bell', 'brass', 'vocal', 'any']).optional(),
+  /** Extras a catch pays: Cheer pips, Santa's trust, and progress on the area's own loop (Full Carols, Harmony Notes, Vault Lock). */
+  bonus: z.object({ pips: z.number().int().positive().optional(), trust: z.number().int().positive().optional(), progress: z.number().int().positive().optional() }).optional(),
   /** Replaces this imp's tier pillage rule, for example the bait thieves. */
   pillage: PillageRule.optional(),
   flavour: ImpFlavour.optional(),
 });
+
+/** What a phase of an area's own loop changes while it is active. Everything is optional; multipliers default to 1, additions to 0. */
+export const Fx = z.object({
+  /** Multiplies the elf's power (harder or easier catches). */
+  impPower: z.number().positive().optional(),
+  gold: z.number().positive().optional(), points: z.number().positive().optional(),
+  /** Multiplies the rare, mini boss and boss encounter weights. */
+  rare: z.number().positive().optional(),
+  /** Added to the setup's Allure rating after the cap. */
+  allure: z.number().optional(),
+  luck: z.number().positive().optional(), power: z.number().positive().optional(),
+  /** Multiplies loot chances and amounts. */
+  loot: z.number().positive().optional(),
+  /** Extra Santa's trust points per catch. */
+  trust: z.number().int().nonnegative().optional(),
+  noPillage: z.boolean().optional(),
+  /** `power` and `luck` only count for a trap of this type. */
+  onlyType: PowerType.optional(),
+  /** Short text for the panel. */
+  text: z.string().optional(),
+}).strict();
+export type Fx = z.infer<typeof Fx>;
+const fxMap = z.record(id, Fx);
+const bossPair = { miniboss: id, boss: id };
 
 /** A location's own loop. Counted in hunts, never in time. */
 export const Objective = z.discriminatedUnion('type', [
@@ -107,6 +137,56 @@ export const Objective = z.discriminatedUnion('type', [
     miniboss: id,
     boss: id,
   }),
+  /** Brine Shelf: a 12-hunt tide that ebbs, rises and floods; an Ice-Anchor holds it for a few hunts. */
+  z.object({
+    type: z.literal('tidal_cycle'),
+    /** Phases in order; each lasts until the next `from` (hunt number in the cycle, from 0). */
+    phases: z.array(z.object({ id, name: z.string(), from: z.number().int().nonnegative() })).min(2),
+    length: z.number().int().positive(),
+    anchorItem: id, anchorHunts: z.number().int().positive(),
+    /** Cheer pips when the tide turns. */
+    shiftPips: z.number().int().nonnegative(),
+    fx: fxMap, ...bossPair,
+  }),
+  /** Thermal Vents: Pressure climbs with every hunt; vent it to stay in a band, and a miss past 100 blows out. */
+  z.object({
+    type: z.literal('pressure_boiler'),
+    bands: z.array(z.object({ id, name: z.string(), from: z.number().int().nonnegative() })).min(2),
+    rise: z.object({ catch: z.number().nonnegative(), escape: z.number().nonnegative() }),
+    vent: z.object({ amount: z.number().int().positive(), cooldown: z.number().int().nonnegative() }),
+    /** A miss that would pass 100: Pressure falls to `reset` and the escaped elf takes `goldCap` x its gold (never below the gold floor). */
+    blowout: z.object({ reset: z.number().int().nonnegative(), goldCap: z.number().nonnegative() }),
+    fx: fxMap, ...bossPair,
+  }),
+  /** Chime Gallery: four Choir Voices light as elves are caught; a Full Carol pays a gift and calls a mini boss. Misses never undo a Voice. */
+  z.object({
+    type: z.literal('choir_board'),
+    /** Voices lit that open the Finale phase. */
+    finaleAt: z.number().int().positive(),
+    fx: fxMap,
+    gift: z.object({ gold: z.number().int().nonnegative(), trust: z.number().int().nonnegative(), item: id, amount: z.number().int().positive() }),
+    /** Full Carols before the boss comes. */
+    bossAfter: z.number().int().positive(),
+    ...bossPair,
+  }),
+  /** Organ Spire: pick one pipe (a stance); catches add Harmony Notes toward the boss. Catching on all three pipes in a cycle plays a Grand Chord. */
+  z.object({
+    type: z.literal('pipe_board'),
+    notes: z.object({ bass: z.number().int(), treble: z.number().int(), chime: z.number().int(), big: z.number().int() }),
+    need: z.number().int().positive(),
+    chord: z.object({ notes: z.number().int().nonnegative(), hunts: z.number().int().positive() }),
+    fx: fxMap, ...bossPair,
+  }),
+  /** Sunken Bell-Vault: a stance (Tide Sluice or Sunken Chime, by the Seal held) fills the Vault Lock; a full Lock calls the boss. */
+  z.object({
+    type: z.literal('resonator'),
+    gain: z.object({ sluice: z.number().int(), chime: z.number().int() }),
+    loss: z.object({ sluice: z.number().int(), chime: z.number().int() }),
+    lockedAt: z.number().int().positive(),
+    /** Which keys a Seal is made of; holding one lets you use its stance. */
+    seals: z.object({ sluice: z.array(id).min(1), chime: z.array(id).min(1) }),
+    fx: fxMap, ...bossPair,
+  }),
 ]);
 
 export const Location = z.object({
@@ -119,6 +199,10 @@ export const Location = z.object({
   side: z.boolean().optional(),
   /** Another location that must be unlocked first (side areas). */
   after: id.optional(),
+  /** Act II: replaces the boss-key chain. The player needs every key of at least one of these sets (a Seal is a set of keys). */
+  requires: z.object({ anyOf: z.array(z.array(id).min(1)).min(1) }).optional(),
+  /** Which branch of the Rank 5 fork the area is on (shown on the travel map). */
+  branch: z.enum(['tide', 'carol', 'vault']).optional(),
   /** Power types recommended here, shown on the location banner. */
   homeTypes: z.array(PowerType).default([]),
   /** `farm` areas are where gold is earned (cheap bait); `sink` areas are where it is spent to push a boss or progress. Every area has both a farm segment (cheap bait) and a push segment (pricey bait). */
@@ -161,6 +245,8 @@ export const Charm = z.object({
   power: z.number().optional(), powerBonus: z.number().optional(), luck: z.number().optional(), allure: z.number().optional(),
   /** Cheer charm: extra meter pips on every catch (`all`), on rare-or-better catches (`rare`), and pips an escape costs less (`escape`). At most +1 pip a catch. */
   cheer: z.object({ all: z.number().int().min(0).max(1).optional(), rare: z.number().int().min(0).max(1).optional(), escape: z.number().int().min(0).optional() }).optional(),
+  /** Extra power (a fraction) when the trap's power type is one of `types`. */
+  affinity: z.object({ types: z.array(PowerType).min(1), powerBonus: z.number().positive() }).optional(),
   rank: z.number().int().positive(), price,
   flavour: Flavour.optional(),
 });

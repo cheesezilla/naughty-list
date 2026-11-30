@@ -27,7 +27,12 @@
   "pricePerXp": {
    "wrapping_room": 100,
    "toy_workshop": 600,
-   "reindeer_stables": 2700
+   "reindeer_stables": 2700,
+   "brine_shelf": 5500,
+   "thermal_vents": 8000,
+   "chime_gallery": 5500,
+   "great_organ_spire": 8000,
+   "sunken_bell_vault": 14000
   }
  },
  "tuneShare": 0.25,
@@ -79,8 +84,7 @@
     {
      "level": 6,
      "name": "Jackpot Lanterns",
-     "text": "Jackpot elves are met 30% more often. Waits for the Counting House.",
-     "locked": "Waits for jackpot elves in a later area"
+     "text": "Jackpot elves are met 30% more often. Waits for the Counting House."
     },
     {
      "level": 10,
@@ -223,8 +227,7 @@
    "type": "tide",
    "name": "Tide Basin",
    "sig": "Undertow",
-   "sigText": "Half the gold lost to pillage is washed back.",
-   "locked": "Opens with the Tide area"
+   "sigText": "Half the gold lost to pillage is washed back."
   }
  ],
  "mastery": [
@@ -365,6 +368,86 @@
    "parts": {
     "silver_sleighbell": 4,
     "clockwork_heart": 2
+   }
+  },
+  {
+   "of": "tidepool_pail",
+   "id": "abyssal_pail",
+   "name": "Abyssal Pail",
+   "type": "tide",
+   "level": 10,
+   "power": 5940,
+   "gold": 60000,
+   "parts": {
+    "tideglass_shard": 3,
+    "steam_pearl": 1
+   }
+  },
+  {
+   "of": "whirlpool_bell",
+   "id": "maelstrom_bell",
+   "name": "Maelstrom Bell",
+   "type": "tide",
+   "level": 10,
+   "power": 8100,
+   "gold": 70000,
+   "parts": {
+    "abyssal_rivet": 1,
+    "nacre_relic": 2
+   }
+  },
+  {
+   "of": "bathysphere_crusher",
+   "id": "leviathan_bathysphere",
+   "name": "Leviathan Bathysphere",
+   "type": "tide",
+   "level": 10,
+   "power": 15525,
+   "gold": 120000,
+   "parts": {
+    "abyssal_rivet": 2,
+    "pressurized_core": 1,
+    "steam_pearl": 2
+   }
+  },
+  {
+   "of": "tinsel_trumpet",
+   "id": "gilded_fanfare",
+   "name": "Gilded Fanfare",
+   "type": "carol",
+   "level": 10,
+   "power": 7020,
+   "gold": 65000,
+   "parts": {
+    "brass_clapper": 1,
+    "golden_tuning_fork": 2
+   }
+  },
+  {
+   "of": "frost_chime_cornet",
+   "id": "glacial_cornet",
+   "name": "Glacial Cornet",
+   "type": "carol",
+   "level": 10,
+   "power": 10530,
+   "gold": 100000,
+   "parts": {
+    "resonant_crystal": 1,
+    "stained_glass_shard": 3
+   }
+  },
+  {
+   "of": "sleigh_bell_carillon",
+   "id": "grand_spire_carillon",
+   "name": "Grand Spire Carillon",
+   "type": "carol",
+   "level": 10,
+   "power": 15930,
+   "gold": 140000,
+   "parts": {
+    "chord_ruby": 2,
+    "silver_organ_pipe": 1,
+    "steam_pearl": 1
    }
   }
  ],
@@ -911,6 +994,911 @@
     "n": 30,
     "boon": true
    }
+  },
+  {
+   "id": "pv_br1",
+   "guild": "provisioners",
+   "location": "brine_shelf",
+   "name": "Fill the strongbox",
+   "xp": 9,
+   "rule": {
+    "type": "gold",
+    "n": 250000
+   }
+  },
+  {
+   "id": "pv_br2",
+   "guild": "provisioners",
+   "location": "brine_shelf",
+   "name": "Push through the deep",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 40,
+    "push": true
+   }
+  },
+  {
+   "id": "pv_br3",
+   "guild": "provisioners",
+   "location": "brine_shelf",
+   "name": "The mini boss, thrice",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "squall_caller_pip"
+   }
+  },
+  {
+   "id": "lw_br1",
+   "guild": "lantern",
+   "location": "brine_shelf",
+   "name": "A rare portrait",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "tidepool_mimic"
+   }
+  },
+  {
+   "id": "lw_br2",
+   "guild": "lantern",
+   "location": "brine_shelf",
+   "name": "Rare finds in the deep",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 6,
+    "tier": "rare"
+   }
+  },
+  {
+   "id": "lw_br3",
+   "guild": "lantern",
+   "location": "brine_shelf",
+   "name": "The best rare of the room",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 2,
+    "imp": "pearl_diver"
+   }
+  },
+  {
+   "id": "tk_br1",
+   "guild": "tinkers",
+   "location": "brine_shelf",
+   "name": "The mini boss, by the book",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "squall_caller_pip",
+    "trapType": "tide"
+   },
+   "bench": "tide"
+  },
+  {
+   "id": "tk_br2",
+   "guild": "tinkers",
+   "location": "brine_shelf",
+   "name": "Rares on the right trap",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "tier": "rare",
+    "trapType": "tide"
+   },
+   "bench": "tide"
+  },
+  {
+   "id": "tk_br3",
+   "guild": "tinkers",
+   "location": "brine_shelf",
+   "name": "Practice makes the master",
+   "xp": 9,
+   "rule": {
+    "type": "catch",
+    "n": 60,
+    "trapType": "tide"
+   },
+   "bench": "tide"
+  },
+  {
+   "id": "cs_br1",
+   "guild": "curio",
+   "location": "brine_shelf",
+   "name": "Gather the local materials",
+   "xp": 9,
+   "rule": {
+    "type": "loot",
+    "item": "sea_salt_crystal",
+    "n": 12
+   }
+  },
+  {
+   "id": "cs_br2",
+   "guild": "curio",
+   "location": "brine_shelf",
+   "name": "A prize for the cabinet",
+   "xp": 11,
+   "rule": {
+    "type": "loot",
+    "item": "tideglass_shard",
+    "n": 2
+   }
+  },
+  {
+   "id": "cs_br3",
+   "guild": "curio",
+   "location": "brine_shelf",
+   "name": "The boss part",
+   "xp": 12,
+   "rule": {
+    "type": "loot",
+    "item": "abyssal_ice_core",
+    "n": 1
+   }
+  },
+  {
+   "id": "mm_br1",
+   "guild": "merrymakers",
+   "location": "brine_shelf",
+   "name": "Raise Santa's trust",
+   "xp": 12,
+   "rule": {
+    "type": "trust_up"
+   }
+  },
+  {
+   "id": "mm_br2",
+   "guild": "merrymakers",
+   "location": "brine_shelf",
+   "name": "Two boons at once",
+   "xp": 11,
+   "rule": {
+    "type": "boons",
+    "n": 2
+   }
+  },
+  {
+   "id": "mm_br3",
+   "guild": "merrymakers",
+   "location": "brine_shelf",
+   "name": "Cheerful catches",
+   "xp": 10,
+   "rule": {
+    "type": "catch",
+    "n": 40,
+    "boon": true
+   }
+  },
+  {
+   "id": "pv_th1",
+   "guild": "provisioners",
+   "location": "thermal_vents",
+   "name": "Fill the strongbox",
+   "xp": 9,
+   "rule": {
+    "type": "gold",
+    "n": 400000
+   }
+  },
+  {
+   "id": "pv_th2",
+   "guild": "provisioners",
+   "location": "thermal_vents",
+   "name": "Push through the deep",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 40,
+    "push": true
+   }
+  },
+  {
+   "id": "pv_th3",
+   "guild": "provisioners",
+   "location": "thermal_vents",
+   "name": "The mini boss, thrice",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "boil_boss_barnaby"
+   }
+  },
+  {
+   "id": "lw_th1",
+   "guild": "lantern",
+   "location": "thermal_vents",
+   "name": "A rare portrait",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "coolant_hermit"
+   }
+  },
+  {
+   "id": "lw_th2",
+   "guild": "lantern",
+   "location": "thermal_vents",
+   "name": "Rare finds in the deep",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 6,
+    "tier": "rare"
+   }
+  },
+  {
+   "id": "lw_th3",
+   "guild": "lantern",
+   "location": "thermal_vents",
+   "name": "The best rare of the room",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 2,
+    "imp": "magma_diver_bell"
+   }
+  },
+  {
+   "id": "tk_th1",
+   "guild": "tinkers",
+   "location": "thermal_vents",
+   "name": "The mini boss, by the book",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "boil_boss_barnaby",
+    "trapType": "tide"
+   },
+   "bench": "tide"
+  },
+  {
+   "id": "tk_th2",
+   "guild": "tinkers",
+   "location": "thermal_vents",
+   "name": "Rares on the right trap",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "tier": "rare",
+    "trapType": "tide"
+   },
+   "bench": "tide"
+  },
+  {
+   "id": "tk_th3",
+   "guild": "tinkers",
+   "location": "thermal_vents",
+   "name": "Practice makes the master",
+   "xp": 9,
+   "rule": {
+    "type": "catch",
+    "n": 60,
+    "trapType": "tide"
+   },
+   "bench": "tide"
+  },
+  {
+   "id": "cs_th1",
+   "guild": "curio",
+   "location": "thermal_vents",
+   "name": "Gather the local materials",
+   "xp": 9,
+   "rule": {
+    "type": "loot",
+    "item": "copper_scale",
+    "n": 12
+   }
+  },
+  {
+   "id": "cs_th2",
+   "guild": "curio",
+   "location": "thermal_vents",
+   "name": "A prize for the cabinet",
+   "xp": 11,
+   "rule": {
+    "type": "loot",
+    "item": "steam_pearl",
+    "n": 2
+   }
+  },
+  {
+   "id": "cs_th3",
+   "guild": "curio",
+   "location": "thermal_vents",
+   "name": "The boss part",
+   "xp": 12,
+   "rule": {
+    "type": "loot",
+    "item": "pressurized_core",
+    "n": 1
+   }
+  },
+  {
+   "id": "mm_th1",
+   "guild": "merrymakers",
+   "location": "thermal_vents",
+   "name": "Raise Santa's trust",
+   "xp": 12,
+   "rule": {
+    "type": "trust_up"
+   }
+  },
+  {
+   "id": "mm_th2",
+   "guild": "merrymakers",
+   "location": "thermal_vents",
+   "name": "Two boons at once",
+   "xp": 11,
+   "rule": {
+    "type": "boons",
+    "n": 2
+   }
+  },
+  {
+   "id": "mm_th3",
+   "guild": "merrymakers",
+   "location": "thermal_vents",
+   "name": "Cheerful catches",
+   "xp": 10,
+   "rule": {
+    "type": "catch",
+    "n": 40,
+    "boon": true
+   }
+  },
+  {
+   "id": "pv_ch1",
+   "guild": "provisioners",
+   "location": "chime_gallery",
+   "name": "Fill the strongbox",
+   "xp": 9,
+   "rule": {
+    "type": "gold",
+    "n": 250000
+   }
+  },
+  {
+   "id": "pv_ch2",
+   "guild": "provisioners",
+   "location": "chime_gallery",
+   "name": "Push through the deep",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 40,
+    "push": true
+   }
+  },
+  {
+   "id": "pv_ch3",
+   "guild": "provisioners",
+   "location": "chime_gallery",
+   "name": "The mini boss, thrice",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "bell_ringer_bellows"
+   }
+  },
+  {
+   "id": "lw_ch1",
+   "guild": "lantern",
+   "location": "chime_gallery",
+   "name": "A rare portrait",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "glass_harmonica_imp"
+   }
+  },
+  {
+   "id": "lw_ch2",
+   "guild": "lantern",
+   "location": "chime_gallery",
+   "name": "Rare finds in the deep",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 6,
+    "tier": "rare"
+   }
+  },
+  {
+   "id": "lw_ch3",
+   "guild": "lantern",
+   "location": "chime_gallery",
+   "name": "The best rare of the room",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 2,
+    "imp": "grand_finale_prima"
+   }
+  },
+  {
+   "id": "tk_ch1",
+   "guild": "tinkers",
+   "location": "chime_gallery",
+   "name": "The mini boss, by the book",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "bell_ringer_bellows",
+    "trapType": "carol"
+   },
+   "bench": "carol"
+  },
+  {
+   "id": "tk_ch2",
+   "guild": "tinkers",
+   "location": "chime_gallery",
+   "name": "Rares on the right trap",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "tier": "rare",
+    "trapType": "carol"
+   },
+   "bench": "carol"
+  },
+  {
+   "id": "tk_ch3",
+   "guild": "tinkers",
+   "location": "chime_gallery",
+   "name": "Practice makes the master",
+   "xp": 9,
+   "rule": {
+    "type": "catch",
+    "n": 60,
+    "trapType": "carol"
+   },
+   "bench": "carol"
+  },
+  {
+   "id": "cs_ch1",
+   "guild": "curio",
+   "location": "chime_gallery",
+   "name": "Gather the local materials",
+   "xp": 9,
+   "rule": {
+    "type": "loot",
+    "item": "silver_resin",
+    "n": 12
+   }
+  },
+  {
+   "id": "cs_ch2",
+   "guild": "curio",
+   "location": "chime_gallery",
+   "name": "A prize for the cabinet",
+   "xp": 11,
+   "rule": {
+    "type": "loot",
+    "item": "golden_tuning_fork",
+    "n": 2
+   }
+  },
+  {
+   "id": "cs_ch3",
+   "guild": "curio",
+   "location": "chime_gallery",
+   "name": "The boss part",
+   "xp": 12,
+   "rule": {
+    "type": "loot",
+    "item": "resonant_crystal",
+    "n": 1
+   }
+  },
+  {
+   "id": "mm_ch1",
+   "guild": "merrymakers",
+   "location": "chime_gallery",
+   "name": "Raise Santa's trust",
+   "xp": 12,
+   "rule": {
+    "type": "trust_up"
+   }
+  },
+  {
+   "id": "mm_ch2",
+   "guild": "merrymakers",
+   "location": "chime_gallery",
+   "name": "Two boons at once",
+   "xp": 11,
+   "rule": {
+    "type": "boons",
+    "n": 2
+   }
+  },
+  {
+   "id": "mm_ch3",
+   "guild": "merrymakers",
+   "location": "chime_gallery",
+   "name": "Cheerful catches",
+   "xp": 10,
+   "rule": {
+    "type": "catch",
+    "n": 40,
+    "boon": true
+   }
+  },
+  {
+   "id": "pv_gr1",
+   "guild": "provisioners",
+   "location": "great_organ_spire",
+   "name": "Fill the strongbox",
+   "xp": 9,
+   "rule": {
+    "type": "gold",
+    "n": 400000
+   }
+  },
+  {
+   "id": "pv_gr2",
+   "guild": "provisioners",
+   "location": "great_organ_spire",
+   "name": "Push through the deep",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 40,
+    "push": true
+   }
+  },
+  {
+   "id": "pv_gr3",
+   "guild": "provisioners",
+   "location": "great_organ_spire",
+   "name": "The mini boss, thrice",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "conductor_discordia"
+   }
+  },
+  {
+   "id": "lw_gr1",
+   "guild": "lantern",
+   "location": "great_organ_spire",
+   "name": "A rare portrait",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "echo_glass_choirboy"
+   }
+  },
+  {
+   "id": "lw_gr2",
+   "guild": "lantern",
+   "location": "great_organ_spire",
+   "name": "Rare finds in the deep",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 6,
+    "tier": "rare"
+   }
+  },
+  {
+   "id": "lw_gr3",
+   "guild": "lantern",
+   "location": "great_organ_spire",
+   "name": "The best rare of the room",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 2,
+    "imp": "rose_window_seraph"
+   }
+  },
+  {
+   "id": "tk_gr1",
+   "guild": "tinkers",
+   "location": "great_organ_spire",
+   "name": "The mini boss, by the book",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "conductor_discordia",
+    "trapType": "carol"
+   },
+   "bench": "carol"
+  },
+  {
+   "id": "tk_gr2",
+   "guild": "tinkers",
+   "location": "great_organ_spire",
+   "name": "Rares on the right trap",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "tier": "rare",
+    "trapType": "carol"
+   },
+   "bench": "carol"
+  },
+  {
+   "id": "tk_gr3",
+   "guild": "tinkers",
+   "location": "great_organ_spire",
+   "name": "Practice makes the master",
+   "xp": 9,
+   "rule": {
+    "type": "catch",
+    "n": 60,
+    "trapType": "carol"
+   },
+   "bench": "carol"
+  },
+  {
+   "id": "cs_gr1",
+   "guild": "curio",
+   "location": "great_organ_spire",
+   "name": "Gather the local materials",
+   "xp": 9,
+   "rule": {
+    "type": "loot",
+    "item": "organ_reed",
+    "n": 12
+   }
+  },
+  {
+   "id": "cs_gr2",
+   "guild": "curio",
+   "location": "great_organ_spire",
+   "name": "A prize for the cabinet",
+   "xp": 11,
+   "rule": {
+    "type": "loot",
+    "item": "stained_glass_shard",
+    "n": 2
+   }
+  },
+  {
+   "id": "cs_gr3",
+   "guild": "curio",
+   "location": "great_organ_spire",
+   "name": "The boss part",
+   "xp": 12,
+   "rule": {
+    "type": "loot",
+    "item": "maestros_baton",
+    "n": 1
+   }
+  },
+  {
+   "id": "mm_gr1",
+   "guild": "merrymakers",
+   "location": "great_organ_spire",
+   "name": "Raise Santa's trust",
+   "xp": 12,
+   "rule": {
+    "type": "trust_up"
+   }
+  },
+  {
+   "id": "mm_gr2",
+   "guild": "merrymakers",
+   "location": "great_organ_spire",
+   "name": "Two boons at once",
+   "xp": 11,
+   "rule": {
+    "type": "boons",
+    "n": 2
+   }
+  },
+  {
+   "id": "mm_gr3",
+   "guild": "merrymakers",
+   "location": "great_organ_spire",
+   "name": "Cheerful catches",
+   "xp": 10,
+   "rule": {
+    "type": "catch",
+    "n": 40,
+    "boon": true
+   }
+  },
+  {
+   "id": "pv_su1",
+   "guild": "provisioners",
+   "location": "sunken_bell_vault",
+   "name": "Fill the strongbox",
+   "xp": 9,
+   "rule": {
+    "type": "gold",
+    "n": 700000
+   }
+  },
+  {
+   "id": "pv_su2",
+   "guild": "provisioners",
+   "location": "sunken_bell_vault",
+   "name": "Push through the deep",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 40,
+    "push": true
+   }
+  },
+  {
+   "id": "pv_su3",
+   "guild": "provisioners",
+   "location": "sunken_bell_vault",
+   "name": "The mini boss, thrice",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "admiral_undertow"
+   }
+  },
+  {
+   "id": "lw_su1",
+   "guild": "lantern",
+   "location": "sunken_bell_vault",
+   "name": "A rare portrait",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "whirlpool_kelpie_imp"
+   }
+  },
+  {
+   "id": "lw_su2",
+   "guild": "lantern",
+   "location": "sunken_bell_vault",
+   "name": "Rare finds in the deep",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 6,
+    "tier": "rare"
+   }
+  },
+  {
+   "id": "lw_su3",
+   "guild": "lantern",
+   "location": "sunken_bell_vault",
+   "name": "The best rare of the room",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 2,
+    "imp": "abyssal_crown_crab"
+   }
+  },
+  {
+   "id": "tk_su1",
+   "guild": "tinkers",
+   "location": "sunken_bell_vault",
+   "name": "The mini boss, by the book",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "admiral_undertow",
+    "trapType": "tide"
+   },
+   "bench": "tide"
+  },
+  {
+   "id": "tk_su2",
+   "guild": "tinkers",
+   "location": "sunken_bell_vault",
+   "name": "Rares on the right trap",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "tier": "rare",
+    "trapType": "tide"
+   },
+   "bench": "tide"
+  },
+  {
+   "id": "tk_su3",
+   "guild": "tinkers",
+   "location": "sunken_bell_vault",
+   "name": "Practice makes the master",
+   "xp": 9,
+   "rule": {
+    "type": "catch",
+    "n": 60,
+    "trapType": "tide"
+   },
+   "bench": "tide"
+  },
+  {
+   "id": "cs_su1",
+   "guild": "curio",
+   "location": "sunken_bell_vault",
+   "name": "Gather the local materials",
+   "xp": 9,
+   "rule": {
+    "type": "loot",
+    "item": "abyssal_pearl_dust",
+    "n": 12
+   }
+  },
+  {
+   "id": "cs_su2",
+   "guild": "curio",
+   "location": "sunken_bell_vault",
+   "name": "A prize for the cabinet",
+   "xp": 11,
+   "rule": {
+    "type": "loot",
+    "item": "steam_pearl",
+    "n": 2
+   }
+  },
+  {
+   "id": "cs_su3",
+   "guild": "curio",
+   "location": "sunken_bell_vault",
+   "name": "The boss part",
+   "xp": 12,
+   "rule": {
+    "type": "loot",
+    "item": "maelstrom_core",
+    "n": 1
+   }
+  },
+  {
+   "id": "mm_su1",
+   "guild": "merrymakers",
+   "location": "sunken_bell_vault",
+   "name": "Raise Santa's trust",
+   "xp": 12,
+   "rule": {
+    "type": "trust_up"
+   }
+  },
+  {
+   "id": "mm_su2",
+   "guild": "merrymakers",
+   "location": "sunken_bell_vault",
+   "name": "Two boons at once",
+   "xp": 11,
+   "rule": {
+    "type": "boons",
+    "n": 2
+   }
+  },
+  {
+   "id": "mm_su3",
+   "guild": "merrymakers",
+   "location": "sunken_bell_vault",
+   "name": "Cheerful catches",
+   "xp": 10,
+   "rule": {
+    "type": "catch",
+    "n": 40,
+    "boon": true
+   }
   }
  ],
  "trials": [
@@ -1114,6 +2102,108 @@
     "trapType": "carol",
     "n": 3
    }
+  },
+  {
+   "id": "tr_pv4",
+   "guild": "provisioners",
+   "name": "Deep-Sinker",
+   "title": "Deep Sinker",
+   "xp": 420,
+   "rule": {
+    "type": "stat",
+    "stat": "kept",
+    "n": 100
+   },
+   "text": "Keep your push bait 100 times with the Provisioners' perk"
+  },
+  {
+   "id": "tr_lw4",
+   "guild": "lantern",
+   "name": "Tide-Watcher",
+   "title": "Tide Watcher",
+   "xp": 420,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "rime_shark_skiff"
+   }
+  },
+  {
+   "id": "tr_lw5",
+   "guild": "lantern",
+   "name": "Vent-Spotter",
+   "title": "Vent Spotter",
+   "xp": 420,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "magma_diver_bell"
+   }
+  },
+  {
+   "id": "tr_lw6",
+   "guild": "lantern",
+   "name": "Vault Archivist",
+   "title": "Vault Archivist",
+   "xp": 420,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "abyssal_crown_crab"
+   }
+  },
+  {
+   "id": "tr_cs4",
+   "guild": "curio",
+   "name": "Pearl Alchemist",
+   "title": "Pearl Alchemist",
+   "xp": 420,
+   "rule": {
+    "type": "stat",
+    "stat": "craft:steam_core_charm",
+    "n": 3
+   },
+   "text": "Craft three batches of Steam-Core Charms"
+  },
+  {
+   "id": "tr_mm4",
+   "guild": "merrymakers",
+   "name": "Beloved of the Glacier",
+   "title": "Glacier Friend",
+   "xp": 420,
+   "rule": {
+    "type": "trust_areas",
+    "level": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "tr_tk5",
+   "guild": "tinkers",
+   "bench": "tide",
+   "name": "Master of the Basin",
+   "title": "Tide Master",
+   "xp": 420,
+   "rule": {
+    "type": "catch_with",
+    "imp": "lady_rime_tide",
+    "trapType": "tide",
+    "n": 5
+   }
+  },
+  {
+   "id": "tr_tk6",
+   "guild": "tinkers",
+   "bench": "carol",
+   "name": "Spire Virtuoso",
+   "title": "Spire Virtuoso",
+   "xp": 420,
+   "rule": {
+    "type": "catch_with",
+    "imp": "maestro_brimchime",
+    "trapType": "carol",
+    "n": 5
+   }
   }
  ],
  "shards": {
@@ -1121,6 +2211,11 @@
   "wrapping_room": "sugar_twist",
   "toy_workshop": "brass_spring",
   "reindeer_stables": "candied_peel",
-  "carol_loft": "hymn_reed"
+  "carol_loft": "hymn_reed",
+  "brine_shelf": "sea_salt_crystal",
+  "thermal_vents": "copper_scale",
+  "chime_gallery": "silver_resin",
+  "great_organ_spire": "organ_reed",
+  "sunken_bell_vault": "abyssal_pearl_dust"
  }
 }

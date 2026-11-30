@@ -90,16 +90,18 @@ interface Archetype {
   /** Minimum expected Readiness over a sleigh run before starting one (walkthrough 50). */
   runMin: number;
   guild: string;
+  /** Which Rank 5 branch the profile commits to first (`both` works the other branch too once it has the Seal). */
+  branch: 'tide' | 'carol' | 'both';
   /** Donates gold for guild XP when rich. */
   donate: boolean;
 }
 const ARCHETYPES: Archetype[] = [
-  { name: 'walkthrough', desc: 'Follows the Wiki walkthrough: farm, save, push.', pushHunts: 30, reserveMul: 1, goalMul: 1, gearHunts: 60, replanPush: 10, replanFarm: 20, collectEarly: false, charms: true, frugalScore: false, skipBuy: 0, skipPush: 0, boon: 'greedy', event: 'safe', runMin: 50, guild: 'none', donate: false },
-  { name: 'economist', desc: 'Hoards gold: big reserves, short pushes, gear only with a fat purse, no charms.', pushHunts: 20, reserveMul: 3, goalMul: 2, gearHunts: 150, replanPush: 10, replanFarm: 20, collectEarly: false, charms: false, frugalScore: true, skipBuy: 0, skipPush: 0, boon: 'hold', event: 'safe', runMin: 70, guild: 'provisioners', donate: false },
-  { name: 'speedrunner', desc: 'Spends at once: tiny reserves, long pushes, charms, big event picks, buys gear the moment it helps.', pushHunts: 40, reserveMul: 0.2, goalMul: 0, gearHunts: 15, replanPush: 10, replanFarm: 10, collectEarly: false, charms: true, frugalScore: false, skipBuy: 0, skipPush: 0, boon: 'greedy', event: 'big', runMin: 20, guild: 'tinkers', donate: true },
-  { name: 'collector', desc: 'Chases every portrait from the start, crafts all optional gear and runs the side goals.', pushHunts: 30, reserveMul: 1, goalMul: 0.5, gearHunts: 60, replanPush: 10, replanFarm: 20, collectEarly: true, charms: true, frugalScore: false, skipBuy: 0, skipPush: 0, boon: 'greedy', event: 'safe', runMin: 30, guild: 'lantern', donate: false },
-  { name: 'optimiser', desc: 'Picks the best value per gold for pushes and gear, replans every few hunts.', pushHunts: 30, reserveMul: 1, goalMul: 1, gearHunts: 40, replanPush: 5, replanFarm: 5, collectEarly: false, charms: true, frugalScore: true, skipBuy: 0, skipPush: 0, boon: 'greedy', event: 'safe', runMin: 50, guild: 'curio', donate: true },
-  { name: 'casual', desc: 'Reasonable but lazy: replans rarely, skips about half the purchases and a third of the pushes, no charms, random boon picks.', pushHunts: 25, reserveMul: 1.5, goalMul: 1, gearHunts: 80, replanPush: 40, replanFarm: 40, collectEarly: false, charms: false, frugalScore: false, skipBuy: 0.5, skipPush: 0.35, boon: 'random', event: 'safe', runMin: 80, guild: 'merrymakers', donate: false },
+  { name: 'walkthrough', desc: 'Follows the Wiki walkthrough: farm, save, push.', pushHunts: 30, reserveMul: 1, goalMul: 1, gearHunts: 60, replanPush: 10, replanFarm: 20, collectEarly: false, charms: true, frugalScore: false, skipBuy: 0, skipPush: 0, boon: 'greedy', event: 'safe', runMin: 50, guild: 'none', branch: 'tide', donate: false },
+  { name: 'economist', desc: 'Hoards gold: big reserves, short pushes, gear only with a fat purse, no charms.', pushHunts: 20, reserveMul: 3, goalMul: 2, gearHunts: 150, replanPush: 10, replanFarm: 20, collectEarly: false, charms: false, frugalScore: true, skipBuy: 0, skipPush: 0, boon: 'hold', event: 'safe', runMin: 70, guild: 'provisioners', branch: 'carol', donate: false },
+  { name: 'speedrunner', desc: 'Spends at once: tiny reserves, long pushes, charms, big event picks, buys gear the moment it helps.', pushHunts: 40, reserveMul: 0.2, goalMul: 0, gearHunts: 15, replanPush: 10, replanFarm: 10, collectEarly: false, charms: true, frugalScore: false, skipBuy: 0, skipPush: 0, boon: 'greedy', event: 'big', runMin: 20, guild: 'tinkers', branch: 'tide', donate: true },
+  { name: 'collector', desc: 'Chases every portrait from the start, crafts all optional gear and runs the side goals.', pushHunts: 30, reserveMul: 1, goalMul: 0.5, gearHunts: 60, replanPush: 10, replanFarm: 20, collectEarly: true, charms: true, frugalScore: false, skipBuy: 0, skipPush: 0, boon: 'greedy', event: 'safe', runMin: 30, guild: 'lantern', branch: 'both', donate: false },
+  { name: 'optimiser', desc: 'Picks the best value per gold for pushes and gear, replans every few hunts.', pushHunts: 30, reserveMul: 1, goalMul: 1, gearHunts: 40, replanPush: 5, replanFarm: 5, collectEarly: false, charms: true, frugalScore: true, skipBuy: 0, skipPush: 0, boon: 'greedy', event: 'safe', runMin: 50, guild: 'curio', branch: 'carol', donate: true },
+  { name: 'casual', desc: 'Reasonable but lazy: replans rarely, skips about half the purchases and a third of the pushes, no charms, random boon picks.', pushHunts: 25, reserveMul: 1.5, goalMul: 1, gearHunts: 80, replanPush: 40, replanFarm: 40, collectEarly: false, charms: false, frugalScore: false, skipBuy: 0.5, skipPush: 0.35, boon: 'random', event: 'safe', runMin: 80, guild: 'merrymakers', branch: 'tide', donate: false },
 ];
 const ARCH_FLAG = strOpt('archetype', 'walkthrough');
 const GUILD_PROFILE = strOpt('guild-profile', 'none');
@@ -492,11 +494,19 @@ function worthRun(p: PlayerState): boolean {
   return runSetup(p, p.location).ready * ob.hunts >= (opt('run-min', 0) || A.runMin);
 }
 
+/** A profile works its own Rank 5 branch first; `both` also takes the other once it holds a Seal (or has opened the Vault). */
+function branchOk(p: PlayerState, loc: { branch?: string }): boolean {
+  if (!loc.branch || loc.branch === 'vault' || A.branch === 'both' || loc.branch === A.branch) return true;
+  const mine = content.locations.filter((l) => l.branch === A.branch);
+  return mine.every((l) => p.catches[l.imps.find((i) => i.tier === 'boss')!.id]) && p.unlocked.some((id) => data.locations.get(id)?.branch === 'vault');
+}
+
 function planLoop(p: PlayerState, log: Log, huntNo: number): PlayerState {
   brain.replan = false;
   // 1. Open the deepest area the rank and the gold allow (a failed try does not stop the next one).
   for (const loc of [...content.locations].reverse()) {
     if (p.unlocked.includes(loc.id) || loc.rank > p.rank || p.gold < loc.unlockCost * 1.5 || (loc.after && !p.unlocked.includes(loc.after))) continue;
+    if (!branchOk(p, loc)) continue;
     const r = travel(content, p, loc.id);
     if (r.ok) { p = r.player; break; }
   }
@@ -515,6 +525,16 @@ function planLoop(p: PlayerState, log: Log, huntNo: number): PlayerState {
       const v = s.net >= 0 ? s.value : s.net - 1e6;
       if (v > bestV) { bestV = v; farmLoc = id; }
     }
+  }
+  // A boss that only a board forces (Cantor, Maestro, the Admiral) is never in a push plan, so the player works that board until it is caught.
+  if (!inRun) {
+    const boards = p.unlocked.filter((id) => {
+      const l = data.locations.get(id)!;
+      const t = l.objective?.type;
+      const boss = l.imps.find((m) => m.tier === 'boss');
+      return (t === 'choir_board' || t === 'pipe_board' || t === 'resonator') && boss && (p.catches[boss.id] ?? 0) === 0 && bestSetup(p, id, true, 'farm').net >= 0;
+    });
+    if (boards.length) farmLoc = boards[0]!;
   }
   if (farmLoc !== p.location) p = apply(p, travel(content, p, farmLoc));
   p = craftAndBuy(p, log, huntNo, farmLoc);
@@ -716,6 +736,40 @@ function playObjective(p: PlayerState, rng: Rng, log: Log): PlayerState {
       const r = objectiveAction(content, p, 'abandon_run', rng);
       if (r.ok) p = r.player;
     }
+  }
+  // Act II loops: the bot vents steam to stay in a band, opens the pipe a wanted elf needs (else rotates), and drops the anchor
+  // on a phase a wanted elf is waiting for.
+  if (s && (s.type === 'pressure_boiler' || s.type === 'pipe_board' || s.type === 'tidal_cycle')) {
+    const wantNow = wantedElves(p);
+    const wanted = loc.imps.filter((i) => wantNow.has(i.id) && (p.catches[i.id] ?? 0) === 0 && i.phases);
+    if (s.type === 'pressure_boiler') {
+      const pushing = isPushing(content, p);
+      // A wanted boss that only comes at Critical Boil means the player rides the steam up there instead of venting early.
+      const ridesCritical = wanted.some((i) => i.tier === 'boss' && i.phases!.includes('critical'));
+      const limit = ridesCritical ? 94 : pushing ? 90 : 72;
+      const want = wanted.find((i) => i.phases!.includes('simmering'));
+      const toSimmer = want && !pushing ? 34 : limit;
+      if (s.pressure >= toSimmer && s.ventWait === 0) { const r = objectiveAction(content, p, 'vent', rng); if (r.ok) p = r.player; }
+    } else if (s.type === 'pipe_board') {
+      const need = wanted.find((i) => i.phases!.some((ph) => ['bass', 'treble', 'chime'].includes(ph)));
+      const pipe = need ? need.phases![0]! : (['chime', 'bass', 'treble'] as const)[Math.floor(log.hunts / 4) % 3]!;
+      if (pipe !== s.pipe) { const r = objectiveAction(content, p, `pipe_${pipe}` as never, rng); if (r.ok) p = r.player; }
+    } else if (s.type === 'tidal_cycle') {
+      const o = loc.objective as Extract<NonNullable<typeof loc.objective>, { type: 'tidal_cycle' }>;
+      const phaseNow = [...o.phases].reverse().find((ph) => s.step >= ph.from)!.id;
+      const target = wanted.find((i) => i.phases!.includes(phaseNow));
+      if (target && s.anchor === 0 && count(p, o.anchorItem) > 0 && !(p.catches[target.id])) { const r = objectiveAction(content, p, 'anchor', rng); if (r.ok) p = r.player; }
+    }
+  }
+  if (s?.type === 'resonator') {
+    const o = loc.objective as Extract<NonNullable<typeof loc.objective>, { type: 'resonator' }>;
+    const have = (set: string[]) => set.every((k) => (p.keys ?? []).includes(k));
+    // Work the stance that still has an uncaught elf of its own, a profile's own branch first; with nothing left, its usual stance.
+    const open = (st: 'sluice' | 'chime') => have(o.seals[st]) && loc.imps.some((i) => i.phases?.includes(st) && !(p.catches[i.id] ?? 0));
+    const usual = have(o.seals.chime) && (!have(o.seals.sluice) || A.branch === 'carol') ? 'chime' : 'sluice';
+    const other = usual === 'chime' ? 'sluice' : 'chime';
+    const pick = open(usual) || !open(other) ? usual : other;
+    if (s.stance !== pick) { const r = objectiveAction(content, p, `stance_${pick}` as never, rng); if (r.ok) p = r.player; }
   }
   if (s?.type === 'order_board') {
     if (s.rushReady && s.rushLeft === 0) {
@@ -1184,6 +1238,22 @@ console.log('Boss key vs rank gate (key from the local boss, then the next area 
     const early = rows.filter((x) => x.key < x.rank);
     console.log(`  ${boss.name.padEnd(18)} key -> ${nxt.name} (rank ${nxt.rank}): key before rank in ${pct(early.length / Math.max(1, rows.length))} of runs, median wait ${fmt(quant(early.map((x) => x.rank - x.key), 0.5))} hunts`);
   });
+}
+console.log('Act II branches (hunts from reaching rank 5 to the Seal = both boss keys, and to every elf of both areas; eddy: each branch should take at least 1,000)');
+for (const [label, ids] of [['Tide', ['brine_shelf', 'thermal_vents']], ['Carol', ['chime_gallery', 'great_organ_spire']]] as const) {
+  const locs = ids.map((id) => content.locations.find((l) => l.id === id)).filter((l): l is NonNullable<typeof l> => !!l);
+  if (locs.length < 2) continue;
+  const bosses = locs.map((l) => l.imps.find((m) => m.tier === 'boss')!.id);
+  const seal: number[] = [], all: number[] = [];
+  for (const l of logs) {
+    const start = l.rankAt[5];
+    if (start === undefined) continue;
+    const keys = bosses.map((b) => l.firstCatch[b]);
+    if (keys.every((k) => k !== undefined)) seal.push(Math.max(...(keys as number[])) - start);
+    const done = locs.map((loc) => l.portraitDone[loc.id]);
+    if (done.every((d) => d !== undefined)) all.push(Math.max(...(done as number[])) - start);
+  }
+  console.log(`  ${label.padEnd(6)} Seal: ${seal.length}/${logs.length} players, p10 ${fmt(quant(seal, 0.1))} / median ${fmt(quant(seal, 0.5))} / p90 ${fmt(quant(seal, 0.9))}; every elf of both areas: ${all.length}/${logs.length}, p10 ${fmt(quant(all, 0.1))} / median ${fmt(quant(all, 0.5))} / p90 ${fmt(quant(all, 0.9))}`);
 }
 console.log('Hunts to first catch (median, share of players who ever caught it): the long tail');
 for (const loc of content.locations) {

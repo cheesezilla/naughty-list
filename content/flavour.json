@@ -36,8 +36,8 @@
       "backstory": "Santa keeps a shelf of snow globes, each holding a tiny winter that is really happening somewhere. This one holds no village, only a storm that never ends. The elves say a hexed elf once spent three days inside it trying to build a snowman to climb out on."
     },
     "tidepool_pail": {
-      "tagline": "Slosh it, and the fire goes out.",
-      "description": "A tin pail brimming with a tidepool that never empties. The only Tide trap, and its power is a secret until a place made for it opens.",
+      "tagline": "Slosh it, and the sea elves go under.",
+      "description": "A tin pail brimming with a tidepool that never empties. Its seal broke when the Under-Ice opened: the Tide trap is ready to hunt sea elves.",
       "backstory": "The Workshop elves sealed three Steam Pearls into a pail and filled it from the one tidepool under the lair that stays warm. The water sloshes by itself and chimes like a bell. Santa says to keep it safe: the next stretch of the North Pole has more water than anyone expects."
     },
     "sleigh_bell_snapper": {
@@ -274,6 +274,346 @@
       "tagline": "A curl of pulled sugar, a little sticky.",
       "description": "Common Wrapping Room elves carry these. Mixed with Candied Peel in Santa's Workshop, they make Ribbon Candy.",
       "backstory": "The hexed wrappers twist leftover sugar into curls and keep them in their pockets like spare ribbon. Catch one and a Sugar Twist usually falls out, slightly fluffy. The loyal Workshop elves blow off the fluff and turn them into Ribbon Candy."
+    },
+    "whirlpool_bell": {
+      "tagline": "A bell that rings a whirlpool round the elf.",
+      "description": "A brass bell whose clapper stirs a small whirlpool. When a sea-elf dips close, the whirl closes over it.",
+      "backstory": "A brass bell whose clapper stirs a small whirlpool. When a sea-elf dips close, the whirl closes over it. Hunters swear by it once they have learned its quirks."
+    },
+    "tinsel_trumpet": {
+      "tagline": "Toot once and the elves come marching.",
+      "description": "A trumpet wrapped in tinsel. Hexed musicians cannot help marching toward the note, and then the bell snaps shut.",
+      "backstory": "A trumpet wrapped in tinsel. Hexed musicians cannot help marching toward the note, and then the bell snaps shut. Hunters swear by it once they have learned its quirks."
+    },
+    "bathysphere_crusher": {
+      "tagline": "A diving bell with a crushing grip.",
+      "description": "A riveted brass diving bell with a hydraulic jaw. It closes on whatever swims in, and it is built from the best the Tide branch has to offer.",
+      "backstory": "A riveted brass diving bell with a hydraulic jaw. It closes on whatever swims in, and it is built from the best the Tide branch has to offer. Hunters swear by it once they have learned its quirks."
+    },
+    "frost_chime_cornet": {
+      "tagline": "A Carol Horn, tuned to the cold.",
+      "description": "The Carol Horn upgraded with a frost-chime bell and golden tuning forks. Luck rides every note.",
+      "backstory": "The Carol Horn upgraded with a frost-chime bell and golden tuning forks. Luck rides every note. Hunters swear by it once they have learned its quirks."
+    },
+    "sleigh_bell_carillon": {
+      "tagline": "A whole spire's worth of bells in one trap.",
+      "description": "A tower of sleigh bells tuned to the Organ Spire's chords. Strong, and lucky, and louder than anything else the hunters own.",
+      "backstory": "A tower of sleigh bells tuned to the Organ Spire's chords. Strong, and lucky, and louder than anything else the hunters own. Hunters swear by it once they have learned its quirks."
+    },
+    "driftwood_raft": {
+      "tagline": "A raft for the trap, and a lure for the bait.",
+      "description": "A raft of salt-bleached driftwood. Cheap bait looks richer floating on it.",
+      "backstory": "A raft of salt-bleached driftwood. Cheap bait looks richer floating on it. Hunters build their whole setup around it once they have felt the difference."
+    },
+    "pearl_inlaid_coral_pedestal": {
+      "tagline": "A coral pedestal with pearls for luck.",
+      "description": "A coral pedestal inlaid with pearls. Lucky, and happiest under a Tide trap.",
+      "backstory": "A coral pedestal inlaid with pearls. Lucky, and happiest under a Tide trap. Hunters build their whole setup around it once they have felt the difference."
+    },
+    "diving_bell_plinth": {
+      "tagline": "A heavy plinth for heavy hunts.",
+      "description": "A plinth cut from a diving-bell's iron base. Heavy, and it adds the most power to a Tide trap.",
+      "backstory": "A plinth cut from a diving-bell's iron base. Heavy, and it adds the most power to a Tide trap. Hunters build their whole setup around it once they have felt the difference."
+    },
+    "resonant_soundboard": {
+      "tagline": "A sounding board that lifts every note.",
+      "description": "A spruce soundboard that carries a Carol trap's note farther. Luck and Cheer, and it loves a Carol trap.",
+      "backstory": "A spruce soundboard that carries a Carol trap's note farther. Luck and Cheer, and it loves a Carol trap. Hunters build their whole setup around it once they have felt the difference."
+    },
+    "chime_bell_pedestal": {
+      "tagline": "The Wishing Star Pedestal, tuned to chime.",
+      "description": "The Wishing Star Pedestal re-cast with a chime-bell. Brilliant against elves that resist your trap.",
+      "backstory": "The Wishing Star Pedestal re-cast with a chime-bell. Brilliant against elves that resist your trap. Hunters build their whole setup around it once they have felt the difference."
+    },
+    "salted_minnow_drop": {
+      "tagline": "A salty farm sweet for sea elves.",
+      "description": "A hard candy shaped like a minnow, dusted with sea salt. Cheap, and the Shelf's elves nibble it by the dozen.",
+      "backstory": "A hard candy shaped like a minnow, dusted with sea salt. Cheap, and the Shelf's elves nibble it by the dozen. Every elf in the area has a favourite, and this is the one hunters carry."
+    },
+    "starfish_taffy": {
+      "tagline": "Chewy push bait, shaped like a starfish.",
+      "description": "A starfish of pulled taffy. Pricey, and it draws the Shelf's rares and bosses.",
+      "backstory": "A starfish of pulled taffy. Pricey, and it draws the Shelf's rares and bosses. Every elf in the area has a favourite, and this is the one hunters carry."
+    },
+    "boiled_sea_biscuit": {
+      "tagline": "A hard biscuit that survives the steam.",
+      "description": "A sea biscuit boiled until it keeps its shape. The Vents' farm bait.",
+      "backstory": "A sea biscuit boiled until it keeps its shape. The Vents' farm bait. Every elf in the area has a favourite, and this is the one hunters carry."
+    },
+    "spiced_kelp_chowder": {
+      "tagline": "Thick chowder for a fearless push.",
+      "description": "A pot of spiced kelp chowder, hot enough to draw the Vents' rares and bosses.",
+      "backstory": "A pot of spiced kelp chowder, hot enough to draw the Vents' rares and bosses. Every elf in the area has a favourite, and this is the one hunters carry."
+    },
+    "salted_brine_broth": {
+      "tagline": "The Vents' best bait, brewed with Shelf salt.",
+      "description": "A rich broth brewed from Sea-Salt Crystals and chowder. The strongest push bait in the Tide branch.",
+      "backstory": "A rich broth brewed from Sea-Salt Crystals and chowder. The strongest push bait in the Tide branch. Every elf in the area has a favourite, and this is the one hunters carry."
+    },
+    "peppermint_lozenge": {
+      "tagline": "A cool farm sweet for the Gallery's elves.",
+      "description": "A peppermint lozenge that chimes as it dissolves. The Gallery's farm bait.",
+      "backstory": "A peppermint lozenge that chimes as it dissolves. The Gallery's farm bait. Every elf in the area has a favourite, and this is the one hunters carry."
+    },
+    "spiced_throat_drop": {
+      "tagline": "A warm push bait that clears the throat.",
+      "description": "A spiced drop that every choir elf keeps for the hard notes. Pricey, and it draws the Gallery's rares.",
+      "backstory": "A spiced drop that every choir elf keeps for the hard notes. Pricey, and it draws the Gallery's rares. Every elf in the area has a favourite, and this is the one hunters carry."
+    },
+    "hymn_gumdrop": {
+      "tagline": "A gumdrop that hums when it is chewed.",
+      "description": "A gumdrop that hums a hymn as it softens. The Spire's farm bait.",
+      "backstory": "A gumdrop that hums a hymn as it softens. The Spire's farm bait. Every elf in the area has a favourite, and this is the one hunters carry."
+    },
+    "brass_cough_drop": {
+      "tagline": "A brass-flavoured drop for a loud push.",
+      "description": "A cough drop that tastes of polished brass. It draws the Spire's rares and mini boss.",
+      "backstory": "A cough drop that tastes of polished brass. It draws the Spire's rares and mini boss. Every elf in the area has a favourite, and this is the one hunters carry."
+    },
+    "chord_glazed_tart": {
+      "tagline": "A tart glazed with every pipe's note.",
+      "description": "A tart glazed with silver resin and organ reed. The strongest push bait in the Carol branch.",
+      "backstory": "A tart glazed with silver resin and organ reed. The strongest push bait in the Carol branch. Every elf in the area has a favourite, and this is the one hunters carry."
+    },
+    "bell_rope_biscuit": {
+      "tagline": "A tough biscuit that soaks up the sea.",
+      "description": "A biscuit baked hard as bell-rope. The Vault's farm bait.",
+      "backstory": "A biscuit baked hard as bell-rope. The Vault's farm bait. Every elf in the area has a favourite, and this is the one hunters carry."
+    },
+    "pearl_barnacle_bun": {
+      "tagline": "A bun with a pearl in the middle.",
+      "description": "A bun baked round a barnacle and a pearl. Pricey, and it draws the Vault's rares and the Admiral.",
+      "backstory": "A bun baked round a barnacle and a pearl. Pricey, and it draws the Vault's rares and the Admiral. Every elf in the area has a favourite, and this is the one hunters carry."
+    },
+    "silk_ribbon_sweetbread": {
+      "tagline": "The Vault's finest bait, tied with silk.",
+      "description": "A sweetbread bound in Tide-Silk Ribbon. The strongest push bait in the game.",
+      "backstory": "A sweetbread bound in Tide-Silk Ribbon. The strongest push bait in the game. Every elf in the area has a favourite, and this is the one hunters carry."
+    },
+    "clam_shell_ward": {
+      "tagline": "A clam shell to ward off pillagers.",
+      "description": "A small clam shell charm. It brings luck to the hunt.",
+      "backstory": "A small clam shell charm. It brings luck to the hunt. It is used up in a single hunt, so hunters save it for the ones that count."
+    },
+    "pressure_valve_charm": {
+      "tagline": "A tiny valve that eases the pressure.",
+      "description": "A small copper valve on a chain. Extra luck and a little power, to steady the Vents.",
+      "backstory": "A small copper valve on a chain. Extra luck and a little power, to steady the Vents. It is used up in a single hunt, so hunters save it for the ones that count."
+    },
+    "star_chime_charm": {
+      "tagline": "A star-shaped chime for a Carol hunt.",
+      "description": "A small star-shaped chime. Extra power and luck for a hunt.",
+      "backstory": "A small star-shaped chime. Extra power and luck for a hunt. It is used up in a single hunt, so hunters save it for the ones that count."
+    },
+    "tuning_fork_charm": {
+      "tagline": "A tuning fork for a perfectly pitched trap.",
+      "description": "A pocket tuning fork. It adds power and luck to the trap for one hunt.",
+      "backstory": "A pocket tuning fork. It adds power and luck to the trap for one hunt. It is used up in a single hunt, so hunters save it for the ones that count."
+    },
+    "encore_charm": {
+      "tagline": "Keeps the Cheer rolling after a miss.",
+      "description": "A programme charm for the encore. It adds a Cheer pip to every catch and softens every miss.",
+      "backstory": "A programme charm for the encore. It adds a Cheer pip to every catch and softens every miss. It is used up in a single hunt, so hunters save it for the ones that count."
+    },
+    "steam_core_charm": {
+      "tagline": "The strongest power charm in the game.",
+      "description": "A charm pressed from Steam Pearl and copper. +50% power for a hunt, nothing better for a boss.",
+      "backstory": "A charm pressed from Steam Pearl and copper. +50% power for a hunt, nothing better for a boss. It is used up in a single hunt, so hunters save it for the ones that count."
+    },
+    "abyssal_pearl_charm": {
+      "tagline": "A pearl charm that draws rarities up.",
+      "description": "A charm cut from Steam Pearl and tideglass. A huge Allure boost for a hunt, and extra luck.",
+      "backstory": "A charm cut from Steam Pearl and tideglass. A huge Allure boost for a hunt, and extra luck. It is used up in a single hunt, so hunters save it for the ones that count."
+    },
+    "resonant_pearl_charm": {
+      "tagline": "A pearl charm that makes luck sing.",
+      "description": "A pearl charm tuned to stained glass. Great luck for a hunt, and extra power with Tide or Carol traps.",
+      "backstory": "A pearl charm tuned to stained glass. Great luck for a hunt, and extra power with Tide or Carol traps. It is used up in a single hunt, so hunters save it for the ones that count."
+    },
+    "hearth_steam_cheer_charm": {
+      "tagline": "The best Cheer charm, warm as a hearth.",
+      "description": "A charm of steam and pearl-dust. More Cheer on every catch and gentler misses.",
+      "backstory": "A charm of steam and pearl-dust. More Cheer on every catch and gentler misses. It is used up in a single hunt, so hunters save it for the ones that count."
+    },
+    "sea_salt_crystal": {
+      "tagline": "Salt in a crystal, good for an anchor.",
+      "description": "A crystal of sea salt. Spend one to drop the Ice-Anchor.",
+      "backstory": "A crystal of sea salt. Spend one to drop the Ice-Anchor. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "frost_kelp": {
+      "tagline": "Frozen kelp, tough as rope.",
+      "description": "A coil of frozen kelp.",
+      "backstory": "A coil of frozen kelp. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "frozen_conch": {
+      "tagline": "A conch frozen solid with its song inside.",
+      "description": "A conch frozen solid. Crafts the Bathysphere Crusher.",
+      "backstory": "A conch frozen solid. Crafts the Bathysphere Crusher. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "frozen_conch_shard": {
+      "tagline": "A chip of a frozen conch.",
+      "description": "A shard of frozen conch. Three make a whole one.",
+      "backstory": "A shard of frozen conch. Three make a whole one. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "abyssal_ice_core": {
+      "tagline": "A core of ice from the deepest shelf.",
+      "description": "A core of ice from beneath the Brine Shelf.",
+      "backstory": "A core of ice from beneath the Brine Shelf. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "tideglass_shard": {
+      "tagline": "Sea glass that holds the tide's shine.",
+      "description": "A shard of tide-polished glass.",
+      "backstory": "A shard of tide-polished glass. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "nacre_relic": {
+      "tagline": "A relic of mother-of-pearl.",
+      "description": "A relic of mother-of-pearl, prized by Tide crafters.",
+      "backstory": "A relic of mother-of-pearl, prized by Tide crafters. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "jelly_lantern_oil": {
+      "tagline": "Glowing oil from a jellyfish lantern.",
+      "description": "A flask of glowing oil. Warm, and cheerful.",
+      "backstory": "A flask of glowing oil. Warm, and cheerful. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "frost_brine_jelly": {
+      "tagline": "Jelly set by the cold brine.",
+      "description": "A cold jelly of brine and kelp.",
+      "backstory": "A cold jelly of brine and kelp. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "copper_scale": {
+      "tagline": "A scale of copper from the vent pipes.",
+      "description": "A scale of copper from the grotto's pipes.",
+      "backstory": "A scale of copper from the grotto's pipes. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "brass_diving_seal": {
+      "tagline": "A seal ring for a diving helmet.",
+      "description": "A heavy seal ring from Barnaby's diving suit.",
+      "backstory": "A heavy seal ring from Barnaby's diving suit. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "pressurized_core": {
+      "tagline": "A copper core that still hums with pressure.",
+      "description": "A core of copper that hums with pressure.",
+      "backstory": "A core of copper that hums with pressure. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "chilled_copper_valve": {
+      "tagline": "A valve that stays cool in the steam.",
+      "description": "A copper valve that stays cool to the touch.",
+      "backstory": "A copper valve that stays cool to the touch. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "brimstone_brine_vial": {
+      "tagline": "A vial of boiling brine.",
+      "description": "A vial of brine that bubbles without a flame.",
+      "backstory": "A vial of brine that bubbles without a flame. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "abyssal_rivet": {
+      "tagline": "A rivet that holds the deepest plates.",
+      "description": "A rivet from the deepest plates. Tinkers prize it for master traps.",
+      "backstory": "A rivet from the deepest plates. Tinkers prize it for master traps. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "silver_resin": {
+      "tagline": "Silver resin from a violin bow.",
+      "description": "Silver resin from the Gallery's fiddlers.",
+      "backstory": "Silver resin from the Gallery's fiddlers. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "velvet_muffler": {
+      "tagline": "A velvet muffler, bell-sized.",
+      "description": "A velvet muffler that fits a bell.",
+      "backstory": "A velvet muffler that fits a bell. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "brass_clapper": {
+      "tagline": "The clapper of a hand-bell.",
+      "description": "The brass clapper of Bellows's bell.",
+      "backstory": "The brass clapper of Bellows's bell. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "resonant_crystal": {
+      "tagline": "A crystal that rings when touched.",
+      "description": "A crystal that rings on its own.",
+      "backstory": "A crystal that rings on its own. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "golden_tuning_fork": {
+      "tagline": "A golden tuning fork, perfectly pitched.",
+      "description": "A golden tuning fork, perfectly pitched.",
+      "backstory": "A golden tuning fork, perfectly pitched. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "crystal_bowl": {
+      "tagline": "A bowl of frozen crystal that sings under a wet finger.",
+      "description": "A bowl of crystal that sings.",
+      "backstory": "A bowl of crystal that sings. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "primas_sheet_music": {
+      "tagline": "A soprano's score, thumbed and perfumed.",
+      "description": "Prima's score. A whole Full Carol on a page.",
+      "backstory": "Prima's score. A whole Full Carol on a page. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "organ_reed": {
+      "tagline": "A reed from the great organ.",
+      "description": "A reed from the great organ.",
+      "backstory": "A reed from the great organ. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "silver_organ_pipe": {
+      "tagline": "A silver pipe from the Spire.",
+      "description": "A pipe of pure silver from the Spire.",
+      "backstory": "A pipe of pure silver from the Spire. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "maestros_baton": {
+      "tagline": "A baton that still smokes.",
+      "description": "A baton that still smokes green.",
+      "backstory": "A baton that still smokes green. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "chord_ruby": {
+      "tagline": "A ruby that glows when three notes sound.",
+      "description": "A ruby that glows when a chord sounds.",
+      "backstory": "A ruby that glows when a chord sounds. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "stained_glass_shard": {
+      "tagline": "A shard of the great rose window.",
+      "description": "A shard of the great rose window.",
+      "backstory": "A shard of the great rose window. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "resonant_lead_weight": {
+      "tagline": "A lead weight that hums a bass note.",
+      "description": "A lead weight that hums a bass note.",
+      "backstory": "A lead weight that hums a bass note. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "crystal_tuning_fork": {
+      "tagline": "A tuning fork of clear crystal.",
+      "description": "A tuning fork of clear crystal.",
+      "backstory": "A tuning fork of clear crystal. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "abyssal_pearl_dust": {
+      "tagline": "Dust ground from vault pearls.",
+      "description": "Dust ground from the Vault's pearls.",
+      "backstory": "Dust ground from the Vault's pearls. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "sunken_bronze": {
+      "tagline": "Bronze from the sunken bells.",
+      "description": "Bronze from the Vault's bells.",
+      "backstory": "Bronze from the Vault's bells. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "echoing_conch": {
+      "tagline": "A conch that never stops echoing.",
+      "description": "A conch that never stops echoing.",
+      "backstory": "A conch that never stops echoing. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "sunken_compass": {
+      "tagline": "A compass that points to the Great Bell.",
+      "description": "A compass that points to the Great Polar Bell.",
+      "backstory": "A compass that points to the Great Polar Bell. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "maelstrom_core": {
+      "tagline": "The still centre of a whirlpool.",
+      "description": "The still centre of the Admiral's whirlpool.",
+      "backstory": "The still centre of the Admiral's whirlpool. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "tide_silk_ribbon": {
+      "tagline": "A ribbon of silk spun from the tide.",
+      "description": "A silk ribbon spun from the tide.",
+      "backstory": "A silk ribbon spun from the tide. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "resonant_bronze_shard": {
+      "tagline": "A shard of bronze from a sunken bell.",
+      "description": "A shard of bronze from a sunken bell.",
+      "backstory": "A shard of bronze from a sunken bell. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
     }
   },
   "imps": {
@@ -444,6 +784,270 @@
       "description": "The Stables' boss, a soot-black reindeer with ember antlers, hexed to pull Scrinch's sleigh. Frost douses its embers; starlight dies at its touch.",
       "backstory": "Cinderhoof was the quietest reindeer in Santa's stables until Scrinch lured it away with a sack of brimstone oats. It came back soot-black, with antlers that smoulder like coals, and now it ambushes Santa's sleigh at every launch. The darkness around it swallows starlight, but a trap cold enough to douse its embers brings it down.",
       "rumour": "Scorched hoof-prints by the sleigh, and the star over the stable door has gone dark."
+    },
+    "slush_skimmer": {
+      "tagline": "Skates the slush, scoops the cocoa.",
+      "description": "A hexed elf who skates across half-frozen brine pools scooping slush into Santa's cocoa vats.",
+      "backstory": "Slush Skimmer used to keep the cocoa vats topped up with fresh snowmelt. Since the hex he skates the brine pools instead and scoops whatever floats, salt and all. The cocoa has never tasted worse, and he is very proud of it.",
+      "rumour": "Cocoa tastes of salt again, and someone has been skating on the shelf."
+    },
+    "barnacle_biter": {
+      "tagline": "Wears a shell, bites like a trap.",
+      "description": "Wears frozen shells gnawed from the ice pillars. Clumsy, but the shell is tougher than it looks.",
+      "backstory": "Barnacle Biter chews shells off the ice pillars and wears them as armour, one on each shoulder and a big one for a hat. He trips over his own feet constantly, but the shells soak up a lot of knocks before he notices.",
+      "rumour": "The ice pillars have teeth marks on them, and the barnacles have gone missing."
+    },
+    "kelp_tangler": {
+      "tagline": "Snarls your line and pockets your bait.",
+      "description": "Snarls traps in freezing sea-kelp and pockets your bait while you pry the lines loose.",
+      "backstory": "Kelp Tangler lays strands of frozen kelp across every trap he passes. By the time hunters have pulled the knots free, a bait or two has always wandered into his pockets. He swears the kelp did it.",
+      "rumour": "Your bait bag feels lighter every time the kelp moves."
+    },
+    "pearl_diver": {
+      "tagline": "Dives for sleigh coins and lost pearls.",
+      "description": "Dives into glowing brine pockets hoarding sunken sleigh coins and lost pearls. Seldom seen, and always carrying a fortune.",
+      "backstory": "Pearl Diver has been collecting everything that ever fell off Santa's sleigh into the brine. His pockets rattle with gold, and now and then a Steam Pearl drifts out of them. He is easiest to find when the tide is on its way up.",
+      "rumour": "Something golden glints beneath the slush when the tide comes in."
+    },
+    "tidepool_mimic": {
+      "tagline": "Hides in a clam, comes out for treats.",
+      "description": "A mischievous elf hiding inside a giant frosted clam on the exposed mudflats. Only out at low tide.",
+      "backstory": "Tidepool Mimic waits for the water to ebb, then pops out of her clam to see who has been leaving snacks about. She keeps a ward against pillagers inside the shell and a stash of Starfish Taffy for emergencies.",
+      "rumour": "At low tide one of the clams on the flats is breathing."
+    },
+    "lantern_jelly_herald": {
+      "tagline": "Rides a glowing jellyfish into the swell.",
+      "description": "A bioluminescent sea-elf drifting on a glowing jellyfish through the incoming swells. Comes only as the tide rises.",
+      "backstory": "Lantern-Jelly Herald announces each rising tide by lighting up his jellyfish like a lamp. Hunters say the oil that drips off it smells of warm gingerbread, and a sniff of it lifts the Cheer.",
+      "rumour": "A soft green glow bobs in the shallows just before the water rises."
+    },
+    "rime_shark_skiff": {
+      "tagline": "Surfs an ice-fin wave across the flood.",
+      "description": "A swift deep-water raider surfing an ice-fin wave across the flooded shelf. Only at high tide.",
+      "backstory": "Rime-Shark Skiff steals a shark's fin, bolts it to a plank and rides the high tide like a toboggan. She is quick and she is proud, and a trap that is slower than the wave will never touch her.",
+      "rumour": "A fin cuts through the flood at high tide, and it is made of ice."
+    },
+    "squall_caller_pip": {
+      "tagline": "Toots a conch to summon the squall.",
+      "description": "Blows an ice-crusted conch horn across the flooded ledges, calling up a squall whenever the tide is high.",
+      "backstory": "Pip is the smallest elf on the shelf and has the biggest conch. One toot sends a squall across the water, and the other elves follow him about like geese. He guards a Frozen Conch that fits the Bathysphere Crusher exactly.",
+      "rumour": "A horn sounds over the flood, and the sea-elves line up behind it."
+    },
+    "lady_rime_tide": {
+      "tagline": "Santa's glacier architect, hexed to flood it.",
+      "description": "Once Santa's Chief Glacier Architect. She commands the tides in the jagged sea-ice and keeps the Glacier Rudder Key.",
+      "backstory": "Lady Rime-Tide designed the ice supports that hold up the North Pole. Scrinch hexed her to chain the Great Polar Current instead, and now she lets the tide rise on her command. She is only truly beatable at high tide, when she shows herself.",
+      "rumour": "The ice supports groan at high tide, and something is turning the rudder."
+    },
+    "valve_hisser": {
+      "tagline": "Clings to the pipes, hisses scalding mist.",
+      "description": "Clings to the brass steam pipes puffing scalding brimstone mist at anyone who comes near.",
+      "backstory": "Valve Hisser used to turn the grotto's valves by hand. Now he hangs off them and hisses, and every pipe in the grotto leaks a little because of it.",
+      "rumour": "Every pipe in the grotto is hissing, and not all of them are leaks."
+    },
+    "silt_scuttler": {
+      "tagline": "Clogs the water intakes with hot mud.",
+      "description": "Dredges hot brimstone mud to clog Santa's clean water intakes.",
+      "backstory": "Silt Scuttler shovels mud into the intakes by the bucketful and giggles when the water runs brown. She is slow, sticky and almost impossible to carry off in one piece.",
+      "rumour": "The intake water has gone brown and warm."
+    },
+    "grotto_crooner": {
+      "tagline": "Sings flat down the steam pipes.",
+      "description": "Sings flat, echoing notes down the brass steam pipes to rattle the glacier. A Carol trap hushes him.",
+      "backstory": "Grotto Crooner learned the carols in the Loft and sings them badly down the steam pipes on purpose. The ice rattles along. A Carol trap is the only thing he cannot ignore.",
+      "rumour": "A flat carol drifts up the steam pipes, and the ice is humming along."
+    },
+    "gilded_geyser_sprite": {
+      "tagline": "Rides the geysers, coated in gold sulphur.",
+      "description": "Rides erupting mineral geysers coated in gold-flecked sulphur scale. Seldom seen, richly paid.",
+      "backstory": "Gilded Geyser-Sprite is thrown up by every eruption and lands on a different ledge. The gold scale on his back is real, and so are the Steam Pearls he sometimes sheds.",
+      "rumour": "Gold flecks float up with the steam, and something laughs inside the geyser."
+    },
+    "coolant_hermit": {
+      "tagline": "Shy, copper-shelled, only out when it's cool.",
+      "description": "A shy copper-shelled elf who creeps out only while the grotto is cool and quiet. Vent the steam to see her.",
+      "backstory": "Coolant Hermit hides in a copper shell when the pressure builds and creeps out when the grotto simmers down. She keeps chowder in her shell and gives it up, with a valve or two, to anyone who keeps the pressure low.",
+      "rumour": "When the steam dies down, a copper shell peeks out of the mud."
+    },
+    "sulfur_alchemist": {
+      "tagline": "Brews volatile elixirs over mid-heat vents.",
+      "description": "Brews volatile mineral elixirs over the mid-heat vents. Only bubbling when the grotto is Pressurized.",
+      "backstory": "Sulfur Alchemist needs just the right heat, not too cool and not near the boil. Her vials sparkle for three hunts when cracked open, and now and then a Steam Pearl falls out of her sleeve.",
+      "rumour": "A yellow cloud drifts over the vents whenever the pressure is up."
+    },
+    "magma_diver_bell": {
+      "tagline": "Surfaces only just before the blowout.",
+      "description": "A legendary diver glowing orange inside a brass helmet, surfacing only right before a Blowout. Always carries a Steam Pearl.",
+      "backstory": "Magma-Diver Bell has been under the grotto since before the hex. She comes up when the boil is critical and goes down again when the pressure breaks. Everyone who catches her says the heat nearly cooked them.",
+      "rumour": "The brass helmet glows through the steam, and the gauge is touching red."
+    },
+    "boil_boss_barnaby": {
+      "tagline": "A stoker in a diving suit with a hot wrench.",
+      "description": "A diver-suited stoker with a red-hot brass pipe-wrench, who shows up when the pressure is high.",
+      "backstory": "Barnaby keeps the grotto boilers hot, and he does not like it when anyone vents his steam. He swings his wrench at traps and stoves in the sides of poor ones.",
+      "rumour": "A diving suit clanks past the boilers, trailing steam."
+    },
+    "chief_scaldwick": {
+      "tagline": "Scrinch's chief vent engineer, riveted in copper.",
+      "description": "Scrinch's Chief Vent Engineer in riveted copper boiler plate. Only walks out when the grotto is at the boil.",
+      "backstory": "Scaldwick keeps the boilers at the edge of bursting on Scrinch's orders. Frost slides off his plating without a mark, so only the water-and-wave of a Tide trap will hurt him. He holds the Boiler-Valve Key.",
+      "rumour": "The pressure gauge is at the red line, and someone is stoking it on purpose."
+    },
+    "flat_note_fiddler": {
+      "tagline": "Saws a frozen bow in rosin-stained mittens.",
+      "description": "Saws on a frozen bow with rosin-stained mittens. Catching him lights the Strings Voice.",
+      "backstory": "Flat-Note Fiddler plays his strings half a tone below the music and half a tone above the hunters' patience. The Gallery's rafters shake whenever he starts.",
+      "rumour": "A flat fiddle sounds from the rafters, and the icicles are shivering."
+    },
+    "chime_tapper": {
+      "tagline": "Raps icicle chimes out of rhythm.",
+      "description": "Strikes the dangling icicle chimes out of rhythm. Catching him lights the Bell Voice.",
+      "backstory": "Chime-Tapper goes along the Gallery with a little hammer, tapping every icicle. They ring in no key at all, which is the point.",
+      "rumour": "Icicles are ringing all over the Gallery, and none of them in tune."
+    },
+    "muffled_bell_boy": {
+      "tagline": "Stuffs bells with velvet, pockets lozenges.",
+      "description": "Stuffs velvet mufflers into the bells and pockets lozenges while you pry them out. Catching him lights the Brass Voice.",
+      "backstory": "Muffled Bell-Boy goes from bell to bell, stuffing each with velvet and slipping the bait from your bag. His cap is full of lozenges and nobody has the heart to check his pockets.",
+      "rumour": "The bells have gone quiet, and someone's pockets are jingling."
+    },
+    "gilded_songbird_elf": {
+      "tagline": "Sings golden trills that shake loose coins.",
+      "description": "Sings golden trills in the beams, shaking loose coins. Catching her lights the Vocal Voice, or whichever one is still dark.",
+      "backstory": "Gilded Songbird-Elf's voice is so lovely it shakes the coins out of the rafters. She keeps a Golden Tuning-Fork in her sleeve and hands it over, with a bow, when she is caught.",
+      "rumour": "A golden trill falls from the rafters, and coins rattle after it."
+    },
+    "glass_harmonica_imp": {
+      "tagline": "Spins wet mittens round crystal bowls.",
+      "description": "Spins wet mittens around frozen crystal bowls before the brass joins in. Only plays while the Choir is still warming up.",
+      "backstory": "Glass-Harmonica Imp starts the Opening Movement with a single haunting note. Hunters who catch him find a Crystal Bowl in his lap that makes Santa fond of the whole Gallery for a long while.",
+      "rumour": "A single glass note floats through the Gallery, then another."
+    },
+    "grand_finale_prima": {
+      "tagline": "Won't take the stage until the choir is ready.",
+      "description": "A proud soprano who refuses to take the stage until three Voices are ready. Her Sheet Music counts as a Full Carol.",
+      "backstory": "Grand Finale Prima waits in the wings with her music folded in her sleeve. Only when three Voices are lit does she sweep on, and her sheet music alone is enough to finish a Carol.",
+      "rumour": "Someone is warming up in the wings, and the choir is nearly ready."
+    },
+    "bell_ringer_bellows": {
+      "tagline": "Swings a hand-bell the size of a barrel.",
+      "description": "Swings a massive hand-bell. He arrives each time the Choir finishes a Full Carol.",
+      "backstory": "Bellows is the biggest bell-ringer in the lair and the loudest. He bursts onto the stage after every Full Carol, hoping to ring it all out of tune again.",
+      "rumour": "A Full Carol brings the biggest bell in the Gallery crashing down."
+    },
+    "cantor_frostnote": {
+      "tagline": "Conducts a blizzard of discordant chimes.",
+      "description": "Conducts a blinding blizzard of discordant chimes. He appears after three Full Carols and holds the Chime-Master's Key.",
+      "backstory": "Cantor Frostnote has been conducting the Gallery since before the hex, and now conducts it wrong on purpose. The blizzard of chimes he raises is so loud that only a Carol trap, tuned to the same hymn, can cut through.",
+      "rumour": "Three Full Carols and the whole Gallery goes white."
+    },
+    "pedal_stomper": {
+      "tagline": "Jumps on the bass pedals, shaking the spire.",
+      "description": "Jumps wildly on the organ bass pedals, shaking snow off the spire.",
+      "backstory": "Pedal Stomper hops from one great pedal to the next and the snow slides off the Spire in sheets. The organ moans, and he laughs.",
+      "rumour": "The Spire shudders, and snow slides off the roof in long sheets."
+    },
+    "bellows_imp": {
+      "tagline": "Pumps the bellows with brimstone air.",
+      "description": "Over-pumps the leather bellows with brimstone air until the pipes scream.",
+      "backstory": "Bellows Imp pumps until the leather swells and the pipes shriek. She loves the noise. She hates being caught.",
+      "rumour": "The pipes shriek, and the bellows are heaving by themselves."
+    },
+    "shatter_glass_soloist": {
+      "tagline": "Sings high enough to crack crystal.",
+      "description": "Shrieks high enough to crack crystal lanterns and springs alike. Needs a Carol trap, or plain luck.",
+      "backstory": "Shatter-Glass Soloist has cracked every lantern in the loft with a single note. Hunters wear earmuffs and bring a Carol trap, or trust to luck.",
+      "rumour": "Lanterns are cracking all over the loft, and one note is still ringing."
+    },
+    "phantom_organist": {
+      "tagline": "Plays six keys at once from the shadows.",
+      "description": "A cloaked figure playing six keys at once in stained-glass shadows. Clockwork cannot touch him.",
+      "backstory": "Phantom Organist plays so many keys at once that the notes forget which one they are. Rumour says he is not an elf at all, but nobody has asked him. He drops stained glass shards when caught.",
+      "rumour": "A shadow sits at the keys, and there are six hands on them."
+    },
+    "bass_boomer_imp": {
+      "tagline": "Lives in the sub-bass pipes and booms.",
+      "description": "A brass-bellied imp vibrating inside the sub-bass pipes. Only comes with the Bass pipe open.",
+      "backstory": "Bass-Boomer Imp lives inside the biggest pipe in the Spire and booms whenever anyone opens the Bass. Catching him adds a handful of Harmony Notes in one go.",
+      "rumour": "The Bass pipe is humming, and something inside it is humming back."
+    },
+    "echo_glass_choirboy": {
+      "tagline": "A crystal voice shimmering in the rafters.",
+      "description": "A translucent crystal-voiced elf shimmering in the high rafters. Only comes with the Treble pipe open.",
+      "backstory": "Echo-Glass Choirboy sings so purely that the glass answers him. Open the Treble and he appears, shining. He drops a pair of glass shards and a tuning fork.",
+      "rumour": "The glass is ringing in the rafters, and nobody has touched it."
+    },
+    "rose_window_seraph": {
+      "tagline": "Drawn only by the shimmer of the Chime pipe.",
+      "description": "A radiant stained-glass elf drawn only by the shimmering Chime pipe harmonics. Leaves a Star-Chime Charm and a good deal of trust.",
+      "backstory": "Rose-Window Seraph steps out of the great rose window whenever the Chime pipe sings. She is kind, which makes her rarer than she should be, and the trust she leaves behind lasts.",
+      "rumour": "The rose window glows red and gold when the Chime pipe sings."
+    },
+    "conductor_discordia": {
+      "tagline": "Directs the wind-pipes with twin silver spears.",
+      "description": "Wields twin silver tuning-spears to direct the discordant wind-pipes.",
+      "backstory": "Discordia conducts the Spire as if it were a war. Her tuning-spears hum, and the silver organ-pipe she leaves behind hums with them.",
+      "rumour": "A baton flashes in the dark, and the pipes follow it."
+    },
+    "maestro_brimchime": {
+      "tagline": "Scrinch's choir-general in a mask of organ pipes.",
+      "description": "Scrinch's Choir-General, masked in tarnished organ-pipes and blasting green flames. Clockwork cannot touch him.",
+      "backstory": "Maestro Brimchime leads Scrinch's choir with green flame instead of a baton. Fill the twelve Harmony Notes and he strides out of the pipes to answer the chord. He holds the Grand Organ Key.",
+      "rumour": "Twelve notes ring and the pipes answer in green fire."
+    },
+    "lantern_angler_elf": {
+      "tagline": "Fishes the flooded vault with a star-lantern.",
+      "description": "Creeps along the flooded vault floor with a stolen star-lantern on a fishing rod.",
+      "backstory": "Lantern Angler-Elf waves a star-lantern about the Vault, and every little thing swims toward it. A Starlight trap does the same, only better.",
+      "rumour": "A star-lantern bobs along the flooded floor, and something follows it."
+    },
+    "bell_divers_imp": {
+      "tagline": "Swings from sunken bell-ropes, ringing flat.",
+      "description": "Swings from sunken bronze bell-ropes underwater, ringing flat alerts.",
+      "backstory": "Bell-Divers Imp rings the sunken bells to warn the others whenever a hunter arrives. They are always flat, and the Vault goes tinny with them.",
+      "rumour": "Sunken bells clang flat beneath the water."
+    },
+    "siren_shell_imp": {
+      "tagline": "Blows abyssal shells that rattle traps.",
+      "description": "Blows echoing abyssal shells that rattle traps with water and sound alike.",
+      "backstory": "Siren-Shell Imp blows into a shell the size of a bucket and the whole Vault shakes. The echo is half water and half song, and only a Tide or Carol trap holds steady through it.",
+      "rumour": "A deep shell-note rolls through the Vault, and the water shivers."
+    },
+    "trench_hoarder": {
+      "tagline": "Hoards the trench's treasure in a bottomless sack.",
+      "description": "Hoards the trench's treasure in a sack with no bottom. A jackpot, and a pearl now and then.",
+      "backstory": "Trench-Hoarder has been dragging things into the Vault since before the hex: coins, anchors, a statue or two. He has never once been seen to put anything down.",
+      "rumour": "A sack drags along the vault floor, and it is heavier every time."
+    },
+    "whirlpool_kelpie_imp": {
+      "tagline": "Rides the whirlpool when the Sluice is open.",
+      "description": "Rides the whirlpool whenever the Tide Sluice is open. Leaves Tide-Silk Ribbon and fills the Vault Lock.",
+      "backstory": "Whirlpool Kelpie-Imp is half horse, half eddy, and only comes when the Sluice is open. The silk ribbon she leaves behind is the best bait-binder in the lair.",
+      "rumour": "The Sluice opens, and a silver mane breaks the surface."
+    },
+    "drowned_carillonneur": {
+      "tagline": "Plays the sunken bells while the Chime rings.",
+      "description": "Plays the sunken bells whenever the Sunken Chime is ringing. Leaves a Bronze Shard and lifts the Cheer.",
+      "backstory": "Drowned Carillonneur drowned long ago and never stopped playing. When the Sunken Chime rings he comes up, bows and plays along, and the Cheer rises with him.",
+      "rumour": "The Sunken Chime rings, and a long-drowned hand answers it."
+    },
+    "abyssal_crown_crab": {
+      "tagline": "Wears a crown of coral, claws like shears.",
+      "description": "A crab in a crown, only seen once the Vault Lock is at 80% or more. Always carries a Steam Pearl and a lump of Brimstone Coal.",
+      "backstory": "Abyssal Crown-Crab keeps the Vault Lock for the Admiral. He only comes up when the lock is almost full, and he always carries a Steam Pearl and a lump of coal for his trouble.",
+      "rumour": "The Vault Lock is nearly full, and something is clacking in the dark."
+    },
+    "admiral_undertow": {
+      "tagline": "Captains the sunken bell-barge.",
+      "description": "Hexed captain of Santa's sunken bell-barge, wielding a brass ship's wheel.",
+      "backstory": "Admiral Undertow went down with the bell-barge and did not mind. He still steers it, and the Sunken Compass he leaves behind points the way home.",
+      "rumour": "A ship's wheel turns by itself in the flooded dark."
+    },
+    "admiral_brimwake": {
+      "tagline": "Scrinch's abyssal commander, bearded in barnacles.",
+      "description": "Scrinch's Abyssal Commander: a towering sea-elf in a frost-crusted tricorne, commanding a whirlpool around the Great Polar Bell.",
+      "backstory": "Admiral Brimwake's beard is a bed of glowing amber barnacles and his whirlpool turns round the Great Polar Bell. Starlight is swallowed whole in the dark around him. He holds the Soot-Iron Key to the Brimstone Flues.",
+      "rumour": "The Great Polar Bell is ringing under a whirlpool, and someone is steering it."
     }
   }
 }

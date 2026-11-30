@@ -11,5 +11,22 @@
   { "id": "wishing_star_pedestal", "output": { "item": "wishing_star_pedestal", "amount": 1 }, "ingredients": { "clockwork_heart": 1, "enchanted_wrapping": 2, "sugar_glass": 4 }, "gold": 12000, "rank": 4 },
   { "id": "sleigh_bell_snapper", "output": { "item": "sleigh_bell_snapper", "amount": 1 }, "ingredients": { "silver_sleighbell": 3, "clockwork_heart": 1, "nutcracker_jaws": 1 }, "gold": 15000, "rank": 4 },
   { "id": "tidepool_pail", "output": { "item": "tidepool_pail", "amount": 1 }, "ingredients": { "steam_pearl": 3, "snow_globe_prison": 1, "silver_sleighbell": 2 }, "gold": 20000, "rank": 4 },
-  { "id": "gilded_cocoa_x10", "output": { "item": "gilded_cocoa", "amount": 10 }, "ingredients": { "brimstone_coal": 1, "hot_cocoa": 4 }, "gold": 2000, "rank": 4 }
+  { "id": "gilded_cocoa_x10", "output": { "item": "gilded_cocoa", "amount": 10 }, "ingredients": { "brimstone_coal": 1, "hot_cocoa": 4 }, "gold": 2000, "rank": 4 },
+  { "id": "frozen_conch_x1", "output": { "item": "frozen_conch", "amount": 1 }, "ingredients": { "frozen_conch_shard": 3 }, "gold": 500, "rank": 5 },
+  { "id": "bathysphere_crusher", "output": { "item": "bathysphere_crusher", "amount": 1 }, "ingredients": { "abyssal_ice_core": 1, "frozen_conch": 2, "brass_diving_seal": 1, "tideglass_shard": 4 }, "gold": 120000, "rank": 5 },
+  { "id": "pearl_inlaid_coral_pedestal", "output": { "item": "pearl_inlaid_coral_pedestal", "amount": 1 }, "ingredients": { "nacre_relic": 2, "tideglass_shard": 3, "sea_salt_crystal": 12 }, "gold": 70000, "rank": 5 },
+  { "id": "diving_bell_plinth", "output": { "item": "diving_bell_plinth", "amount": 1 }, "ingredients": { "brass_diving_seal": 1, "pressurized_core": 1, "copper_scale": 20 }, "gold": 100000, "rank": 5 },
+  { "id": "salted_brine_broth_x10", "output": { "item": "salted_brine_broth", "amount": 10 }, "ingredients": { "sea_salt_crystal": 6, "spiced_kelp_chowder": 4 }, "gold": 4000, "rank": 5 },
+  { "id": "frost_chime_cornet", "output": { "item": "frost_chime_cornet", "amount": 1 }, "ingredients": { "carol_horn": 1, "golden_tuning_fork": 3, "silver_resin": 12, "brass_clapper": 1 }, "gold": 100000, "rank": 5 },
+  { "id": "sleigh_bell_carillon", "output": { "item": "sleigh_bell_carillon", "amount": 1 }, "ingredients": { "maestros_baton": 1, "resonant_lead_weight": 2, "chord_ruby": 1, "silver_organ_pipe": 1 }, "gold": 200000, "rank": 5 },
+  { "id": "chime_bell_pedestal", "output": { "item": "chime_bell_pedestal", "amount": 1 }, "ingredients": { "wishing_star_pedestal": 1, "resonant_crystal": 2, "stained_glass_shard": 4 }, "gold": 90000, "rank": 5 },
+  { "id": "chord_glazed_tart_x10", "output": { "item": "chord_glazed_tart", "amount": 10 }, "ingredients": { "silver_resin": 6, "organ_reed": 6, "brass_cough_drop": 4 }, "gold": 5000, "rank": 5 },
+  { "id": "tuning_fork_charm_x10", "output": { "item": "tuning_fork_charm", "amount": 10 }, "ingredients": { "crystal_tuning_fork": 1, "stained_glass_shard": 1 }, "gold": 3000, "rank": 5 },
+  { "id": "pressure_valve_charm_x10", "output": { "item": "pressure_valve_charm", "amount": 10 }, "ingredients": { "chilled_copper_valve": 1, "copper_scale": 2 }, "gold": 3000, "rank": 5 },
+  { "id": "encore_charm_x10", "output": { "item": "encore_charm", "amount": 10 }, "ingredients": { "golden_tuning_fork": 2, "resonant_crystal": 1 }, "gold": 4000, "rank": 5 },
+  { "id": "steam_core_charm_x10", "output": { "item": "steam_core_charm", "amount": 10 }, "ingredients": { "steam_pearl": 1, "copper_scale": 2 }, "gold": 30000, "rank": 5 },
+  { "id": "abyssal_pearl_charm_x10", "output": { "item": "abyssal_pearl_charm", "amount": 10 }, "ingredients": { "steam_pearl": 1, "tideglass_shard": 2 }, "gold": 30000, "rank": 5 },
+  { "id": "resonant_pearl_charm_x10", "output": { "item": "resonant_pearl_charm", "amount": 10 }, "ingredients": { "steam_pearl": 1, "stained_glass_shard": 2 }, "gold": 30000, "rank": 5 },
+  { "id": "hearth_steam_cheer_charm_x10", "output": { "item": "hearth_steam_cheer_charm", "amount": 10 }, "ingredients": { "steam_pearl": 1, "abyssal_pearl_dust": 2 }, "gold": 30000, "rank": 6 },
+  { "id": "silk_ribbon_sweetbread_x10", "output": { "item": "silk_ribbon_sweetbread", "amount": 10 }, "ingredients": { "tide_silk_ribbon": 2, "pearl_barnacle_bun": 4, "abyssal_pearl_dust": 6 }, "gold": 12000, "rank": 6 }
 ]

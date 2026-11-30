@@ -3,6 +3,7 @@ import { baitGoldValue, gameData, itemOfKind } from './data.js';
 import { baitWorksHere, catchChance, effectiveness, impWeights, luckFactor, setupStats } from './odds.js';
 import { addItem, bump, count, rankFor, type PlayerState } from './player.js';
 import { pickWeighted, type Rng } from './rng.js';
+import { phaseFx } from './phases.js';
 import { afterHunt, objectiveState, duelStake, objectiveWeights, resetObjective, type ObjectiveResult } from './objectives.js';
 import { isPushing, modsOf } from './mods.js';
 import { cheerAddPips, cheerAfterHunt, tickBoons, type CheerNote } from './cheer.js';
@@ -146,13 +147,15 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
     mods.luckMult = 1;
     mods.bossShield = 0;
   }
+  objectiveState(p, location, rng);
   const baseStats = setupStats(content, p.setup, location, mods.allureBonus);
-  const stats = { ...baseStats, power: baseStats.power * mods.powerMult, luck: (baseStats.luck + mods.luckAdd) * mods.luckMult };
+  // The area's own loop (a tide, a pressure band, lit Voices, a pipe...) changes the hunt while it is in that phase.
+  const fx = phaseFx(p, location, baseStats.type);
+  const stats = { ...baseStats, power: baseStats.power * mods.powerMult * fx.power, luck: (baseStats.luck + mods.luckAdd) * mods.luckMult * fx.luck, allure: baseStats.allure + fx.allure };
   const entry: JournalEntry = { outcome: 'quiet', location: location.id, gold: 0, points: 0, loot: [], baitUsed: 0, charmUsed: false };
   if (rescued) entry.rescued = true;
   if (floored) entry.floorBait = true;
 
-  objectiveState(p, location, rng);
   const track = (imp: Imp | undefined, caught: boolean) => {
     const o = afterHunt(content, p, location, imp, caught, stats.type, rng);
     if (o) entry.objective = o;
@@ -195,7 +198,7 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
   const wrongBait = !baitWorksHere(location, bait);
   // The Tinkers' benches and tuning change the fight; they are permanent, so they count in a Boss Duel too.
   const fm = fightMods(content, p, imp);
-  const fought = duel ? { ...fm.imp, power: imp.power * mods.bossDuel!.power } : fm.imp;
+  const fought = { ...(duel ? { ...fm.imp, power: imp.power * mods.bossDuel!.power } : fm.imp), power: (duel ? imp.power * mods.bossDuel!.power : fm.imp.power) * fx.impPower };
   if (duel) entry.duel = true;
   let chance = boost?.odds ? 1 : wrongBait ? 0 : catchChance({ ...stats, power: stats.power * fm.power }, fought, c.catchCap, luckFactor(c, imp) * fm.luck);
   if (wrongBait) entry.wrongBait = true;
@@ -211,8 +214,8 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
   if (won) {
     entry.outcome = 'catch';
     const ticket = mods.ticket > 1;
-    entry.gold = Math.round(imp.gold * mult * mods.goldMult * mods.ticket * runGoldMult);
-    entry.points = Math.round(imp.points * mult * mods.pointsMult * mods.ticket);
+    entry.gold = Math.round(imp.gold * mult * mods.goldMult * mods.ticket * runGoldMult * fx.gold);
+    entry.points = Math.round(imp.points * mult * mods.pointsMult * mods.ticket * fx.points);
     if (ticket) useBuff(p, 'goldPointsMult');
     p.gold += entry.gold;
     p.points += entry.points;
@@ -230,11 +233,11 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
       entry.key = location.key.id;
     }
     for (const l of imp.loot ?? []) {
-      const ch = Math.min(1, l.chance * perks.loot);
+      const ch = Math.min(1, l.chance * perks.loot * fx.loot);
       // Appraiser (Curio Society 10): rare drops roll twice.
       const twice = perks.appraiser && ch < 1 && imp.tier !== 'common' && imp.tier !== 'uncommon';
       if (boost?.odds || rng() < ch || (twice && rng() < ch)) {
-        const amount = (l.amount ?? 1) * mods.lootMult;
+        const amount = (l.amount ?? 1) * mods.lootMult * (fx.loot >= 2 ? 2 : 1);
         addItem(p, l.item, amount);
         entry.loot.push({ item: l.item, amount });
       }
@@ -266,7 +269,7 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
     entry.outcome = 'escape';
     streak('Escape');
     // Cosy Mittens, a hunt shield and a Snow Globe (on a mini boss or boss) each stop the pillage.
-    const hunted = mods.noPillage || mods.shield || shielded;
+    const hunted = mods.noPillage || mods.shield || shielded || fx.noPillage;
     if (!hunted) {
       const pillage = rollPillage(content, p, imp, bait, rng, { chance: perks.pillageChance, take: perks.pillageTake });
       if (pillage) entry.pillage = pillage;
@@ -311,8 +314,9 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
   const caught = entry.outcome === 'catch';
   const cheer = cheerAfterHunt(content, p, imp, caught, mods, rng);
   if (cheer) entry.cheer = cheer;
-  if (entry.objective?.orders && content.constants.cheer.enabled) {
-    const extra = cheerAddPips(content, p, content.constants.cheer.orderPips * entry.objective.orders);
+  const loopPips = (entry.objective?.orders ? content.constants.cheer.orderPips * entry.objective.orders : 0) + (entry.objective?.pips ?? 0);
+  if (loopPips > 0 && content.constants.cheer.enabled) {
+    const extra = cheerAddPips(content, p, loopPips);
     if (extra > 0) {
       const c = p.cheer!;
       entry.cheer = { gained: (cheer?.gained ?? 0) + extra, lost: cheer?.lost ?? 0, pips: c.pips, ...(c.pips >= content.constants.cheer.full ? { full: true } : {}) };

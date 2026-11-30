@@ -58,6 +58,7 @@ Original review copy: https://claude.ai/artifact/VRKBh16CBkcZuN8FiqeWn9 (this fi
 | Hunt screen stat help: the "Catch" bar is now called Effectiveness, and Power, Luck, Allure and Effectiveness each have a small ? (click or tap to open, click again to close; white text) with a one-line explanation | Done | this PR |
 | Cinderhoof's rare drop, the Steam Pearl (40% on a catch), and the Tidepool Pail, a sealed trap of the new water type Tide that players can craft from 3 pearls but not use until the rank 5 Tide area is built | Done | this PR |
 | Hunter profiles: tap a hunter on the Hunters page to see their rank, guild badge and level, trap loadout and current location | Done | this PR |
+| Act II expansion (eddy, 30 Nov): the Rank 5 fork. Tide branch (Brine Shelf, Thermal Vents) and Carol branch (Chime Gallery, Great Organ Spire) meet at the Sunken Bell-Vault (Rank 6), Ranks 6 and 7, five loop types (tidal cycle, pressure boiler, choir board, pipe board, resonator), Seals from boss keys, 5 new traps, 5 bases, 13 baits, 9 charms, 36 materials, 5 new boss/mini boss pairs, guild contracts for the new areas, SVG placeholder art for everything; Dual-Seal awakening is not built; see [Act II expansion](#act-ii-expansion-eddy-30-nov-2026-built-on-integration) | Built on `integration` | this PR |
 
 The server runs every hunt and saves each player in SQLite. To play locally, follow "Run it locally" below.
 
@@ -1459,6 +1460,71 @@ Forge costs, donation prices and contract targets are first drafts for tuning.
 - **Code and API:** `src/engine/guilds.ts` (state, perks, `fightMods`, `guildAfterHunt` for XP, contracts, trials; `guildSwitch`, `guildFocus`, `guildDonate`, `guildTune`, `forgeMaster`), content in `content/guilds.json` (schema `GuildsFile`), hooks in `hunt.ts`, `mods.ts`, `odds.ts`, `trust.ts`, `cheer.ts`; `POST /api/guild` with `action` = `switch`, `focus`, `donate`, `tune`, `forge`; admin `POST /api/admin/speedrun` action `guildlevel` (`key` = guild id or `tinkers:<type>`, `level` 0 to 10; sets the exact level, up or down; More > Admin > Guild level); the hunt entry gets `guild` notes. UI: `src/client/screens/guilds.tsx` (Guild Hall as the Workshop's second tab, guild detail, benches, contracts card and badge chip on the Hunt screen, popups); canvas row "Elf Guilds" is marked built.
 - **Not built:** per-master epic art (10 images, one more per future trap), mastery doors, Shifting skies, Hexed wards, the phased final boss, the Tide bench and its master, jackpot elves for the Lantern's level 6 perk, and the simulator bot forging masters or switching badges on its own.
 
+## Act II expansion (eddy, 30 Nov 2026, built on integration)
+
+Beating Cinderhoof drops the **Glacier Crest**, which opens a Rank 5 fork. Every number below is a tunable in `content/*.json` (generated for this PR from a script, so edit the JSON directly now). The Dual-Seal awakening (True Resonance) from the design brief is **not built**.
+
+### Areas
+
+| Area | Branch | Rank · fee | Loop | Mini boss | Boss (power) | Key |
+| --- | --- | --- | --- | --- | --- | --- |
+| The Brine Shelf | Tide | 5 · 15,000 | `tidal_cycle` | Squall-Caller Pip | Lady Rime-Tide (70,000) | Glacier Rudder Key |
+| The Thermal Vents | Tide | 5 · 20,000, after the Brine Shelf | `pressure_boiler` | Boil-Boss Barnaby | Chief Scaldwick (150,000) | Boiler-Valve Key |
+| The Chime Gallery | Carol | 5 · 15,000 | `choir_board` | Bell-Ringer Bellows | Cantor Frostnote (52,000) | Chime-Master's Key |
+| The Great Organ Spire | Carol | 5 · 20,000, after the Chime Gallery | `pipe_board` | Conductor Discordia | Maestro Brimchime (80,000) | Grand Organ Key |
+| The Sunken Bell-Vault | Vault | 6 · 40,000 | `resonator` | Admiral Undertow | Admiral Brimwake (150,000) | Soot-Iron Key |
+
+Location fields added: `requires.anyOf` (sets of keys; a Seal is the two keys of a branch, the Vault takes either Seal, the four branch areas take the Glacier Crest) and `branch`. `mainChain()` skips `requires` areas. Area numbers (P = elf power base, G = gold, PT = points): Brine Shelf and Chime Gallery commons 4,750 to 7,700 power, Vents and Spire 9,600 to 15,500, Vault 16,950 to 27,300; Chime Gallery and Spire points are about 1.25 times the Tide areas so a Carol run is not slower. Elf power and gold come from the area parameters; see `content/locations.json`.
+
+### Loops (`src/engine/phases.ts`)
+
+All five loops are data (`objective` on the location) and share one small state per area, `phases` on elves and an `fx` table per phase (impPower, gold, points, rare weight, allure, luck, power, loot, trust, noPillage, optional `onlyType`). Gated elves only come while their phase is on.
+
+| Loop | State and rules |
+| --- | --- |
+| Tidal cycle | Length 12, phases Low from 0, Rising from 4, High from 8, one step per hunt (a catch or an escape). Ice-Anchor (Sea-Salt Crystal) holds the tide for 5 hunts. A phase change gives 1 Cheer pip. Pip and Lady Rime-Tide only at High Tide. |
+| Pressure boiler | Pressure 0 to 100: +3 on a catch, +6 on an escape. Bands Simmering, Pressurized from 40 (elf power x1.15, gold and points x1.3, rare weight x2), Critical Boil from 80 (x1.3, x1.6, x1.6, rare x2). Vent: -25, 5-hunt cooldown. An escape that would pass 100 is a blowout: pressure resets to 20 and up to 6 times the elf's gold is lost. Scaldwick only at Critical Boil. |
+| Choir board | Commons light Strings, Bell and Brass; a rare lights Vocal (or the one still dark). Four lit is a Full Carol: 12,000 gold, 5 trust and 3 Spiced Throat Drops. A mini boss follows every Full Carol, the boss comes after 13 Full Carols (26 once Cantor has been caught). Voices give small fx (Strings gold x1.15, Bell trust +2, Brass loot x1.2, Vocal allure +0.25). |
+| Pipe board | Open pipe Bass (+2 notes, elves 15% stronger but gold x1.3), Treble (+1, luck x1.5, loot x2) or Chime (+1, +3 on a big elf, allure +0.4, rare x2). Catching on all three in one cycle rings a Grand Chord (+4 notes, Resonance 3 hunts: power and luck x1.25). 76 notes bring Maestro (152 once he has been caught). |
+| Resonator | Stance Sluice (Tide Seal; gain 7, power x1.25 for Tide traps, gold x1.2, no pillage) or Sunken Chime (Carol Seal; gain 10, loss 5, power x1.25 for Carol traps, rare x1.75). The Vault Lock fills on catches (half speed once Brimwake has been caught). At 80 Abyssal Crown-Crab appears, at 100 Admiral Brimwake. |
+
+Forced bosses (Cantor, Maestro, Brimwake, and the mini bosses) have natural weight 0 and come through the loop; Rime-Tide and Scaldwick are natural phase-gated weights. Boss Duel uses each loop's `duelStake` (the phase state). Admin speed-run and the Boss Duel handle the new loops like the older objectives.
+
+### Items
+
+| Item | Kind | Power · luck | Price or recipe |
+| --- | --- | --- | --- |
+| Whirlpool Bell | Tide trap | 6,000 · 10 | 55,000 |
+| Tinsel Trumpet | Carol trap | 5,200 · 12 | 50,000 |
+| Bathysphere Crusher | Tide trap | 11,500 · 8 | 120,000 + Abyssal Ice Core, 2 Frozen Conch, Brass Diving Seal, 4 Tideglass Shard |
+| Frost-Chime Cornet | Carol trap | 7,800 · 16 | 100,000 + Carol Horn, 3 Golden Tuning Fork, 12 Silver Resin, Brass Clapper |
+| Sleigh-Bell Carillon | Carol trap | 11,800 · 15 | 200,000 + Maestro's Baton, 2 Resonant Lead Weight, Chord Ruby, Silver Organ Pipe |
+| Driftwood Raft | base | 2,200 · 6 | 30,000 |
+| Resonant Soundboard | base | 1,800 · 12 | 30,000 |
+| Pearl-Inlaid Coral Pedestal | base | 1,200 · 14 | 70,000 + 2 Nacre Relic, 3 Tideglass Shard, 12 Sea-Salt Crystal |
+| Diving Bell Plinth | base | 5,400 · 3 | 100,000 + Brass Diving Seal, Pressurized Core, 20 Copper Scale |
+| Chime-Bell Pedestal | base | 1,100 · 16 | 90,000 + Wishing Star Pedestal, 2 Resonant Crystal, 4 Stained Glass Shard |
+
+Each area also has its own farm and push baits (Brine Shelf 1,100 and 5,000, Thermal Vents 2,300 and 9,500, Chime Gallery 1,100 and 5,000, Spire 2,300 and 9,500, Vault 4,500 and 18,000), a Steam-Pearl charm line (Steam-Core, Abyssal Pearl and Resonant Pearl charms, Clam-Shell Ward and more; 9 charms) and 36 materials. Steam Pearls (Cinderhoof's drop) are the charm sink. Guilds get contracts and trials for the new areas (three per guild per location).
+
+### Pacing (eddy: runs at least twice as long as rank 5; at least 1,000 hunts per branch)
+
+Rank 6 needs 8,400,000 points and rank 7 19,500,000 (rank 5 is 217,000). Rank 5 takes about 1,700 hunts today, so each new rank has to take at least 3,400. The simulator now prints "Act II branches": hunts from reaching rank 5 to the Seal (both boss keys) and to every elf of both areas. Final run (6 players per profile, seed 1, Cheer and events on, cap 18,000 to 22,000 hunts):
+
+| Profile (branch) | Rank 5 to 6 (median) | Rank 6 to 7 | Hunts to rank 7 | Seal from rank 5 |
+| --- | --- | --- | --- | --- |
+| Walkthrough (Tide) | 3,858 | 3,885 | 10,025 | Tide 1,458 |
+| Speedrunner (Tide) | 3,990 | 3,784 | 9,372 | Tide 1,670 |
+| Economist (Carol) | 4,016 | 6,117 | 12,067 | Carol 1,245 |
+| Optimiser (Carol) | 3,788 | 5,881 | 11,526 | Carol 1,165 |
+| Collector (both) | 4,210 | 4,966 | 10,688 | Tide 1,156, Carol 2,002 |
+
+Hunts to catch every elf (100% of portraits): the collector does it in a median 10,688 hunts, right after rank 7; the other profiles work one branch only so they miss the other branch's boss. Bot changes: profiles commit to a branch (`collector` does both), ride Critical Boil when they want Scaldwick, work a board until its boss is caught, pick the Vault stance with an uncaught elf, and use the Ice-Anchor and pipes on purpose. The sharpest tuning levers: the boss powers (the boss encore is 2x on Cantor and Maestro and half-speed on Brimwake so a player who already holds a key is not dragged back into a 15% fight), `bossAfter` and `need`, and the rank 6 and 7 points.
+
+### Art and canvas
+
+Every new item, area banner, elf portrait and rank badge has a generated SVG placeholder in `scripts/art/act2.ts` (data in `scripts/art/act2.json`); custom art with the same file name replaces it as usual. The travel map has five new chambers. The UI canvas gets a new version with the Act II mechanic panels and the fork on the travel map.
+
 ## Parked ideas (eddy, 26 Nov 2026: not now)
 
 Proposed in the "new mechanics" thread and parked. Revisit after random events are playtested.
@@ -1710,6 +1776,7 @@ To stay on a version or roll back, set the image line to `ghcr.io/cheesezilla/na
 
 | Date | PR | Change |
 | --- | --- | --- |
+| 2026-11-30 | this PR | **Act II expansion (eddy).** Rank 5 fork (Tide: Brine Shelf and Thermal Vents; Carol: Chime Gallery and Great Organ Spire), the Sunken Bell-Vault at Rank 6, Ranks 6 and 7, five loop types in `src/engine/phases.ts`, Seals from boss keys (`requires.anyOf`), Cinderhoof drops the Glacier Crest, new traps, bases, baits, charms, materials and guild contracts, SVG placeholder art, sim archetype branches and an Act II branch report. Pacing: rank 5 to 6 about 3,900 hunts, 6 to 7 about 3,800 to 6,100, each branch about 1,150 to 2,000 hunts from rank 5 to its Seal. Dual-Seal awakening not built |
 | 2026-11-30 | this PR | **HQ and guild polish (eddy).** Nav tab and page renamed Workshop to HQ (route stays `workshop`). Each guild in `content/guilds.json` gets `tagline`, `story` and `why` (and a better `blurb`). First visit to a guild screen shows a welcome popup (`guilds.visited`, `POST /api/guild-visited`). Donate card moved to the top of each guild screen. Master collection moved from the Guild Hall to the Tinkers' screen. Benches are tabs (focused bench first). No game numbers changed |
 | 2026-11-30 | this PR | **Hunter profiles (eddy).** Tapping a hunter on the Hunters page opens `more/hunter/<name>`: rank hero, guild badge worn and level, current location, trap loadout (trap, bait, base, charm) and public totals. New `GET /api/hunters/:username` returns only public fields. No balance change |
 | 2026-11-30 | this PR | **Simulator playstyle archetypes (eddy).** `npm run simulate -- --archetype all|matrix|<name>` runs economist, speedrunner, collector, optimiser, casual and walkthrough bots, optionally wearing each guild, with P10/P50/P90 hunts to rank 5 and every elf, per-rank and per-area pace, economy and build tables, and a per-hunt bait-rule check (0 breaks). Fixed in the bot: leftover Hot Cocoa after a sleigh run and half-baits. No game number changed. Results in Balance notes Report 27. |

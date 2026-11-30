@@ -5,8 +5,8 @@ import { existsSync } from 'node:fs';
 import { randomInt } from 'node:crypto';
 import type { Content, PowerType } from '../content/schema.js';
 import {
-  addItem, adminGuildLevel, buy, checkAchievements, cheerAction, cheerFill, craft, equip, eventAction, eventChoiceText, forceEvent, forgeMaster, gameData, grantKeys, guildDonate, guildLevel, guildFocus, guildsOf, guildSwitch, guildTune, hunt, newPlayer, objectiveAction, rankFor, sell, travel,
-  type ActionResult, type CheerAction, type EventAction, type JournalRow, type PlayerState, type Rng, type Setup,
+  addItem, adminGuildLevel, buy, checkAchievements, cheerAction, cheerFill, craft, equip, eventAction, eventChoiceText, forceEvent, forgeMaster, gameData, grantKeys, guildDonate, guildLevel, guildFocus, guildsOf, guildSwitch, guildTune, hunt, newPlayer, objectiveAction, objectiveActions, rankFor, sell, travel,
+  type ActionResult, type CheerAction, type ObjectiveAction, type EventAction, type JournalRow, type PlayerState, type Rng, type Setup,
 } from '../engine/index.js';
 import { Store, type GameEvent, type HistoryFilter, type UserRow } from './db.js';
 import { hashPassword, hashToken, newToken, validPassword, validUsername, verifyPassword } from './auth.js';
@@ -385,9 +385,9 @@ export async function buildApp(opts: AppOptions): Promise<FastifyInstance> {
     }));
     game.post('/api/objective', playerAction((p, b) => {
       const action = str(b.action);
-      if (action !== 'start_run' && action !== 'abandon_run' && action !== 'rush_order') return { ok: false, error: 'Unknown action.' };
-      return objectiveAction(content, p, action, rng);
-    }, (_before, after, b) => ({ type: 'objective', location: after.location, action: str(b.action) as 'start_run' | 'abandon_run' | 'rush_order' })));
+      if (!objectiveActions.includes(action)) return { ok: false, error: 'Unknown action.' };
+      return objectiveAction(content, p, action as ObjectiveAction, rng);
+    }, (_before, after, b) => ({ type: 'objective', location: after.location, action: str(b.action) as ObjectiveAction })));
     // Cheer Meter: draw (cash in), hold (Overcharge), reroll and pick. Only a pick is logged.
     game.post('/api/cheer', playerAction((p, b) => {
       const action = str(b.action);
