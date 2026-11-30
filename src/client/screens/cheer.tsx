@@ -33,7 +33,7 @@ function TrustRow() {
       </div>
       <ul class="trust-perks">
         {t.levels.map((l, i) => (
-          <li class={i < level ? 'on' : ''}><b>{i < level ? '✓' : `${l.at}`}</b> {l.name}: {l.text}</li>
+          <li class={i < level ? 'on' : i === level ? 'next' : ''}><b>{i < level ? '✓' : `${l.at}`}</b> <strong>Level {i + 1}: {l.name}</strong>{i === level && <span class="trust-next">NEXT</span>} {l.text}</li>
         ))}
       </ul>
     </div>
