@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs';
 import { randomInt } from 'node:crypto';
 import type { Content, PowerType } from '../content/schema.js';
 import {
-  addItem, buy, checkAchievements, cheerAction, cheerFill, craft, equip, eventAction, eventChoiceText, forceEvent, forgeMaster, gameData, grantKeys, guildDonate, guildFocus, guildSwitch, guildTune, hunt, newPlayer, objectiveAction, rankFor, sell, travel,
+  addItem, adminGuildLevel, buy, checkAchievements, cheerAction, cheerFill, craft, equip, eventAction, eventChoiceText, forceEvent, forgeMaster, gameData, grantKeys, guildDonate, guildFocus, guildSwitch, guildTune, hunt, newPlayer, objectiveAction, rankFor, sell, travel,
   type ActionResult, type CheerAction, type EventAction, type JournalRow, type PlayerState, type Rng, type Setup,
 } from '../engine/index.js';
 import { Store, type GameEvent, type HistoryFilter, type UserRow } from './db.js';
@@ -454,6 +454,13 @@ export async function buildApp(opts: AppOptions): Promise<FastifyInstance> {
           checkAchievements(content, p, now());
           grantKeys(content, p);
           break;
+        case 'guildlevel': {
+          // Sets a guild (or one Tinkers bench, key `tinkers:<type>`) to an exact level, up or down.
+          const r = adminGuildLevel(content, p, str(b.key), Number(b.level));
+          if (!r.ok) return reply.code(400).send({ error: r.error });
+          Object.assign(p, r.player);
+          break;
+        }
         case 'supplies':
           // 200 of every bait and charm, and 50 of every material, to try any setup or recipe.
           for (const i of [...content.items.baits, ...content.items.charms]) addItem(p, i.id, Math.max(0, 200 - (p.inventory[i.id] ?? 0)));

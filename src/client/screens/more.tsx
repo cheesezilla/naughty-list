@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { keyNeeded, type GameEvent, type JournalEntry, type JournalRow, type PlayerState } from '../../engine/index.js';
+import { benchKey, keyNeeded, levelFor, type GameEvent, type JournalEntry, type JournalRow, type PlayerState } from '../../engine/index.js';
 import { api } from '../api.js';
 import { useGame } from '../game.js';
 import { Art, artEntry, Icon } from '../lib/art.js';
@@ -363,6 +363,31 @@ export function SettingsScreen() {
 
 interface AdminPlayer { username: string; isAdmin: boolean; rank: number; points: number; hunts: number; lastActive: number }
 interface Restart { id: number; username: string; at: number; summary: { gold: number; points: number; rank: number; hunts: number; caught: number; impsOnList: number } }
+/** Admin: set a guild (or a Tinkers bench) to an exact level. */
+function GuildLevelRow({ run }: { run: (body: object, msg: string) => Promise<void> }) {
+  const { content, player } = useGame();
+  const g = content.guilds!;
+  const keys = [
+    ...g.guilds.filter((x) => x.id !== 'tinkers').map((x) => ({ key: x.id, name: x.short })),
+    ...g.benches.filter((b) => !b.locked).map((b) => ({ key: benchKey(b.type), name: `Tinkers: ${b.name}` })),
+  ];
+  const [key, setKey] = useState(keys[0]!.key);
+  const level = levelFor(content, player.guilds?.xp[key] ?? 0);
+  return (
+    <div class="admin-row">
+      <span><b>Guild level</b><small>{keys.find((k) => k.key === key)!.name} is level {level}. Sets it exactly, up or down; opens the guilds</small></span>
+      <span class="chips">
+        <select value={key} onChange={(e) => setKey((e.target as HTMLSelectElement).value)}>
+          {keys.map((k) => <option value={k.key}>{k.name}</option>)}
+        </select>
+        {Array.from({ length: g.xpTable.length + 1 }, (_, l) => (
+          <button class={`chip ${level === l ? 'on' : ''}`} onClick={() => run({ action: 'guildlevel', key, level: l }, `${keys.find((k) => k.key === key)!.name} set to level ${l}.`)}>{l}</button>
+        ))}
+      </span>
+    </div>
+  );
+}
+
 /** Admin-only testing tools; the server rejects every call from a non-admin and only touches the admin's own save. */
 function SpeedRun() {
   const { content, player, setPlayer, toast } = useGame();
@@ -408,6 +433,7 @@ function SpeedRun() {
           <span><b>Unlock all elf portraits</b><small>Gives every elf 1 catch on your list; badges and boss keys are granted quietly. Start over resets it</small></span>
           <button class="chip" onClick={() => run({ action: 'portraits' }, 'Every elf is on your Naughty List.')}>Unlock</button>
         </div>
+        {content.guilds && <GuildLevelRow run={run} />}
         <div class="admin-row">
           <span><b>Fill the Cheer Meter</b><small>Sets it to 15 and holds the charge</small></span>
           <button class="chip" onClick={() => run({ action: 'cheer' }, 'Cheer Meter filled.')}>Fill</button>

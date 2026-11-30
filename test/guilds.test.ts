@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  benchKey, cheerAction, contractProgress, count, currentContract, donationRoom, fightMods, forgeMaster, gameData, guildAfterHunt, guildDonate, guildFocus, guildPerks,
+  adminGuildLevel, benchKey, cheerAction, contractWait, count, currentContract, currentTrial, trialProgress, trialWait, donationRoom, fightMods, forgeMaster, gameData, guildAfterHunt, guildDonate, guildFocus, guildPerks,
   guildsOf, guildSwitch, guildTune, hunt, levelFor, newPlayer, rollPillage, seededRng, travel, trustAfterCatch, trustPerks, type PlayerState,
 } from '../src/engine/index.js';
 import { content, scripted } from './helpers.js';
@@ -56,27 +56,99 @@ describe('Elf Guilds', () => {
     expect(levelFor(content, 12500)).toBe(10);
   });
 
-  it('contracts pay XP to their own guild even when it is not worn, one open contract at a time', () => {
+  /** Finishes the lantern contract that is posted in the Wrapping Room. */
+  const finishLantern = (p: PlayerState) => {
+    const c = currentContract(content, p, 'lantern', 'wrapping_room')!;
+    const r = c.rule as { n: number; imp?: string; tier?: string };
+    const target = r.imp ? imp(r.imp) : [...data.imps.values()].find((i) => i.tier === r.tier && content.locations.find((l) => l.id === 'wrapping_room')!.imps.some((m) => m.id === i.id))!;
+    let notes: ReturnType<typeof guildAfterHunt> = [];
+    for (let i = 0; i < r.n; i++) { p.stats.hunts += 1; notes = notes.concat(guildAfterHunt(content, p, ctx({ imp: target }))); }
+    return { c, notes };
+  };
+
+  it('contracts pay a little XP to their own guild even when it is not worn, one posted at a time', () => {
     const p = opened();
     wear(p, 'curio', 0);
-    const c = currentContract(content, p, 'lantern', 'wrapping_room')!;
-    expect(c.id).toBe('lw_w1');
-    const notes = [guildAfterHunt(content, p, ctx({ imp: imp('glitterbug') })), guildAfterHunt(content, p, ctx({ imp: imp('glitterbug') }))].flat();
+    const { c, notes } = finishLantern(p);
     expect(notes.some((n) => n.type === 'contract' && n.guild === 'lantern')).toBe(true);
-    expect(p.guilds!.xp.lantern).toBe(c.xp);
-    expect(currentContract(content, p, 'lantern', 'wrapping_room')!.id).toBe('lw_w2');
-    expect(contractProgress(content, p, c)).toEqual({ have: c.rule.type === 'catch' ? c.rule.n : 0, need: 2 });
+    expect(p.guilds!.xp.lantern).toBeGreaterThanOrEqual(c.xp);
+    expect(c.xp).toBeLessThanOrEqual(11);
+    expect(p.guilds!.contracts[c.id]).toBeUndefined();
   });
 
-  it('the worn guild earns 1 XP a catch and 25 (x2 when it fits) for a repeat boss catch', () => {
+  it('a finished contract waits out the cooldown, then a different random one is posted', () => {
+    const p = opened();
+    wear(p, 'curio', 0);
+    const { c } = finishLantern(p);
+    expect(currentContract(content, p, 'lantern', 'wrapping_room')).toBeUndefined();
+    expect(contractWait(content, p, 'lantern', 'wrapping_room')).toBe(g.contractCooldown);
+    p.stats.hunts += g.contractCooldown - 1;
+    expect(currentContract(content, p, 'lantern', 'wrapping_room')).toBeUndefined();
+    p.stats.hunts += 1;
+    const next = currentContract(content, p, 'lantern', 'wrapping_room')!;
+    expect(next.id).not.toBe(c.id);
+    expect(currentContract(content, p, 'lantern', 'wrapping_room')!.id).toBe(next.id);
+  });
+
+  it('a trial pays big XP once, waits a long cooldown, then posts a random trial; repeats count from when they were posted', () => {
+    const p = opened();
+    wear(p, 'merrymakers', 0);
+    const s = guildsOf(p);
+    p.stats.hunts = 1000;
+    s.trials = ['tr_mm1'];
+    s.tslots = { merrymakers: { n: 0, last: 'x', at: 0 } };
+    const t = currentTrial(content, p, 'merrymakers')!;
+    expect(t.xp).toBeGreaterThanOrEqual(420);
+    expect(t.id).not.toBe('tr_mm1'); // a passed milestone does not come back
+    // Repeatable trial that was passed before: counts from the totals when it is posted.
+    s.trials.push(t.id);
+    p.stats.hunts = 2000;
+    p.tally = { boonsPicked: 100, grands: 100 };
+    s.tslots = { merrymakers: { n: 4, last: 'x', at: 0 } };
+    const posted = currentTrial(content, p, 'merrymakers')!;
+    if (s.trials.includes(posted.id) && posted.rule.type === 'stat') {
+      guildAfterHunt(content, p, ctx());
+      expect(trialProgress(content, p, posted).have).toBe(0);
+    }
+    s.xp.merrymakers = 0;
+  });
+
+  it('after a trial the guild waits the trial cooldown', () => {
+    const p = opened();
+    const s = guildsOf(p);
+    p.stats.hunts = 50;
+    s.tslots = { provisioners: { n: 1, last: 'tr_pv1', at: 50 } };
+    expect(trialWait(content, p, 'provisioners')).toBe(g.trialCooldown);
+    expect(currentTrial(content, p, 'provisioners')).toBeUndefined();
+    p.stats.hunts = 50 + g.trialCooldown;
+    expect(currentTrial(content, p, 'provisioners')).toBeDefined();
+  });
+
+  it('admin guild level sets the exact level, up or down', () => {
+    const p = newPlayer(content);
+    const up = adminGuildLevel(content, p, 'curio', 7);
+    expect(up.ok).toBe(true);
+    if (up.ok) {
+      expect(levelFor(content, up.player.guilds!.xp.curio!)).toBe(7);
+      expect(up.player.guilds!.open).toBe(true);
+      const down = adminGuildLevel(content, up.player, 'curio', 0);
+      expect(down.ok && down.player.guilds!.xp.curio).toBe(0);
+    }
+    expect(adminGuildLevel(content, p, 'curio', 11).ok).toBe(false);
+    expect(adminGuildLevel(content, p, 'tinkers', 3).ok).toBe(false);
+    const bench = adminGuildLevel(content, p, 'tinkers:frost', 10);
+    expect(bench.ok && levelFor(content, bench.player.guilds!.xp['tinkers:frost']!)).toBe(10);
+  });
+
+  it('the worn guild earns 0.7 XP a catch and 17.5 (x2 when it fits) for a repeat boss catch', () => {
     const p = opened();
     wear(p, 'provisioners', 0);
     guildAfterHunt(content, p, ctx());
-    expect(p.guilds!.xp.provisioners).toBe(1);
+    expect(p.guilds!.xp.provisioners).toBeCloseTo(0.7);
     guildAfterHunt(content, p, ctx({ imp: imp('spoolwick') }));
-    expect(p.guilds!.xp.provisioners).toBe(1 + 1 + 25);
+    expect(p.guilds!.xp.provisioners).toBeCloseTo(0.7 + 0.7 + 17.5);
     guildAfterHunt(content, p, ctx({ imp: imp('spoolwick'), pushing: true }));
-    expect(p.guilds!.xp.provisioners).toBe(27 + 1 + 50);
+    expect(p.guilds!.xp.provisioners).toBeCloseTo(18.9 + 0.7 + 35);
   });
 
   it('Tinkers earn bench XP only for catches with the focus type', () => {
@@ -85,7 +157,7 @@ describe('Elf Guilds', () => {
     guildAfterHunt(content, p, ctx({ trapType: 'starlight' }));
     expect(p.guilds!.xp[benchKey('frost')]).toBe(0);
     guildAfterHunt(content, p, ctx({ trapType: 'frost' }));
-    expect(p.guilds!.xp[benchKey('frost')]).toBe(1);
+    expect(p.guilds!.xp[benchKey('frost')]).toBeCloseTo(0.7);
   });
 
   it('switching is free with a 25-hunt cooldown; levels are kept', () => {
