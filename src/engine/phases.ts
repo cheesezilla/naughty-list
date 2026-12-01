@@ -25,6 +25,8 @@ export interface Show {
   encored: boolean;
   /** Applause earned by this show. */
   earned: number;
+  /** Verses played to the end with no escape. */
+  flawless: number;
 }
 export type PhaseState =
   | { type: 'tidal_cycle'; step: number; anchor: number; cycles: number; forced?: string }
@@ -253,6 +255,7 @@ export function phaseAfterHunt(
       if (after.id !== before.id) out.notes.push(`Top of the bill! You are now the ${after.name}: ${after.slots} verses a show`);
       show.left -= 1;
       show.step += 1;
+      if (show.left <= 0) show.flawless += 1;
     } else {
       show.marred = true;
       show.left = 0;
@@ -348,15 +351,14 @@ function startNextVerse(content: Content, p: PlayerState, location: Location, o:
   s.show = null;
   bump(p, 'shows');
   const give = (item: string) => { addItem(p, item, 1); (out.items ??= []).push({ item, amount: 1 }); };
-  if (show.marred) out.notes.push('The curtain falls on a spoiled show. No lures this time');
-  else if (show.earned < o.cueApplause) out.notes.push('The curtain falls on a short show. It was too brief to earn a lure');
+  if (show.earned < o.cueApplause || show.flawless < o.cueFlawless) out.notes.push(`The curtain falls: ${show.flawless} flawless verse${show.flawless === 1 ? '' : 's'}, not enough for a lure (${o.cueFlawless} needed)`);
   else {
     s.clean += 1;
     bump(p, 'cleanShows');
     give(o.cue);
-    const top = billingOf(o, s).id === o.billings.at(-1)!.id;
+    const top = billingOf(o, s).id === o.billings.at(-1)!.id && show.flawless >= o.inviteFlawless;
     if (top) give(o.invite);
-    out.notes.push(`A clean show! The prompter hands you a ${name(o.cue)}${top ? ` and the house sends a ${name(o.invite)}` : ''}`);
+    out.notes.push(`A fine show! The prompter hands you a ${name(o.cue)}${top ? ` and the house sends a ${name(o.invite)}` : ''}`);
   }
 }
 
@@ -390,7 +392,7 @@ function setlistAction(content: Content, p: PlayerState, o: SetlistObjective, s:
     if (!s.slots.length) return fail('Your setlist is empty.');
     for (const id of new Set(s.slots)) if (count(p, id) < s.slots.filter((x) => x === id).length) return fail(`You are short of ${itemName(id)} cards.`);
     for (const id of s.slots) addItem(p, id, -1);
-    s.show = { queue: [...s.slots], cur: '', left: 0, step: 0, marred: false, double: false, last: '', played: [], encored: false, earned: 0 };
+    s.show = { queue: [...s.slots], cur: '', left: 0, step: 0, marred: false, double: false, last: '', played: [], encored: false, earned: 0, flawless: 0 };
     s.slots = [];
     bump(p, 'showsStarted');
     // Verses that play no hunts (Overture first) are worked through now; an all-silent setlist ends at once.

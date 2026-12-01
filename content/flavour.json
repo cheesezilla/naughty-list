@@ -632,13 +632,13 @@
     },
     "prompters_cue_card": {
       "tagline": "Boss lure: draws only the Understudy.",
-      "description": "A cue card that calls Understudy Mumblesnow to the wings and nobody else. Earned by a clean show at the Playhouse.",
-      "backstory": "The prompter keeps one card for the understudy who never knows his line. You can't buy it: a show with no escapes and enough applause earns one."
+      "description": "A cue card that calls Understudy Mumblesnow to the wings and nobody else. Earned by a good show at the Playhouse.",
+      "backstory": "The prompter keeps one card for the understudy who never knows his line. You can't buy it: a show with two flawless verses earns one."
     },
     "royal_command_invitation": {
       "tagline": "Boss lure: draws only Diva Glacianne.",
-      "description": "An invitation sealed in silver wax. It draws Diva Glacianne and nobody else. Earned by a clean show at Headliner.",
-      "backstory": "The Diva never leaves her dressing room for just anyone. She answers a royal command, and the house only sends one after a Headliner show with no escapes."
+      "description": "An invitation sealed in silver wax. It draws Diva Glacianne and nobody else. Earned by a good show at Headliner.",
+      "backstory": "The Diva never leaves her dressing room for just anyone. She answers a royal command, and the house only sends one after a Headliner show with three flawless verses."
     },
     "boilerheart_geyser": {
       "tagline": "A boiler's heart that spits back at escapees.",
@@ -651,29 +651,29 @@
       "backstory": "Chief Scaldwick swore he had no heart. It turns out it was just a boiler, and it still ticks. Hunters crafting a Geyser ask for it by name."
     },
     "verse_jig": {
-      "tagline": "A lively tune: gold x1.5 for 3 hunts.",
-      "description": "The Jig is quick on its feet. While it plays, every catch pays half as much gold again for 3 hunts.",
-      "backstory": "The Jig is quick on its feet. While it plays, every catch pays half as much gold again for 3 hunts. Verse cards drop from the Playhouse elves, and you set them in order on the Setlist before you take the stage."
+      "tagline": "A lively tune: gold x1.5 for 2 hunts.",
+      "description": "The Jig is quick on its feet. While it plays, every catch pays half as much gold again for 2 hunts.",
+      "backstory": "The Jig is quick on its feet. While it plays, every catch pays half as much gold again for 2 hunts. Verse cards drop from the Playhouse elves, and you set them in order on the Setlist before you take the stage."
     },
     "verse_lullaby": {
-      "tagline": "A soft tune: elves 15% weaker for 3 hunts.",
-      "description": "The Lullaby sends the elves sleepy. While it plays, every elf is 15% weaker for 3 hunts, so fewer escapes spoil the show.",
-      "backstory": "The Lullaby sends the elves sleepy. While it plays, every elf is 15% weaker for 3 hunts, so fewer escapes spoil the show. Verse cards drop from the Playhouse elves, and you set them in order on the Setlist before you take the stage."
+      "tagline": "A soft tune: elves 15% weaker for 2 hunts.",
+      "description": "The Lullaby sends the elves sleepy. While it plays, every elf is 15% weaker for 2 hunts, so fewer escape.",
+      "backstory": "The Lullaby sends the elves sleepy. While it plays, every elf is 15% weaker for 2 hunts, so fewer escape. Verse cards drop from the Playhouse elves, and you set them in order on the Setlist before you take the stage."
     },
     "verse_hymn": {
-      "tagline": "A lucky tune: luck x1.5 for 3 hunts.",
-      "description": "The Hymn rings true. While it plays, your trap's luck is half as strong again for 3 hunts.",
-      "backstory": "The Hymn rings true. While it plays, your trap's luck is half as strong again for 3 hunts. Verse cards drop from the Playhouse elves, and you set them in order on the Setlist before you take the stage."
+      "tagline": "A lucky tune: luck x1.5 for 2 hunts.",
+      "description": "The Hymn rings true. While it plays, your trap's luck is half as strong again for 2 hunts.",
+      "backstory": "The Hymn rings true. While it plays, your trap's luck is half as strong again for 2 hunts. Verse cards drop from the Playhouse elves, and you set them in order on the Setlist before you take the stage."
     },
     "verse_ballad": {
-      "tagline": "A rare tune: rare elves twice as likely for 3 hunts.",
-      "description": "The Ballad draws the connoisseurs. While it plays, rare elves are twice as likely to turn up for 3 hunts.",
-      "backstory": "The Ballad draws the connoisseurs. While it plays, rare elves are twice as likely to turn up for 3 hunts. Verse cards drop from the Playhouse elves, and you set them in order on the Setlist before you take the stage."
+      "tagline": "A rare tune: rare elves twice as likely for 2 hunts.",
+      "description": "The Ballad draws the connoisseurs. While it plays, rare elves are twice as likely to turn up for 2 hunts.",
+      "backstory": "The Ballad draws the connoisseurs. While it plays, rare elves are twice as likely to turn up for 2 hunts. Verse cards drop from the Playhouse elves, and you set them in order on the Setlist before you take the stage."
     },
     "verse_crescendo": {
       "tagline": "A rising tune: +8% power every hunt, for 4 hunts.",
-      "description": "The Crescendo swells. Your trap gains 8% power with every hunt it plays, building over 4 hunts.",
-      "backstory": "The Crescendo swells. Your trap gains 8% power with every hunt it plays, building over 4 hunts. Verse cards drop from the Playhouse elves, and you set them in order on the Setlist before you take the stage."
+      "description": "The Crescendo swells. Your trap gains 8% power with every hunt it plays, building over 3 hunts.",
+      "backstory": "The Crescendo swells. Your trap gains 8% power with every hunt it plays, building over 3 hunts. Verse cards drop from the Playhouse elves, and you set them in order on the Setlist before you take the stage."
     },
     "verse_overture": {
       "tagline": "Makes the next verse last twice as long.",

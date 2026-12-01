@@ -197,6 +197,8 @@ export const Objective = z.discriminatedUnion('type', [
     cue: id, invite: id,
     /** A show must earn at least this much Applause to pay lures (so a one-verse show pays nothing). */
     cueApplause: z.number().int().nonnegative(),
+    /** Flawless verses (played to the end with no escape) a show needs for the Cue Card, and for the Invitation at the top billing. */
+    cueFlawless: z.number().int().positive(), inviteFlawless: z.number().int().positive(),
     ...bossPair,
   }),
   /** Sunken Bell-Vault: a stance (Tide Sluice or Sunken Chime, by the Seal held) fills the Vault Lock; a full Lock calls the boss. */

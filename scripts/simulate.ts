@@ -791,6 +791,19 @@ function playObjective(p: PlayerState, rng: Rng, log: Log): PlayerState {
       if (target && s.anchor === 0 && count(p, o.anchorItem) > 0 && !(p.catches[target.id])) { const r = objectiveAction(content, p, 'anchor', rng); if (r.ok) p = r.player; }
     }
   }
+  // Snowlight Playhouse: when the hand fills the setlist, perform it (calming verses first, an Encore last). Otherwise keep hunting for cards.
+  if (s?.type === 'setlist' && !s.show) {
+    const o = loc.objective as Extract<NonNullable<typeof loc.objective>, { type: 'setlist' }>;
+    const slots = [...o.billings].reverse().find((b) => s.applause >= b.from)!.slots;
+    const order = ['verse_overture', 'verse_lullaby', 'verse_round', 'verse_hymn', 'verse_crescendo', 'verse_ballad', 'verse_jig', 'verse_encore'];
+    const have = order.flatMap((id) => Array<string>(Math.max(0, Math.floor(count(p, id)))).fill(id));
+    if (have.length >= slots) {
+      let q = p;
+      for (const id of have.slice(0, slots)) { const r = objectiveAction(content, q, `slot:${id}` as never, rng); if (r.ok) q = r.player; }
+      const r = objectiveAction(content, q, 'perform', rng);
+      if (r.ok) p = r.player;
+    }
+  }
   if (s?.type === 'resonator') {
     const o = loc.objective as Extract<NonNullable<typeof loc.objective>, { type: 'resonator' }>;
     const have = (set: string[]) => set.every((k) => (p.keys ?? []).includes(k));

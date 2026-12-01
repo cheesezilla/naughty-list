@@ -251,6 +251,8 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
       const twice = perks.appraiser && ch < 1 && imp.tier !== 'common' && imp.tier !== 'uncommon';
       if (boost?.odds || rng() < ch || (twice && rng() < ch)) {
         let amount = (l.amount ?? 1) * mods.lootMult * (fx.loot >= 2 ? 2 : 1);
+        // A fractional haul (a loot bonus on a single card) rounds up or down by chance, so the pack only ever holds whole items.
+        if (!Number.isInteger(amount)) amount = rng() < amount % 1 ? Math.ceil(amount) : Math.floor(amount);
         const cap = itemOfKind(data, l.item, 'material')?.carryCap;
         if (cap !== undefined) amount = Math.min(amount, cap - count(p, l.item));
         if (amount > 0) {
@@ -272,7 +274,7 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
     // Full Sack: every catch drops at least one material.
     if (mods.minLoot > 0 && entry.loot.length === 0 && imp.loot?.length) {
       const l = imp.loot[Math.floor(rng() * imp.loot.length)]!;
-      const amount = mods.minLoot * mods.lootMult;
+      const amount = Math.max(1, Math.round(mods.minLoot * mods.lootMult));
       addItem(p, l.item, amount);
       entry.loot.push({ item: l.item, amount });
     }

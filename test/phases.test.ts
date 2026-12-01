@@ -139,12 +139,12 @@ describe('Choir, setlist and vault', () => {
       const { o, p, s } = stage();
       expect(perform(p, o, s, ['verse_jig', 'verse_lullaby']).ok).toBe(true);
       expect(s.show?.cur).toBe('verse_jig');
-      expect(s.show?.left).toBe(3);
+      expect(s.show?.left).toBe(2);
       expect(count(p, 'verse_jig')).toBe(0);
       expect(s.slots).toEqual([]);
-      for (let i = 0; i < 3; i++) play(p, o, s, true);
+      for (let i = 0; i < 2; i++) play(p, o, s, true);
       expect(s.show?.cur).toBe('verse_lullaby');
-      expect(s.applause).toBe(3);
+      expect(s.applause).toBe(2);
       // The Opening Act has no Cherub or Seraph yet.
       p.objectives = { snowlight_playhouse: s };
       const w = phaseWeights(p, loc('snowlight_playhouse'), loc('snowlight_playhouse').imps.map((i) => i.weight));
@@ -154,7 +154,7 @@ describe('Choir, setlist and vault', () => {
       expect(at_('marquee_seraph')).toBe(0);
     });
 
-    it('pays a Cue Card for a clean show with enough Applause, and nothing for a spoiled one', () => {
+    it('pays a Cue Card for enough flawless verses, and nothing for a poor show', () => {
       const { o, p, s } = stage();
       perform(p, o, s, ['verse_jig', 'verse_jig', 'verse_jig', 'verse_jig']);
       for (let i = 0; i < 12; i++) play(p, o, s, true);
@@ -162,18 +162,24 @@ describe('Choir, setlist and vault', () => {
       expect(count(p, o.cue)).toBe(1);
       expect(count(p, o.invite)).toBe(0);
       expect(s.clean).toBe(1);
+      // One escape in the first verse: three flawless verses are still enough.
       perform(p, o, s, ['verse_jig', 'verse_jig', 'verse_jig', 'verse_jig']);
       play(p, o, s, false);
       for (let i = 0; i < 9; i++) play(p, o, s, true);
       expect(s.show).toBeNull();
-      expect(count(p, o.cue)).toBe(1);
-      expect(s.clean).toBe(1);
+      expect(count(p, o.cue)).toBe(2);
+      // Two escapes: only two flawless verses.
+      perform(p, o, s, ['verse_jig', 'verse_jig', 'verse_jig', 'verse_jig']);
+      play(p, o, s, false); play(p, o, s, false);
+      for (let i = 0; i < 6; i++) play(p, o, s, true);
+      expect(s.show).toBeNull();
+      expect(count(p, o.cue)).toBe(2);
     });
 
-    it('pays an Invitation only for a clean show at the top billing', () => {
+    it('pays an Invitation only at the top billing with enough flawless verses', () => {
       const { o, p, s } = stage();
       s.applause = o.billings.at(-1)!.from;
-      perform(p, o, s, ['verse_jig', 'verse_jig', 'verse_jig', 'verse_jig', 'verse_jig']);
+      perform(p, o, s, ['verse_jig', 'verse_jig', 'verse_jig', 'verse_jig', 'verse_jig', 'verse_jig']);
       while (s.show) play(p, o, s, true);
       expect(count(p, o.cue)).toBe(1);
       expect(count(p, o.invite)).toBe(1);
@@ -183,17 +189,17 @@ describe('Choir, setlist and vault', () => {
       const { o, p, s } = stage();
       perform(p, o, s, ['verse_overture', 'verse_lullaby', 'verse_round', 'verse_encore']);
       expect(s.show?.cur).toBe('verse_lullaby');
-      expect(s.show?.left).toBe(6);
-      for (let i = 0; i < 6; i++) play(p, o, s, true);
+      expect(s.show?.left).toBe(4);
+      for (let i = 0; i < 4; i++) play(p, o, s, true);
       expect(s.show?.cur).toBe('verse_lullaby');
-      expect(s.show?.left).toBe(3);
-      for (let i = 0; i < 3; i++) play(p, o, s, true);
+      expect(s.show?.left).toBe(2);
+      for (let i = 0; i < 2; i++) play(p, o, s, true);
       // Encore: the whole show (Lullaby, Lullaby) plays once more.
       expect(s.show?.encored).toBe(true);
       expect(s.show?.cur).toBe('verse_lullaby');
       let hunts = 0;
       while (s.show) { play(p, o, s, true); hunts += 1; }
-      expect(hunts).toBe(6);
+      expect(hunts).toBe(4);
     });
 
     it('does not move the show for the mini boss or the boss', () => {
@@ -201,7 +207,7 @@ describe('Choir, setlist and vault', () => {
       perform(p, o, s, ['verse_jig']);
       play(p, o, s, false, 'understudy_mumblesnow');
       expect(s.show?.marred).toBe(false);
-      expect(s.show?.left).toBe(3);
+      expect(s.show?.left).toBe(2);
     });
 
     it('raises power through a Crescendo and draws only its boss to the Invitation', () => {

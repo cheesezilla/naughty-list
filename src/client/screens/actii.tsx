@@ -144,7 +144,7 @@ function SetlistPanel({ o, s, location, run }: { o: SetlistObjective; s: Setlist
           <p class="panel-line">
             <b>{show.cur ? `Now playing: ${verse(show.cur).name}` : 'Show finished'}</b>
             {show.cur ? ` · ${show.left} hunt${show.left === 1 ? '' : 's'} left` : ''}
-            {show.marred ? ' · spoiled (no lures)' : ' · clean so far'} · {show.earned} Applause
+            {show.marred ? ' · no Encore' : ''} · {show.flawless} flawless verse{show.flawless === 1 ? '' : 's'} · {show.earned} Applause
           </p>
           {show.queue.length > 0 && <p class="panel-line small">Up next: {show.queue.map((id) => verse(id)?.name).join(', ')}.</p>}
           <button class="outline-btn dark" onClick={() => run('cancel_show', 'Show called off.')}>Call off the show</button>
@@ -180,7 +180,7 @@ function SetlistPanel({ o, s, location, run }: { o: SetlistObjective; s: Setlist
           );
         })}
       </ol>
-      <p class="panel-line">Each verse plays for a few hunts and is used up. A catch earns Applause; an escape cuts the verse short and spoils the show. A clean show with {o.cueApplause}+ Applause pays a Cue Card (draws {name(o.miniboss)}); at {o.billings.at(-1)!.name} it also pays an Invitation (draws {name(o.boss)}).</p>
+      <p class="panel-line">Each verse plays for a few hunts and is used up. A catch earns Applause; an escape cuts the verse short. Verses played to the end with no escape are flawless: {o.cueFlawless} flawless verses (and {o.cueApplause}+ Applause) pay a Cue Card (draws {name(o.miniboss)}); at {o.billings.at(-1)!.name}, {o.inviteFlawless} also pay an Invitation (draws {name(o.boss)}).</p>
     </>
   );
 }
