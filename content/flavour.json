@@ -355,10 +355,15 @@
       "description": "A peppermint lozenge that chimes as it dissolves. The Gallery's farm bait.",
       "backstory": "A peppermint lozenge that chimes as it dissolves. The Gallery's farm bait. Every elf in the area has a favourite, and this is the one hunters carry."
     },
+    "mulled_clove_candy": {
+      "tagline": "A warm push bait that smells of mulled wine.",
+      "description": "A clove candy simmered in mulled cider. Pricey, and it draws the Gallery's rares.",
+      "backstory": "A clove candy simmered in mulled cider. Pricey, and it draws the Gallery's rares. Every elf in the area has a favourite, and this is the one hunters carry."
+    },
     "spiced_throat_drop": {
-      "tagline": "A warm push bait that clears the throat.",
-      "description": "A spiced drop that every choir elf keeps for the hard notes. Pricey, and it draws the Gallery's rares.",
-      "backstory": "A spiced drop that every choir elf keeps for the hard notes. Pricey, and it draws the Gallery's rares. Every elf in the area has a favourite, and this is the one hunters carry."
+      "tagline": "Boss lure: draws only the Bell-Ringer.",
+      "description": "Armed in the Chime Gallery, it draws Bell-Ringer Bellows and nobody else. Won from every Full Carol and from the Gallery's phase rares.",
+      "backstory": "A spiced drop that the Bell-Ringer keeps for the hard notes. You can't buy it: each Full Carol earns one, and Bellows comes running when it's armed."
     },
     "hymn_gumdrop": {
       "tagline": "A gumdrop that hums when it is chewed.",
@@ -376,9 +381,14 @@
       "backstory": "A tart glazed with silver resin and organ reed. The strongest push bait in the Carol branch. Every elf in the area has a favourite, and this is the one hunters carry."
     },
     "silver_tongue_lozenge": {
-      "tagline": "A lozenge that coaxes a Cantor out.",
-      "description": "A silvered lozenge that draws the Cantor and the Bell-Ringer. Won by Grand Performances.",
-      "backstory": "A silvered lozenge that draws the Cantor and the Bell-Ringer. Won by Grand Performances. Every elf in the area has a favourite, and this is the one hunters carry."
+      "tagline": "Boss lure: draws only Cantor Frostnote.",
+      "description": "Armed in the Chime Gallery, it draws Cantor Frostnote and nobody else. It can't be bought or crafted: only Grand Performances win it.",
+      "backstory": "A silvered lozenge that coaxes the Cantor down from the gallery. It can't be bought or crafted: only a Grand Performance earns it."
+    },
+    "scalding_cinder_lure": {
+      "tagline": "Boss lure: draws only Chief Scaldwick, at Critical Boil.",
+      "description": "Armed at Critical Boil, it draws Chief Scaldwick and nobody else. Lower, it fizzles and the catch fails. Elves caught at Critical Boil may drop one.",
+      "backstory": "A cinder from Scaldwick's own boiler. He never lets one out of his sight, so he only comes up for it when the pressure is right at the top."
     },
     "bass_pipe_bait": {
       "tagline": "A bait that rumbles like a pipe.",
@@ -456,9 +466,14 @@
       "backstory": "A charm of steam and pearl-dust. More Cheer on every catch and gentler misses. It is used up in a single hunt, so hunters save it for the ones that count."
     },
     "sea_salt_crystal": {
-      "tagline": "Salt in a crystal, good for an anchor.",
-      "description": "A crystal of sea salt. Spend one to drop the Ice-Anchor.",
-      "backstory": "A crystal of sea salt. Spend one to drop the Ice-Anchor. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+      "tagline": "Salt in a crystal, good for Vents bait.",
+      "description": "A crystal of sea salt. Crafted into Thermal Vents baits with Frost Kelp.",
+      "backstory": "A crystal of sea salt. Crafted into Thermal Vents baits with Frost Kelp. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "ice_anchor": {
+      "tagline": "Drop it to hold the tide.",
+      "description": "Holds the Brine Shelf tide for 5 hunts. Squall-Caller Pip always drops one, and commons sometimes do. You can carry 5.",
+      "backstory": "An anchor of sea ice that Pip's squalls freeze solid. It melts after a few hunts, but while it holds, so does the tide."
     },
     "frost_kelp": {
       "tagline": "Frozen kelp, tough as rope.",

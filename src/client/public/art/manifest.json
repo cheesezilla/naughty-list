@@ -649,6 +649,17 @@
       "prompt": "Peppermint Lozenge: A peppermint lozenge that chimes as it dissolves. The Gallery's farm bait.. Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
     },
     {
+      "id": "mulled_clove_candy",
+      "slot": "baits",
+      "file": "baits/mulled_clove_candy.svg",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "generated",
+      "description": "Mulled Clove Candy: A clove candy simmered in mulled cider. The Gallery's push bait.",
+      "prompt": "Mulled Clove Candy: A clove candy simmered in mulled cider. The Gallery's push bait.. Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+    },
+    {
       "id": "spiced_throat_drop",
       "slot": "baits",
       "file": "baits/spiced_throat_drop.svg",
@@ -656,8 +667,8 @@
       "height": 512,
       "transparent": true,
       "source": "generated",
-      "description": "Spiced Throat-Drop: A spiced drop that every choir elf keeps for the hard notes. Pricey, and it draws the Gallery's rares.",
-      "prompt": "Spiced Throat-Drop: A spiced drop that every choir elf keeps for the hard notes. Pricey, and it draws the Gallery's rares.. Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+      "description": "Spiced Throat-Drop: Boss lure. A spiced drop the Bell-Ringer cannot resist. Won from Full Carols.",
+      "prompt": "Spiced Throat-Drop: Boss lure. A spiced drop the Bell-Ringer cannot resist. Won from Full Carols.. Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
     },
     {
       "id": "hymn_gumdrop",
@@ -700,8 +711,19 @@
       "height": 512,
       "transparent": true,
       "source": "generated",
-      "description": "Silver-Tongue Lozenge: A silvered lozenge that draws the Cantor and the Bell-Ringer. Won by Grand Performances.",
-      "prompt": "Silver-Tongue Lozenge: A silvered lozenge that draws the Cantor and the Bell-Ringer. Won by Grand Performances.. Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+      "description": "Silver-Tongue Lozenge: Boss lure. A silvered lozenge that coaxes the Cantor down. Won from Grand Performances.",
+      "prompt": "Silver-Tongue Lozenge: Boss lure. A silvered lozenge that coaxes the Cantor down. Won from Grand Performances.. Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+    },
+    {
+      "id": "scalding_cinder_lure",
+      "slot": "baits",
+      "file": "baits/scalding_cinder_lure.svg",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "generated",
+      "description": "Scalding Cinder-Lure: Boss lure. A cinder still glowing from Scaldwick's boiler.",
+      "prompt": "Scalding Cinder-Lure: Boss lure. A cinder still glowing from Scaldwick's boiler.. Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
     },
     {
       "id": "bass_pipe_bait",
@@ -1096,8 +1118,19 @@
       "height": 512,
       "transparent": true,
       "source": "generated",
-      "description": "Sea-Salt Crystal: A crystal of sea salt. Spend one to drop the Ice-Anchor.",
-      "prompt": "Sea-Salt Crystal: A crystal of sea salt. Spend one to drop the Ice-Anchor.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+      "description": "Sea-Salt Crystal: A crystal of sea salt, crafted into Thermal Vents baits.",
+      "prompt": "Sea-Salt Crystal: A crystal of sea salt, crafted into Thermal Vents baits.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+    },
+    {
+      "id": "ice_anchor",
+      "slot": "materials",
+      "file": "materials/ice_anchor.svg",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "generated",
+      "description": "Ice-Anchor: An anchor of sea ice that holds the tide.",
+      "prompt": "Ice-Anchor: An anchor of sea ice that holds the tide.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
     },
     {
       "id": "frost_kelp",

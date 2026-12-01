@@ -98,6 +98,8 @@ function HuntRow({ row }: { row: JournalRow & { kind: 'hunt' } }) {
             ? <>{e.firstCatch && 'First catch! '}+{num(e.gold)} gold, +{num(e.points)} points{loot.length > 0 && `, ${loot.join(', ')}`}{e.key && <>. The boss dropped a key: <b>{keyName(e.key)}</b>.{keyNote(e.key)}</>}</>
             : e.pillage
               ? <>Escaped and pillaged you: {pillageText(e.pillage, itemName)}. {rateText(e.catchChance ?? 0)} chance</>
+              : e.lureFizzled
+                ? <>Escaped. The {e.baitLeft ? itemName(e.baitLeft.item) : 'lure'} fizzled: its boss can't come in this phase.</>
               : e.wrongBait
                 ? <>Escaped. The {e.baitLeft ? itemName(e.baitLeft.item) : 'bait'} doesn't tempt elves here, so the catch could not happen.</>
                 : <>Escaped. {rateText(e.catchChance ?? 0)} chance</>}

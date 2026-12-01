@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { allureRate, baitWorksHere, count, huntOdds, priceOf, type Setup } from '../../engine/index.js';
+import { allureRate, baitWorksHere, count, huntOdds, lureReady, priceOf, type Setup } from '../../engine/index.js';
 import { useGame } from '../game.js';
 import { Art, Icon } from '../lib/art.js';
 import { num, pct, plural } from '../lib/format.js';
@@ -162,6 +162,13 @@ export function HuntScreen() {
           {location.baits && !(player.setup.bait && location.baits.includes(player.setup.bait)) && (
             <div class="card wrong-bait" role="alert">
               <b>Wrong bait for the {location.name}.</b> {bait ? `${bait.name} won't tempt the elves here: every catch fails.` : 'You have no bait armed.'} Use {location.baits.map((id) => data.items.get(id)?.name ?? id).join(' or ')}.
+              <button class="small-btn" onClick={() => setSheet('bait')}>Change bait</button>
+            </div>
+          )}
+
+          {lureReady(content, player, player.location, player.setup.bait) === false && baitWorksHere(location, player.setup.bait) && (
+            <div class="card wrong-bait" role="alert">
+              <b>{bait!.name} would fizzle right now.</b> Its boss can't come in this phase, so the lure would be used up and the catch would fail.
               <button class="small-btn" onClick={() => setSheet('bait')}>Change bait</button>
             </div>
           )}

@@ -56,7 +56,8 @@ export const Imp = z.object({
   jackpot: z.boolean().optional(),
   baitWeights: z.record(id, z.number().nonnegative()).optional(),
   effectiveness: z.partialRecord(PowerType, z.number().nonnegative()).optional(),
-  loot: z.array(z.object({ item: id, chance, amount: z.number().int().positive().optional() })).optional(),
+  /** `phases`: the drop only rolls while the area's loop is in one of these phases (Thermal Vents' Critical Boil lure). */
+  loot: z.array(z.object({ item: id, chance, amount: z.number().int().positive().optional(), phases: z.array(id).optional() })).optional(),
   /** Only met while the area's own loop is in one of these phases (a tide, a pressure band, a pipe...). Missing: always. */
   phases: z.array(id).optional(),
   /** Choir Gallery: the Voice this elf lights when caught (`any` lights Vocal, or whichever Voice is still dark). */
@@ -244,6 +245,9 @@ export const Bait = z.object({
   rareMultiplier: z.number().positive().optional(), rank: z.number().int().positive(), price,
   /** The bait's job in the farm-then-push loop: `floor` is the free fallback, `farm` the cheap bait that earns gold, `push` the pricey bait that raises rare, mini boss and boss odds. */
   role: z.enum(['floor', 'farm', 'push']).optional(),
+  /** A boss lure: earned by hunting, never sold. It draws only the elves whose `baitWeights` name it. If none of them can come
+   * right now (Scaldwick outside Critical Boil), the lure is used up and the catch fails, like a wrong bait. */
+  lure: z.boolean().optional(),
   flavour: Flavour.optional(),
 });
 export const Charm = z.object({
@@ -256,7 +260,12 @@ export const Charm = z.object({
   rank: z.number().int().positive(), price,
   flavour: Flavour.optional(),
 });
-export const Material = z.object({ id, name: z.string(), sellPrice: z.number().int().nonnegative(), flavour: Flavour.optional() });
+export const Material = z.object({
+  id, name: z.string(), sellPrice: z.number().int().nonnegative(),
+  /** Most a player can carry; drops past it are lost (the Ice-Anchor). */
+  carryCap: z.number().int().positive().optional(),
+  flavour: Flavour.optional(),
+});
 
 export const Items = z.object({
   traps: z.array(Trap), bases: z.array(Base), baits: z.array(Bait), charms: z.array(Charm), materials: z.array(Material),

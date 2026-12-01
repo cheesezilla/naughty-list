@@ -25,7 +25,7 @@ import { writeFileSync } from 'node:fs';
 import { loadContent } from '../src/content/load.js';
 import type { Content } from '../src/content/schema.js';
 import { baitGoldValue, gameData, itemOfKind, priceOf } from '../src/engine/data.js';
-import { hunt } from '../src/engine/hunt.js';
+import { hunt, lureReady } from '../src/engine/hunt.js';
 import { cheerAction, donationPrice, eventAction, forgeMaster, guildDonate, guildSwitch, guildTune, isPushing, tuneCost } from '../src/engine/index.js';
 import { checkAchievements } from '../src/engine/achievements.js';
 import { objectiveAction } from '../src/engine/objectives.js';
@@ -179,6 +179,8 @@ function bestSetup(p: PlayerState, location: string, allowBuyBait: boolean, mode
   const bases = content.items.bases.filter((b) => count(p, b.id) > 0);
   const baits = content.items.baits.filter((b) => {
     if (mode === 'farm' && b.role === 'push') return false;
+    // Boss lures draw only their boss, so they are a push choice (pushPlan), never an everyday setup.
+    if (b.lure) return false;
     if (LOOP && !baitWorksHere(loc, b.id)) return false;
     if (LOOP && b.role === 'floor') return true;
     return count(p, b.id) > 0 || (allowBuyBait && b.price !== null && b.rank <= p.rank && p.gold >= b.price * 10);
@@ -397,8 +399,30 @@ function wantedElves(p: PlayerState): Map<string, number> {
   for (let depth = 0; depth < 3; depth++) {
     for (const id of [...out.keys()]) {
       const imp = data.imps.get(id)!;
+      // An area whose baits are all crafted (the Thermal Vents) needs their materials once the player has none left.
+      const home = content.locations.find((l) => l.imps.some((m) => m.id === id));
+      const everyday = (home?.baits ?? []).filter((b) => !itemOfKind(data, b, 'bait')?.lure);
+      if (everyday.length && everyday.every((b) => count(p, b) === 0 && itemOfKind(data, b, 'bait')?.price === null)) {
+        for (const b of everyday) {
+          const r = content.recipes.find((x) => x.output.item === b && x.rank <= p.rank);
+          for (const [ing, need] of Object.entries(r?.ingredients ?? {})) {
+            if (count(p, ing) >= need || data.items.get(ing)?.kind !== 'material') continue;
+            for (const locId of p.unlocked) for (const m of data.locations.get(locId)!.imps) if (m.loot?.some((l) => l.item === ing)) add(m.id, 0.5);
+          }
+        }
+      }
       for (const baitId of Object.keys(imp.baitWeights ?? {})) {
         if ((imp.baitWeights![baitId] ?? 0) <= 0) continue;
+        // A boss lure is earned, not crafted: want the elves that drop it, or every common of an area whose loop pays it out.
+        // Wanted even with a lure in hand, so the player goes back to the area (and rides its loop into the lure's phase).
+        if (itemOfKind(data, baitId, 'bait')?.lure) {
+          for (const locId of p.unlocked) {
+            const L = data.locations.get(locId)!;
+            const paid = JSON.stringify(L.objective ?? {}).includes(`"${baitId}"`);
+            for (const m of L.imps) if (m.loot?.some((l) => l.item === baitId) || (paid && m.tier === 'common')) add(m.id, m.tier === 'common' ? 0.5 : 1);
+          }
+          continue;
+        }
         const r = content.recipes.find((x) => x.output.item === baitId && x.rank <= p.rank);
         if (!r || count(p, baitId) > 0) continue;
         for (const [ing, need] of Object.entries(r.ingredients)) {
@@ -439,6 +463,8 @@ function pushPlan(p: PlayerState, want: Map<string, number>, goal: number, conti
   const baitOk = (id: string, loc: string) => {
     const b = data.items.get(id);
     if (!b || b.kind !== 'bait' || b.role === 'floor' || !baitWorksHere(data.locations.get(loc)!, id)) return false;
+    // A boss lure is only worth arming when its boss can come right now (Scaldwick: Critical Boil).
+    if (b.lure) return count(p, id) > 0 && lureReady(content, p, loc, id) !== false;
     if (count(p, id) > 0) return true;
     if (b.price !== null) return b.rank <= p.rank;
     const r = content.recipes.find((x) => x.output.item === id && x.rank <= p.rank);
@@ -735,6 +761,14 @@ function playObjective(p: PlayerState, rng: Rng, log: Log): PlayerState {
     } else if (s?.type === 'sleigh_run' && s.active && p.gold < 3 * perHunt) {
       const r = objectiveAction(content, p, 'abandon_run', rng);
       if (r.ok) p = r.player;
+    }
+  }
+  // An armed boss lure that would fizzle now (the boiler dropped out of Critical Boil) is swapped for the best ordinary bait.
+  if (lureReady(content, p, p.location, p.setup.bait) === false) {
+    const alt = bestSetup(p, p.location, true, 'any').setup.bait;
+    if (alt && alt !== p.setup.bait) {
+      if (count(p, alt) === 0) p = apply(p, buy(content, p, alt, 10));
+      if (count(p, alt) > 0) p = apply(p, equip(content, p, 'bait', alt));
     }
   }
   // Act II loops: the bot vents steam to stay in a band, opens the pipe a wanted elf needs (else rotates), and drops the anchor
