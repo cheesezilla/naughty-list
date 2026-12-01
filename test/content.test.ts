@@ -40,7 +40,10 @@ describe('content files', () => {
     });
     for (const l of content.locations.filter((x) => x.side)) expect(l.key, l.id).toBeUndefined();
     // Act I's chain keys (3), the Glacier Crest on the last of them, and one key per Act II area.
-    expect(new Set(content.locations.flatMap((l) => (l.key ? [l.key.id] : []))).size).toBe(content.locations.filter((l) => l.key).length);
+    // The Sunken Bell Key is the one shared key: either route's end boss (Scaldwick or Diva) drops it.
+    const keyIds = content.locations.flatMap((l) => (l.key ? [l.key.id] : []));
+    expect(keyIds.filter((id) => id === 'sunken_bell_key').length).toBe(2);
+    expect(new Set(keyIds).size).toBe(keyIds.length - 1);
     // Every key a branch area asks for is dropped by a boss somewhere.
     for (const l of content.locations.filter((x) => x.requires)) for (const k of l.requires!.anyOf.flat()) expect(content.locations.some((x) => x.key?.id === k), k).toBe(true);
   });

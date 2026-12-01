@@ -26,7 +26,7 @@
     "thermal_vents":    { "traps": ["bathysphere_crusher", "whirlpool_bell"], "bases": ["pearl_inlaid_coral_pedestal", "diving_bell_plinth"], "charm": "windup_key_charm" },
     "chime_gallery":    { "traps": ["tinsel_trumpet"], "bases": ["resonant_soundboard"], "charm": "mistletoe_charm" },
     "snowlight_playhouse": { "traps": ["frost_chime_cornet", "tinsel_trumpet"], "bases": ["chime_bell_pedestal", "resonant_soundboard"], "charm": "mistletoe_charm" },
-    "sunken_bell_vault": { "traps": ["bathysphere_crusher", "sleigh_bell_carillon"], "bases": ["diving_bell_plinth", "pearl_inlaid_coral_pedestal"], "charm": "mistletoe_charm" }
+    "sunken_bell_vault": { "traps": ["lighthouse_lantern", "pressure_lamp", "choir_lamp"], "bases": ["diving_bell_plinth", "pearl_inlaid_coral_pedestal"], "charm": "mistletoe_charm" }
   },
 
   "recommendedGap": { "_note": "eddy 28 Nov: recommended gear is almost always needed to catch the local boss at a reasonable rate, so a boss must be at least this many points easier with recommended gear than with beginner gear.", "boss": 0.10 },

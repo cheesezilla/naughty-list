@@ -4,6 +4,7 @@ import { baitWorksHere, catchChance, effectiveness, impWeights, luckFactor, setu
 import { addItem, bump, count, rankFor, type PlayerState } from './player.js';
 import { pickWeighted, type Rng } from './rng.js';
 import { currentPhases, phaseFx } from './phases.js';
+import { stowLoot } from './dive.js';
 import { afterHunt, objectiveState, duelStake, objectiveWeights, resetObjective, type ObjectiveResult } from './objectives.js';
 import { isPushing, modsOf } from './mods.js';
 import { cheerAddPips, cheerAfterHunt, tickBoons, type CheerNote } from './cheer.js';
@@ -256,7 +257,8 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
         const cap = itemOfKind(data, l.item, 'material')?.carryCap;
         if (cap !== undefined) amount = Math.min(amount, cap - count(p, l.item));
         if (amount > 0) {
-          addItem(p, l.item, amount);
+          // On a dive the drop is salvage: held in the dive bag until the diver surfaces.
+          if (!stowLoot(content, p, location, l.item, amount)) addItem(p, l.item, amount);
           entry.loot.push({ item: l.item, amount });
         }
       }

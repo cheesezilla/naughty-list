@@ -90,6 +90,24 @@ export const Fx = z.object({
   text: z.string().optional(),
 }).strict();
 export type Fx = z.infer<typeof Fx>;
+/** What a route does to a dive. */
+const Attunement = z.object({
+  /** Air at the start of a dive. */
+  air: z.number().int().positive(),
+  /** Air a Current costs, and the air an Air Pocket gives. */
+  currentCost: z.number().int().nonnegative(), pocketAir: z.number().int().positive(),
+  /** Rare weight multiplier in a Grotto. */
+  grottoRare: z.number().positive(),
+  /** Legs ahead the diver can see (0: only the legs on offer now). */
+  scout: z.number().int().nonnegative(),
+  /** Share of the unbanked salvage kept when the air runs out. */
+  keep: chance,
+  maxDepth: z.number().int().positive(),
+  /** Extra fx for traps of a type (`onlyType`) or for everything. */
+  fx: z.array(Fx),
+  text: z.string(),
+});
+
 const fxMap = z.record(id, Fx);
 const bossPair = { miniboss: id, boss: id };
 
@@ -201,14 +219,35 @@ export const Objective = z.discriminatedUnion('type', [
     cueFlawless: z.number().int().positive(), inviteFlawless: z.number().int().positive(),
     ...bossPair,
   }),
-  /** Sunken Bell-Vault: a stance (Tide Sluice or Sunken Chime, by the Seal held) fills the Vault Lock; a full Lock calls the boss. */
+  /**
+   * Sunken Bell-Vault: dives. A dive has air (one per hunt) and runs in legs; before each leg the player picks a node. Salvage found on
+   * a dive is only safe once the diver surfaces. Depths unlock for good by reaching them. The route finished (Tide, Carol or both)
+   * sets the Dive Attunement. The bosses come to their own lures, crafted from what the dives bring up.
+   */
   z.object({
-    type: z.literal('resonator'),
-    gain: z.object({ sluice: z.number().int(), chime: z.number().int() }),
-    loss: z.object({ sluice: z.number().int(), chime: z.number().int() }),
-    lockedAt: z.number().int().positive(),
-    /** Which keys a Seal is made of; holding one lets you use its stance. */
-    seals: z.object({ sluice: z.array(id).min(1), chime: z.array(id).min(1) }),
+    type: z.literal('dive'),
+    /** Hunts in a leg. */
+    legHunts: z.number().int().positive(),
+    /** Deepest depth without the secret one (attunement `both` raises it). */
+    maxDepth: z.number().int().positive(),
+    /** Nodes offered before each leg. */
+    offers: z.number().int().min(2),
+    /** Hunts at the Landing before the next dive (decompression), after a surfacing and after a blackout. */
+    rest: z.object({ surface: z.number().int().nonnegative(), blackout: z.number().int().nonnegative() }),
+    nodes: z.array(z.object({
+      id, name: z.string(), text: z.string(), weight: z.number().positive(),
+      /** Shallowest depth the node is offered at. */
+      from: z.number().int().positive(),
+      /** Only offered to a diver with this attunement. */
+      needs: z.enum(['both']).optional(),
+    })).min(2),
+    /** Finds a Charted Wreck pays at the end of its leg: the one the diver holds least of among those at its depth or shallower. A wreck offer is charted with probability `chartChance` once a find is available. */
+    charts: z.array(z.object({ depth: z.number().int().positive(), item: id, amount: z.number().int().positive() })),
+    chartChance: chance,
+    /** Boss ids that finish each route; the first catch of any of them sets the attunement. Ids missing from the content are ignored. */
+    routes: z.object({ tide: z.array(id).min(1), carol: z.array(id).min(1) }),
+    attune: z.object({ tide: Attunement, carol: Attunement, both: Attunement }),
+    /** `landing`, `diving`, `drift` (no node chosen), a node id and `d1`..`d6` (depth). */
     fx: fxMap, ...bossPair,
   }),
 ]);

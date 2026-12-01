@@ -689,7 +689,67 @@
       "tagline": "Replays the whole show, if nothing has escaped.",
       "description": "The Encore plays only for a perfect house. If nothing has escaped so far, every verse played in the show is played once more.",
       "backstory": "The Encore plays only for a perfect house. If nothing has escaped so far, every verse played in the show is played once more. Verse cards drop from the Playhouse elves, and you set them in order on the Setlist before you take the stage."
-    }
+    },
+    "lighthouse_lantern": {
+      "tagline": "A Starlight lantern for the flooded vault.",
+      "description": "A lantern with a lighthouse lens. In the Vault its Starlight beam does more than any route trap, and it is the first rung of the lamp line.",
+      "backstory": "Santa's crafters swapped the candle in a Star Lantern for a lighthouse lens and a shell of sunken bronze. The beam finds hexed elves even in the deep."
+},
+    "pressure_lamp": {
+      "tagline": "A Tide-route lamp: raw power for the deep.",
+      "description": "A heavy lamp fed by the Boiler Heart, with a lens made of Drowned Lamp-Glass. It hits harder than any trap in the Vault and gives up some luck for it.",
+      "backstory": "Chief Scaldwick's boiler still beats inside this lamp. Hunters say the beam hums when the pressure is right."
+},
+    "choir_lamp": {
+      "tagline": "A Carol-route lamp: luck and a long reach.",
+      "description": "A lamp wound with the Gilded Baton and set in Drowned Lamp-Glass. Less power than the Pressure-Lamp, but its luck lands more of the small fry.",
+      "backstory": "The Choir-Lamp sings under its breath. It has never once been out of tune, and the elves hate it."
+},
+    "twin_seal_star_lamp": {
+      "tagline": "The best trap in the Act II depths.",
+      "description": "Fuses a Pressure-Lamp and a Choir-Lamp, so only a hunter who finished both the Tide route and the Carol route can build it.",
+      "backstory": "Two relics, two routes and one lens. Santa says a hunter who can light this lamp has earned a place on the Naughty List twice over."
+},
+    "brass_ships_whistle": {
+      "tagline": "Boss lure: draws only Admiral Undertow.",
+      "description": "A whistle from a charted wreck. Armed, it draws Admiral Undertow and nobody else.",
+      "backstory": "The whistle still smells of brine. Undertow cannot hear it without turning his wheel to answer."
+},
+    "admirals_signal_flare": {
+      "tagline": "Boss lure: draws only Admiral Brimwake.",
+      "description": "Made from three wreck charts. Armed, it draws Admiral Brimwake and nobody else. Each flare is one try.",
+      "backstory": "The three charts, laid together, show where the Admiral hid his own signal. He cannot resist the flare that answers it."
+},
+    "boiler_heart": {
+      "tagline": "The heart of Chief Scaldwick's boiler.",
+      "description": "Dropped by Chief Scaldwick. The Tide route's relic: Pressure-Lamps and the Twin-Seal Star-Lamp need one.",
+      "backstory": "It is still warm. Hunters are asked not to put it near the cocoa."
+},
+    "gilded_baton": {
+      "tagline": "The conductor's baton of the Carol route.",
+      "description": "Dropped by the Carol route's end boss. The Carol route's relic: Choir-Lamps and the Twin-Seal Star-Lamp need one.",
+      "backstory": "Gilded by a hundred standing ovations. It conducts the Choir-Lamp's song."
+},
+    "drowned_lamp_glass": {
+      "tagline": "Glass ground by the deep.",
+      "description": "Dropped by Vault elves from depth 4 down. The route lamps need it.",
+      "backstory": "Bits of glass from the old lighthouse, tumbled smooth by the dark water. They still catch the light."
+},
+    "tideline_chart": {
+      "tagline": "A chart from a depth 3 wreck.",
+      "description": "One of the three charts. Charted wrecks at depth 3 hold it. Three charts make two Admiral's Signal Flares.",
+      "backstory": "Inked on oilcloth and waterproofed with candle wax. It marks where the tide line falls."
+},
+    "trench_chart": {
+      "tagline": "A chart from a depth 4 wreck.",
+      "description": "One of the three charts. Charted wrecks at depth 4 hold it. Three charts make two Admiral's Signal Flares.",
+      "backstory": "Folded small enough to hide in a boot. The trench on it is deeper than the paper."
+},
+    "abyss_chart": {
+      "tagline": "A chart from a depth 5 wreck.",
+      "description": "One of the three charts. Charted wrecks at depth 5 hold it. Three charts make two Admiral's Signal Flares.",
+      "backstory": "The ink on this one glows faintly. Nobody wants to ask why."
+}
   },
   "imps": {
     "tin_whistler": {

@@ -15,7 +15,11 @@
     { "id": "bathysphere_crusher", "name": "Bathysphere Crusher", "type": "tide", "power": 11500, "luck": 8, "rank": 5, "price": null },
     { "id": "frost_chime_cornet", "name": "Frost-Chime Cornet", "type": "carol", "power": 7800, "luck": 16, "allure": 0.05, "rank": 5, "price": null },
     { "id": "boilerheart_geyser", "name": "Boilerheart Geyser", "type": "tide", "power": 16000, "luck": 7, "rank": 5, "price": null, "escapePressure": 0.5 },
-    { "id": "sleigh_bell_carillon", "name": "Sleigh-Bell Carillon", "type": "carol", "power": 15000, "luck": 20, "allure": 0.05, "rank": 5, "price": null, "keepBait": 0.15 }
+    { "id": "sleigh_bell_carillon", "name": "Sleigh-Bell Carillon", "type": "carol", "power": 15000, "luck": 20, "allure": 0.05, "rank": 5, "price": null, "keepBait": 0.15 },
+    {"id": "lighthouse_lantern", "name": "Lighthouse Lantern", "type": "starlight", "power": 14000, "luck": 12, "allure": 0.05, "rank": 5, "price": null},
+    {"id": "pressure_lamp", "name": "Pressure-Lamp", "type": "starlight", "power": 24000, "luck": 10, "rank": 5, "price": null},
+    {"id": "choir_lamp", "name": "Choir-Lamp", "type": "starlight", "power": 20000, "luck": 22, "allure": 0.05, "rank": 5, "price": null},
+    {"id": "twin_seal_star_lamp", "name": "Twin-Seal Star-Lamp", "type": "starlight", "power": 26000, "luck": 20, "allure": 0.1, "rank": 5, "price": null}
   ],
   "bases": [
     { "id": "cardboard_box", "name": "Cardboard Box", "power": 20, "luck": 0, "rank": 1, "price": null },
@@ -64,9 +68,11 @@
     { "id": "prompters_cue_card", "name": "Prompter's Cue Card", "allure": 1, "rank": 5, "price": null, "role": "push", "lure": true },
     { "id": "royal_command_invitation", "name": "Royal Command Invitation", "allure": 1, "rank": 5, "price": null, "role": "push", "lure": true },
     { "id": "scalding_cinder_lure", "name": "Scalding Cinder-Lure", "allure": 1, "rank": 5, "price": null, "role": "push", "lure": true },
-    { "id": "bell_rope_biscuit", "name": "Bell-Rope Biscuit", "allure": 0.98, "rank": 6, "price": 4500, "role": "farm" },
-    { "id": "pearl_barnacle_bun", "name": "Pearl Barnacle Bun", "allure": 1.2, "rareMultiplier": 1.8, "rank": 6, "price": 18000, "role": "push" },
-    { "id": "silk_ribbon_sweetbread", "name": "Silk-Ribbon Sweetbread", "allure": 1.8, "rareMultiplier": 3.0, "rank": 6, "price": null, "role": "push" }
+    { "id": "bell_rope_biscuit", "name": "Bell-Rope Biscuit", "allure": 0.98, "rank": 5, "price": 4500, "role": "farm" },
+    { "id": "pearl_barnacle_bun", "name": "Pearl Barnacle Bun", "allure": 1.2, "rareMultiplier": 1.8, "rank": 5, "price": 18000, "role": "push" },
+    { "id": "silk_ribbon_sweetbread", "name": "Silk-Ribbon Sweetbread", "allure": 1.8, "rareMultiplier": 3.0, "rank": 5, "price": null, "role": "push" },
+    {"id": "brass_ships_whistle", "name": "Brass Ship's Whistle", "allure": 1, "rank": 5, "price": null, "role": "push", "lure": true},
+    {"id": "admirals_signal_flare", "name": "Admiral's Signal Flare", "allure": 1, "rank": 5, "price": null, "role": "push", "lure": true}
   ],
   "charms": [
     { "id": "mistletoe_charm", "name": "Mistletoe Charm", "luck": 4, "rank": 1, "price": 30 },
@@ -145,6 +151,10 @@
     { "id": "sunken_compass", "name": "Sunken Compass", "sellPrice": 700 },
     { "id": "maelstrom_core", "name": "Maelstrom Core", "sellPrice": 900 },
     { "id": "tide_silk_ribbon", "name": "Tide-Silk Ribbon", "sellPrice": 350 },
-    { "id": "resonant_bronze_shard", "name": "Resonant Bronze Shard", "sellPrice": 300 }
+    { "id": "resonant_bronze_shard", "name": "Resonant Bronze Shard", "sellPrice": 300 },
+    {"id": "drowned_lamp_glass", "name": "Drowned Lamp-Glass", "sellPrice": 400},
+    {"id": "tideline_chart", "name": "Tideline Chart", "sellPrice": 900},
+    {"id": "trench_chart", "name": "Trench Chart", "sellPrice": 1100},
+    {"id": "abyss_chart", "name": "Abyss Chart", "sellPrice": 1300}
   ]
 }
