@@ -35,7 +35,22 @@ export function checkReferences(c: Content): string[] {
       if (!loc.imps.some((i) => i.id === impId)) problems.push(`location ${loc.id} objective ${what} "${impId}" is not one of its imps`);
     };
     if (c.story && !c.story.locations?.[loc.id]) problems.push(`location ${loc.id} has no intro and hint in story.json`);
+    const keyIds = new Set(c.locations.map((l) => l.key?.id).filter(Boolean));
+    for (const k of (loc.requires?.anyOf ?? []).flat()) if (!keyIds.has(k)) problems.push(`location ${loc.id} requires unknown key "${k}"`);
+    if (loc.after && !c.locations.some((l) => l.id === loc.after)) problems.push(`location ${loc.id} comes after unknown location "${loc.after}"`);
     if (!o) continue;
+    // Act II loops: every elf phase must be one the loop can be in, and fx keys must be phases, voices, pipes or stances.
+    if (o.type === 'tidal_cycle' || o.type === 'pressure_boiler' || o.type === 'choir_board' || o.type === 'pipe_board' || o.type === 'resonator') {
+      const known = new Set<string>(o.type === 'tidal_cycle' ? o.phases.map((x) => x.id) : o.type === 'pressure_boiler' ? o.bands.map((x) => x.id)
+        : o.type === 'choir_board' ? ['opening', 'finale'] : o.type === 'pipe_board' ? ['bass', 'treble', 'chime'] : ['sluice', 'chime', 'locked']);
+      for (const imp of loc.imps) for (const ph of imp.phases ?? []) if (!known.has(ph)) problems.push(`imp ${imp.id} is gated on unknown phase "${ph}"`);
+      const fxKeys = new Set<string>([...known, ...(o.type === 'choir_board' ? ['strings', 'bell', 'brass', 'vocal'] : []), ...(o.type === 'pipe_board' ? ['resonance'] : [])]);
+      for (const k of Object.keys(o.fx)) if (!fxKeys.has(k)) problems.push(`location ${loc.id} fx "${k}" is not a phase of its loop`);
+      if (o.type === 'resonator') for (const k of [...o.seals.sluice, ...o.seals.chime]) if (!keyIds.has(k)) problems.push(`location ${loc.id} seal needs unknown key "${k}"`);
+      if (o.type === 'tidal_cycle') need(o.anchorItem, `location ${loc.id} anchor`);
+      if (o.type === 'choir_board') { need(o.gift.item, `location ${loc.id} choir gift`); need(o.grand.item, `location ${loc.id} grand performance`); }
+      if (o.type === 'pipe_board') { need(o.grand.item, `location ${loc.id} grand score`); for (const b of Object.values(o.pipeBaits)) { need(b, `location ${loc.id} pipe bait`); if (!(loc.baits ?? []).includes(b)) problems.push(`location ${loc.id} pipe bait "${b}" is not one of its baits`); } }
+    }
     if (o.type === 'bait_ladder') {
       imp(o.boss, 'boss');
       for (const t of o.tiers) {

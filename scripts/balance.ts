@@ -176,7 +176,8 @@ const goldRows: { id: string; beg: number; rec: number; end: number }[] = [];
     rows.push([loc.name, String(loc.rank), cell(beg), cell(rec), cell(end)]);
   }
   const main = content.locations.filter((l) => !l.side);
-  const top = main.reduce((a, l) => (l.rank > a.rank ? l : a), main[0]!);
+  const withGear = main.filter((l) => goldRows.some((g) => g.id === l.id));
+  const top = withGear.reduce((a, l) => (l.rank > a.rank ? l : a), withGear[0]!);
   const topRec = goldRows.find((g) => g.id === top.id)!.rec;
   for (const [i] of content.locations.entries()) rows[i]!.push(`${((goldRows[i]!.end / topRec) * 100).toFixed(0)}%`);
   table(['Area', 'Rank', '1. Beginner: net gold / hunt', '2. Recommended: net gold / hunt', '3. Endgame: net gold / hunt', `Farm index (endgame here vs recommended in ${top.name})`], rows);

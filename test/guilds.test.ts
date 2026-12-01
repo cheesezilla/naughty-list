@@ -172,7 +172,7 @@ describe('Elf Guilds', () => {
     const later = guildSwitch(content, q, 'curio');
     expect(later.ok).toBe(true);
     expect(guildSwitch(content, opened(), 'tinkers').ok).toBe(true);
-    expect(guildFocus(content, opened(), 'tide').ok).toBe(false);
+    expect(guildFocus(content, opened(), 'tide').ok).toBe(true);
   });
 
   it('donations buy at most half of a guild XP', () => {

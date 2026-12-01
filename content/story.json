@@ -60,6 +60,51 @@
         "Hot Cocoa bait draws the rarer elves, so use it on a sleigh run for the best results.",
         "Reach 100 Readiness to launch the sleigh. Launch it twice and Cinderhoof comes out to face you."
       ]
+    },
+    "brine_shelf": {
+      "intro": "When Cinderhoof fell, its brimstone embers melted a shaft through the glacier and opened a hidden sea beneath the Pole. This is its first shelf: half-frozen brine where hexed sea elves skate on slush and the tide turns every twelve hunts.",
+      "hint": [
+        "Spend Sea-Salt Crystals to drop the Ice-Anchor and hold the tide for 5 hunts.",
+        "Low tide: Tidepool Mimic. Rising: Lantern-Jelly Herald. High tide: Rime-Shark Skiff, Pip and Lady Rime-Tide.",
+        "Catch Lady Rime-Tide for the Glacier Rudder Key, the first half of the Tide Seal.",
+        "Craft the Bathysphere Crusher from her Ice-Core and Pip's Frozen Conch."
+      ]
+    },
+    "thermal_vents": {
+      "intro": "Down the shaft, the glacier's heart is a boiling grotto of brass steam-pipes. Scrinch's engineers stoke it to the brink, and every hunt makes the pressure climb. Vent it, ride it, or blow out.",
+      "hint": [
+        "Pressure rises with every hunt. Tap Vent steam to drop it by 25 (then it cools for a few hunts).",
+        "Pressurized (40+) pays more and draws rares. Critical Boil (80+) pays the most and calls Chief Scaldwick.",
+        "A miss past 100 is a Blowout: Pressure falls to 20 and the grotto takes gold.",
+        "Catch Chief Scaldwick for the Boiler-Valve Key, the second half of the Tide Seal."
+      ]
+    },
+    "chime_gallery": {
+      "intro": "Above the Carol Loft the tremor shattered the mufflers on Santa's highest bell tower. The Gallery's frozen rafters are full of hexed musicians. Light all four Choir Voices and the Choir has to play a Full Carol.",
+      "hint": [
+        "Strings, Bell and Brass Voices are lit by the three commons. Any rare lights Vocal, or the dark one.",
+        "Each lit Voice pays a bonus. Misses never put a Voice out.",
+        "A Full Carol pays a gift and calls Bell-Ringer Bellows. Three Full Carols call Cantor Frostnote.",
+        "Catch Cantor Frostnote for the Chime-Master's Key, the first half of the Carol Seal."
+      ]
+    },
+    "great_organ_spire": {
+      "intro": "The sky-pipe loft of Santa's great organ. Scrinch's choir-general has the pipes blasting brimstone chords over the Pole, and only a Carol trap can sing them down. Open one pipe at a time to change how you hunt.",
+      "hint": [
+        "Open the Bass pipe for power, the Treble for luck and loot, or the Chime for Allure and rares.",
+        "Catches add Harmony Notes. Play all three pipes in one cycle for a Grand Chord: bonus Notes and Resonance.",
+        "At 12 Notes Maestro Brimchime answers the chord. Clockwork traps cannot touch him.",
+        "Catch him for the Grand Organ Key, the second half of the Carol Seal."
+      ]
+    },
+    "sunken_bell_vault": {
+      "intro": "Centuries ago Santa's Great Polar Bell sank into the flooded heart of the glacier. Here the water from below and the song from above meet. Either Seal opens the door, and each gives you a different mechanism to work.",
+      "hint": [
+        "With the Tide Seal, set the vault to Tide Sluice: Tide traps hit harder and escapes lose no bait.",
+        "With the Carol Seal, set it to Sunken Chime: Carol traps hit harder and rares come more often.",
+        "Catches fill the Vault Lock. At 80% Abyssal Crown-Crab comes. At 100% Admiral Brimwake rises.",
+        "Catch Admiral Brimwake for the Soot-Iron Key."
+      ]
     }
   },
   "welcome": {

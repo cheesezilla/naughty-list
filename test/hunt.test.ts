@@ -9,14 +9,14 @@ const fresh = () => newPlayer(content);
 const fresh300 = () => ({ ...fresh(), gold: 300 });
 
 describe('hunt', () => {
-  it('a sealed trap (the Tidepool Pail) can be owned but not equipped yet', () => {
+  it('the Tidepool Pail was unsealed when the Under-Ice opened: it equips and has real stats', () => {
     const p = newPlayer(content, 0);
     p.inventory.tidepool_pail = 1;
     const r = equip(content, p, 'trap', 'tidepool_pail');
-    expect(r.ok).toBe(false);
+    expect(r.ok).toBe(true);
     const pail = content.items.traps.find((t) => t.id === 'tidepool_pail')!;
-    expect(pail.sealed).toBe(true);
-    expect(pail.power).toBe(0);
+    expect(pail.sealed).toBeUndefined();
+    expect(pail.power).toBeGreaterThan(0);
   });
   it('every hunt meets an elf and uses bait: there are no quiet hunts', () => {
     const r = hunt(content, fresh(), scripted(0.99));

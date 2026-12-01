@@ -58,7 +58,9 @@ function HuntRow({ row }: { row: JournalRow & { kind: 'hunt' } }) {
   const { player } = useGame();
   /** What the key opens and whether the hunter's rank is still short of that area's minimum. */
   const keyNote = (id: string) => {
-    const chain = content.locations.filter((l) => !l.side);
+    const chain = content.locations.filter((l) => !l.side && !l.requires);
+    const opens = content.locations.filter((l) => l.requires?.anyOf.some((set) => set.includes(id)));
+    if (opens.length) return ` It is half of a Seal that opens the ${opens.map((l) => l.name).join(' and ')}.`;
     const next = chain[chain.findIndex((l) => l.key?.id === id) + 1];
     if (!next) return '';
     const rk = content.ranks[next.rank - 1];
@@ -141,6 +143,9 @@ export function eventText(ev: GameEvent, itemName: (id: string) => string, locNa
           ? <><b>The sleigh launches!</b> {ev.boss ? `${ev.boss} attacks it.` : `Launch ${ev.launches} of ${ev.of} before the boss shows up.`}{reward && ` ${reward}.`}</>
           : <><b>The sleigh run failed.</b> Out of time at {ev.readiness} Readiness, so the elves paid you for the work done{reward && `: ${reward}`}.</>;
       }
+      if (ev.action === 'anchor') return <>Dropped the <b>Ice-Anchor</b></>;
+      if (ev.action === 'vent') return <>Vented <b>steam</b></>;
+      if (ev.action.startsWith('stance_')) return <>Set the vault to <b>{ev.action === 'stance_sluice' ? 'Tide Sluice' : 'Sunken Chime'}</b></>;
       return ev.action === 'start_run' ? <>Started a <b>sleigh run</b></> : ev.action === 'abandon_run' ? <>Abandoned the <b>sleigh run</b></> : <>Took a <b>Rush order</b></>;
     }
     case 'travel': return <>Travelled to the <b>{locName(ev.location)}</b>{ev.unlockCost > 0 && ` and unlocked it for ${num(ev.unlockCost)} gold`}{ev.cheerReset && <> · the Cheer Meter starts fresh{ev.cheerReset.boons > 0 && ` and ${ev.cheerReset.boons === 1 ? 'a boon' : `${ev.cheerReset.boons} boons`} ended`}</>}</>;

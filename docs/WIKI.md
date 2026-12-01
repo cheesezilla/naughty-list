@@ -12,6 +12,7 @@ Everything about the game for players: every area, elf, item and rule, with a fu
   - [Toy Workshop](#toy-workshop)
   - [Reindeer Stables](#reindeer-stables)
   - [Carol Loft](#carol-loft)
+  - [Act II: the Under-Ice and the Frost-Chime Spire](#act-ii-the-under-ice-and-the-frost-chime-spire)
 - [Elves and bosses](#elves-and-bosses)
 - [Ranks](#ranks)
 - [Traps](#traps)
@@ -101,6 +102,20 @@ The draughty attic above the Wrapping Room, where hexed carollers sing flat on p
 
 Elves: Tin Whistler, Hoarse Caroller, Mistletoe Mumbler, Silver Piper, Choirmaster Hollowvoice
 
+### Act II: the Under-Ice and the Frost-Chime Spire
+
+Beating Cinderhoof drops the **Glacier Crest**, which opens a fork at Rank 5. Pick a branch (you can do both, in either order). Each branch has two areas, a rare-elf loop of its own, and a boss whose key is half of a **Seal**. Both keys of one branch make that branch's Seal, and either Seal opens the Sunken Bell-Vault.
+
+| Branch | Area | Rank · fee | Loop | Boss and key |
+|---|---|---|---|---|
+| Tide | The Brine Shelf | 5 · 15,000 | Tidal Cycle | Lady Rime-Tide, Glacier Rudder Key |
+| Tide | The Thermal Vents | 5 · 20,000 (after the Brine Shelf) | Pressure Boiler | Chief Scaldwick, Boiler-Valve Key |
+| Carol | The Chime Gallery | 5 · 15,000 | Choir Board | Cantor Frostnote, Chime-Master's Key |
+| Carol | The Great Organ Spire | 5 · 20,000 (after the Chime Gallery) | Pipe Organ | Maestro Brimchime, Grand Organ Key |
+| Both | The Sunken Bell-Vault | 6 · 40,000 | Resonator | Admiral Brimwake, Soot-Iron Key |
+
+Each area has three commons, a rare that can drop a good material, a few phase-gated rares, a mini boss and a boss. Tide areas are home to Tide traps, Carol areas to Carol traps. Plan on well over a thousand hunts per branch and several thousand hunts for each of Ranks 6 and 7.
+
 ## Elves and bosses
 
 Tiers: **common** and **uncommon** fill most hunts, **rare** elves are about 5%, **mini bosses** and **bosses** only appear through each area's objective (or Boss Duel for bosses). Effectiveness: weak ×1.5, resists ×0.5, immune ×0 (cannot be caught by that type); unlisted types are normal.
@@ -160,7 +175,7 @@ Tiers: **common** and **uncommon** fill most hunts, **rare** elves are about 5%,
 
 ## Ranks
 
-Rank depends on points only (earned from catches). Points needed grow about 4× per rank. Rank 5 is the end of the first release.
+Rank depends on points only (earned from catches). Points needed grow about 4× per rank. Ranks 6 and 7 come with Act II and take several thousand hunts each.
 
 | Rank | Title            | Points needed |
 |------|------------------|---------------|
@@ -168,7 +183,9 @@ Rank depends on points only (earned from catches). Points needed grow about 4× 
 | 2    | **Elf Deputy**   | 2,500         |
 | 3    | **Hex Tracker**  | 12,000        |
 | 4    | **Frost Warden** | 46,000        |
-| 5    | **Yule Marshal** | 160,000       |
+| 5    | **Yule Marshal** | 217,000       |
+| 6    | **Bell-Warden**  | 8,400,000     |
+| 7    | **Abyssal Marshal** | 19,500,000 |
 
 ## Traps
 
@@ -342,6 +359,16 @@ Each order is 3 slots, each asking for a trap type. A catch with the right type 
 
 Start a run and get Readiness to 100 within 40 hunts. Common catches add 5, rares 12, the Antler Ripper (mini boss, appears from 50 readiness) 20. Escapes from the Bell Thief (−8) or Harness Snipper (−5) set you back. Launching pays 8,000 gold and a Silver Sleighbell, then **Cinderhoof** ambushes the sleigh. A run is a gold sink: catches pay their full gold, but if you hunt a run with budget bait (Hay Biscuit) the sleigh thief robs you of **4,000 gold every time an elf escapes**, and Hay Biscuit only draws small fry, so every catch adds 10% less readiness (rounded, at least 1). Premium bait (Hot Cocoa) keeps him away and draws the full range, so Hot Cocoa is the bait for a run unless your escapes are rare. Either way a run is a net loss until it launches. A failed run pays 30 gold per readiness. You can **abandon a run at any time** (Readiness goes back to 0, launches already made stay) and start again. Earn gold with the run off, then pay for the run.
 
+### Act II loops
+
+Every Act II area has a loop that decides which elves can come next. The Hunt screen shows it in a panel; the **Now prowling** line lists the elves the current phase brings.
+
+- **Brine Shelf, Tidal Cycle.** The tide turns every hunt through Low, Rising and High Tide. Each tide brings its own rare, the mini boss Squall-Caller Pip and Lady Rime-Tide come at High Tide, and higher tides drop more materials. Sea-Salt Crystal and Frost Kelp from the Shelf are what you craft the Thermal Vents baits from; Pip and Lady Rime-Tide can drop strong baits and the Bathysphere Crusher parts. Drop an **Ice-Anchor** (a Sea-Salt Crystal) to hold the tide for 5 hunts.
+- **Thermal Vents, Pressure Boiler.** Pressure rises with every hunt (3 on a catch, 6 on an escape) through Simmering, Pressurized and Critical Boil. Higher bands pay more but make elves stronger, and only Critical Boil brings Chief Scaldwick. **Vent** takes 25 off (5-hunt cooldown). An escape past 100 is a **blowout**: pressure drops to 20 and the grotto takes some gold.
+- **Chime Gallery, Choir Board.** Each common is a Voice (Strings, Bell, Brass) and a rare adds Vocal. Light all four for a **Full Carol** and a Choir Gift. Eight Full Carols are a **Grand Performance** that pays six Silver-Tongue Lozenges. Bell-Ringer Bellows and Cantor Frostnote are not forced: they are drawn by better bait (the Lozenge draws Cantor). After you have caught Cantor once, a Grand Performance takes twice as many Carols.
+- **Great Organ Spire, Pipe Organ.** Commons here drop Bass, Treble and Chime Pipe-Drops. Arm one and a catch earns Harmony Notes on that pipe; fill all three pipes for a **Grand Score** that pays Chord-Glazed Tarts, the bait that draws Maestro Brimchime. Catching on all three pipes in a cycle rings a **Grand Chord**: bonus notes and Resonance. You can also craft Pipe-Drops from Organ Reed and Hymn Gumdrops. After the first catch the encore needs twice the notes.
+- **Sunken Bell-Vault, Resonator.** Choose a stance your Seal allows: **Sluice** (Tide Seal, boosts Tide traps) or **Sunken Chime** (Carol Seal, boosts Carol traps). Catches fill the Vault Lock; at 80 the rare Abyssal Crown-Crab comes, at 100 Admiral Brimwake. After the first catch the Lock fills at half speed.
+
 ### Carol Loft
 
 An optional side area off the Wrapping Room with no boss key. Choirmaster Hollowvoice drops the Carol Songsheet; with Hymn Reeds it crafts the Carol Horn.
@@ -355,7 +382,9 @@ To enter a new area you need **rank, gold fee and the boss key** of the area bef
 | Cookie Pantry    | none             | none                  | Wrapping Room (rank 2, 250 gold)      |
 | Wrapping Room    | Madame Shredwell | Gift-Tag Key          | Toy Workshop (rank 3, 1,500 gold)     |
 | Toy Workshop     | General Grimbolt | Cog Key               | Reindeer Stables (rank 4, 5,000 gold) |
-| Reindeer Stables | Cinderhoof       | none (end of release) | later areas                           |
+| Reindeer Stables | Cinderhoof       | Glacier Crest         | The Brine Shelf, Thermal Vents, Chime Gallery, Great Organ Spire (rank 5) |
+| Brine Shelf + Thermal Vents | Lady Rime-Tide, Chief Scaldwick | Glacier Rudder Key + Boiler-Valve Key (the Tide Seal) | Sunken Bell-Vault (rank 6, 40,000 gold) |
+| Chime Gallery + Great Organ Spire | Cantor Frostnote, Maestro Brimchime | Chime-Master's Key + Grand Organ Key (the Carol Seal) | Sunken Bell-Vault (rank 6, 40,000 gold) |
 
 ## Cheer Meter
 
