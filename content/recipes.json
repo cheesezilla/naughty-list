@@ -32,6 +32,11 @@
   { "id": "steam_core_charm_x10", "output": { "item": "steam_core_charm", "amount": 10 }, "ingredients": { "steam_pearl": 1, "copper_scale": 2 }, "gold": 30000, "rank": 5 },
   { "id": "abyssal_pearl_charm_x10", "output": { "item": "abyssal_pearl_charm", "amount": 10 }, "ingredients": { "steam_pearl": 1, "tideglass_shard": 2 }, "gold": 30000, "rank": 5 },
   { "id": "resonant_pearl_charm_x10", "output": { "item": "resonant_pearl_charm", "amount": 10 }, "ingredients": { "steam_pearl": 1, "stained_glass_shard": 2 }, "gold": 30000, "rank": 5 },
-  { "id": "hearth_steam_cheer_charm_x10", "output": { "item": "hearth_steam_cheer_charm", "amount": 10 }, "ingredients": { "steam_pearl": 1, "abyssal_pearl_dust": 2 }, "gold": 30000, "rank": 6 },
-  { "id": "silk_ribbon_sweetbread_x10", "output": { "item": "silk_ribbon_sweetbread", "amount": 10 }, "ingredients": { "tide_silk_ribbon": 2, "pearl_barnacle_bun": 4, "abyssal_pearl_dust": 6 }, "gold": 12000, "rank": 6 }
+  { "id": "hearth_steam_cheer_charm_x10", "output": { "item": "hearth_steam_cheer_charm", "amount": 10 }, "ingredients": { "steam_pearl": 1, "abyssal_pearl_dust": 2 }, "gold": 30000, "rank": 5 },
+  { "id": "silk_ribbon_sweetbread_x10", "output": { "item": "silk_ribbon_sweetbread", "amount": 10 }, "ingredients": { "tide_silk_ribbon": 2, "pearl_barnacle_bun": 4, "abyssal_pearl_dust": 6 }, "gold": 12000, "rank": 5 },
+  {"id": "lighthouse_lantern", "output": {"item": "lighthouse_lantern", "amount": 1}, "ingredients": {"star_lantern": 1, "abyssal_pearl_dust": 12, "sunken_bronze": 8, "echoing_conch": 4}, "gold": 150000, "rank": 5},
+  {"id": "pressure_lamp", "output": {"item": "pressure_lamp", "amount": 1}, "ingredients": {"lighthouse_lantern": 1, "boiler_heart": 1, "drowned_lamp_glass": 8, "steam_pearl": 2}, "gold": 400000, "rank": 5},
+  {"id": "choir_lamp", "output": {"item": "choir_lamp", "amount": 1}, "ingredients": {"lighthouse_lantern": 1, "gilded_baton": 1, "drowned_lamp_glass": 8, "resonant_bronze_shard": 3}, "gold": 400000, "rank": 5},
+  {"id": "twin_seal_star_lamp", "output": {"item": "twin_seal_star_lamp", "amount": 1}, "ingredients": {"pressure_lamp": 1, "choir_lamp": 1, "drowned_lamp_glass": 16, "maelstrom_core": 1}, "gold": 900000, "rank": 5},
+  {"id": "admirals_signal_flare_x2", "output": {"item": "admirals_signal_flare", "amount": 2}, "ingredients": {"tideline_chart": 1, "trench_chart": 1, "abyss_chart": 1}, "gold": 60000, "rank": 5}
 ]
