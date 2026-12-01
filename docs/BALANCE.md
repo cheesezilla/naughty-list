@@ -531,6 +531,23 @@ Written for eddy. Findings and recommendations first, numbers second. Report 1 u
 
 **Standard game-length metrics (eddy, 27 Nov): every report states both.** (1) Median hunts to rank 5. (2) Hunts to catch every elf, 100% of the Naughty List portraits, Carol Loft and bosses included. The simulator prints both at the top of every run, with the mean, p10, p90 and the share of players who finish (cap 20,000 hunts, `--max-collect-hunts`).
 
+### Report 31: Sunken Bell dives (4 players per profile, seed 1, Cheer and events on; collector rerun with 3 players for the Vault detail)
+
+eddy's Act II rework PR 3. The Vault is now a rank 5 area opened by the Sunken Bell Key, played as dives (air, legs, nodes, a salvage bag, route attunement), with Admiral Undertow and Admiral Brimwake only coming to earned lures (the Brass Ship's Whistle and the Admiral's Signal Flare) and the Starlight lamp line as the area's traps. The bot dives from its deepest depth, picks nodes by what it still needs (charted wrecks for the whistle and charts, the Reef and Wreck for their gated rares), surfaces before a leg would run the air dry and crafts the flare from the charts.
+
+| Profile | Hunts to rank 7 (p10 / p50 / p90) | Every elf (p50) |
+| --- | --- | --- |
+| Walkthrough | 5,382 / 10,304 / 11,119 | 12,380 |
+| Economist | 10,762 / 11,107 / 11,345 | not reached |
+| Speedrunner | 5,377 / 7,068 / 8,673 | 7,068 |
+| Collector | 6,467 / 7,078 / 10,496 | 7,238 |
+| Optimiser | 10,117 / 10,618 / 10,720 | not reached |
+| Casual | 5,597 / 7,318 / 10,322 | 5,972 |
+
+Rank 7 now comes sooner than in Report 30 (walkthrough 13,392, speedrunner 13,158, collector 10,767) because the Vault, with the biggest points per catch, opens at rank 5 instead of rank 6. The rank 6 and 7 point gates (8,400,000 and 19,500,000) are unchanged and may want retuning. Vault detail (collector, 3 players): Vault elves first caught around hunt 3,300, Admiral Undertow 3,330, Admiral Brimwake median 5,581 (2 of 3 players), so the Vault takes about 2,000 hunts or more; 28 dives and 10 charted finds per player, no blackouts (the bot surfaces in time). Chart rate is the main lever: `chartChance` 0.08 (a first try at 0.4 gave 130 finds per player, far too fast), the flare recipe (3 charts, 2 flares), and the Brimwake power. Brimwake with the Pressure-Lamp is 22.8% in the balance check (static, without dive depth or the Vault's x1.25 Starlight bonus).
+
+Balance check (`npm run balance -- --write`): 57 flags (50 before). New: 2 obsolete-trap (Lighthouse Lantern and Pressure-Lamp are stepping stones, consumed by later crafts) and 4 low-value-gear (the lamps are made from salvage and only matter in the Vault). Brimwake's recommended-gap flag stays (+7.1 points, was +0.0). The Vault arrival economy flag stays.
+
 ### Report 30: Scaldwick nerf (6 players per profile, seed 1, Cheer and events on)
 
 eddy (1 Dec): make Scaldwick about 25 to 30% to catch. Chief Scaldwick 150,000 to 58,000 power. At Critical Boil (elf power x1.3) a lure fight is now about 27% with the Bathysphere Crusher and Diving Bell Plinth, 35% with the Steam-Core Charm added, and 18% with the Tidepool Pail (was 12.5%, 17% and 7.7%). The balance check's table ignores the Critical Boil x1.3, so it shows 38.8% for the recommended gear; its Scaldwick recommended-gap flag clears (50 flags). Only the Tide profiles and the collector were rerun; Carol rows stand from Report 29.
