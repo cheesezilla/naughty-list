@@ -276,6 +276,14 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
       addItem(p, l.item, amount);
       entry.loot.push({ item: l.item, amount });
     }
+    // Sleigh-Bell Carillon: a catch may keep its bait.
+    const keepBait = itemOfKind(data, p.setup.trap, 'trap')?.keepBait;
+    if (keepBait && baitTaken > 0 && rng() < keepBait) {
+      addItem(p, bait, baitTaken);
+      entry.baitUsed = 0;
+      entry.baitCost = 0;
+      guildNotes.push({ type: 'keep', text: `The Carillon rang and kept your bait (${data.items.get(bait)?.name ?? bait})` });
+    }
     track(imp, true);
     const newRank = rankFor(content, p.points);
     if (newRank > p.rank) {

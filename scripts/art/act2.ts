@@ -1,5 +1,5 @@
 /**
- * Act II placeholder art: simple generated SVGs for the Under-Ice, Frost-Chime Spire and Sunken Bell-Vault content
+ * Act II placeholder art: simple generated SVGs for the Under-Ice, Frost-Chime and Sunken Bell-Vault content
  * (items, banners, rank badges). Data comes from scripts/art/act2.json (written when the content was added). Every
  * file is replaceable by custom art with the same name, like the rest of the set.
  */
@@ -73,7 +73,7 @@ const THEME: Record<string, { wall: string; dark: string; floor: string; motif: 
   brine_shelf: { wall: '#b6dcea', dark: '#8fc3d8', floor: '#e8f4f8', motif: () => [0, 1, 2, 3].map((i) => path(`M0 ${200 + i * 40} Q150 ${170 + i * 40} 300 ${200 + i * 40} T600 ${200 + i * 40} T900 ${200 + i * 40} T1200 ${200 + i * 40}`, line(10, '#5fa8c8'))).join('') + [150, 500, 880].map((x) => path(`M${x} ${FY} L${x + 30} 120 L${x + 60} ${FY} Z`, ol('#d8f1fa', 8))).join('') },
   thermal_vents: { wall: '#7a4a35', dark: '#5e3827', floor: '#4a3a34', motif: () => [120, 340, 830, 1040].map((x) => rect(x, 60, 36, 300, ol('#d4a24a', 8), 8) + circle(x + 18, 40, 22, { fill: '#e8e0d0', opacity: 0.7 })).join('') + circle(585, 250, 70, ol('#d1763a', 10)) },
   chime_gallery: { wall: '#e8d2dc', dark: '#d9b3c2', floor: '#c9b8a8', motif: () => [100, 240, 380, 780, 920, 1060].map((x, i) => path(`M${x} 0 L${x} ${120 + (i % 3) * 30}`, line(5, P.ink)) + poly([[x - 16, 120 + (i % 3) * 30], [x + 16, 120 + (i % 3) * 30], [x, 220 + (i % 3) * 30]], ol('#d8f1fa', 7))).join('') },
-  great_organ_spire: { wall: '#cdbbdd', dark: '#b79fcd', floor: '#7d6a8c', motif: () => [150, 250, 350, 450, 720, 820, 920, 1020].map((x, i) => rect(x - 22, 60 + (i % 4) * 25, 44, FY - 60 - (i % 4) * 25, ol('#c9ccd6', 8), 10)).join('') },
+  snowlight_playhouse: { wall: '#cdbbdd', dark: '#b79fcd', floor: '#7d6a8c', motif: () => path(`M0 0 H300 Q250 180 280 ${FY} H0 Z`, ol('#b3261e', 8)) + path(`M${BW} 0 H870 Q920 180 890 ${FY} H${BW} Z`, ol('#b3261e', 8)) + rect(320, 250, 530, 24, ol('#8a5a3a', 8), 6) + [400, 585, 770].map((x) => circle(x, 120, 26, ol('#e9c46a', 8)) + path(`M${x - 40} 150 L${x - 90} 250 H${x + 90} L${x + 40} 150 Z`, { fill: '#fdf8ef', opacity: 0.45 })).join('') },
   sunken_bell_vault: { wall: '#2f6f8f', dark: '#245a75', floor: '#1d3a52', motif: () => circle(585, 190, 120, ol('#d4a24a', 12)) + path('M585 70 L585 30', line(12)) + [200, 980].map((x) => path(`M${x} 0 Q${x + 30} 150 ${x} ${FY}`, line(8, '#3d92b5'))).join('') },
 };
 export const act2Location = (id: string): string => {
@@ -95,7 +95,7 @@ export const MAP_EXTRA = {
   brine_shelf: { x: 280, y: 560 },
   thermal_vents: { x: 250, y: 790 },
   chime_gallery: { x: 640, y: 160 },
-  great_organ_spire: { x: 960, y: 150 },
+  snowlight_playhouse: { x: 960, y: 150 },
   sunken_bell_vault: { x: 1400, y: 520 },
 };
 export const act2Chambers = (): string => g({},

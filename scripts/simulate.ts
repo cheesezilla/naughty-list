@@ -1270,7 +1270,7 @@ console.log('Boss key vs rank gate (key from the local boss, then the next area 
   });
 }
 console.log('Act II branches (hunts from reaching rank 5 to the Seal = both boss keys, and to every elf of both areas; eddy: each branch should take at least 1,000)');
-for (const [label, ids] of [['Tide', ['brine_shelf', 'thermal_vents']], ['Carol', ['chime_gallery', 'great_organ_spire']]] as const) {
+for (const [label, ids] of [['Tide', ['brine_shelf', 'thermal_vents']], ['Carol', ['chime_gallery', 'snowlight_playhouse']]] as const) {
   const locs = ids.map((id) => content.locations.find((l) => l.id === id)).filter((l): l is NonNullable<typeof l> => !!l);
   if (locs.length < 2) continue;
   const bosses = locs.map((l) => l.imps.find((m) => m.tier === 'boss')!.id);

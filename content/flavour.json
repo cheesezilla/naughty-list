@@ -296,9 +296,9 @@
       "backstory": "The Carol Horn upgraded with a frost-chime bell and golden tuning forks. Luck rides every note. Hunters swear by it once they have learned its quirks."
     },
     "sleigh_bell_carillon": {
-      "tagline": "A whole spire's worth of bells in one trap.",
-      "description": "A tower of sleigh bells tuned to the Organ Spire's chords. Strong, and lucky, and louder than anything else the hunters own.",
-      "backstory": "A tower of sleigh bells tuned to the Organ Spire's chords. Strong, and lucky, and louder than anything else the hunters own. Hunters swear by it once they have learned its quirks."
+      "tagline": "A whole stage's worth of bells in one trap.",
+      "description": "A tower of sleigh bells tuned to the Playhouse's finale. Strong, lucky, and a catch may even keep its bait.",
+      "backstory": "A tower of sleigh bells tuned to the Playhouse's finale and crafted from the Diva's own baton. Each catch rings out, and about one in seven rings the bait back to you."
     },
     "driftwood_raft": {
       "tagline": "A raft for the trap, and a lure for the bait.",
@@ -367,18 +367,13 @@
     },
     "hymn_gumdrop": {
       "tagline": "A gumdrop that hums when it is chewed.",
-      "description": "A gumdrop that hums a hymn as it softens. The Spire's farm bait.",
-      "backstory": "A gumdrop that hums a hymn as it softens. The Spire's farm bait. Every elf in the area has a favourite, and this is the one hunters carry."
+      "description": "A gumdrop that hums a hymn as it softens. The Playhouse's farm bait.",
+      "backstory": "A gumdrop that hums a hymn as it softens. The Playhouse's farm bait. Every elf in the area has a favourite, and this is the one hunters carry."
     },
     "brass_cough_drop": {
       "tagline": "A brass-flavoured drop for a loud push.",
-      "description": "A cough drop that tastes of polished brass. It draws the Spire's rares and mini boss.",
-      "backstory": "A cough drop that tastes of polished brass. It draws the Spire's rares and mini boss. Every elf in the area has a favourite, and this is the one hunters carry."
-    },
-    "chord_glazed_tart": {
-      "tagline": "A tart glazed with every pipe's note.",
-      "description": "A tart glazed with silver resin and organ reed. The strongest push bait in the Carol branch.",
-      "backstory": "A tart glazed with silver resin and organ reed. The strongest push bait in the Carol branch. Every elf in the area has a favourite, and this is the one hunters carry."
+      "description": "A cough drop that tastes of polished brass. It draws the Playhouse's rares and mini boss.",
+      "backstory": "A cough drop that tastes of polished brass. It draws the Playhouse's rares and mini boss. Every elf in the area has a favourite, and this is the one hunters carry."
     },
     "silver_tongue_lozenge": {
       "tagline": "Boss lure: draws only Cantor Frostnote.",
@@ -389,21 +384,6 @@
       "tagline": "Boss lure: draws only Chief Scaldwick, at Critical Boil.",
       "description": "Armed at Critical Boil, it draws Chief Scaldwick and nobody else. Lower, it fizzles and the catch fails. Elves caught at Critical Boil may drop one.",
       "backstory": "A cinder from Scaldwick's own boiler. He never lets one out of his sight, so he only comes up for it when the pressure is right at the top."
-    },
-    "bass_pipe_bait": {
-      "tagline": "A bait that rumbles like a pipe.",
-      "description": "A low, rumbling bait. Armed, it plays the Bass pipe and earns Bass Harmony Notes.",
-      "backstory": "A low, rumbling bait. Armed, it plays the Bass pipe and earns Bass Harmony Notes. Every elf in the area has a favourite, and this is the one hunters carry."
-    },
-    "treble_pipe_bait": {
-      "tagline": "A bait that sings high and thin.",
-      "description": "A thin, bright bait. Armed, it plays the Treble pipe and earns Treble Harmony Notes.",
-      "backstory": "A thin, bright bait. Armed, it plays the Treble pipe and earns Treble Harmony Notes. Every elf in the area has a favourite, and this is the one hunters carry."
-    },
-    "chime_pipe_bait": {
-      "tagline": "A bait that rings when bitten.",
-      "description": "A glassy bait that rings. Armed, it plays the Chime pipe and earns Chime Harmony Notes.",
-      "backstory": "A glassy bait that rings. Armed, it plays the Chime pipe and earns Chime Harmony Notes. Every elf in the area has a favourite, and this is the one hunters carry."
     },
     "bell_rope_biscuit": {
       "tagline": "A tough biscuit that soaks up the sea.",
@@ -580,35 +560,35 @@
       "description": "Prima's score. A whole Full Carol on a page.",
       "backstory": "Prima's score. A whole Full Carol on a page. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
     },
-    "organ_reed": {
-      "tagline": "A reed from the great organ.",
-      "description": "A reed from the great organ.",
-      "backstory": "A reed from the great organ. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    "stage_tinsel": {
+      "tagline": "Tinsel from the Playhouse stage.",
+      "description": "Silver tinsel that dressed the Playhouse stage.",
+      "backstory": "Silver tinsel from the Playhouse stage. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
     },
-    "silver_organ_pipe": {
-      "tagline": "A silver pipe from the Spire.",
-      "description": "A pipe of pure silver from the Spire.",
-      "backstory": "A pipe of pure silver from the Spire. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    "understudys_script": {
+      "tagline": "A script covered in the Understudy's notes.",
+      "description": "A thumbed script with every line crossed out and rewritten in the Understudy's wobbly hand.",
+      "backstory": "A thumbed script with every line crossed out and rewritten in Understudy Mumblesnow's wobbly hand. He dropped it when he was caught, and crafters prize it."
     },
-    "maestros_baton": {
-      "tagline": "A baton that still smokes.",
-      "description": "A baton that still smokes green.",
-      "backstory": "A baton that still smokes green. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    "gilded_baton": {
+      "tagline": "The Diva's baton, gilt to the tip.",
+      "description": "A baton gilded to the tip. Diva Glacianne conducts her whole company with it.",
+      "backstory": "The Diva conducts every chorus with it, and every chorus has learned to keep time. Santa's crafters ask for it by name."
     },
-    "chord_ruby": {
-      "tagline": "A ruby that glows when three notes sound.",
-      "description": "A ruby that glows when a chord sounds.",
-      "backstory": "A ruby that glows when a chord sounds. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    "footlight_ruby": {
+      "tagline": "A ruby that once glowed in the footlights.",
+      "description": "A ruby the size of a thumbnail, taken from the Playhouse footlights.",
+      "backstory": "A ruby that once glowed in the Playhouse footlights. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
     },
     "stained_glass_shard": {
       "tagline": "A shard of the great rose window.",
       "description": "A shard of the great rose window.",
       "backstory": "A shard of the great rose window. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
     },
-    "resonant_lead_weight": {
-      "tagline": "A lead weight that hums a bass note.",
-      "description": "A lead weight that hums a bass note.",
-      "backstory": "A lead weight that hums a bass note. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    "counterweight_sandbag": {
+      "tagline": "A sandbag from the flies.",
+      "description": "A heavy sandbag that once held a painted cloud in the flies.",
+      "backstory": "A heavy sandbag from the flies above the Playhouse stage. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
     },
     "crystal_tuning_fork": {
       "tagline": "A tuning fork of clear crystal.",
@@ -649,6 +629,66 @@
       "tagline": "A shard of bronze from a sunken bell.",
       "description": "A shard of bronze from a sunken bell.",
       "backstory": "A shard of bronze from a sunken bell. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
+    },
+    "prompters_cue_card": {
+      "tagline": "Boss lure: draws only the Understudy.",
+      "description": "A cue card that calls Understudy Mumblesnow to the wings and nobody else. Earned by a clean show at the Playhouse.",
+      "backstory": "The prompter keeps one card for the understudy who never knows his line. You can't buy it: a show with no escapes and enough applause earns one."
+    },
+    "royal_command_invitation": {
+      "tagline": "Boss lure: draws only Diva Glacianne.",
+      "description": "An invitation sealed in silver wax. It draws Diva Glacianne and nobody else. Earned by a clean show at Headliner.",
+      "backstory": "The Diva never leaves her dressing room for just anyone. She answers a royal command, and the house only sends one after a Headliner show with no escapes."
+    },
+    "boilerheart_geyser": {
+      "tagline": "A boiler's heart that spits back at escapees.",
+      "description": "A Tide trap built round Scaldwick's own Boiler Heart. When an elf escapes at the Vents it adds only half the usual Pressure.",
+      "backstory": "Scaldwick's Boiler Heart still beats. Pipe it into a trap and the steam it spits scares elves into running slower, so a miss at the Thermal Vents builds only half the pressure."
+    },
+    "boiler_heart": {
+      "tagline": "The red-hot heart of Scaldwick's boiler.",
+      "description": "A fist of glowing brass that was the heart of Chief Scaldwick's boiler.",
+      "backstory": "Chief Scaldwick swore he had no heart. It turns out it was just a boiler, and it still ticks. Hunters crafting a Geyser ask for it by name."
+    },
+    "verse_jig": {
+      "tagline": "A lively tune: gold x1.5 for 3 hunts.",
+      "description": "The Jig is quick on its feet. While it plays, every catch pays half as much gold again for 3 hunts.",
+      "backstory": "The Jig is quick on its feet. While it plays, every catch pays half as much gold again for 3 hunts. Verse cards drop from the Playhouse elves, and you set them in order on the Setlist before you take the stage."
+    },
+    "verse_lullaby": {
+      "tagline": "A soft tune: elves 15% weaker for 3 hunts.",
+      "description": "The Lullaby sends the elves sleepy. While it plays, every elf is 15% weaker for 3 hunts, so fewer escapes spoil the show.",
+      "backstory": "The Lullaby sends the elves sleepy. While it plays, every elf is 15% weaker for 3 hunts, so fewer escapes spoil the show. Verse cards drop from the Playhouse elves, and you set them in order on the Setlist before you take the stage."
+    },
+    "verse_hymn": {
+      "tagline": "A lucky tune: luck x1.5 for 3 hunts.",
+      "description": "The Hymn rings true. While it plays, your trap's luck is half as strong again for 3 hunts.",
+      "backstory": "The Hymn rings true. While it plays, your trap's luck is half as strong again for 3 hunts. Verse cards drop from the Playhouse elves, and you set them in order on the Setlist before you take the stage."
+    },
+    "verse_ballad": {
+      "tagline": "A rare tune: rare elves twice as likely for 3 hunts.",
+      "description": "The Ballad draws the connoisseurs. While it plays, rare elves are twice as likely to turn up for 3 hunts.",
+      "backstory": "The Ballad draws the connoisseurs. While it plays, rare elves are twice as likely to turn up for 3 hunts. Verse cards drop from the Playhouse elves, and you set them in order on the Setlist before you take the stage."
+    },
+    "verse_crescendo": {
+      "tagline": "A rising tune: +8% power every hunt, for 4 hunts.",
+      "description": "The Crescendo swells. Your trap gains 8% power with every hunt it plays, building over 4 hunts.",
+      "backstory": "The Crescendo swells. Your trap gains 8% power with every hunt it plays, building over 4 hunts. Verse cards drop from the Playhouse elves, and you set them in order on the Setlist before you take the stage."
+    },
+    "verse_overture": {
+      "tagline": "Makes the next verse last twice as long.",
+      "description": "The Overture has no hunts of its own. It doubles the length of the verse that follows it, doubling its effect too.",
+      "backstory": "The Overture has no hunts of its own. It doubles the length of the verse that follows it, doubling its effect too. Verse cards drop from the Playhouse elves, and you set them in order on the Setlist before you take the stage."
+    },
+    "verse_round": {
+      "tagline": "Plays the previous verse again.",
+      "description": "The Round has no hunts of its own. It repeats the verse that came before it in the setlist.",
+      "backstory": "The Round has no hunts of its own. It repeats the verse that came before it in the setlist. Verse cards drop from the Playhouse elves, and you set them in order on the Setlist before you take the stage."
+    },
+    "verse_encore": {
+      "tagline": "Replays the whole show, if nothing has escaped.",
+      "description": "The Encore plays only for a perfect house. If nothing has escaped so far, every verse played in the show is played once more.",
+      "backstory": "The Encore plays only for a perfect house. If nothing has escaped so far, every verse played in the show is played once more. Verse cards drop from the Playhouse elves, and you set them in order on the Setlist before you take the stage."
     }
   },
   "imps": {
@@ -976,59 +1016,59 @@
       "backstory": "Cantor Frostnote has been conducting the Gallery since before the hex, and now conducts it wrong on purpose. The blizzard of chimes he raises is so loud that only a Carol trap, tuned to the same hymn, can cut through.",
       "rumour": "Three Full Carols and the whole Gallery goes white."
     },
-    "pedal_stomper": {
-      "tagline": "Jumps on the bass pedals, shaking the spire.",
-      "description": "Jumps wildly on the organ bass pedals, shaking snow off the spire.",
-      "backstory": "Pedal Stomper hops from one great pedal to the next and the snow slides off the Spire in sheets. The organ moans, and he laughs.",
-      "rumour": "The Spire shudders, and snow slides off the roof in long sheets."
+    "curtain_climber": {
+      "tagline": "Scrambles up the curtain ropes.",
+      "description": "Swings from the curtain ropes and drops soot on the stalls.",
+      "backstory": "Curtain Climber scrambles up the ropes every time the house lights go down and swings above the stage as if it were his. The show goes on without him.",
+      "rumour": "Dust falls from the curtains, and the ropes are swaying."
     },
-    "bellows_imp": {
-      "tagline": "Pumps the bellows with brimstone air.",
-      "description": "Over-pumps the leather bellows with brimstone air until the pipes scream.",
-      "backstory": "Bellows Imp pumps until the leather swells and the pipes shriek. She loves the noise. She hates being caught.",
-      "rumour": "The pipes shriek, and the bellows are heaving by themselves."
+    "stage_whisperer": {
+      "tagline": "Whispers the wrong lines.",
+      "description": "Hides in the prompt box and whispers the wrong line to every performer.",
+      "backstory": "Stage Whisperer hides in the prompt box and whispers the wrong line to every performer. The audience claps anyway, which only makes it worse.",
+      "rumour": "A voice from the prompt box says something that is not in the script."
     },
-    "shatter_glass_soloist": {
-      "tagline": "Sings high enough to crack crystal.",
-      "description": "Shrieks high enough to crack crystal lanterns and springs alike. Needs a Carol trap, or plain luck.",
-      "backstory": "Shatter-Glass Soloist has cracked every lantern in the loft with a single note. Hunters wear earmuffs and bring a Carol trap, or trust to luck.",
-      "rumour": "Lanterns are cracking all over the loft, and one note is still ringing."
+    "spotlight_hog": {
+      "tagline": "Steals the spotlight and the bait.",
+      "description": "Shoves into the spotlight and will not leave, whatever you offer.",
+      "backstory": "Spotlight Hog barges into the middle of the stage and holds the spotlight against all comers. Offer him bait and he takes the bait and the light.",
+      "rumour": "The spotlight is wandering by itself again."
     },
-    "phantom_organist": {
-      "tagline": "Plays six keys at once from the shadows.",
-      "description": "A cloaked figure playing six keys at once in stained-glass shadows. Clockwork cannot touch him.",
-      "backstory": "Phantom Organist plays so many keys at once that the notes forget which one they are. Rumour says he is not an elf at all, but nobody has asked him. He drops stained glass shards when caught.",
-      "rumour": "A shadow sits at the keys, and there are six hands on them."
+    "gilt_mask_mime": {
+      "tagline": "A mime in a golden mask, seldom seen.",
+      "description": "A mime in a gilded mask who never says a word and always carries a fortune.",
+      "backstory": "Gilt-Mask Mime never says a word, never takes off his golden mask, and never goes anywhere without a purse. He is seldom seen, and always worth the wait.",
+      "rumour": "A golden mask glints in the wings, then it is gone."
     },
-    "bass_boomer_imp": {
-      "tagline": "Lives in the sub-bass pipes and booms.",
-      "description": "A brass-bellied imp vibrating inside the sub-bass pipes. Only comes with the Bass pipe open.",
-      "backstory": "Bass-Boomer Imp lives inside the biggest pipe in the Spire and booms whenever anyone opens the Bass. Catching him adds a handful of Harmony Notes in one go.",
-      "rumour": "The Bass pipe is humming, and something inside it is humming back."
+    "trapdoor_tumbler": {
+      "tagline": "Tumbles through the trapdoors.",
+      "description": "Appears from one stage trapdoor and vanishes down another.",
+      "backstory": "Trapdoor Tumbler pops up from one trapdoor and vanishes down another before the audience can look. He only plays the early bills.",
+      "rumour": "Boards creak under the stage, and nobody is there."
     },
-    "echo_glass_choirboy": {
-      "tagline": "A crystal voice shimmering in the rafters.",
-      "description": "A translucent crystal-voiced elf shimmering in the high rafters. Only comes with the Treble pipe open.",
-      "backstory": "Echo-Glass Choirboy sings so purely that the glass answers him. Open the Treble and he appears, shining. He drops a pair of glass shards and a tuning fork.",
-      "rumour": "The glass is ringing in the rafters, and nobody has touched it."
+    "curtain_call_cherub": {
+      "tagline": "Takes a bow before anyone has clapped.",
+      "description": "A cherub who takes a bow after every act, loudly, before anyone has clapped.",
+      "backstory": "Curtain-Call Cherub bows after every act, and he bows first. He only comes to the Supporting Act and beyond, where the applause is worth taking.",
+      "rumour": "Someone is bowing in the empty stalls."
     },
-    "rose_window_seraph": {
-      "tagline": "Drawn only by the shimmer of the Chime pipe.",
-      "description": "A radiant stained-glass elf drawn only by the shimmering Chime pipe harmonics. Leaves a Star-Chime Charm and a good deal of trust.",
-      "backstory": "Rose-Window Seraph steps out of the great rose window whenever the Chime pipe sings. She is kind, which makes her rarer than she should be, and the trust she leaves behind lasts.",
-      "rumour": "The rose window glows red and gold when the Chime pipe sings."
+    "marquee_seraph": {
+      "tagline": "Glows on the marquee over the Headliner.",
+      "description": "A seraph who glows on the marquee, where only Headliners are seen.",
+      "backstory": "Marquee Seraph lives in the lights above the door and comes down only for a Headliner. She leaves an Encore behind, and a good deal of Santa's trust.",
+      "rumour": "The marquee lights spell a name that nobody has read before."
     },
-    "conductor_discordia": {
-      "tagline": "Directs the wind-pipes with twin silver spears.",
-      "description": "Wields twin silver tuning-spears to direct the discordant wind-pipes.",
-      "backstory": "Discordia conducts the Spire as if it were a war. Her tuning-spears hum, and the silver organ-pipe she leaves behind hums with them.",
-      "rumour": "A baton flashes in the dark, and the pipes follow it."
+    "understudy_mumblesnow": {
+      "tagline": "Knows the Diva's part, forgets the words.",
+      "description": "The Diva's understudy, who has learned every part and every word except the ones he needs.",
+      "backstory": "Understudy Mumblesnow has been learning the Diva's part for years and has never once got through a scene. He comes when the prompter calls his cue, and for no one else.",
+      "rumour": "Somebody is mumbling lines in the wings, over and over."
     },
-    "maestro_brimchime": {
-      "tagline": "Scrinch's choir-general in a mask of organ pipes.",
-      "description": "Scrinch's Choir-General, masked in tarnished organ-pipes and blasting green flames. Clockwork cannot touch him.",
-      "backstory": "Maestro Brimchime leads Scrinch's choir with green flame instead of a baton. Fill the twelve Harmony Notes and he strides out of the pipes to answer the chord. He holds the Grand Organ Key.",
-      "rumour": "Twelve notes ring and the pipes answer in green fire."
+    "diva_glacianne": {
+      "tagline": "Scrinch's prima donna, in a gown of ice.",
+      "description": "Scrinch's prima donna, in a gown of ice and a very long train. She holds the Sunken Bell Key.",
+      "backstory": "Diva Glacianne has sung the lead in Scrinch's choir since the first snow, and has never let a note out of place. She answers only a royal command, and the Sunken Bell Key hangs from her belt.",
+      "rumour": "A voice rings in the dressing room and the glass on the lamps cracks."
     },
     "lantern_angler_elf": {
       "tagline": "Fishes the flooded vault with a star-lantern.",

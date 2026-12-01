@@ -80,7 +80,7 @@ const act2Scene = (bg: string, skin: string, motif: (seed: string) => string) =>
 SCENES.brine_shelf = act2Scene('#b6dcea', '#3a8fb5', (seed) => { const r = rng(seed); return Array.from({ length: 5 }, (_, i) => path(`M0 ${60 + i * 60} Q128 ${30 + i * 60 + r() * 20} 256 ${60 + i * 60} T512 ${60 + i * 60}`, line(6, '#8fc3d8'))).join(''); });
 SCENES.thermal_vents = act2Scene('#d9a98a', '#b5532f', (seed) => { const r = rng(seed); return Array.from({ length: 6 }, () => circle(40 + r() * 432, 40 + r() * 300, 14 + r() * 20, { fill: '#e6c4ae' })).join(''); });
 SCENES.chime_gallery = act2Scene('#ecd5df', '#c0566f', () => [60, 160, 260, 360, 460].map((x) => path(`M${x} 0 L${x} 90`, line(4, '#cdb0bd')) + circle(x, 106, 14, { fill: '#cdb0bd' })).join(''));
-SCENES.great_organ_spire = act2Scene('#d4c3e4', '#7d4f9e', () => [50, 130, 210, 290, 370, 450].map((x, i) => rect(x - 18, 40 + (i % 3) * 30, 36, 300, { fill: '#bfa8d4' }, 8)).join(''));
+SCENES.snowlight_playhouse = act2Scene('#d4c3e4', '#7d4f9e', () => [50, 130, 210, 290, 370, 450].map((x, i) => rect(x - 18, 40 + (i % 3) * 30, 36, 300, { fill: '#bfa8d4' }, 8)).join(''));
 SCENES.sunken_bell_vault = act2Scene('#5b94b0', '#245a75', (seed) => { const r = rng(seed); return Array.from({ length: 8 }, () => circle(30 + r() * 452, 30 + r() * 330, 6 + r() * 12, { fill: '#8ec0d6', opacity: 0.6 })).join(''); });
 
 const EYES_: Eyes[] = ['sly', 'wide', 'angry', 'squint', 'goggles'];

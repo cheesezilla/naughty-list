@@ -31,7 +31,7 @@
    "brine_shelf": 5500,
    "thermal_vents": 8000,
    "chime_gallery": 5500,
-   "great_organ_spire": 8000,
+   "snowlight_playhouse": 8000,
    "sunken_bell_vault": 14000
   }
  },
@@ -437,16 +437,30 @@
    }
   },
   {
+   "of": "boilerheart_geyser",
+   "id": "furnace_heart_geyser",
+   "name": "Furnace-Heart Geyser",
+   "type": "tide",
+   "level": 10,
+   "power": 21600,
+   "gold": 160000,
+   "parts": {
+    "boiler_heart": 1,
+    "pressurized_core": 1,
+    "steam_pearl": 2
+   }
+  },
+  {
    "of": "sleigh_bell_carillon",
-   "id": "grand_spire_carillon",
-   "name": "Grand Spire Carillon",
+   "id": "grand_playhouse_carillon",
+   "name": "Grand Playhouse Carillon",
    "type": "carol",
    "level": 10,
-   "power": 15930,
+   "power": 20250,
    "gold": 140000,
    "parts": {
-    "chord_ruby": 2,
-    "silver_organ_pipe": 1,
+    "footlight_ruby": 2,
+    "understudys_script": 1,
     "steam_pearl": 1
    }
   }
@@ -1541,7 +1555,7 @@
   {
    "id": "pv_gr1",
    "guild": "provisioners",
-   "location": "great_organ_spire",
+   "location": "snowlight_playhouse",
    "name": "Fill the strongbox",
    "xp": 9,
    "rule": {
@@ -1552,7 +1566,7 @@
   {
    "id": "pv_gr2",
    "guild": "provisioners",
-   "location": "great_organ_spire",
+   "location": "snowlight_playhouse",
    "name": "Push through the deep",
    "xp": 11,
    "rule": {
@@ -1564,31 +1578,31 @@
   {
    "id": "pv_gr3",
    "guild": "provisioners",
-   "location": "great_organ_spire",
+   "location": "snowlight_playhouse",
    "name": "The mini boss, thrice",
    "xp": 12,
    "rule": {
     "type": "catch",
     "n": 3,
-    "imp": "conductor_discordia"
+    "imp": "understudy_mumblesnow"
    }
   },
   {
    "id": "lw_gr1",
    "guild": "lantern",
-   "location": "great_organ_spire",
+   "location": "snowlight_playhouse",
    "name": "A rare portrait",
    "xp": 11,
    "rule": {
     "type": "catch",
     "n": 3,
-    "imp": "echo_glass_choirboy"
+    "imp": "curtain_call_cherub"
    }
   },
   {
    "id": "lw_gr2",
    "guild": "lantern",
-   "location": "great_organ_spire",
+   "location": "snowlight_playhouse",
    "name": "Rare finds in the deep",
    "xp": 11,
    "rule": {
@@ -1600,25 +1614,25 @@
   {
    "id": "lw_gr3",
    "guild": "lantern",
-   "location": "great_organ_spire",
+   "location": "snowlight_playhouse",
    "name": "The best rare of the room",
    "xp": 12,
    "rule": {
     "type": "catch",
     "n": 2,
-    "imp": "rose_window_seraph"
+    "imp": "marquee_seraph"
    }
   },
   {
    "id": "tk_gr1",
    "guild": "tinkers",
-   "location": "great_organ_spire",
+   "location": "snowlight_playhouse",
    "name": "The mini boss, by the book",
    "xp": 12,
    "rule": {
     "type": "catch",
     "n": 3,
-    "imp": "conductor_discordia",
+    "imp": "understudy_mumblesnow",
     "trapType": "carol"
    },
    "bench": "carol"
@@ -1626,7 +1640,7 @@
   {
    "id": "tk_gr2",
    "guild": "tinkers",
-   "location": "great_organ_spire",
+   "location": "snowlight_playhouse",
    "name": "Rares on the right trap",
    "xp": 11,
    "rule": {
@@ -1640,7 +1654,7 @@
   {
    "id": "tk_gr3",
    "guild": "tinkers",
-   "location": "great_organ_spire",
+   "location": "snowlight_playhouse",
    "name": "Practice makes the master",
    "xp": 9,
    "rule": {
@@ -1653,19 +1667,19 @@
   {
    "id": "cs_gr1",
    "guild": "curio",
-   "location": "great_organ_spire",
+   "location": "snowlight_playhouse",
    "name": "Gather the local materials",
    "xp": 9,
    "rule": {
     "type": "loot",
-    "item": "organ_reed",
+    "item": "stage_tinsel",
     "n": 12
    }
   },
   {
    "id": "cs_gr2",
    "guild": "curio",
-   "location": "great_organ_spire",
+   "location": "snowlight_playhouse",
    "name": "A prize for the cabinet",
    "xp": 11,
    "rule": {
@@ -1677,19 +1691,19 @@
   {
    "id": "cs_gr3",
    "guild": "curio",
-   "location": "great_organ_spire",
+   "location": "snowlight_playhouse",
    "name": "The boss part",
    "xp": 12,
    "rule": {
     "type": "loot",
-    "item": "maestros_baton",
+    "item": "gilded_baton",
     "n": 1
    }
   },
   {
    "id": "mm_gr1",
    "guild": "merrymakers",
-   "location": "great_organ_spire",
+   "location": "snowlight_playhouse",
    "name": "Raise Santa's trust",
    "xp": 12,
    "rule": {
@@ -1699,7 +1713,7 @@
   {
    "id": "mm_gr2",
    "guild": "merrymakers",
-   "location": "great_organ_spire",
+   "location": "snowlight_playhouse",
    "name": "Two boons at once",
    "xp": 11,
    "rule": {
@@ -1710,7 +1724,7 @@
   {
    "id": "mm_gr3",
    "guild": "merrymakers",
-   "location": "great_organ_spire",
+   "location": "snowlight_playhouse",
    "name": "Cheerful catches",
    "xp": 10,
    "rule": {
@@ -2195,12 +2209,12 @@
    "id": "tr_tk6",
    "guild": "tinkers",
    "bench": "carol",
-   "name": "Spire Virtuoso",
-   "title": "Spire Virtuoso",
+   "name": "Playhouse Virtuoso",
+   "title": "Playhouse Virtuoso",
    "xp": 420,
    "rule": {
     "type": "catch_with",
-    "imp": "maestro_brimchime",
+    "imp": "diva_glacianne",
     "trapType": "carol",
     "n": 5
    }
@@ -2215,7 +2229,7 @@
   "brine_shelf": "sea_salt_crystal",
   "thermal_vents": "copper_scale",
   "chime_gallery": "silver_resin",
-  "great_organ_spire": "organ_reed",
+  "snowlight_playhouse": "stage_tinsel",
   "sunken_bell_vault": "abyssal_pearl_dust"
  }
 }

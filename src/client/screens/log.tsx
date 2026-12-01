@@ -148,6 +148,8 @@ export function eventText(ev: GameEvent, itemName: (id: string) => string, locNa
       if (ev.action === 'anchor') return <>Dropped the <b>Ice-Anchor</b></>;
       if (ev.action === 'vent') return <>Vented <b>steam</b></>;
       if (ev.action.startsWith('stance_')) return <>Set the vault to <b>{ev.action === 'stance_sluice' ? 'Tide Sluice' : 'Sunken Chime'}</b></>;
+      if (ev.action === 'perform') return <>Took the stage: a <b>show</b> begins</>;
+      if (ev.action === 'cancel_show') return <>Called off the <b>show</b></>;
       return ev.action === 'start_run' ? <>Started a <b>sleigh run</b></> : ev.action === 'abandon_run' ? <>Abandoned the <b>sleigh run</b></> : <>Took a <b>Rush order</b></>;
     }
     case 'travel': return <>Travelled to the <b>{locName(ev.location)}</b>{ev.unlockCost > 0 && ` and unlocked it for ${num(ev.unlockCost)} gold`}{ev.cheerReset && <> · the Cheer Meter starts fresh{ev.cheerReset.boons > 0 && ` and ${ev.cheerReset.boons === 1 ? 'a boon' : `${ev.cheerReset.boons} boons`} ended`}</>}</>;

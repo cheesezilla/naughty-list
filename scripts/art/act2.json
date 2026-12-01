@@ -131,49 +131,49 @@
    "look": "Conducts a blinding blizzard of discordant chimes. He appears after three Full Carols and holds the Chime-Master's Key."
   },
   {
-   "id": "pedal_stomper",
-   "location": "great_organ_spire",
-   "look": "Jumps wildly on the organ bass pedals, shaking snow off the spire."
+   "id": "curtain_climber",
+   "location": "snowlight_playhouse",
+   "look": "Swings from the curtain ropes above a lit stage, dropping soot."
   },
   {
-   "id": "bellows_imp",
-   "location": "great_organ_spire",
-   "look": "Over-pumps the leather bellows with brimstone air until the pipes scream."
+   "id": "stage_whisperer",
+   "location": "snowlight_playhouse",
+   "look": "Peers out of a prompt box with a megaphone, whispering the wrong lines."
   },
   {
-   "id": "shatter_glass_soloist",
-   "location": "great_organ_spire",
-   "look": "Shrieks high enough to crack crystal lanterns and springs alike. Needs a Carol trap, or plain luck."
+   "id": "spotlight_hog",
+   "location": "snowlight_playhouse",
+   "look": "A round elf squeezed into the middle of a spotlight, clutching a bait tray."
   },
   {
-   "id": "phantom_organist",
-   "location": "great_organ_spire",
-   "look": "A cloaked figure playing six keys at once in stained-glass shadows. Clockwork cannot touch him."
+   "id": "gilt_mask_mime",
+   "location": "snowlight_playhouse",
+   "look": "A mime in a golden mask and white gloves, a heavy purse behind its back."
   },
   {
-   "id": "bass_boomer_imp",
-   "location": "great_organ_spire",
-   "look": "A brass-bellied imp vibrating inside the sub-bass pipes. Only comes with the Bass pipe open."
+   "id": "trapdoor_tumbler",
+   "location": "snowlight_playhouse",
+   "look": "A tumbling elf bursting out of a stage trapdoor in a puff of snow."
   },
   {
-   "id": "echo_glass_choirboy",
-   "location": "great_organ_spire",
-   "look": "A translucent crystal-voiced elf shimmering in the high rafters. Only comes with the Treble pipe open."
+   "id": "curtain_call_cherub",
+   "location": "snowlight_playhouse",
+   "look": "A small winged elf taking a deep bow in front of a velvet curtain."
   },
   {
-   "id": "rose_window_seraph",
-   "location": "great_organ_spire",
-   "look": "A radiant stained-glass elf drawn only by the shimmering Chime pipe harmonics. Leaves a Star-Chime Charm and a good deal of trust."
+   "id": "marquee_seraph",
+   "location": "snowlight_playhouse",
+   "look": "A glowing seraph perched on a lit theatre marquee, arms spread."
   },
   {
-   "id": "conductor_discordia",
-   "location": "great_organ_spire",
-   "look": "Wields twin silver tuning-spears to direct the discordant wind-pipes."
+   "id": "understudy_mumblesnow",
+   "location": "snowlight_playhouse",
+   "look": "A shy elf in an oversized costume clutching a crumpled script, mouthing lines."
   },
   {
-   "id": "maestro_brimchime",
-   "location": "great_organ_spire",
-   "look": "Scrinch's Choir-General, masked in tarnished organ-pipes and blasting green flames. Clockwork cannot touch him."
+   "id": "diva_glacianne",
+   "location": "snowlight_playhouse",
+   "look": "Scrinch's prima donna in a gown of ice with a very long train, one hand raised mid-aria."
   },
   {
    "id": "lantern_angler_elf",
@@ -255,7 +255,7 @@
    "id": "sleigh_bell_carillon",
    "name": "Sleigh-Bell Carillon",
    "type": "carol",
-   "look": "A tower of sleigh bells tuned to the Organ Spire's chords. Strong, and lucky, and louder than anything else the hunters own."
+   "look": "A tower of sleigh bells tuned to the Playhouse's finale. Strong, lucky, and a catch may even keep its bait."
   },
   {
    "slot": "bases",
@@ -353,21 +353,14 @@
    "id": "hymn_gumdrop",
    "name": "Hymn Gumdrop",
    "type": null,
-   "look": "A gumdrop that hums a hymn as it softens. The Spire's farm bait."
+   "look": "A gumdrop that hums a hymn as it softens. The Playhouse's farm bait."
   },
   {
    "slot": "baits",
    "id": "brass_cough_drop",
    "name": "Brass Cough-Drop",
    "type": null,
-   "look": "A cough drop that tastes of polished brass. It draws the Spire's rares and mini boss."
-  },
-  {
-   "slot": "baits",
-   "id": "chord_glazed_tart",
-   "name": "Chord-Glazed Tart",
-   "type": null,
-   "look": "A tart glazed with silver resin and organ reed. The strongest push bait in the Carol branch."
+   "look": "A cough drop that tastes of polished brass. It draws the Playhouse's rares and mini boss."
   },
   {
    "slot": "baits",
@@ -382,27 +375,6 @@
    "name": "Scalding Cinder-Lure",
    "type": null,
    "look": "Boss lure. A cinder still glowing from Scaldwick's boiler."
-  },
-  {
-   "slot": "baits",
-   "id": "bass_pipe_bait",
-   "name": "Bass Pipe-Drop",
-   "type": null,
-   "look": "A low, rumbling bait. Armed, it plays the Bass pipe and earns Bass Harmony Notes."
-  },
-  {
-   "slot": "baits",
-   "id": "treble_pipe_bait",
-   "name": "Treble Pipe-Drop",
-   "type": null,
-   "look": "A thin, bright bait. Armed, it plays the Treble pipe and earns Treble Harmony Notes."
-  },
-  {
-   "slot": "baits",
-   "id": "chime_pipe_bait",
-   "name": "Chime Pipe-Drop",
-   "type": null,
-   "look": "A glassy bait that rings. Armed, it plays the Chime pipe and earns Chime Harmony Notes."
   },
   {
    "slot": "baits",
@@ -628,27 +600,27 @@
   },
   {
    "slot": "materials",
-   "id": "organ_reed",
-   "name": "Organ Reed",
-   "look": "A reed from the great organ."
+   "id": "stage_tinsel",
+   "name": "Stage Tinsel",
+   "look": "Silver tinsel that dressed the Playhouse stage."
   },
   {
    "slot": "materials",
-   "id": "silver_organ_pipe",
-   "name": "Silver Organ-Pipe",
-   "look": "A pipe of pure silver from the Spire."
+   "id": "understudys_script",
+   "name": "Understudy's Script",
+   "look": "A thumbed script with every line crossed out and rewritten in the Understudy's wobbly hand."
   },
   {
    "slot": "materials",
-   "id": "maestros_baton",
-   "name": "Maestro's Baton",
-   "look": "A baton that still smokes green."
+   "id": "gilded_baton",
+   "name": "Gilded Baton",
+   "look": "A baton gilded to the tip. Diva Glacianne conducts her whole company with it."
   },
   {
    "slot": "materials",
-   "id": "chord_ruby",
-   "name": "Chord-Ruby",
-   "look": "A ruby that glows when a chord sounds."
+   "id": "footlight_ruby",
+   "name": "Footlight Ruby",
+   "look": "A ruby the size of a thumbnail, taken from the Playhouse footlights."
   },
   {
    "slot": "materials",
@@ -658,9 +630,9 @@
   },
   {
    "slot": "materials",
-   "id": "resonant_lead_weight",
-   "name": "Resonant Lead-Weight",
-   "look": "A lead weight that hums a bass note."
+   "id": "counterweight_sandbag",
+   "name": "Counterweight Sandbag",
+   "look": "A heavy sandbag that once held a painted cloud in the flies."
   },
   {
    "slot": "materials",
@@ -709,13 +681,97 @@
    "id": "resonant_bronze_shard",
    "name": "Resonant Bronze Shard",
    "look": "A shard of bronze from a sunken bell."
+  },
+  {
+   "slot": "baits",
+   "id": "prompters_cue_card",
+   "name": "Prompter's Cue Card",
+   "type": null,
+   "look": "A cue card that calls Understudy Mumblesnow to the wings and nobody else. Earned by a clean show at the Playhouse."
+  },
+  {
+   "slot": "baits",
+   "id": "royal_command_invitation",
+   "name": "Royal Command Invitation",
+   "type": null,
+   "look": "An invitation sealed in silver wax. It draws Diva Glacianne and nobody else. Earned by a clean show at Headliner."
+  },
+  {
+   "slot": "traps",
+   "id": "boilerheart_geyser",
+   "name": "Boilerheart Geyser",
+   "type": "tide",
+   "look": "A Tide trap built round Scaldwick's own Boiler Heart. When an elf escapes at the Vents it adds only half the usual Pressure."
+  },
+  {
+   "slot": "materials",
+   "id": "boiler_heart",
+   "name": "Boiler Heart",
+   "type": null,
+   "look": "A fist of glowing brass that was the heart of Chief Scaldwick's boiler."
+  },
+  {
+   "slot": "materials",
+   "id": "verse_jig",
+   "name": "Jig Verse",
+   "type": null,
+   "look": "The Jig is quick on its feet. While it plays, every catch pays half as much gold again for 3 hunts."
+  },
+  {
+   "slot": "materials",
+   "id": "verse_lullaby",
+   "name": "Lullaby Verse",
+   "type": null,
+   "look": "The Lullaby sends the elves sleepy. While it plays, every elf is 15% weaker for 3 hunts, so fewer escapes spoil the show."
+  },
+  {
+   "slot": "materials",
+   "id": "verse_hymn",
+   "name": "Hymn Verse",
+   "type": null,
+   "look": "The Hymn rings true. While it plays, your trap's luck is half as strong again for 3 hunts."
+  },
+  {
+   "slot": "materials",
+   "id": "verse_ballad",
+   "name": "Ballad Verse",
+   "type": null,
+   "look": "The Ballad draws the connoisseurs. While it plays, rare elves are twice as likely to turn up for 3 hunts."
+  },
+  {
+   "slot": "materials",
+   "id": "verse_crescendo",
+   "name": "Crescendo Verse",
+   "type": null,
+   "look": "The Crescendo swells. Your trap gains 8% power with every hunt it plays, building over 4 hunts."
+  },
+  {
+   "slot": "materials",
+   "id": "verse_overture",
+   "name": "Overture Verse",
+   "type": null,
+   "look": "The Overture has no hunts of its own. It doubles the length of the verse that follows it, doubling its effect too."
+  },
+  {
+   "slot": "materials",
+   "id": "verse_round",
+   "name": "Round Verse",
+   "type": null,
+   "look": "The Round has no hunts of its own. It repeats the verse that came before it in the setlist."
+  },
+  {
+   "slot": "materials",
+   "id": "verse_encore",
+   "name": "Encore Verse",
+   "type": null,
+   "look": "The Encore plays only for a perfect house. If nothing has escaped so far, every verse played in the show is played once more."
   }
  ],
  "colors": {
   "brine_shelf": "#5fa8c8",
   "thermal_vents": "#d1763a",
   "chime_gallery": "#c0566f",
-  "great_organ_spire": "#8c5bb5",
+  "snowlight_playhouse": "#8c5bb5",
   "sunken_bell_vault": "#2f6f8f"
  }
 }

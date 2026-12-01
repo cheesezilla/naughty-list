@@ -119,7 +119,7 @@ const ACT2_LOOK: Record<string, string> = {
   brine_shelf: 'the Brine Shelf: a frozen sea-cave of pale blue ice, rippling tide lines on the walls and icicle spires',
   thermal_vents: 'the Thermal Vents: copper pipes venting steam over a glowing vent, rusty brown rock walls',
   chime_gallery: 'the Chime Gallery: a rose-pink hall with hanging crystal chimes on cords and a stone floor',
-  great_organ_spire: 'the Great Organ Spire: a lilac tower of tall silver organ pipes around a high round hall',
+  snowlight_playhouse: 'the Snowlight Playhouse: a frozen theatre with red velvet seats, a lit stage and a snow-dusted proscenium',
   sunken_bell_vault: 'the Sunken Bell-Vault: a deep teal flooded vault with a giant gold bell hanging in the centre',
 };
 
