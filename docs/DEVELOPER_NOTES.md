@@ -1470,7 +1470,7 @@ Beating Cinderhoof drops the **Glacier Crest**, which opens a Rank 5 fork. Every
 | Area | Branch | Rank · fee | Loop | Mini boss | Boss (power) | Key |
 | --- | --- | --- | --- | --- | --- | --- |
 | The Brine Shelf | Tide | 5 · 15,000 | `tidal_cycle` | Squall-Caller Pip | Lady Rime-Tide (70,000) | Glacier Rudder Key |
-| The Thermal Vents | Tide | 5 · 20,000, after the Brine Shelf | `pressure_boiler` | Boil-Boss Barnaby | Chief Scaldwick (150,000) | Boiler-Valve Key |
+| The Thermal Vents | Tide | 5 · 20,000, after the Brine Shelf | `pressure_boiler` | Boil-Boss Barnaby | Chief Scaldwick (58,000; x1.3 at Critical Boil) | Boiler-Valve Key |
 | The Chime Gallery | Carol | 5 · 15,000 | `choir_board` | Bell-Ringer Bellows | Cantor Frostnote (52,000) | Chime-Master's Key |
 | The Great Organ Spire | Carol | 5 · 20,000, after the Chime Gallery | `pipe_board` | Conductor Discordia | Maestro Brimchime (80,000) | Grand Organ Key |
 | The Sunken Bell-Vault | Vault | 6 · 40,000 | `resonator` | Admiral Undertow | Admiral Brimwake (150,000) | Soot-Iron Key |
@@ -1516,13 +1516,13 @@ Rank 6 needs 8,400,000 points and rank 7 19,500,000 (rank 5 is 217,000). Rank 5 
 
 | Profile (branch) | Rank 5 to 6 (median) | Rank 6 to 7 | Hunts to rank 7 | Seal from rank 5 |
 | --- | --- | --- | --- | --- |
-| Walkthrough (Tide) | 6,150 | 5,220 | 12,624 | Tide 2,792 |
-| Speedrunner (Tide) | 6,361 | 5,166 | 13,214 | Tide 1,574 |
+| Walkthrough (Tide) | 6,841 | 5,034 | 13,392 | Tide 1,292 |
+| Speedrunner (Tide) | 6,361 | 5,156 | 13,158 | Tide 950 |
 | Economist (Carol) | 4,054 | 5,486 | 11,732 | Carol 1,461 |
 | Optimiser (Carol) | 3,832 | 5,551 | 11,324 | Carol 1,170 |
-| Collector (both) | 4,444 | 4,903 | 11,176 | Tide 2,682, Carol 2,942 |
+| Collector (both) | 4,372 | 4,931 | 10,767 | Tide 2,272, Carol 2,344 |
 
-Latest run: earned boss lures (1 Dec, 6 players per profile, seed 1; Balance notes Report 29). Every branch median is over 1,000 hunts; the Tide branch spreads widely (walkthrough p10 722, p90 6,365) because each Cinder-Lure is one Scaldwick fight at about 7.5% with the Tidepool Pail. Every elf: 11,176 to 13,231 hunts by profile.
+Latest run: Scaldwick nerf (1 Dec, 6 players per profile, seed 1; Balance notes Report 30; Tide profiles and the collector rerun, Carol rows from Report 29). eddy asked for a 25 to 30% Scaldwick catch: 58,000 power gives about 27% with the Bathysphere Crusher and Diving Bell Plinth at Critical Boil (35% with the Steam-Core Charm, 18% with the Tidepool Pail). The speedrunner's Tide branch is now 950 hunts, just under the 1,000 floor. Every elf: 10,767 to 13,385 hunts by profile.
 
 Hunts to catch every elf (100% of portraits): the collector does it right after rank 7 (about 10,600 hunts before the final tuning); the other profiles work one branch only so they miss the other branch's boss. Bot changes: profiles commit to a branch (`collector` does both), ride Critical Boil when they want Scaldwick, work the Vault board until its boss is caught, craft Vents baits from Brine Shelf materials, pick the Vault stance with an uncaught elf, and use the Ice-Anchor and pipes on purpose. The sharpest tuning levers: the boss powers (the boss encore is 2x on Cantor and Maestro and half-speed on Brimwake so a player who already holds a key is not dragged back into a 15% fight), `grandAfter`, `need` and the `baitWeights`, and the rank 6 and 7 points.
 
@@ -1781,6 +1781,7 @@ To stay on a version or roll back, set the image line to `ghcr.io/cheesezilla/na
 
 | Date | PR | Change |
 | --- | --- | --- |
+| 2026-12-01 | this PR | **Scaldwick nerf (eddy).** Chief Scaldwick 150,000 to 58,000 power, so a lure fight is about 25 to 30% with the Tide branch gear at Critical Boil (Crusher and Diving Bell Plinth 27%). Tide Seal from rank 5: walkthrough 1,292, speedrunner 950, collector 2,272 (Report 30). The Scaldwick recommended-gap balance flag clears (50 flags) |
 | 2026-12-01 | this PR | **Earned boss lures (eddy).** New bait flag `lure` (draws only the elves that name it in `baitWeights`, fizzles when its boss can't come in the current phase), loot `phases`, material `carryCap`, `lureReady()` for the Hunt-screen warning and the bot. Scaldwick weight 0 and the Scalding Cinder-Lure (Critical Boil drops); Throat-Drop and Lozenge become lures (not sold, Lozenge recipe removed, Full Carol pays 1 Throat-Drop); new Chime Gallery push bait Mulled Clove Candy 5,000; Ice-Anchor material from Pip and commons, cap 5. Boss Duel needs the lure in lure-only areas. Simulator wants lure droppers and crafted-bait materials. Sim: Tide Seal 1,574 to 2,792 hunts from rank 5, Carol 1,170 to 1,461, every elf 11,176 to 13,231 (Report 29). Balance flags unchanged (51) |
 | 2026-11-30 | this PR | **Act II expansion (eddy).** Rank 5 fork (Tide: Brine Shelf and Thermal Vents; Carol: Chime Gallery and Great Organ Spire), the Sunken Bell-Vault at Rank 6, Ranks 6 and 7, five loop types in `src/engine/phases.ts`, Seals from boss keys (`requires.anyOf`), Cinderhoof drops the Glacier Crest, new traps, bases, baits, charms, materials and guild contracts, SVG placeholder art, sim archetype branches and an Act II branch report. Bait rework (eddy, 30 Nov): Chime Gallery and Spire bosses and mini bosses are drawn by higher-tier bait (`baitWeights`) instead of forced by the loop, won from Grand Performances (Full Carols) and Grand Scores (per-pipe Harmony Notes from Bass, Treble and Chime Pipe-Drops dropped by Spire commons); Thermal Vents baits are crafted from Brine Shelf materials plus gold (higher tide drops more); Pip and Lady Rime-Tide can drop strong baits and the Crusher parts; Tidepool Pail 8,500 power. Pacing: rank 5 to 6 about 3,800 to 6,400 hunts, 6 to 7 about 5,000 to 5,300, each branch about 1,100 to 2,200 hunts from rank 5 to its Seal. Dual-Seal awakening not built |
 | 2026-11-30 | this PR | **HQ and guild polish (eddy).** Nav tab and page renamed Workshop to HQ (route stays `workshop`). Each guild in `content/guilds.json` gets `tagline`, `story` and `why` (and a better `blurb`). First visit to a guild screen shows a welcome popup (`guilds.visited`, `POST /api/guild-visited`). Donate card moved to the top of each guild screen. Master collection moved from the Guild Hall to the Tinkers' screen. Benches are tabs (focused bench first). No game numbers changed |
