@@ -98,12 +98,13 @@
       ]
     },
     "sunken_bell_vault": {
-      "intro": "Centuries ago Santa's Great Polar Bell sank into the flooded heart of the glacier. Here the water from below and the song from above meet. Either Seal opens the door, and each gives you a different mechanism to work.",
+      "intro": "Centuries ago Santa's Great Polar Bell sank into the flooded heart of the glacier. Anyone who beat Chief Scaldwick or the Carol route's end boss carries a Sunken Bell Key, and the Vault opens to it. Down here you dive.",
       "hint": [
-        "With the Tide Seal, set the vault to Tide Sluice: Tide traps hit harder and escapes lose no bait.",
-        "With the Carol Seal, set it to Sunken Chime: Carol traps hit harder and rares come more often.",
-        "Catches fill the Vault Lock. At 80% Abyssal Crown-Crab comes. At 100% Admiral Brimwake rises.",
-        "Catch Admiral Brimwake for the Soot-Iron Key."
+        "Dive from any depth you have reached. A hunt uses one air, and every 5 hunts is a leg, one depth down.",
+        "Before each leg pick a node: Reef (gold), Wreck (loot, some charted), Grotto (rares), Air Pocket or Current.",
+        "Loot on a dive stays in the bag. Surface between legs to bank it, or lose part of it if the air runs out.",
+        "Finish both the Tide and Carol routes for the best dives, 75% salvage kept and a secret depth 6.",
+        "A charted wreck at depth 2 holds Undertow's whistle. Depths 3, 4 and 5 hold charts for Brimwake's flare."
       ]
     }
   },

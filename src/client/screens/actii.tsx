@@ -1,17 +1,16 @@
 import type { Location, Objective } from '../../content/schema.js';
-import { count, hasKeys, type ObjectiveState, type PhaseState } from '../../engine/index.js';
+import { attunementOf, count, divePhases, type DiveRun, type ObjectiveState, type PhaseState } from '../../engine/index.js';
 import { useGame } from '../game.js';
 import { Art } from '../lib/art.js';
 import { num } from '../lib/format.js';
 
-type Act2 = Extract<Objective, { type: 'tidal_cycle' | 'pressure_boiler' | 'choir_board' | 'pipe_board' | 'resonator' }>;
-export const isAct2 = (o: Objective | undefined): o is Act2 => !!o && ['tidal_cycle', 'pressure_boiler', 'choir_board', 'pipe_board', 'resonator'].includes(o.type);
-export const isAct2State = (s: ObjectiveState | undefined): s is PhaseState => !!s && ['tidal_cycle', 'pressure_boiler', 'choir_board', 'pipe_board', 'resonator'].includes(s.type);
+type Act2 = Extract<Objective, { type: 'tidal_cycle' | 'pressure_boiler' | 'choir_board' | 'pipe_board' | 'dive' }>;
+export const isAct2 = (o: Objective | undefined): o is Act2 => !!o && ['tidal_cycle', 'pressure_boiler', 'choir_board', 'pipe_board', 'dive'].includes(o.type);
+export const isAct2State = (s: ObjectiveState | undefined): s is PhaseState => !!s && ['tidal_cycle', 'pressure_boiler', 'choir_board', 'pipe_board', 'dive'].includes(s.type);
 
 const FX_TEXT: Record<string, string> = {
   strings: '+15% gold', bell: '+2 Santa\'s trust a catch', brass: '+20% loot', vocal: '+0.25 Allure',
   bass: 'elves +15% power, +30% gold, 2 Notes', treble: 'elves -10% power, Luck x1.5, double loot', chime: 'Allure +0.4, rares x2',
-  sluice: 'Tide traps +25% power, +20% gold, escapes lose no bait', chime_vault: 'Carol traps +25% power, rares x1.75',
   pressurized: 'elves +15% power, gold and points +30%, rares x2', critical: 'elves +30% power, gold and points +60%, rares x2',
 };
 
@@ -29,14 +28,14 @@ export function PhasePanel({ o, s, location }: { o: Act2; s?: PhaseState; locati
     if (o.type === 'pressure_boiler' && s.type === 'pressure_boiler') return [[...o.bands].reverse().find((b) => s.pressure >= b.from)!.id];
     if (o.type === 'choir_board' && s.type === 'choir_board') return [s.lit.length >= o.finaleAt ? 'finale' : 'opening'];
     if (o.type === 'pipe_board' && s.type === 'pipe_board') return [s.pipe];
-    if (o.type === 'resonator' && s.type === 'resonator') return [s.stance, ...(s.lock >= o.lockedAt ? ['locked'] : [])];
+    if (o.type === 'dive' && s.type === 'dive') return divePhases(s);
     return [];
   })();
   // The elves the current phase brings: gated elves whose phase is on now, with a tick once caught.
   const prowling = location.imps.filter((i) => i.phases?.some((p) => phases.includes(p)));
   const gated = location.imps.filter((i) => i.phases);
-  const title = { tidal_cycle: 'Tidal Cycle', pressure_boiler: 'Pressure Boiler', choir_board: '4-Part Choir Board', pipe_board: '3-Pipe Tuning Board', resonator: 'Sunken Resonator' }[o.type];
-  const icon = { tidal_cycle: ['materials', 'sea_salt_crystal'], pressure_boiler: ['materials', 'copper_scale'], choir_board: ['materials', 'silver_resin'], pipe_board: ['materials', 'organ_reed'], resonator: ['materials', 'abyssal_pearl_dust'] }[o.type];
+  const title = { tidal_cycle: 'Tidal Cycle', pressure_boiler: 'Pressure Boiler', choir_board: '4-Part Choir Board', pipe_board: '3-Pipe Tuning Board', dive: 'Sunken Dives' }[o.type];
+  const icon = { tidal_cycle: ['materials', 'sea_salt_crystal'], pressure_boiler: ['materials', 'copper_scale'], choir_board: ['materials', 'silver_resin'], pipe_board: ['materials', 'organ_reed'], dive: ['materials', 'abyssal_pearl_dust'] }[o.type];
   return (
     <>
       <h3><Art slot={icon[0]!} id={icon[1]!} class="panel-icon" alt="" />{title} <small>{headline(o, s)}</small></h3>
@@ -93,24 +92,7 @@ export function PhasePanel({ o, s, location }: { o: Act2; s?: PhaseState; locati
           <p class="panel-line">Spire commons drop the three pipe baits. Arm one: it plays its pipe and earns that pipe's Harmony Notes. Fill all three for a Grand Score ({s.grands} so far). Catch on all three pipes in one cycle for a Grand Chord (+{o.chord.notes} Notes, Resonance {o.chord.hunts} hunts){s.resonance > 0 ? ` · Resonance: ${s.resonance} left` : ''}. {name(o.miniboss)} and {name(o.boss)} answer to better bait.</p>
         </>
       )}
-      {s && o.type === 'resonator' && s.type === 'resonator' && (
-        <>
-          <ol class="order-slots voices">
-            {(['sluice', 'chime'] as const).map((st) => {
-              const have = hasKeys(player, o.seals[st]);
-              return (
-                <li class={s.stance === st ? 'done' : ''}>
-                  <button type="button" class="pipe-btn" disabled={!have} aria-pressed={s.stance === st} onClick={() => s.stance !== st && run(`stance_${st}`, st === 'sluice' ? 'Tide Sluice open.' : 'Sunken Chime ringing.')}>
-                    <b>{st === 'sluice' ? 'Tide Sluice' : 'Sunken Chime'}{have ? '' : ' (sealed)'}</b><span>{st === 'sluice' ? FX_TEXT.sluice : FX_TEXT.chime_vault}</span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-          <div class="readiness" role="img" aria-label={`Vault Lock ${s.lock} percent`}><div class="fill" style={{ width: `${s.lock}%` }} /><div class="mark" style={{ left: `${o.lockedAt}%` }} /></div>
-          <p class="panel-line"><b>Vault Lock {s.lock}%</b>{s.forced ? ` · ${name(s.forced)} rises!` : s.lock >= o.lockedAt ? ' · the Crown-Crab comes out' : ` · at ${o.lockedAt}% a rare crab appears, at 100% ${name(o.boss)}`}.</p>
-        </>
-      )}
+      {s && o.type === 'dive' && s.type === 'dive' && <DivePanel o={o} s={s} run={run} />}
       {prowling.length > 0 && (
         <p class="panel-line prowl">Now prowling: {prowling.map((i) => <span class={`pill ${(player.catches[i.id] ?? 0) > 0 ? 'green' : ''}`}>{i.name}{(player.catches[i.id] ?? 0) > 0 ? ' ✓' : ''}</span>)}</p>
       )}
@@ -125,6 +107,68 @@ function headline(o: Act2, s?: PhaseState): string {
   if (o.type === 'pressure_boiler' && s.type === 'pressure_boiler') return `${s.pressure} / 100`;
   if (o.type === 'choir_board' && s.type === 'choir_board') return `${s.lit.length} of 4 Voices`;
   if (o.type === 'pipe_board' && s.type === 'pipe_board') return `${s.pipe} pipe`;
-  if (o.type === 'resonator' && s.type === 'resonator') return s.stance === 'sluice' ? 'Tide Sluice' : 'Sunken Chime';
+  if (o.type === 'dive' && s.type === 'dive') return s.run ? `depth ${s.run.depth} · air ${s.run.air}` : `deepest ${s.deepest}`;
   return '';
+}
+
+type DiveO = Extract<Act2, { type: 'dive' }>;
+type DiveS = Extract<PhaseState, { type: 'dive' }>;
+
+const ROUTE_NAME = { tide: 'Tide route', carol: 'Carol route', both: 'both routes' } as const;
+
+/** The Sunken Bell-Vault: attunement, depth, air, the salvage in the bag and the nodes before each leg. */
+function DivePanel({ o, s, run }: { o: DiveO; s: DiveS; run: (action: string, msg: string) => void }) {
+  const { data, player } = useGame();
+  const att = attunementOf(o, player);
+  const a = att ? o.attune[att] : undefined;
+  const item = (id: string) => data.items.get(id)?.name ?? id;
+  const node = (id: string) => o.nodes.find((n) => n.id === id);
+  const r: DiveRun | null = s.run;
+  const cap = a?.maxDepth ?? o.maxDepth;
+  const bag = r ? Object.entries(r.salvage) : [];
+  const offerText = (n: { id: string; charted?: boolean }) => `${node(n.id)?.name ?? n.id}${n.charted ? ' (charted)' : ''}`;
+  return (
+    <>
+      <p class="panel-line"><b>Attunement: {att ? ROUTE_NAME[att] : 'none yet'}.</b> {a ? a.text : 'Beat Chief Scaldwick (Tide route) or the Carol route boss to learn to dive. The other route upgrades every dive.'}</p>
+      {a && att !== 'both' && <p class="panel-line small">Finish the {att === 'tide' ? 'Carol' : 'Tide'} route as well: Tide and Carol together give 40 air, every perk, a secret depth 6, Bell Chamber nodes and a 75% salvage keep.</p>}
+      {a && !r && (
+        <>
+          <p class="panel-line">At the Landing. Deepest depth reached: <b>{s.deepest}</b> of {cap}. Dives so far: {s.dives}. Blackouts: {s.blackouts}.{s.rest > 0 ? ` Rest ${s.rest} more hunt${s.rest === 1 ? '' : 's'} before the next dive.` : ''}</p>
+          <ol class="order-slots voices">
+            {Array.from({ length: Math.min(s.deepest, cap) }, (_, i) => i + 1).map((d) => (
+              <li>
+                <button type="button" class="pipe-btn" disabled={s.rest > 0} onClick={() => run(`dive_${d}`, `Diving from depth ${d}: ${a.air} air.`)}>
+                  <b>Dive from depth {d}</b><span>{a.air} air, {o.legHunts} hunts a leg</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+      {r && (
+        <>
+          <div class="readiness" role="img" aria-label={`Air ${r.air}`}><div class="fill" style={{ width: `${Math.min(100, (r.air / Math.max(1, a!.air)) * 100)}%` }} /></div>
+          <p class="panel-line"><b>Depth {r.depth}</b> · air {r.air} · leg {r.legs + 1}, hunt {r.hunts} of {o.legHunts}{r.node ? ` · ${node(r.node)?.name}${r.charted ? ' (charted)' : ''}` : r.hunts > 0 ? ' · drifting' : ''}.</p>
+          <p class="panel-line">Salvage in the bag (lost in part if the air runs out; {Math.round(a!.keep * 100)}% kept): {bag.length ? bag.map(([id, n]) => `${n} ${item(id)}`).join(', ') : 'nothing yet'}.</p>
+          {r.hunts === 0 && !r.node && (
+            <>
+              <ol class="order-slots voices">
+                {r.offer.map((n, i) => (
+                  <li>
+                    <button type="button" class="pipe-btn" onClick={() => run(`node_${i}`, `${node(n.id)?.name}.`)}>
+                      <b>{offerText(n)}</b><span>{n.id === 'current' ? `${node(n.id)?.text} Costs ${a!.currentCost} air.` : n.id === 'pocket' ? `${node(n.id)?.text} +${a!.pocketAir} air.` : n.id === 'grotto' ? `${node(n.id)?.text} Rares x${a!.grottoRare}.` : node(n.id)?.text}</span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+              {a!.scout > 0 && r.ahead.length > 0 && <p class="panel-line small">Next leg you will see: {r.ahead.map(offerText).join(', ')}.</p>}
+              <button class="primary-btn wide" onClick={() => run('surface', 'Surfaced with the salvage.')}>Surface and bank the salvage</button>
+            </>
+          )}
+          {(r.hunts > 0 || r.node) && <p class="panel-line small">You can pick a node or surface between legs.</p>}
+        </>
+      )}
+      <p class="panel-line small">Admiral Undertow and Admiral Brimwake come only to their lures: the Brass Ship's Whistle (a charted wreck at depth 2) and the Admiral's Signal Flare (made from the charts of depths 3, 4 and 5).</p>
+    </>
+  );
 }

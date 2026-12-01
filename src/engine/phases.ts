@@ -2,22 +2,23 @@ import type { Content, Fx, Imp, Location, Objective } from '../content/schema.js
 import { addItem, bump, count, type ActionResult, type PlayerState } from './player.js';
 import { guildPerks, guildsOf, signature } from './guilds.js';
 import type { ObjectiveResult } from './objectives.js';
+import type { Rng } from './rng.js';
+import { diveAction, diveAfterHunt, diveFxList, divePhases, diveStake, freshDiveState, isDiveAction, type DiveState } from './dive.js';
 
 /** The Act II loops: each keeps a small saved state and exposes its current "phases", which gate elves and switch effects on. */
-export type PhaseObjective = Extract<Objective, { type: 'tidal_cycle' | 'pressure_boiler' | 'choir_board' | 'pipe_board' | 'resonator' }>;
+export type PhaseObjective = Extract<Objective, { type: 'tidal_cycle' | 'pressure_boiler' | 'choir_board' | 'pipe_board' | 'dive' }>;
 export type PhaseState =
   | { type: 'tidal_cycle'; step: number; anchor: number; cycles: number; forced?: string }
   | { type: 'pressure_boiler'; pressure: number; ventWait: number; blowouts: number; forced?: string }
   | { type: 'choir_board'; lit: string[]; carols: number; grands: number; forced?: string }
   | { type: 'pipe_board'; pipe: string; notes: Record<string, number>; used: string[]; chordDone: boolean; resonance: number; chords: number; grands: number; forced?: string }
-  | { type: 'resonator'; stance: string; lock: number; forced?: string };
+  | DiveState;
 
 export const VOICES = ['strings', 'bell', 'brass', 'vocal'] as const;
 export const PIPES = ['bass', 'treble', 'chime'] as const;
-export const STANCES = ['sluice', 'chime'] as const;
 
 export const isPhaseObjective = (o: Objective | undefined): o is PhaseObjective =>
-  !!o && (o.type === 'tidal_cycle' || o.type === 'pressure_boiler' || o.type === 'choir_board' || o.type === 'pipe_board' || o.type === 'resonator');
+  !!o && (o.type === 'tidal_cycle' || o.type === 'pressure_boiler' || o.type === 'choir_board' || o.type === 'pipe_board' || o.type === 'dive');
 
 /** A fresh state for an Act II loop. */
 export function freshPhaseState(o: PhaseObjective): PhaseState {
@@ -26,7 +27,7 @@ export function freshPhaseState(o: PhaseObjective): PhaseState {
     case 'pressure_boiler': return { type: 'pressure_boiler', pressure: 0, ventWait: 0, blowouts: 0 };
     case 'choir_board': return { type: 'choir_board', lit: [], carols: 0, grands: 0 };
     case 'pipe_board': return { type: 'pipe_board', pipe: '', notes: { bass: 0, treble: 0, chime: 0 }, used: [], chordDone: false, resonance: 0, chords: 0, grands: 0 };
-    case 'resonator': return { type: 'resonator', stance: 'sluice', lock: 0 };
+    case 'dive': return freshDiveState();
   }
 }
 
@@ -43,7 +44,7 @@ export function activePhases(o: PhaseObjective, s: PhaseState): string[] {
   if (o.type === 'pressure_boiler' && s.type === 'pressure_boiler') return [entryAt(o.bands, s.pressure)];
   if (o.type === 'choir_board' && s.type === 'choir_board') return [s.lit.length >= o.finaleAt ? 'finale' : 'opening'];
   if (o.type === 'pipe_board' && s.type === 'pipe_board') return s.pipe ? [s.pipe] : [];
-  if (o.type === 'resonator' && s.type === 'resonator') return [s.stance, ...(s.lock >= o.lockedAt ? ['locked'] : [])];
+  if (o.type === 'dive' && s.type === 'dive') return divePhases(s);
   return [];
 }
 
@@ -72,9 +73,8 @@ export function phaseFx(p: PlayerState, location: Location, trapType: string | n
   const o = location.objective;
   const s = p.objectives?.[location.id] as PhaseState | undefined;
   if (!isPhaseObjective(o) || !s) return t;
-  for (const k of fxKeys(o, s)) {
-    const f: Fx | undefined = o.fx[k];
-    if (!f) continue;
+  const list: Fx[] = o.type === 'dive' && s.type === 'dive' ? diveFxList(o, s, p) : fxKeys(o, s).map((k) => o.fx[k]).filter((f): f is Fx => !!f);
+  for (const f of list) {
     t.impPower *= f.impPower ?? 1; t.gold *= f.gold ?? 1; t.points *= f.points ?? 1; t.rare *= f.rare ?? 1;
     t.allure += f.allure ?? 0; t.loot *= f.loot ?? 1; t.trust += f.trust ?? 0;
     if (f.noPillage) t.noPillage = true;
@@ -104,7 +104,7 @@ export function phaseStake(o: PhaseObjective, s: PhaseState): number {
   if (o.type === 'pressure_boiler' && s.type === 'pressure_boiler') return Math.min(1, s.pressure / 100);
   if (o.type === 'choir_board' && s.type === 'choir_board') return Math.min(1, (s.carols + s.lit.length / VOICES.length) / o.grandAfter);
   if (o.type === 'pipe_board' && s.type === 'pipe_board') return Math.min(1, PIPES.reduce((n, k) => n + (s.notes[k] ?? 0), 0) / (PIPES.length * o.need));
-  if (o.type === 'resonator' && s.type === 'resonator') return Math.min(1, s.lock / 100);
+  if (o.type === 'dive' && s.type === 'dive') return diveStake(s);
   return 0;
 }
 
@@ -128,7 +128,7 @@ function blowoutLoss(content: Content, p: PlayerState, imp: Imp, cap: number): n
  * Notes go to the hunt log; Cheer pips go through `out.pips` and trust through the guild bonus.
  */
 export function phaseAfterHunt(
-  content: Content, p: PlayerState, location: Location, o: PhaseObjective, s: PhaseState, imp: Imp, caught: boolean, fx: FxTotals, out: ObjectiveResult,
+  content: Content, p: PlayerState, location: Location, o: PhaseObjective, s: PhaseState, imp: Imp, caught: boolean, fx: FxTotals, out: ObjectiveResult, rng: Rng = Math.random,
 ): void {
   const name = (id: string) => location.imps.find((i) => i.id === id)?.name ?? id;
   const big = imp.tier === 'rare' || imp.tier === 'miniboss' || imp.tier === 'boss';
@@ -238,28 +238,22 @@ export function phaseAfterHunt(
     return;
   }
 
-  if (o.type === 'resonator' && s.type === 'resonator') {
-    if (s.forced === imp.id) { delete s.forced; s.lock = 0; return; }
-    const st = s.stance as 'sluice' | 'chime';
-    const before = s.lock;
-    // After the Admiral has been caught once the Lock fills at half speed.
-    const pace = (p.catches[o.boss] ?? 0) > 0 ? 0.5 : 1;
-    if (caught) s.lock = Math.min(100, s.lock + Math.round((o.gain[st] + (imp.bonus?.progress ?? 0)) * pace));
-    else s.lock = Math.max(0, s.lock - o.loss[st]);
-    if (s.lock !== before) out.notes.push(`Vault Lock ${before}% → ${s.lock}%`);
-    if (s.lock >= 100 && !s.forced) { s.forced = o.boss; out.notes.push(`The Vault Lock is full. ${name(o.boss)} rises.`); }
+  if (o.type === 'dive' && s.type === 'dive') {
+    diveAfterHunt(content, p, location, o, s, out, rng);
   }
 }
 
 /** Seals: a Seal is the set of keys of one branch. */
 export const hasKeys = (p: PlayerState, keys: string[]) => keys.every((k) => (p.keys ?? []).includes(k));
 
-export type PhaseAction = 'anchor' | 'vent' | 'stance_sluice' | 'stance_chime';
-export const phaseActions: string[] = ['anchor', 'vent', 'stance_sluice', 'stance_chime'];
+export type PhaseAction = 'anchor' | 'vent' | `dive_${number}` | `node_${number}` | 'surface';
+export const phaseActions: string[] = ['anchor', 'vent'];
+export const isPhaseAction = (action: string): boolean => phaseActions.includes(action) || isDiveAction(action);
 
-/** Player actions on an Act II loop: drop the Ice-Anchor, vent steam, pick a pipe or a vault stance. */
-export function phaseAction(content: Content, p: PlayerState, o: PhaseObjective, s: PhaseState, action: PhaseAction): ActionResult {
+/** Player actions on an Act II loop: drop the Ice-Anchor, vent steam, or dive (start, pick a node, surface). */
+export function phaseAction(content: Content, p: PlayerState, o: PhaseObjective, s: PhaseState, action: PhaseAction, rng: Rng = Math.random): ActionResult {
   const fail = (error: string): ActionResult => ({ ok: false, error });
+  if (o.type === 'dive' && s.type === 'dive') return diveAction(content, p, o, s, action, rng);
   if (action === 'anchor' && o.type === 'tidal_cycle' && s.type === 'tidal_cycle') {
     if (s.anchor > 0) return fail('The Ice-Anchor is already down.');
     if (count(p, o.anchorItem) < 1) return fail(`You need a ${content.items.materials.find((m) => m.id === o.anchorItem)?.name ?? o.anchorItem} to drop the Ice-Anchor.`);
@@ -275,18 +269,7 @@ export function phaseAction(content: Content, p: PlayerState, o: PhaseObjective,
     s.ventWait = o.vent.cooldown;
     return { ok: true, player: p };
   }
-  if (action.startsWith('stance_') && o.type === 'resonator' && s.type === 'resonator') {
-    const st = action.slice(7) as 'sluice' | 'chime';
-    if (!hasKeys(p, o.seals[st])) return fail(st === 'sluice' ? 'The Tide Seal opens the Sluice.' : 'The Carol Seal opens the Sunken Chime.');
-    s.stance = st;
-    return { ok: true, player: p };
-  }
   return fail('You can\'t do that here.');
-}
-
-/** The stance the vault starts in: the one a held Seal allows. */
-export function defaultStance(o: Extract<PhaseObjective, { type: 'resonator' }>, p: PlayerState): string {
-  return hasKeys(p, o.seals.sluice) || !hasKeys(p, o.seals.chime) ? 'sluice' : 'chime';
 }
 
 /** The armed bait is the pipe: a pipe bait plays its own pipe, any other bait plays none. */

@@ -22,21 +22,17 @@ function at(id: string): PlayerState {
   return p;
 }
 
-describe('Act II seals and travel', () => {
-  it('opens the Vault with either Seal and not with half of one', () => {
+describe('Act II keys and travel', () => {
+  it('opens the Vault with the Sunken Bell Key and nothing else', () => {
     const p = at('cookie_pantry');
     p.unlocked = p.unlocked.filter((id) => id !== 'sunken_bell_vault');
     p.gold = 1e9;
-    p.keys = ['glacier_rudder_key'];
+    p.keys = ['glacier_rudder_key', 'chime_masters_key', 'grand_organ_key'];
     expect(travel(content, p, 'sunken_bell_vault').ok).toBe(false);
-    p.keys = ['glacier_rudder_key', 'boiler_valve_key'];
-    expect(hasKeys(p, ['glacier_rudder_key', 'boiler_valve_key'])).toBe(true);
+    p.keys = ['sunken_bell_key'];
+    expect(hasKeys(p, ['sunken_bell_key'])).toBe(true);
     expect(travel(content, p, 'sunken_bell_vault').ok).toBe(true);
-    const q = at('cookie_pantry');
-    q.gold = 1e9;
-    q.keys = ['chime_masters_key', 'grand_organ_key'];
-    q.unlocked = q.unlocked.filter((id) => id !== 'sunken_bell_vault');
-    expect(travel(content, q, 'sunken_bell_vault').ok).toBe(true);
+    expect(loc('sunken_bell_vault').rank).toBe(5);
   });
 });
 
@@ -114,15 +110,6 @@ describe('Choir, organ and vault', () => {
     }
     expect(s.chords).toBe(1);
     expect(s.resonance).toBeGreaterThan(0);
-  });
-  it('lets a stance in only for the Seal that opens it', () => {
-    const o = objective('sunken_bell_vault') as Extract<ReturnType<typeof objective>, { type: 'resonator' }>;
-    const p = at('sunken_bell_vault');
-    const s = freshPhaseState(o);
-    if (s.type !== 'resonator') throw new Error('state');
-    p.keys = o.seals.chime;
-    expect(phaseAction(content, p, o, s, 'stance_sluice').ok).toBe(false);
-    expect(phaseAction(content, p, o, s, 'stance_chime').ok).toBe(true);
   });
 });
 

@@ -709,6 +709,84 @@
    "id": "resonant_bronze_shard",
    "name": "Resonant Bronze Shard",
    "look": "A shard of bronze from a sunken bell."
+  },
+  {
+   "slot": "traps",
+   "id": "lighthouse_lantern",
+   "name": "Lighthouse Lantern",
+   "type": "starlight",
+   "look": "A brass lantern with a lighthouse lens, glowing gold over dark water."
+  },
+  {
+   "slot": "traps",
+   "id": "pressure_lamp",
+   "name": "Pressure-Lamp",
+   "type": "starlight",
+   "look": "A heavy riveted lamp with a glowing red boiler core."
+  },
+  {
+   "slot": "traps",
+   "id": "choir_lamp",
+   "name": "Choir-Lamp",
+   "type": "starlight",
+   "look": "A slim silver lamp wound with a golden baton, humming a note."
+  },
+  {
+   "slot": "traps",
+   "id": "twin_seal_star_lamp",
+   "name": "Twin-Seal Star-Lamp",
+   "type": "starlight",
+   "look": "A twin-lensed star lamp: one red seal, one blue, and a gold star between."
+  },
+  {
+   "slot": "baits",
+   "id": "brass_ships_whistle",
+   "name": "Brass Ship's Whistle",
+   "type": null,
+   "look": "Boss lure. A salt-crusted brass whistle."
+  },
+  {
+   "slot": "baits",
+   "id": "admirals_signal_flare",
+   "name": "Admiral's Signal Flare",
+   "type": null,
+   "look": "Boss lure. A flare in brass and red, stamped with three charts."
+  },
+  {
+   "slot": "materials",
+   "id": "boiler_heart",
+   "name": "Boiler Heart",
+   "look": "A warm copper heart that still ticks like a boiler."
+  },
+  {
+   "slot": "materials",
+   "id": "gilded_baton",
+   "name": "Gilded Baton",
+   "look": "A conductor's baton gilded in gold leaf."
+  },
+  {
+   "slot": "materials",
+   "id": "drowned_lamp_glass",
+   "name": "Drowned Lamp-Glass",
+   "look": "A smooth shard of lamp glass, tumbled by deep water."
+  },
+  {
+   "slot": "materials",
+   "id": "tideline_chart",
+   "name": "Tideline Chart",
+   "look": "A rolled oilcloth chart marked with a wavy line."
+  },
+  {
+   "slot": "materials",
+   "id": "trench_chart",
+   "name": "Trench Chart",
+   "look": "A small folded chart with a deep trench inked on it."
+  },
+  {
+   "slot": "materials",
+   "id": "abyss_chart",
+   "name": "Abyss Chart",
+   "look": "A dark chart with faintly glowing ink."
   }
  ],
  "colors": {

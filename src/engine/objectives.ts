@@ -2,7 +2,7 @@ import { powerTypes, type Content, type Imp, type Location, type PowerType } fro
 import { addItem, bump, type ActionResult, type PlayerState } from './player.js';
 import { gameData, itemOfKind } from './data.js';
 import type { Rng } from './rng.js';
-import { syncPipe, defaultStance, hasKeys, freshPhaseState, isPhaseObjective, phaseAction, phaseActions, phaseAfterHunt, phaseStake, phaseFx, phaseWeights, type PhaseAction, type PhaseState } from './phases.js';
+import { syncPipe, freshPhaseState, isPhaseAction, isPhaseObjective, phaseAction, phaseAfterHunt, phaseStake, phaseFx, phaseWeights, type PhaseAction, type PhaseState } from './phases.js';
 
 /** Saved progress on a location's own loop. The bait ladder needs none: it lives in the inventory. */
 export type ObjectiveState =
@@ -86,8 +86,6 @@ export function objectiveState(p: PlayerState, location: Location, rng?: Rng): O
     all[location.id] = s;
   }
   if (o.type === 'pipe_board' && s?.type === 'pipe_board') syncPipe(location, p, s);
-  // The Vault's stance must be one a held Seal allows.
-  if (o.type === 'resonator' && s?.type === 'resonator' && !hasKeys(p, o.seals[s.stance as 'sluice' | 'chime'] ?? [])) s.stance = defaultStance(o, p);
   return s;
 }
 
@@ -127,7 +125,7 @@ export function afterHunt(
     if (!imp) return undefined;
     const fx = phaseFx(p, location, trapType);
     // The loop moves on after the hunt, judged by the phases the hunt was met in (fx was read before).
-    phaseAfterHunt(content, p, location, o, s as PhaseState, imp, caught, fx, out);
+    phaseAfterHunt(content, p, location, o, s as PhaseState, imp, caught, fx, out, rng);
     return out.notes.length || out.pips || out.gold ? out : undefined;
   }
   if (imp && s.forced === imp.id) delete s.forced;
@@ -212,7 +210,9 @@ export function afterHunt(
 }
 
 export type ObjectiveAction = 'start_run' | 'abandon_run' | 'rush_order' | PhaseAction;
-export const objectiveActions: string[] = ['start_run', 'abandon_run', 'rush_order', ...phaseActions];
+export const objectiveActions: string[] = ['start_run', 'abandon_run', 'rush_order'];
+/** True for any action the objective endpoint accepts (the dive actions carry a number). */
+export const isObjectiveAction = (action: string): boolean => objectiveActions.includes(action) || isPhaseAction(action);
 
 /** Player actions on a location's loop: start a sleigh run, or take a Rush order. */
 export function objectiveAction(content: Content, player: PlayerState, action: ObjectiveAction, rng: Rng): ActionResult {
@@ -221,7 +221,7 @@ export function objectiveAction(content: Content, player: PlayerState, action: O
   if (!location || !o) return { ok: false, error: 'There is nothing to start here.' };
   const p = structuredClone(player);
   const s = objectiveState(p, location, rng);
-  if (isPhaseObjective(o) && s && isPhaseState(s)) return phaseAction(content, p, o, s, action as PhaseAction);
+  if (isPhaseObjective(o) && s && isPhaseState(s)) return phaseAction(content, p, o, s, action as PhaseAction, rng);
   if (action === 'start_run' && o.type === 'sleigh_run' && s?.type === 'sleigh_run') {
     if (s.active) return { ok: false, error: 'A sleigh run is already going.' };
     if (s.forced) return { ok: false, error: 'Deal with the attack on the sleigh first.' };
@@ -248,6 +248,12 @@ export function resetObjective(p: PlayerState, location: Location): boolean {
   const s = p.objectives?.[location.id];
   if (!o || o.type === 'bait_ladder' || !s) return false;
   const all = p.objectives!;
+  if (o.type === 'dive' && s.type === 'dive') {
+    // Depths reached are permanent: a lost Boss Duel only ends the dive (the salvage is lost with it).
+    const had = !!s.run;
+    s.run = null;
+    return had;
+  }
   if (isPhaseObjective(o)) { all[location.id] = freshPhaseState(o); return true; }
   all[location.id] = s.type === 'order_board'
     ? { type: 'order_board', progress: { clockwork: 0, starlight: 0, frost: 0 }, finished: [], rushLeft: 0, ordersDone: 0, rushReady: false }
@@ -284,5 +290,5 @@ export function duelStake(content: Content, p: PlayerState, location: Location):
   return 0;
 }
 
-const phaseTypes = ['tidal_cycle', 'pressure_boiler', 'choir_board', 'pipe_board', 'resonator'];
+const phaseTypes = ['tidal_cycle', 'pressure_boiler', 'choir_board', 'pipe_board', 'dive'];
 function isPhaseState(s: ObjectiveState): s is PhaseState { return phaseTypes.includes(s.type); }

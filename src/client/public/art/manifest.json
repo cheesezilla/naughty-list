@@ -221,6 +221,58 @@
       "drawOver": "bases"
     },
     {
+      "id": "lighthouse_lantern",
+      "slot": "traps",
+      "file": "traps/lighthouse_lantern.svg",
+      "width": 600,
+      "height": 450,
+      "transparent": true,
+      "source": "generated",
+      "description": "Lighthouse Lantern: A brass lantern with a lighthouse lens, glowing gold over dark water.",
+      "prompt": "Lighthouse Lantern (starlight trap): A brass lantern with a lighthouse lens, glowing gold over dark water.. Single trap sprite on a transparent background, 600x450, three-quarter front view, its bottom resting on y=340 so it sits on top of a base sprite. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos.",
+      "layer": "trap",
+      "drawOver": "bases"
+    },
+    {
+      "id": "pressure_lamp",
+      "slot": "traps",
+      "file": "traps/pressure_lamp.svg",
+      "width": 600,
+      "height": 450,
+      "transparent": true,
+      "source": "generated",
+      "description": "Pressure-Lamp: A heavy riveted lamp with a glowing red boiler core.",
+      "prompt": "Pressure-Lamp (starlight trap): A heavy riveted lamp with a glowing red boiler core.. Single trap sprite on a transparent background, 600x450, three-quarter front view, its bottom resting on y=340 so it sits on top of a base sprite. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos.",
+      "layer": "trap",
+      "drawOver": "bases"
+    },
+    {
+      "id": "choir_lamp",
+      "slot": "traps",
+      "file": "traps/choir_lamp.svg",
+      "width": 600,
+      "height": 450,
+      "transparent": true,
+      "source": "generated",
+      "description": "Choir-Lamp: A slim silver lamp wound with a golden baton, humming a note.",
+      "prompt": "Choir-Lamp (starlight trap): A slim silver lamp wound with a golden baton, humming a note.. Single trap sprite on a transparent background, 600x450, three-quarter front view, its bottom resting on y=340 so it sits on top of a base sprite. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos.",
+      "layer": "trap",
+      "drawOver": "bases"
+    },
+    {
+      "id": "twin_seal_star_lamp",
+      "slot": "traps",
+      "file": "traps/twin_seal_star_lamp.svg",
+      "width": 600,
+      "height": 450,
+      "transparent": true,
+      "source": "generated",
+      "description": "Twin-Seal Star-Lamp: A twin-lensed star lamp: one red seal, one blue, and a gold star between.",
+      "prompt": "Twin-Seal Star-Lamp (starlight trap): A twin-lensed star lamp: one red seal, one blue, and a gold star between.. Single trap sprite on a transparent background, 600x450, three-quarter front view, its bottom resting on y=340 so it sits on top of a base sprite. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos.",
+      "layer": "trap",
+      "drawOver": "bases"
+    },
+    {
       "id": "cardboard_box",
       "slot": "bases",
       "file": "bases/cardboard_box.webp",
@@ -790,6 +842,28 @@
       "source": "generated",
       "description": "Silk-Ribbon Sweetbread: A sweetbread bound in Tide-Silk Ribbon. The strongest push bait in the game.",
       "prompt": "Silk-Ribbon Sweetbread: A sweetbread bound in Tide-Silk Ribbon. The strongest push bait in the game.. Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+    },
+    {
+      "id": "brass_ships_whistle",
+      "slot": "baits",
+      "file": "baits/brass_ships_whistle.svg",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "generated",
+      "description": "Brass Ship's Whistle: Boss lure. A salt-crusted brass whistle.",
+      "prompt": "Brass Ship's Whistle: Boss lure. A salt-crusted brass whistle.. Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+    },
+    {
+      "id": "admirals_signal_flare",
+      "slot": "baits",
+      "file": "baits/admirals_signal_flare.svg",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "generated",
+      "description": "Admiral's Signal Flare: Boss lure. A flare in brass and red, stamped with three charts.",
+      "prompt": "Admiral's Signal Flare: Boss lure. A flare in brass and red, stamped with three charts.. Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
     },
     {
       "id": "mistletoe_charm",
@@ -1516,6 +1590,72 @@
       "source": "generated",
       "description": "Resonant Bronze Shard: A shard of bronze from a sunken bell.",
       "prompt": "Resonant Bronze Shard: A shard of bronze from a sunken bell.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+    },
+    {
+      "id": "boiler_heart",
+      "slot": "materials",
+      "file": "materials/boiler_heart.svg",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "generated",
+      "description": "Boiler Heart: A warm copper heart that still ticks like a boiler.",
+      "prompt": "Boiler Heart: A warm copper heart that still ticks like a boiler.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+    },
+    {
+      "id": "gilded_baton",
+      "slot": "materials",
+      "file": "materials/gilded_baton.svg",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "generated",
+      "description": "Gilded Baton: A conductor's baton gilded in gold leaf.",
+      "prompt": "Gilded Baton: A conductor's baton gilded in gold leaf.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+    },
+    {
+      "id": "drowned_lamp_glass",
+      "slot": "materials",
+      "file": "materials/drowned_lamp_glass.svg",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "generated",
+      "description": "Drowned Lamp-Glass: A smooth shard of lamp glass, tumbled by deep water.",
+      "prompt": "Drowned Lamp-Glass: A smooth shard of lamp glass, tumbled by deep water.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+    },
+    {
+      "id": "tideline_chart",
+      "slot": "materials",
+      "file": "materials/tideline_chart.svg",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "generated",
+      "description": "Tideline Chart: A rolled oilcloth chart marked with a wavy line.",
+      "prompt": "Tideline Chart: A rolled oilcloth chart marked with a wavy line.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+    },
+    {
+      "id": "trench_chart",
+      "slot": "materials",
+      "file": "materials/trench_chart.svg",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "generated",
+      "description": "Trench Chart: A small folded chart with a deep trench inked on it.",
+      "prompt": "Trench Chart: A small folded chart with a deep trench inked on it.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+    },
+    {
+      "id": "abyss_chart",
+      "slot": "materials",
+      "file": "materials/abyss_chart.svg",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "generated",
+      "description": "Abyss Chart: A dark chart with faintly glowing ink.",
+      "prompt": "Abyss Chart: A dark chart with faintly glowing ink.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
     },
     {
       "id": "clockwork",

@@ -29,6 +29,7 @@ import { hunt, lureReady } from '../src/engine/hunt.js';
 import { cheerAction, donationPrice, eventAction, forgeMaster, guildDonate, guildSwitch, guildTune, isPushing, tuneCost } from '../src/engine/index.js';
 import { checkAchievements } from '../src/engine/achievements.js';
 import { objectiveAction } from '../src/engine/objectives.js';
+import { attunementOf, depthCap, type DiveObjective } from '../src/engine/dive.js';
 import { baitWorksHere, catchChance, huntOdds, luckFactor, setupStats } from '../src/engine/odds.js';
 import { buy, count, craft, equip, newPlayer, travel, type PlayerState, type Setup } from '../src/engine/player.js';
 import { seededRng, type Rng } from '../src/engine/rng.js';
@@ -207,7 +208,7 @@ interface Log {
   byLocation: Record<string, { hunts: number; attracted: number; caught: number; gold: number; baitCost: number; pillages: number; pillageCost: number }>;
   bossCatches: number;
   bosses: Record<string, number>;
-  objectives: { runs: number; launches: number; orders: number };
+  objectives: { runs: number; launches: number; orders: number; dives: number; surfaced: number; blackouts: number; finds: number };
   finished: boolean;
   hunts: number;
   /** Achievement id → hunt number it was earned at. */
@@ -552,16 +553,6 @@ function planLoop(p: PlayerState, log: Log, huntNo: number): PlayerState {
       if (v > bestV) { bestV = v; farmLoc = id; }
     }
   }
-  // A boss that only a board forces (Cantor, Maestro, the Admiral) is never in a push plan, so the player works that board until it is caught.
-  if (!inRun) {
-    const boards = p.unlocked.filter((id) => {
-      const l = data.locations.get(id)!;
-      const t = l.objective?.type;
-      const boss = l.imps.find((m) => m.tier === 'boss');
-      return (t === 'resonator') && boss && (p.catches[boss.id] ?? 0) === 0 && bestSetup(p, id, true, 'farm').net >= 0;
-    });
-    if (boards.length) farmLoc = boards[0]!;
-  }
   if (farmLoc !== p.location) p = apply(p, travel(content, p, farmLoc));
   p = craftAndBuy(p, log, huntNo, farmLoc);
   if (inRun) {
@@ -639,6 +630,13 @@ function planLoop(p: PlayerState, log: Log, huntNo: number): PlayerState {
 
 /** Crafting gear, one trap per type for the order board, and the best affordable upgrade for the farm area. */
 function craftAndBuy(p: PlayerState, log: Log, huntNo: number, loc: string): PlayerState {
+  // Boss lures that are crafted (the Admiral's Signal Flare from the three charts) are made as soon as the bot can.
+  for (const r of content.recipes) {
+    const out = data.items.get(r.output.item);
+    if (!out || out.kind !== 'bait' || !out.lure || count(p, out.id) > 0) continue;
+    const c = craft(content, p, r.id);
+    if (c.ok) p = c.player;
+  }
   for (const r of content.recipes) {
     const out = data.items.get(r.output.item)!;
     if (WITHOUT.has(out.id) || (out.kind !== 'trap' && out.kind !== 'base') || count(p, out.id) > 0) continue;
@@ -791,15 +789,36 @@ function playObjective(p: PlayerState, rng: Rng, log: Log): PlayerState {
       if (target && s.anchor === 0 && count(p, o.anchorItem) > 0 && !(p.catches[target.id])) { const r = objectiveAction(content, p, 'anchor', rng); if (r.ok) p = r.player; }
     }
   }
-  if (s?.type === 'resonator') {
-    const o = loc.objective as Extract<NonNullable<typeof loc.objective>, { type: 'resonator' }>;
-    const have = (set: string[]) => set.every((k) => (p.keys ?? []).includes(k));
-    // Work the stance that still has an uncaught elf of its own, a profile's own branch first; with nothing left, its usual stance.
-    const open = (st: 'sluice' | 'chime') => have(o.seals[st]) && loc.imps.some((i) => i.phases?.includes(st) && !(p.catches[i.id] ?? 0));
-    const usual = have(o.seals.chime) && (!have(o.seals.sluice) || A.branch === 'carol') ? 'chime' : 'sluice';
-    const other = usual === 'chime' ? 'sluice' : 'chime';
-    const pick = open(usual) || !open(other) ? usual : other;
-    if (s.stance !== pick) { const r = objectiveAction(content, p, `stance_${pick}` as never, rng); if (r.ok) p = r.player; }
+  if (s?.type === 'dive') {
+    const o = loc.objective as DiveObjective;
+    if (attunementOf(o, p)) {
+      if (!s.run) {
+        if (s.rest === 0) { const r = objectiveAction(content, p, `dive_${Math.min(s.deepest, depthCap(o, p))}` as never, rng); if (r.ok) { p = r.player; log.objectives.dives++; } }
+      } else if (s.run.hunts === 0 && !s.run.node) {
+        const run = s.run;
+        // Surface before a leg would run the air dry (a blackout loses part of the bag).
+        if (run.air <= o.legHunts) { const r = objectiveAction(content, p, 'surface', rng); if (r.ok) { p = r.player; log.objectives.surfaced++; } }
+        else {
+          const held = (item: string) => count(p, item) + (run.salvage[item] ?? 0);
+          const bossLeft = (id: string) => (p.catches[id] ?? 0) === 0;
+          const wantFind = (item: string) => held(item) === 0 && (item === 'brass_ships_whistle' ? bossLeft(o.miniboss) : bossLeft(o.boss) || held('admirals_signal_flare') === 0);
+          const rareLeft = loc.imps.some((i) => i.tier === 'rare' && bossLeft(i.id));
+          const score = (n: { id: string; charted?: boolean }): number => {
+            if (n.charted && o.charts.some((c) => c.depth <= run.depth && wantFind(c.item))) return 100;
+            // A node that an uncaught elf of this area is gated on (Kelpie at the Reef, Carillonneur at a Wreck) is worth taking while it is still missing.
+            if (loc.imps.some((i) => i.phases?.includes(n.id) && bossLeft(i.id) && i.tier === 'rare')) return 70;
+            if (n.id === 'chamber') return 60;
+            if (n.id === 'pocket') return run.air <= 2 * o.legHunts ? 50 : 18;
+            if (n.id === 'grotto') return rareLeft ? 40 : 12;
+            if (n.id === 'current') return 30;
+            if (n.id === 'wreck') return 28;
+            return 25;
+          };
+          const best = run.offer.map((n, i) => ({ i, sc: score(n) })).sort((a, b) => b.sc - a.sc)[0];
+          if (best) { const r = objectiveAction(content, p, `node_${best.i}` as never, rng); if (r.ok) p = r.player; }
+        }
+      }
+    }
   }
   if (s?.type === 'order_board') {
     if (s.rushReady && s.rushLeft === 0) {
@@ -905,7 +924,7 @@ function play(rng: Rng, playerNo: number): Log {
     const xp = content.guilds.xpTable.slice(0, GUILD_LEVEL).reduce((a, b) => a + b, 0);
     p.guilds = { open: true, active: GUILD, xp: GUILD === 'tinkers' ? { [`tinkers:${BENCH}`]: xp } : { [GUILD]: xp }, donated: {}, contracts: {}, cbase: {}, done: [], trials: [], tuned: [], ...(GUILD === 'tinkers' ? { focus: BENCH as never } : {}) };
   }
-  const log: Log = { rankAt: { 1: 0 }, goldAtRank: {}, purchases: [], byLocation: {}, bossCatches: 0, finished: false, hunts: 0, objectives: { runs: 0, launches: 0, orders: 0 }, bosses: {}, badges: {}, tiers: {}, tiersAt: {}, worstEscapes: 0, firstCatch: {}, portraitDone: {}, goodAny: [], goodMilestone: [], goldIn: 0, stage: { farm: { hunts: 0, caught: 0, gold: 0, bait: 0, upkeep: 0, points: 0, jackpotGold: 0, firstCatches: 0, draws: 0, events: 0, eventHunts: 0 }, push: { hunts: 0, caught: 0, gold: 0, bait: 0, upkeep: 0, points: 0, jackpotGold: 0, firstCatches: 0, draws: 0, events: 0, eventHunts: 0 } }, pushRuns: 0, upkeepSpent: 0, stale: { hunts: 0, stretches: 0, longest: 0, jackpots: 0, events: 0, draws: 0, goldJackpot: 0, endedBy: {} }, floorHunts: 0, jackpotCatches: 0, jackpotGold: 0, baitSpent: 0, pillageLost: 0, lootHunts: 0, cheer: { fills: [], pipsGained: 0, pipsLost: 0, draws: 0, held: 0, heldPips: [], boonHunts: 0, fullWait: 0, picks: {}, offered: {}, rareDraws: 0, legDraws: 0, pityForced: 0, drawsAt: {}, goldUnder: 0, goldOutside: 0, huntsOutside: 0, caughtUnder: 0, caughtOutside: 0, pointsUnder: 0, pointsOutside: 0 }, events: { n: 0, byType: {}, hunts: [], boonGold: 0, boonsA: 0, boonsB: 0, declined: 0 }, planSpend: 0, guildSpend: 0, reserveSum: 0, unlockAt: {}, bad: { pushCheap: 0, farmPremium: 0 } };
+  const log: Log = { rankAt: { 1: 0 }, goldAtRank: {}, purchases: [], byLocation: {}, bossCatches: 0, finished: false, hunts: 0, objectives: { runs: 0, launches: 0, orders: 0, dives: 0, surfaced: 0, blackouts: 0, finds: 0 }, bosses: {}, badges: {}, tiers: {}, tiersAt: {}, worstEscapes: 0, firstCatch: {}, portraitDone: {}, goodAny: [], goodMilestone: [], goldIn: 0, stage: { farm: { hunts: 0, caught: 0, gold: 0, bait: 0, upkeep: 0, points: 0, jackpotGold: 0, firstCatches: 0, draws: 0, events: 0, eventHunts: 0 }, push: { hunts: 0, caught: 0, gold: 0, bait: 0, upkeep: 0, points: 0, jackpotGold: 0, firstCatches: 0, draws: 0, events: 0, eventHunts: 0 } }, pushRuns: 0, upkeepSpent: 0, stale: { hunts: 0, stretches: 0, longest: 0, jackpots: 0, events: 0, draws: 0, goldJackpot: 0, endedBy: {} }, floorHunts: 0, jackpotCatches: 0, jackpotGold: 0, baitSpent: 0, pillageLost: 0, lootHunts: 0, cheer: { fills: [], pipsGained: 0, pipsLost: 0, draws: 0, held: 0, heldPips: [], boonHunts: 0, fullWait: 0, picks: {}, offered: {}, rareDraws: 0, legDraws: 0, pityForced: 0, drawsAt: {}, goldUnder: 0, goldOutside: 0, huntsOutside: 0, caughtUnder: 0, caughtOutside: 0, pointsUnder: 0, pointsOutside: 0 }, events: { n: 0, byType: {}, hunts: [], boonGold: 0, boonsA: 0, boonsB: 0, declined: 0 }, planSpend: 0, guildSpend: 0, reserveSum: 0, unlockAt: {}, bad: { pushCheap: 0, farmPremium: 0 } };
   planRand = seededRng(playerNo * 7919 + 13);
   let lastFill = 0;
   const traceMe = !!TRACE && playerNo < TRACE_PLAYERS;
@@ -951,6 +970,8 @@ function play(rng: Rng, playerNo: number): Log {
     for (const note of r.entry.objective?.notes ?? []) {
       if (note.startsWith('The sleigh launches')) log.objectives.launches++;
       if (/order done: a Toy Crate/.test(note)) log.objectives.orders++;
+      if (/^Out of air/.test(note)) log.objectives.blackouts++;
+      if (/charted wreck gives up/.test(note)) log.objectives.finds++;
     }
     L.baitCost += r.entry.baitUsed * baitPrice(baitBefore ?? '');
     {
@@ -1214,6 +1235,7 @@ for (const [item, hunts] of [...items].sort((a, b) => quant(a[1], 0.5) - quant(b
 console.log(`\nBoss catches per player: ${(logs.reduce((s, l) => s + l.bossCatches, 0) / TOTAL).toFixed(1)}`);
 const per = (f: (l: Log) => number) => (logs.reduce((s, l) => s + f(l), 0) / TOTAL).toFixed(1);
 console.log('Mini boss and boss catches per player: ' + content.locations.flatMap((l) => l.imps).filter((i) => i.tier === 'boss' || i.tier === 'miniboss').map((i) => `${i.name} ${per((l) => l.bosses[i.id] ?? 0)}`).join(', '));
+console.log(`Dives per player: ${per((l) => l.objectives.dives)}, surfaced ${per((l) => l.objectives.surfaced)}, blackouts ${per((l) => l.objectives.blackouts)}, charted finds ${per((l) => l.objectives.finds)}`);
 console.log(`Toy orders finished: ${per((l) => l.objectives.orders)}. Sleigh runs: ${per((l) => l.objectives.runs)}, launched: ${per((l) => l.objectives.launches)}`);
 
 const badgeCounts = logs.map((l) => Object.keys(l.badges).length);
