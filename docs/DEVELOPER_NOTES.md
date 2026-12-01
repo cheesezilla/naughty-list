@@ -59,6 +59,7 @@ Original review copy: https://claude.ai/artifact/VRKBh16CBkcZuN8FiqeWn9 (this fi
 | Cinderhoof's rare drop, the Steam Pearl (40% on a catch), and the Tidepool Pail, a sealed trap of the new water type Tide that players can craft from 3 pearls but not use until the rank 5 Tide area is built | Done | this PR |
 | Hunter profiles: tap a hunter on the Hunters page to see their rank, guild badge and level, trap loadout and current location | Done | this PR |
 | Act II expansion (eddy, 30 Nov): the Rank 5 fork. Tide branch (Brine Shelf, Thermal Vents) and Carol branch (Chime Gallery, Great Organ Spire) meet at the Sunken Bell-Vault (Rank 6), Ranks 6 and 7, five loop types (tidal cycle, pressure boiler, choir board, pipe board, resonator), Seals from boss keys, 5 new traps, 5 bases, 17 baits, 9 charms, 36 materials, 5 new boss/mini boss pairs, guild contracts for the new areas, SVG placeholder art for everything; Dual-Seal awakening is not built; see [Act II expansion](#act-ii-expansion-eddy-30-nov-2026-built-on-integration) | Built on `integration` | this PR |
+| Earned boss lures (eddy, 1 Dec): Scaldwick only comes to the Scalding Cinder-Lure (dropped at Critical Boil) armed at Critical Boil; Bellows and Cantor only to the Throat-Drop and Lozenge (Full Carols and Grand Performances, not sold or crafted); Ice-Anchors drop from Pip and commons (carry 5); lures fizzle out of phase; Boss Duel can't bypass a lure; see [Loops](#loops-srcenginephasests) | Built on `integration` | this PR |
 
 The server runs every hunt and saves each player in SQLite. To play locally, follow "Run it locally" below.
 
@@ -1511,15 +1512,17 @@ The Tidepool Pail (unsealed) is 8,500 power, between the Whirlpool Bell (6,000) 
 
 ### Pacing (eddy: runs at least twice as long as rank 5; at least 1,000 hunts per branch)
 
-Rank 6 needs 8,400,000 points and rank 7 19,500,000 (rank 5 is 217,000). Rank 5 takes about 1,700 hunts today, so each new rank has to take at least 3,400. The simulator now prints "Act II branches": hunts from reaching rank 5 to the Seal (both boss keys) and to every elf of both areas. Final run after the bait rework (12 players per profile, seed 1, Cheer and events on; ranks 6 and 7 stay at 8,400,000 and 19,500,000 points). Rank 5 to 6 now includes the whole Act II branch work. Medians:
+Rank 6 needs 8,400,000 points and rank 7 19,500,000 (rank 5 is 217,000). Rank 5 takes about 1,700 hunts today, so each new rank has to take at least 3,400. The simulator now prints "Act II branches": hunts from reaching rank 5 to the Seal (both boss keys) and to every elf of both areas. Ranks 6 and 7 stay at 8,400,000 and 19,500,000 points. Rank 5 to 6 includes the whole Act II branch work. Medians:
 
 | Profile (branch) | Rank 5 to 6 (median) | Rank 6 to 7 | Hunts to rank 7 | Seal from rank 5 |
 | --- | --- | --- | --- | --- |
-| Walkthrough (Tide) | 6,108 | 5,003 | about 12,600 | Tide 1,101 |
-| Speedrunner (Tide) | 6,434 | 4,980 | about 13,000 | Tide 1,157 |
-| Economist (Carol) | 4,167 | 5,281 | about 11,300 | Carol 2,215 |
-| Optimiser (Carol) | 3,801 | 5,246 | about 10,700 | Carol 1,088 |
-| Collector (both, earlier tuning pass) | 4,057 | 4,932 | about 10,600 | Tide 1,241, Carol 1,131 |
+| Walkthrough (Tide) | 6,150 | 5,220 | 12,624 | Tide 2,792 |
+| Speedrunner (Tide) | 6,361 | 5,166 | 13,214 | Tide 1,574 |
+| Economist (Carol) | 4,054 | 5,486 | 11,732 | Carol 1,461 |
+| Optimiser (Carol) | 3,832 | 5,551 | 11,324 | Carol 1,170 |
+| Collector (both) | 4,444 | 4,903 | 11,176 | Tide 2,682, Carol 2,942 |
+
+Latest run: earned boss lures (1 Dec, 6 players per profile, seed 1; Balance notes Report 29). Every branch median is over 1,000 hunts; the Tide branch spreads widely (walkthrough p10 722, p90 6,365) because each Cinder-Lure is one Scaldwick fight at about 7.5% with the Tidepool Pail. Every elf: 11,176 to 13,231 hunts by profile.
 
 Hunts to catch every elf (100% of portraits): the collector does it right after rank 7 (about 10,600 hunts before the final tuning); the other profiles work one branch only so they miss the other branch's boss. Bot changes: profiles commit to a branch (`collector` does both), ride Critical Boil when they want Scaldwick, work the Vault board until its boss is caught, craft Vents baits from Brine Shelf materials, pick the Vault stance with an uncaught elf, and use the Ice-Anchor and pipes on purpose. The sharpest tuning levers: the boss powers (the boss encore is 2x on Cantor and Maestro and half-speed on Brimwake so a player who already holds a key is not dragged back into a 15% fight), `grandAfter`, `need` and the `baitWeights`, and the rank 6 and 7 points.
 
@@ -1778,6 +1781,7 @@ To stay on a version or roll back, set the image line to `ghcr.io/cheesezilla/na
 
 | Date | PR | Change |
 | --- | --- | --- |
+| 2026-12-01 | this PR | **Earned boss lures (eddy).** New bait flag `lure` (draws only the elves that name it in `baitWeights`, fizzles when its boss can't come in the current phase), loot `phases`, material `carryCap`, `lureReady()` for the Hunt-screen warning and the bot. Scaldwick weight 0 and the Scalding Cinder-Lure (Critical Boil drops); Throat-Drop and Lozenge become lures (not sold, Lozenge recipe removed, Full Carol pays 1 Throat-Drop); new Chime Gallery push bait Mulled Clove Candy 5,000; Ice-Anchor material from Pip and commons, cap 5. Boss Duel needs the lure in lure-only areas. Simulator wants lure droppers and crafted-bait materials. Sim: Tide Seal 1,574 to 2,792 hunts from rank 5, Carol 1,170 to 1,461, every elf 11,176 to 13,231 (Report 29). Balance flags unchanged (51) |
 | 2026-11-30 | this PR | **Act II expansion (eddy).** Rank 5 fork (Tide: Brine Shelf and Thermal Vents; Carol: Chime Gallery and Great Organ Spire), the Sunken Bell-Vault at Rank 6, Ranks 6 and 7, five loop types in `src/engine/phases.ts`, Seals from boss keys (`requires.anyOf`), Cinderhoof drops the Glacier Crest, new traps, bases, baits, charms, materials and guild contracts, SVG placeholder art, sim archetype branches and an Act II branch report. Bait rework (eddy, 30 Nov): Chime Gallery and Spire bosses and mini bosses are drawn by higher-tier bait (`baitWeights`) instead of forced by the loop, won from Grand Performances (Full Carols) and Grand Scores (per-pipe Harmony Notes from Bass, Treble and Chime Pipe-Drops dropped by Spire commons); Thermal Vents baits are crafted from Brine Shelf materials plus gold (higher tide drops more); Pip and Lady Rime-Tide can drop strong baits and the Crusher parts; Tidepool Pail 8,500 power. Pacing: rank 5 to 6 about 3,800 to 6,400 hunts, 6 to 7 about 5,000 to 5,300, each branch about 1,100 to 2,200 hunts from rank 5 to its Seal. Dual-Seal awakening not built |
 | 2026-11-30 | this PR | **HQ and guild polish (eddy).** Nav tab and page renamed Workshop to HQ (route stays `workshop`). Each guild in `content/guilds.json` gets `tagline`, `story` and `why` (and a better `blurb`). First visit to a guild screen shows a welcome popup (`guilds.visited`, `POST /api/guild-visited`). Donate card moved to the top of each guild screen. Master collection moved from the Guild Hall to the Tinkers' screen. Benches are tabs (focused bench first). No game numbers changed |
 | 2026-11-30 | this PR | **Hunter profiles (eddy).** Tapping a hunter on the Hunters page opens `more/hunter/<name>`: rank hero, guild badge worn and level, current location, trap loadout (trap, bait, base, charm) and public totals. New `GET /api/hunters/:username` returns only public fields. No balance change |

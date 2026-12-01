@@ -399,6 +399,18 @@ function wantedElves(p: PlayerState): Map<string, number> {
   for (let depth = 0; depth < 3; depth++) {
     for (const id of [...out.keys()]) {
       const imp = data.imps.get(id)!;
+      // An area whose baits are all crafted (the Thermal Vents) needs their materials once the player has none left.
+      const home = content.locations.find((l) => l.imps.some((m) => m.id === id));
+      const everyday = (home?.baits ?? []).filter((b) => !itemOfKind(data, b, 'bait')?.lure);
+      if (everyday.length && everyday.every((b) => count(p, b) === 0 && itemOfKind(data, b, 'bait')?.price === null)) {
+        for (const b of everyday) {
+          const r = content.recipes.find((x) => x.output.item === b && x.rank <= p.rank);
+          for (const [ing, need] of Object.entries(r?.ingredients ?? {})) {
+            if (count(p, ing) >= need || data.items.get(ing)?.kind !== 'material') continue;
+            for (const locId of p.unlocked) for (const m of data.locations.get(locId)!.imps) if (m.loot?.some((l) => l.item === ing)) add(m.id, 0.5);
+          }
+        }
+      }
       for (const baitId of Object.keys(imp.baitWeights ?? {})) {
         if ((imp.baitWeights![baitId] ?? 0) <= 0) continue;
         // A boss lure is earned, not crafted: want the elves that drop it, or every common of an area whose loop pays it out.

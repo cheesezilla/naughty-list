@@ -515,6 +515,20 @@ Written for eddy. Findings and recommendations first, numbers second. Report 1 u
 
 **Standard game-length metrics (eddy, 27 Nov): every report states both.** (1) Median hunts to rank 5. (2) Hunts to catch every elf, 100% of the Naughty List portraits, Carol Loft and bosses included. The simulator prints both at the top of every run, with the mean, p10, p90 and the share of players who finish (cap 20,000 hunts, `--max-collect-hunts`).
 
+### Report 29: earned boss lures (6 players per profile, seed 1, Cheer and events on)
+
+eddy (1 Dec): bosses in the Tide and Carol branches are drawn by a lure you earn by hunting, and a lure draws only its boss. Changes: Scaldwick weight 1.2 to 0, drawn only by the Scalding Cinder-Lure armed at Critical Boil (drops from catches at Critical Boil: commons 5%, two rares 25%, Barnaby 50%); Bellows and Cantor only by the Spiced Throat-Drop (1 per Full Carol, was 3; phase rares 1, was 2) and the Silver-Tongue Lozenge (Grand Performances only, the recipe is gone); the Gallery's shop push bait is the new Mulled Clove Candy (5,000); Ice-Anchors drop from Pip (always) and commons (2%) with a carry cap of 5 instead of costing a Sea-Salt Crystal. Bot changes: it wants the elves that drop a lure (or the commons of a board that pays one), goes back to an area whose baits are all crafted for their materials, only arms a lure when `lureReady`, and swaps a lure that would fizzle.
+
+| Profile (branch) | Rank 5 to 6 | Rank 6 to 7 | To rank 7 | Seal from rank 5 (median, p10 to p90) | Every elf |
+| --- | --- | --- | --- | --- | --- |
+| Walkthrough (Tide) | 6,150 | 5,220 | 12,624 | Tide 2,792 (722 to 6,365) | 12,415 (5 of 6) |
+| Speedrunner (Tide) | 6,361 | 5,166 | 13,214 | Tide 1,574 (794 to 2,224) | 13,231 |
+| Economist (Carol) | 4,054 | 5,486 | 11,732 | Carol 1,461 (885 to 2,000) | 11,732 |
+| Optimiser (Carol) | 3,832 | 5,551 | 11,324 | Carol 1,170 (590 to 2,724) | 11,249 (5 of 6) |
+| Collector (both) | 4,444 | 4,903 | 11,176 | Tide 2,682, Carol 2,942 | 11,176 |
+
+Findings: every branch median is now over eddy's 1,000-hunt floor (Report 28: Tide 1,101 and 1,157, Carol 2,215 and 1,088). The Tide branch got longer and much more spread out: Scaldwick is about 7.5% per lure with the Tidepool Pail, and a lure is about 1 in 15 Critical Boil catches, so unlucky players need many trips (walkthrough p90 6,365). Levers if that is too swingy: the Cinder-Lure drop chance, Scaldwick's power (150,000), or letting the bot build the Bathysphere Crusher first. The Carol branch got a little faster for the economist (lures make every Cantor try a real fight). The missing elves at the cap (Hammerhand, Antler Ripper, Maestro, Drowned Carillonneur, one player each) are the usual single-player stragglers, not lure-related. `npm run balance`: still 51 flags, no flag changed; the Gallery's push row now uses the Mulled Clove Candy and the lures show as zero-cost baits.
+
 ### Report 28: Act II expansion (6 players per profile, seed 1, Cheer and events on)
 
 New content: the Rank 5 Tide and Carol branches, the Sunken Bell-Vault, Ranks 6 (8,400,000 points) and 7 (19,500,000). eddy's targets: each new rank at least twice the length of rank 5 (about 3,400 hunts) and at least 1,000 hunts from rank 5 to finish a branch. Median hunts. Rework note (30 Nov): the Chime Gallery and Spire bosses are now drawn by bait and the Vents baits are crafted from Brine Shelf materials, so the loop no longer forces them; tuned with `grandAfter` 26, pipe `need` 52, Grand Performance 4 Lozenges, Grand Score 4 Tarts, boss bait weight 12, Pail 8,500, Crusher drops 15 to 20%. 12 players per profile, seed 1. Final numbers:
