@@ -184,8 +184,8 @@ Rank depends on points only (earned from catches). Points needed grow about 4× 
 | 3    | **Hex Tracker**  | 12,000        |
 | 4    | **Frost Warden** | 46,000        |
 | 5    | **Yule Marshal** | 217,000       |
-| 6    | **Bell-Warden**  | 8,400,000     |
-| 7    | **Abyssal Marshal** | 19,500,000 |
+| 6    | **Bell-Warden**  | 30,000,000     |
+| 7    | **Abyssal Marshal** | 100,000,000 |
 
 ## Traps
 
