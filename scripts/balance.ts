@@ -39,8 +39,18 @@ const pp = (x: number) => `${x >= 0 ? '+' : ''}${(x * 100).toFixed(1)}`;
 const impName = (id: string) => data.imps.get(id)?.name ?? id;
 const locOf = (id: string) => data.locations.get(id)!;
 
+/**
+ * Act II loops lift every elf's power in a phase (`fx[phase].impPower`: the tide, the pressure, the billing, the dive depth).
+ * An elf that only comes in some phases is judged in the gentlest of them; the rest are judged at the loop's start (no lift).
+ */
+const phaseLift = (imp: Imp, loc: Location): number => {
+  const fx = (loc.objective as { fx?: Record<string, { impPower?: number }> } | undefined)?.fx;
+  if (!fx || !imp.phases?.length) return 1;
+  return Math.min(...imp.phases.map((p) => fx[p]?.impPower ?? 1));
+};
+
 const rateOf = (s: Setup, imp: Imp, loc: Location): number =>
-  catchChance(setupStats(content, { ...s, bait: null }, loc), imp, content.constants.catchCap, luckFactor(content.constants, imp));
+  catchChance(setupStats(content, { ...s, bait: null }, loc), { ...imp, power: imp.power * phaseLift(imp, loc) }, content.constants.catchCap, luckFactor(content.constants, imp));
 
 const allTraps = I.traps.map((t) => t.id);
 const allBases = I.bases.map((b) => b.id);
@@ -596,6 +606,70 @@ if (content.guilds) {
     }
   }
   table(['Area', 'Push bait', 'Bait gold', 'Gold per hunt (Recommended)', 'Net, no guild', 'Net, Provisioners 10', 'Status'], prow);
+}
+
+// ---- 9. Act II trap ladders: minion catch rate per area, phase and trap ------------------------------------------------
+h('### 9. Act II trap ladders: commons catch rate by phase');
+out.push('Every trap of a line against the area\'s commons (weighted by encounter weight) in every phase, with the area\'s loop applied: the imp power lift of the tide, pressure band, billing or dive depth, and the Starlight dive bonus. Gear is the trap on the line\'s base for that area (see `ladder` in thresholds.json), no charm, so the only thing that changes down a row is the trap. Rules (eddy, 1 Dec): each step up the ladder must add at least `minGap` points on commons, and every trap must catch less as the loop climbs (tide, pressure, billing, depth). A tier with two traps (the two route lamps) is judged by its weaker and stronger trap.', '');
+{
+  const L = T.ladder as { minGap: number; lines: { id: string; name: string; tiers: string[][]; areas: { area: string; base: string }[] }[] };
+  if (L) {
+    const phaseKeys = (loc: Location): { key: string; label: string }[] => {
+      const o = loc.objective as any;
+      if (!o) return [{ key: '', label: 'always' }];
+      if (o.type === 'tidal_cycle') return o.phases.map((p: any) => ({ key: p.id, label: p.name }));
+      if (o.type === 'pressure_boiler') return o.bands.map((p: any) => ({ key: p.id, label: p.name }));
+      if (o.type === 'setlist') return o.billings.map((p: any) => ({ key: p.id, label: p.name }));
+      if (o.type === 'dive') return Array.from({ length: o.maxDepth }, (_, i) => ({ key: `d${i + 1}`, label: `Depth ${i + 1}` }));
+      return [{ key: '', label: 'Gallery' }];
+    };
+    const fxAt = (loc: Location, key: string, type: string | null) => {
+      const o = loc.objective as any; const f = o?.fx ?? {};
+      const keys = o?.type === 'dive' ? ['diving', key] : key ? [key] : [];
+      let impPower = 1, power = 1;
+      for (const k of keys) { const x = f[k] ?? {}; impPower *= x.impPower ?? 1; if (!x.onlyType || x.onlyType === type) power *= x.power ?? 1; }
+      return { impPower, power };
+    };
+    const ladderRate = (loc: Location, trap: string, base: string, key: string, charm: string | null) => {
+      const st = setupStats(content, { trap, base, bait: null, charm }, loc);
+      const f = fxAt(loc, key, st.type);
+      const cs = loc.imps.filter((i) => i.tier === 'common');
+      const w = cs.reduce((n, i) => n + i.weight, 0) || 1;
+      return cs.reduce((n, i) => n + (i.weight / w) * catchChance({ ...st, power: st.power * f.power }, { ...i, power: i.power * f.impPower }, content.constants.catchCap, luckFactor(content.constants, i)), 0);
+    };
+    for (const withCharm of [false, true]) {
+      const charm = withCharm ? (T.ladder.charm as string) : null;
+      if (withCharm) out.push('', `With the ${name(charm)} (the Recommended charm), for reference. Only the no-charm table is flagged.`, '');
+      const rows: string[][] = [];
+      for (const line of L.lines) for (const a of line.areas) {
+        const loc = locOf(a.area);
+        const flat = line.tiers.flat();
+        let prev: number[] | null = null;
+        for (const ph of phaseKeys(loc)) {
+          const r = Object.fromEntries(flat.map((t) => [t, ladderRate(loc, t, a.base, ph.key, charm)])) as Record<string, number>;
+          const tierMin = line.tiers.map((t) => Math.min(...t.map((x) => r[x]!)));
+          const tierMax = line.tiers.map((t) => Math.max(...t.map((x) => r[x]!)));
+          const gaps = tierMin.slice(1).map((m, i) => m - tierMax[i]!);
+          const worst = Math.min(...gaps);
+          const status = worst * 100 + 1e-9 >= L.minGap ? 'ok' : 'GAP';
+          rows.push([line.name, loc.name, ph.label, ...flat.map((t) => pc(r[t]!)), gaps.map((g) => pp(g)).join(' / '), status]);
+          if (!withCharm) {
+            if (status !== 'ok') warn('ladder-gap', `${loc.name} (${ph.label})`, `${line.name}: the closest two steps are only ${pp(worst)} points apart on commons (${flat.map((t) => `${name(t)} ${pc(r[t]!)}`).join(', ')}); each step should add at least ${L.minGap}.`);
+            if (prev) for (const t of flat) if (r[t]! > prev[flat.indexOf(t)]! + 1e-9) warn('ladder-climb', `${loc.name} (${ph.label})`, `${name(t)} catches commons more easily (${pc(r[t]!)}) than in the phase before (${pc(prev[flat.indexOf(t)]!)}): difficulty should climb with the loop.`);
+            prev = flat.map((t) => r[t]!);
+          }
+        }
+      }
+      const head = ['Line', 'Area', 'Phase', ...L.lines[0]!.tiers.flat().map(() => ''), 'Gaps (points)', 'Status'];
+      // One table per line keeps the trap columns honest.
+      for (const line of L.lines) {
+        const sub = rows.filter((r) => r[0] === line.name).map((r) => [r[1]!, r[2]!, ...r.slice(3, 3 + line.tiers.flat().length), r[r.length - 2]!, r[r.length - 1]!]);
+        out.push('', `**${line.name}**${withCharm ? ' with charm' : ''}`, '');
+        table(['Area', 'Phase', ...line.tiers.flat().map((t) => name(t)), 'Step gaps (points)', 'Status'], sub);
+      }
+      void head;
+    }
+  }
 }
 
 // ---- Flags --------------------------------------------------------------------------------------------------------
