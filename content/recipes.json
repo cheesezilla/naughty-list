@@ -22,7 +22,6 @@
   { "id": "frost_chime_cornet", "output": { "item": "frost_chime_cornet", "amount": 1 }, "ingredients": { "carol_horn": 1, "golden_tuning_fork": 3, "silver_resin": 12, "brass_clapper": 1 }, "gold": 100000, "rank": 5 },
   { "id": "sleigh_bell_carillon", "output": { "item": "sleigh_bell_carillon", "amount": 1 }, "ingredients": { "maestros_baton": 1, "resonant_lead_weight": 2, "chord_ruby": 1, "silver_organ_pipe": 1 }, "gold": 200000, "rank": 5 },
   { "id": "chime_bell_pedestal", "output": { "item": "chime_bell_pedestal", "amount": 1 }, "ingredients": { "wishing_star_pedestal": 1, "resonant_crystal": 2, "stained_glass_shard": 4 }, "gold": 90000, "rank": 5 },
-  { "id": "silver_tongue_lozenge_x3", "output": { "item": "silver_tongue_lozenge", "amount": 3 }, "ingredients": { "spiced_throat_drop": 6, "silver_resin": 10, "golden_tuning_fork": 2 }, "gold": 25000, "rank": 5 },
   { "id": "bass_pipe_bait_x10", "output": { "item": "bass_pipe_bait", "amount": 10 }, "ingredients": { "organ_reed": 4, "hymn_gumdrop": 4 }, "gold": 3000, "rank": 5 },
   { "id": "treble_pipe_bait_x10", "output": { "item": "treble_pipe_bait", "amount": 10 }, "ingredients": { "organ_reed": 4, "hymn_gumdrop": 4, "stained_glass_shard": 1 }, "gold": 3000, "rank": 5 },
   { "id": "chime_pipe_bait_x10", "output": { "item": "chime_pipe_bait", "amount": 10 }, "ingredients": { "organ_reed": 4, "hymn_gumdrop": 4, "crystal_tuning_fork": 1 }, "gold": 3000, "rank": 5 },

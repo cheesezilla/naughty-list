@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  count, freshPhaseState, hasKeys, isPhaseObjective, newPlayer, phaseAction, phaseAfterHunt, phaseWeights, travel, type PlayerState,
+  count, freshPhaseState, hasKeys, hunt, isPhaseObjective, lureReady, newPlayer, phaseAction, phaseAfterHunt, phaseWeights, seededRng, travel, type PlayerState,
 } from '../src/engine/index.js';
 import { content } from './helpers.js';
 
@@ -123,5 +123,77 @@ describe('Choir, organ and vault', () => {
     p.keys = o.seals.chime;
     expect(phaseAction(content, p, o, s, 'stance_sluice').ok).toBe(false);
     expect(phaseAction(content, p, o, s, 'stance_chime').ok).toBe(true);
+  });
+});
+
+describe('Earned boss lures and the Ice-Anchor', () => {
+  const vents = (pressure: number, bait: string, n = 5): PlayerState => {
+    const p = at('thermal_vents');
+    p.inventory[bait] = n;
+    p.setup.bait = bait;
+    p.objectives = { ...p.objectives, thermal_vents: { type: 'pressure_boiler', pressure, ventWait: 0, blowouts: 0 } };
+    return p;
+  };
+
+  it('draws only Scaldwick with the Cinder-Lure at Critical Boil', () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const r = hunt(content, vents(90, 'scalding_cinder_lure'), seededRng(seed));
+      expect(r.ok && r.entry.imp).toBe('chief_scaldwick');
+    }
+  });
+
+  it('fizzles the Cinder-Lure below Critical Boil: used up, an ordinary elf, no catch', () => {
+    const p = vents(10, 'scalding_cinder_lure');
+    expect(lureReady(content, p, 'thermal_vents', 'scalding_cinder_lure')).toBe(false);
+    expect(lureReady(content, vents(90, 'scalding_cinder_lure'), 'thermal_vents', 'scalding_cinder_lure')).toBe(true);
+    const r = hunt(content, p, seededRng(4));
+    if (!r.ok) throw new Error('hunt');
+    expect(r.entry.lureFizzled).toBe(true);
+    expect(r.entry.outcome).not.toBe('catch');
+    expect(r.entry.imp).not.toBe('chief_scaldwick');
+    expect(count(r.player, 'scalding_cinder_lure')).toBe(4);
+  });
+
+  it('never meets Scaldwick without his lure', () => {
+    for (let seed = 1; seed <= 200; seed++) {
+      const r = hunt(content, vents(90, 'spiced_kelp_chowder'), seededRng(seed));
+      expect(r.ok && r.entry.imp).not.toBe('chief_scaldwick');
+    }
+  });
+
+  it('drops the Cinder-Lure only from catches at Critical Boil', () => {
+    const forced = (pressure: number) => {
+      const p = vents(pressure, 'boiled_sea_biscuit', 50);
+      p.objectives!.thermal_vents = { ...(p.objectives!.thermal_vents as object), forced: 'valve_hisser' } as never;
+      const r = hunt(content, p, seededRng(2), 0, { reward: 1, odds: true });
+      if (!r.ok) throw new Error('hunt');
+      return r.entry.loot.some((l) => l.item === 'scalding_cinder_lure');
+    };
+    expect(forced(10)).toBe(false);
+    expect(forced(90)).toBe(true);
+  });
+
+  it('draws only the right Chime Gallery elf with each lure', () => {
+    for (const [bait, boss] of [['spiced_throat_drop', 'bell_ringer_bellows'], ['silver_tongue_lozenge', 'cantor_frostnote']] as const) {
+      for (let seed = 1; seed <= 10; seed++) {
+        const p = at('chime_gallery');
+        p.inventory[bait] = 3;
+        p.setup.bait = bait;
+        const r = hunt(content, p, seededRng(seed));
+        expect(r.ok && r.entry.imp).toBe(boss);
+      }
+    }
+  });
+
+  it('gives Ice-Anchors from Pip up to the carry cap of 5', () => {
+    const p = at('brine_shelf');
+    p.inventory.salted_minnow_drop = 10;
+    p.setup.bait = 'salted_minnow_drop';
+    p.inventory.ice_anchor = 4;
+    p.objectives = { ...p.objectives, brine_shelf: { type: 'tidal_cycle', step: 9, anchor: 0, cycles: 0, forced: 'squall_caller_pip' } };
+    const r = hunt(content, p, seededRng(1), 0, { reward: 1, odds: true });
+    if (!r.ok) throw new Error('hunt');
+    expect(r.entry.imp).toBe('squall_caller_pip');
+    expect(count(r.player, 'ice_anchor')).toBe(5);
   });
 });

@@ -47,6 +47,13 @@ export function activePhases(o: PhaseObjective, s: PhaseState): string[] {
   return [];
 }
 
+/** The phases the player's loop in this area is in right now (none outside an Act II loop). */
+export function currentPhases(p: PlayerState, location: Location): string[] {
+  const o = location.objective;
+  const s = p.objectives?.[location.id] as PhaseState | undefined;
+  return isPhaseObjective(o) && s && s.type === o.type ? activePhases(o, s) : [];
+}
+
 /** Keys of the fx table that apply now: the active phases, lit Voices, or a running Resonance. */
 function fxKeys(o: PhaseObjective, s: PhaseState): string[] {
   if (o.type === 'choir_board' && s.type === 'choir_board') return s.lit;

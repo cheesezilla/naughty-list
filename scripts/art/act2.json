@@ -336,10 +336,17 @@
   },
   {
    "slot": "baits",
+   "id": "mulled_clove_candy",
+   "name": "Mulled Clove Candy",
+   "type": null,
+   "look": "A clove candy simmered in mulled cider. The Gallery's push bait."
+  },
+  {
+   "slot": "baits",
    "id": "spiced_throat_drop",
    "name": "Spiced Throat-Drop",
    "type": null,
-   "look": "A spiced drop that every choir elf keeps for the hard notes. Pricey, and it draws the Gallery's rares."
+   "look": "Boss lure. A spiced drop the Bell-Ringer cannot resist. Won from Full Carols."
   },
   {
    "slot": "baits",
@@ -367,7 +374,14 @@
    "id": "silver_tongue_lozenge",
    "name": "Silver-Tongue Lozenge",
    "type": null,
-   "look": "A silvered lozenge that draws the Cantor and the Bell-Ringer. Won by Grand Performances."
+   "look": "Boss lure. A silvered lozenge that coaxes the Cantor down. Won from Grand Performances."
+  },
+  {
+   "slot": "baits",
+   "id": "scalding_cinder_lure",
+   "name": "Scalding Cinder-Lure",
+   "type": null,
+   "look": "Boss lure. A cinder still glowing from Scaldwick's boiler."
   },
   {
    "slot": "baits",
@@ -478,7 +492,13 @@
    "slot": "materials",
    "id": "sea_salt_crystal",
    "name": "Sea-Salt Crystal",
-   "look": "A crystal of sea salt. Spend one to drop the Ice-Anchor."
+   "look": "A crystal of sea salt, crafted into Thermal Vents baits."
+  },
+  {
+   "slot": "materials",
+   "id": "ice_anchor",
+   "name": "Ice-Anchor",
+   "look": "An anchor of sea ice that holds the tide."
   },
   {
    "slot": "materials",

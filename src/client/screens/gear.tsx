@@ -34,7 +34,8 @@ export function itemStats(item: AnyItem, exact: boolean): string {
     if (item.kind === 'base' && item.goodFor) bits.push(item.goodFor);
     if (item.kind === 'base' && item.affinity) bits.push(`+${pct(item.affinity.powerBonus)} power with ${item.affinity.types.map((t) => TYPE_NAME[t]).join(' or ')} traps`);
   } else if (item.kind === 'bait') {
-    bits.push(`Allure ${al(item.allure)}`);
+    if (item.lure) bits.push('Boss lure: draws only its boss');
+    else bits.push(`Allure ${al(item.allure)}`);
     if (item.rareMultiplier) bits.push(`rares ×${item.rareMultiplier}`);
   } else if (item.kind === 'charm') {
     if (item.luck) bits.push(`+${item.luck} luck`);
@@ -57,7 +58,8 @@ export function itemStatRows(item: AnyItem, exact: boolean): [string, string][] 
     if (item.kind === 'base' && item.goodFor) rows.push(['Good for', item.goodFor]);
     if (item.kind === 'base' && item.affinity) rows.push(['Affinity', `+${pct(item.affinity.powerBonus)} power with ${item.affinity.types.map((t) => TYPE_NAME[t]).join(' or ')} traps`]);
   } else if (item.kind === 'bait') {
-    rows.push(['Allure', al(item.allure)]);
+    if (item.lure) rows.push(['Boss lure', 'Draws only its boss']);
+    else rows.push(['Allure', al(item.allure)]);
     if (item.rareMultiplier) rows.push(['Rares', `×${item.rareMultiplier}`]);
   } else if (item.kind === 'charm') {
     if (item.luck) rows.push(['Luck', `+${item.luck}`]);

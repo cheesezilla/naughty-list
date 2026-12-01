@@ -64,7 +64,7 @@
     "brine_shelf": {
       "intro": "When Cinderhoof fell, its brimstone embers melted a shaft through the glacier and opened a hidden sea beneath the Pole. This is its first shelf: half-frozen brine where hexed sea elves skate on slush and the tide turns every twelve hunts.",
       "hint": [
-        "Spend Sea-Salt Crystals to drop the Ice-Anchor and hold the tide for 5 hunts.",
+        "Drop an Ice-Anchor to hold the tide 5 hunts. Pip always drops one, commons sometimes do. Carry up to 5.",
         "Low tide: Tidepool Mimic. Rising: Lantern-Jelly Herald. High tide: Rime-Shark Skiff, Pip and Lady Rime-Tide.",
         "Catch Lady Rime-Tide for the Glacier Rudder Key, the first half of the Tide Seal.",
         "Craft the Bathysphere Crusher from her Ice-Core and Pip's Frozen Conch."
@@ -74,7 +74,7 @@
       "intro": "Down the shaft, the glacier's heart is a boiling grotto of brass steam-pipes. Scrinch's engineers stoke it to the brink, and every hunt makes the pressure climb. Vent it, ride it, or blow out.",
       "hint": [
         "Pressure rises with every hunt. Tap Vent steam to drop it by 25 (then it cools for a few hunts).",
-        "Pressurized (40+) pays more and draws rares. Critical Boil (80+) pays the most and calls Chief Scaldwick.",
+        "Critical Boil (80+) pays most. Its elves may drop a Cinder-Lure: arm it there to call Chief Scaldwick.",
         "A miss past 100 is a Blowout: Pressure falls to 20 and the grotto takes gold.",
         "Catch Chief Scaldwick for the Boiler-Valve Key, the second half of the Tide Seal."
       ]
@@ -84,7 +84,7 @@
       "hint": [
         "Strings, Bell and Brass Voices are lit by the three commons. Any rare lights Vocal, or the dark one.",
         "Each lit Voice pays a bonus. Misses never put a Voice out.",
-        "A Full Carol pays a gift and calls Bell-Ringer Bellows. Three Full Carols call Cantor Frostnote.",
+        "A Full Carol earns a Throat-Drop (calls Bellows). A Grand Performance earns Lozenges (call Cantor).",
         "Catch Cantor Frostnote for the Chime-Master's Key, the first half of the Carol Seal."
       ]
     },

@@ -2,7 +2,7 @@ import type { Boon, Content, Imp } from '../content/schema.js';
 import { gameData, itemOfKind } from './data.js';
 import { isPushing, type Mods } from './mods.js';
 import { duelStake } from './objectives.js';
-import { bump, type ActionResult, type PlayerState } from './player.js';
+import { bump, count, type ActionResult, type PlayerState } from './player.js';
 import { trustPerks } from './trust.js';
 import { guildPerks, guildsOf } from './guilds.js';
 import { pickWeighted, type Rng } from './rng.js';
@@ -103,7 +103,9 @@ export function tickBoons(p: PlayerState): void {
 /** Boons that can be drawn right now: Boss Duel needs a boss in the current location, is not already in play and is not cooling down. */
 function eligible(content: Content, p: PlayerState): Boon[] {
   const loc = gameData(content).locations.get(p.location);
-  const hasBoss = !!loc?.imps.some((i) => i.tier === 'boss');
+  // A boss that only comes to its lure can only be duelled by a player holding that lure.
+  const boss = loc?.imps.find((i) => i.tier === 'boss');
+  const hasBoss = !!boss && (boss.weight > 0 || !boss.baitWeights || Object.keys(boss.baitWeights).some((b) => count(p, b) > 0));
   const last = p.tally?.bossDuelHunt;
   return content.boons.filter((b) => {
     if (b.id === p.cheer?.lastPicked) return false;

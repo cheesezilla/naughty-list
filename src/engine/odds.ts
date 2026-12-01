@@ -77,7 +77,8 @@ export function impWeights(data: GameData, location: Location, baitId: string | 
   const bait = itemOfKind(data, baitId, 'bait');
   const rare = bait?.rareMultiplier ?? 1;
   return location.imps.map((imp) => {
-    const w = (baitId ? imp.baitWeights?.[baitId] : undefined) ?? imp.weight;
+    // A boss lure draws only the elves that name it; everything else stays away.
+    const w = (baitId ? imp.baitWeights?.[baitId] : undefined) ?? (bait?.lure ? 0 : imp.weight);
     if (imp.tier === 'common') return w;
     const a = imp.tier === 'uncommon' ? 1 : allure;
     return w * rare * a;
