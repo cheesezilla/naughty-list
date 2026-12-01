@@ -369,7 +369,7 @@ describe('economy reset', () => {
 
   it('caps gold and points once, never lowers rank, and leaves everything else alone', () => {
     const s = new Store(':memory:');
-    const rich = make(s, 'rich', 5, 900_000, 5_000_000);
+    const rich = make(s, 'rich', 5, 900_000, 40_000_000);
     const mid = make(s, 'mid', 3, 100, 13_000);
     const four = make(s, 'four', 4, 99_999, 200_000);
     s.addFeedback(rich, 'rich', 'keep me', 2);
