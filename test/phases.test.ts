@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  count, freshPhaseState, hasKeys, hunt, isPhaseObjective, lureReady, newPlayer, phaseAction, phaseAfterHunt, phaseWeights, seededRng, travel, type PlayerState,
+  count, freshPhaseState, hasKeys, hunt, isPhaseObjective, lureReady, newPlayer, phaseAction, phaseAfterHunt, phaseFx, phaseWeights, seededRng, travel, type PlayerState,
 } from '../src/engine/index.js';
 import { content } from './helpers.js';
 
@@ -85,7 +85,7 @@ describe('Pressure boiler', () => {
   });
 });
 
-describe('Choir, organ and vault', () => {
+describe('Choir, setlist and vault', () => {
   it('lights the four Voices into a Full Carol that pays a gift', () => {
     const o = objective('chime_gallery') as Extract<ReturnType<typeof objective>, { type: 'choir_board' }>;
     const p = at('chime_gallery');
@@ -99,17 +99,126 @@ describe('Choir, organ and vault', () => {
     expect(s.lit).toEqual([]);
     expect(p.gold).toBe(gold + o.gift.gold);
   });
-  it('rings a Grand Chord when all three pipes catch in a cycle', () => {
-    const o = objective('great_organ_spire') as Extract<ReturnType<typeof objective>, { type: 'pipe_board' }>;
-    const p = at('great_organ_spire');
-    const s = freshPhaseState(o);
-    if (s.type !== 'pipe_board') throw new Error('state');
-    for (const pipe of ['bass', 'treble', 'chime']) {
-      s.pipe = pipe as 'bass';
-      phaseAfterHunt(content, p, loc('great_organ_spire'), o, s, imp('great_organ_spire', 'pedal_stomper'), true, fx, result());
-    }
-    expect(s.chords).toBe(1);
-    expect(s.resonance).toBeGreaterThan(0);
+  describe('Snowlight Playhouse setlist', () => {
+    type Setlist = Extract<ReturnType<typeof objective>, { type: 'setlist' }>;
+    const stage = () => {
+      const o = objective('snowlight_playhouse') as Setlist;
+      const p = at('snowlight_playhouse');
+      const s = freshPhaseState(o);
+      if (s.type !== 'setlist') throw new Error('state');
+      return { o, p, s };
+    };
+    const play = (p: PlayerState, o: Setlist, s: ReturnType<typeof stage>['s'], caught: boolean, id = 'curtain_climber') => {
+      const out = result();
+      phaseAfterHunt(content, p, loc('snowlight_playhouse'), o, s, imp('snowlight_playhouse', id), caught, fx, out);
+      return out;
+    };
+    const perform = (p: PlayerState, o: Setlist, s: ReturnType<typeof stage>['s'], verses: string[]) => {
+      for (const v of verses) { p.inventory[v] = (p.inventory[v] ?? 0) + 1; expect(phaseAction(content, p, o, s, `slot:${v}` as 'perform').ok).toBe(true); }
+      return phaseAction(content, p, o, s, 'perform');
+    };
+
+    it('limits the setlist to the slots of the billing and to the cards held', () => {
+      const { o, p, s } = stage();
+      p.inventory.verse_jig = 1;
+      expect(phaseAction(content, p, o, s, 'slot:verse_jig').ok).toBe(true);
+      expect(phaseAction(content, p, o, s, 'slot:verse_jig').ok).toBe(false);
+      p.inventory.verse_jig = 9;
+      for (let i = 0; i < 3; i++) phaseAction(content, p, o, s, 'slot:verse_jig');
+      expect(s.slots).toHaveLength(4);
+      expect(phaseAction(content, p, o, s, 'slot:verse_jig').ok).toBe(false);
+      expect(phaseAction(content, p, o, s, 'unslot:0').ok).toBe(true);
+      expect(s.slots).toHaveLength(3);
+    });
+
+    it('performs verses in order, using the cards up and gating elves by billing', () => {
+      const { o, p, s } = stage();
+      expect(perform(p, o, s, ['verse_jig', 'verse_lullaby']).ok).toBe(true);
+      expect(s.show?.cur).toBe('verse_jig');
+      expect(s.show?.left).toBe(2);
+      expect(count(p, 'verse_jig')).toBe(0);
+      expect(s.slots).toEqual([]);
+      for (let i = 0; i < 2; i++) play(p, o, s, true);
+      expect(s.show?.cur).toBe('verse_lullaby');
+      expect(s.applause).toBe(2);
+      // The Opening Act has no Cherub or Seraph yet.
+      p.objectives = { snowlight_playhouse: s };
+      const w = phaseWeights(p, loc('snowlight_playhouse'), loc('snowlight_playhouse').imps.map((i) => i.weight));
+      const at_ = (id: string) => w[loc('snowlight_playhouse').imps.findIndex((i) => i.id === id)]!;
+      expect(at_('trapdoor_tumbler')).toBeGreaterThan(0);
+      expect(at_('curtain_call_cherub')).toBe(0);
+      expect(at_('marquee_seraph')).toBe(0);
+    });
+
+    it('pays a Cue Card for enough flawless verses, and nothing for a poor show', () => {
+      const { o, p, s } = stage();
+      perform(p, o, s, ['verse_jig', 'verse_jig', 'verse_jig', 'verse_jig']);
+      for (let i = 0; i < 12; i++) play(p, o, s, true);
+      expect(s.show).toBeNull();
+      expect(count(p, o.cue)).toBe(1);
+      expect(count(p, o.invite)).toBe(0);
+      expect(s.clean).toBe(1);
+      // One escape in the first verse: three flawless verses are still enough.
+      perform(p, o, s, ['verse_jig', 'verse_jig', 'verse_jig', 'verse_jig']);
+      play(p, o, s, false);
+      for (let i = 0; i < 9; i++) play(p, o, s, true);
+      expect(s.show).toBeNull();
+      expect(count(p, o.cue)).toBe(2);
+      // Two escapes: only two flawless verses.
+      perform(p, o, s, ['verse_jig', 'verse_jig', 'verse_jig', 'verse_jig']);
+      play(p, o, s, false); play(p, o, s, false);
+      for (let i = 0; i < 6; i++) play(p, o, s, true);
+      expect(s.show).toBeNull();
+      expect(count(p, o.cue)).toBe(2);
+    });
+
+    it('pays an Invitation only at the top billing with enough flawless verses', () => {
+      const { o, p, s } = stage();
+      s.applause = o.billings.at(-1)!.from;
+      perform(p, o, s, ['verse_jig', 'verse_jig', 'verse_jig', 'verse_jig', 'verse_jig', 'verse_jig']);
+      while (s.show) play(p, o, s, true);
+      expect(count(p, o.cue)).toBe(1);
+      expect(count(p, o.invite)).toBe(1);
+    });
+
+    it('lets Overture double the next verse, Round repeat it and Encore replay a clean show', () => {
+      const { o, p, s } = stage();
+      perform(p, o, s, ['verse_overture', 'verse_lullaby', 'verse_round', 'verse_encore']);
+      expect(s.show?.cur).toBe('verse_lullaby');
+      expect(s.show?.left).toBe(4);
+      for (let i = 0; i < 4; i++) play(p, o, s, true);
+      expect(s.show?.cur).toBe('verse_lullaby');
+      expect(s.show?.left).toBe(2);
+      for (let i = 0; i < 2; i++) play(p, o, s, true);
+      // Encore: the whole show (Lullaby, Lullaby) plays once more.
+      expect(s.show?.encored).toBe(true);
+      expect(s.show?.cur).toBe('verse_lullaby');
+      let hunts = 0;
+      while (s.show) { play(p, o, s, true); hunts += 1; }
+      expect(hunts).toBe(4);
+    });
+
+    it('does not move the show for the mini boss or the boss', () => {
+      const { o, p, s } = stage();
+      perform(p, o, s, ['verse_jig']);
+      play(p, o, s, false, 'understudy_mumblesnow');
+      expect(s.show?.marred).toBe(false);
+      expect(s.show?.left).toBe(2);
+    });
+
+    it('raises power through a Crescendo and draws only its boss to the Invitation', () => {
+      const { o, p, s } = stage();
+      perform(p, o, s, ['verse_crescendo']);
+      p.objectives = { snowlight_playhouse: s };
+      play(p, o, s, true);
+      play(p, o, s, true);
+      expect(phaseFx(p, loc('snowlight_playhouse'), 'carol').power).toBeCloseTo(1.16);
+      p.inventory[o.invite] = 1;
+      p.setup.bait = o.invite;
+      expect(lureReady(content, p, 'snowlight_playhouse', o.invite)).toBe(true);
+      const w = phaseWeights(p, loc('snowlight_playhouse'), loc('snowlight_playhouse').imps.map((i) => i.id === o.boss ? 1 : 0));
+      expect(w[loc('snowlight_playhouse').imps.findIndex((i) => i.id === o.boss)]).toBeGreaterThan(0);
+    });
   });
 });
 

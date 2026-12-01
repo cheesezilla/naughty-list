@@ -387,7 +387,12 @@ export async function buildApp(opts: AppOptions): Promise<FastifyInstance> {
       const action = str(b.action);
       if (!isObjectiveAction(action)) return { ok: false, error: 'Unknown action.' };
       return objectiveAction(content, p, action as ObjectiveAction, rng);
-    }, (_before, after, b) => ({ type: 'objective', location: after.location, action: str(b.action) as ObjectiveAction })));
+    }, (_before, after, b) => {
+      const action = str(b.action);
+      // Planning a setlist (adding or removing a verse) is not worth a journal row; performing or cancelling a show is.
+      if (action.startsWith('slot:') || action.startsWith('unslot:') || action === 'clear_setlist') return null;
+      return { type: 'objective', location: after.location, action: action as 'perform' };
+    }));
     // Cheer Meter: draw (cash in), hold (Overcharge), reroll and pick. Only a pick is logged.
     game.post('/api/cheer', playerAction((p, b) => {
       const action = str(b.action);

@@ -12,7 +12,7 @@ Everything about the game for players: every area, elf, item and rule, with a fu
   - [Toy Workshop](#toy-workshop)
   - [Reindeer Stables](#reindeer-stables)
   - [Carol Loft](#carol-loft)
-  - [Act II: the Under-Ice and the Frost-Chime Spire](#act-ii-the-under-ice-and-the-frost-chime-spire)
+  - [Act II: the Under-Ice and the Frost-Chime Gallery](#act-ii-the-under-ice-and-the-frost-chime-gallery)
 - [Elves and bosses](#elves-and-bosses)
 - [Ranks](#ranks)
 - [Traps](#traps)
@@ -102,7 +102,7 @@ The draughty attic above the Wrapping Room, where hexed carollers sing flat on p
 
 Elves: Tin Whistler, Hoarse Caroller, Mistletoe Mumbler, Silver Piper, Choirmaster Hollowvoice
 
-### Act II: the Under-Ice and the Frost-Chime Spire
+### Act II: the Under-Ice and the Frost-Chime Gallery
 
 Beating Cinderhoof drops the **Glacier Crest**, which opens a fork at Rank 5. Pick a branch (you can do both, in either order). Each branch has two areas, a rare-elf loop of its own, and a boss. Finishing a branch (the Tide route's Chief Scaldwick, or the Carol route's end boss) drops the **Sunken Bell Key**, which opens the Sunken Bell-Vault. The route you finished decides how you dive there, and finishing both gives the best dives.
 
@@ -111,7 +111,7 @@ Beating Cinderhoof drops the **Glacier Crest**, which opens a fork at Rank 5. Pi
 | Tide | The Brine Shelf | 5 · 15,000 | Tidal Cycle | Lady Rime-Tide, Glacier Rudder Key |
 | Tide | The Thermal Vents | 5 · 20,000 (after the Brine Shelf) | Pressure Boiler | Chief Scaldwick, Sunken Bell Key |
 | Carol | The Chime Gallery | 5 · 15,000 | Choir Board | Cantor Frostnote, Chime-Master's Key |
-| Carol | The Great Organ Spire | 5 · 20,000 (after the Chime Gallery) | Pipe Organ | Maestro Brimchime, Grand Organ Key |
+| Carol | The Snowlight Playhouse | 5 · 20,000 (after the Chime Gallery) | Setlist | Diva Glacianne, Sunken Bell Key |
 | Either | The Sunken Bell-Vault | 5 · 40,000 (with the Sunken Bell Key) | Dives | Admiral Brimwake, Soot-Iron Key |
 
 Each area has three commons, a rare that can drop a good material, a few phase-gated rares, a mini boss and a boss. Tide areas are home to Tide traps, Carol areas to Carol traps. Plan on well over a thousand hunts per branch and several thousand hunts for each of Ranks 6 and 7.
@@ -363,12 +363,12 @@ Start a run and get Readiness to 100 within 40 hunts. Common catches add 5, rare
 
 Every Act II area has a loop that decides which elves can come next. The Hunt screen shows it in a panel; the **Now prowling** line lists the elves the current phase brings.
 
-**Boss lures.** Some Act II bosses never turn up on their own. You earn their **lure** by hunting in the area (it is never sold), and a lure draws only its boss, so each one is a single boss fight. The item card says *Boss lure*. Today: the Scalding Cinder-Lure (Chief Scaldwick), the Spiced Throat-Drop (Bell-Ringer Bellows) and the Silver-Tongue Lozenge (Cantor Frostnote).
+**Boss lures.** Some Act II bosses never turn up on their own. You earn their **lure** by hunting in the area (it is never sold), and a lure draws only its boss, so each one is a single boss fight. The item card says *Boss lure*. Today: the Scalding Cinder-Lure (Chief Scaldwick), the Spiced Throat-Drop (Bell-Ringer Bellows), the Silver-Tongue Lozenge (Cantor Frostnote), the Prompter's Cue Card (Understudy Mumblesnow) and the Royal Command Invitation (Diva Glacianne).
 
 - **Brine Shelf, Tidal Cycle.** The tide turns every hunt through Low, Rising and High Tide. Each tide brings its own rare, the mini boss Squall-Caller Pip and Lady Rime-Tide come at High Tide, and higher tides drop more materials. Sea-Salt Crystal and Frost Kelp from the Shelf are what you craft the Thermal Vents baits from; Pip and Lady Rime-Tide can drop strong baits and the Bathysphere Crusher parts. Drop an **Ice-Anchor** to hold the tide for 5 hunts. Anchors are not crafted: Squall-Caller Pip always drops one (two at High Tide, where every drop doubles) and commons drop one now and then. You can carry 5, so spend them: hold High Tide to hunt Pip and Lady Rime-Tide, or hold Rising for its rare.
 - **Thermal Vents, Pressure Boiler.** Pressure rises with every hunt (3 on a catch, 6 on an escape) through Simmering, Pressurized and Critical Boil. Higher bands pay more but make elves stronger. **Chief Scaldwick only comes to his lure:** any elf caught at Critical Boil may drop a **Scalding Cinder-Lure** (5% for commons, more for rares and Boil-Boss Barnaby). Arm it at Critical Boil and Scaldwick is the elf you meet. Armed below Critical Boil it fizzles: it is used up and the catch fails, and the Hunt screen warns you first. So the choice is how long to ride the steam without venting, at the risk of a blowout. **Vent** takes 25 off (5-hunt cooldown). An escape past 100 is a **blowout**: pressure drops to 20 and the grotto takes some gold.
 - **Chime Gallery, Choir Board.** Each common is a Voice (Strings, Bell, Brass) and a rare adds Vocal. Light all four for a **Full Carol** and a Choir Gift. Each Full Carol also pays a **Spiced Throat-Drop**, the lure for Bell-Ringer Bellows (the phase rares drop one too). 26 Full Carols are a **Grand Performance** that pays four **Silver-Tongue Lozenges**, the lure for Cantor Frostnote. Neither lure can be bought or crafted, and each draws only its own elf, so every lure is one fight. The Gallery's shop push bait for rares is now the **Mulled Clove Candy** (5,000 gold). After you have caught Cantor once, a Grand Performance takes twice as many Carols.
-- **Great Organ Spire, Pipe Organ.** Commons here drop Bass, Treble and Chime Pipe-Drops. Arm one and a catch earns Harmony Notes on that pipe; fill all three pipes for a **Grand Score** that pays Chord-Glazed Tarts, the bait that draws Maestro Brimchime. Catching on all three pipes in a cycle rings a **Grand Chord**: bonus notes and Resonance. You can also craft Pipe-Drops from Organ Reed and Hymn Gumdrops. After the first catch the encore needs twice the notes.
+- **Snowlight Playhouse, Setlist.** Elves drop **verse cards**: commons about 12% of the time, rares more. Before a show you fill your **setlist** with verses (4 slots at the Opening Act, 5 at the Supporting Act, 6 as Headliner) and press Perform. The verses play in the order you set, two or three hunts each, and are used up: Jig (gold x1.5), Lullaby (elves weaker), Hymn (luck x1.5), Ballad (rare elves twice as likely), Crescendo (power grows every hunt), Overture (doubles the next verse), Round (plays the last verse again) and Encore (plays the whole show again, if nothing has escaped). Every catch in a show earns **Applause**, which lifts you from Opening Act to Supporting Act to Headliner: stronger, richer elves and new rares at each step. An escape cuts the verse short and cancels any Encore. A verse played to the end with no escape is **flawless**: two flawless verses in a show pay a **Prompter's Cue Card**, which draws only Understudy Mumblesnow, and at Headliner three pay a **Royal Command Invitation**, which draws only Diva Glacianne. Lures are one fight each. Catch the Diva for the **Sunken Bell Key**. The Sleigh-Bell Carillon (Carol trap) is built from her Gilded Baton.
 - **Sunken Bell-Vault, Dives.** Starlight traps are at home here (power x1.25) and every elf is weak to Starlight. At the Landing you hunt normally (loot is thin). A **dive** gives you **air**, one per hunt, and runs in **legs** of 5 hunts, each one depth deeper. Deeper elves are stronger and pay more gold, points and rares. Before each leg you pick a node: **Reef** (gold x1.2, weaker elves), **Wreck** (loot x2, stronger elves; some are **charted** and hold a find), **Grotto** (rares), **Air Pocket** (extra air), **Current** (skips the leg for a little air) or, with both routes, a **Bell Chamber**. Loot found on a dive stays in your **dive bag** until you **surface** (between legs); if the air runs out you black out and lose part of the bag, and you must rest at the Landing (8 hunts after surfacing, 14 after a blackout) before the next dive. Reaching a depth unlocks it for good, and you can start a dive from any depth you have reached.
 - **Dive attunement.** The route you finished decides your dives: **Tide** (Chief Scaldwick) gives 40 air, free Currents and Tide traps +15% power but weaker Grottos; **Carol** gives 24 air, bigger Air Pockets, a look at the next leg, Grottos x2.5 and Carol traps Luck x1.25; **both routes** give 40 air, all of those perks, Bell Chamber nodes, a secret depth 6 and 75% of the bag kept on a blackout.
 - **Vault boss lures.** Admiral Undertow comes only to the **Brass Ship's Whistle**, found in a charted wreck at depth 2. Admiral Brimwake comes only to the **Admiral's Signal Flare**, made from the Tideline, Trench and Abyss Charts (charted wrecks at depths 3, 4 and 5); three charts make two flares.
@@ -387,9 +387,9 @@ To enter a new area you need **rank, gold fee and the boss key** of the area bef
 | Cookie Pantry    | none             | none                  | Wrapping Room (rank 2, 250 gold)      |
 | Wrapping Room    | Madame Shredwell | Gift-Tag Key          | Toy Workshop (rank 3, 1,500 gold)     |
 | Toy Workshop     | General Grimbolt | Cog Key               | Reindeer Stables (rank 4, 5,000 gold) |
-| Reindeer Stables | Cinderhoof       | Glacier Crest         | The Brine Shelf, Thermal Vents, Chime Gallery, Great Organ Spire (rank 5) |
+| Reindeer Stables | Cinderhoof       | Glacier Crest         | The Brine Shelf, Thermal Vents, Chime Gallery, Snowlight Playhouse (rank 5) |
 | Thermal Vents (Tide route) | Chief Scaldwick | Sunken Bell Key | Sunken Bell-Vault (rank 5, 40,000 gold) |
-| Carol route end boss (today Maestro Brimchime; Diva Glacianne once the Snowlight Playhouse lands) | the same Sunken Bell Key | Sunken Bell-Vault (rank 5, 40,000 gold) |
+| Carol route end boss (Diva Glacianne, Snowlight Playhouse) | Sunken Bell Key | Sunken Bell-Vault (rank 5, 40,000 gold) |
 
 ## Cheer Meter
 

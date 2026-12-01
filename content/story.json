@@ -88,13 +88,13 @@
         "Catch Cantor Frostnote for the Chime-Master's Key, the first half of the Carol Seal."
       ]
     },
-    "great_organ_spire": {
-      "intro": "The sky-pipe loft of Santa's great organ. Scrinch's choir-general has the pipes blasting brimstone chords over the Pole, and only a Carol trap can sing them down. Open one pipe at a time to change how you hunt.",
+    "snowlight_playhouse": {
+      "intro": "Santa's frozen theatre, still lit by snowlight. Scrinch's prima donna has taken the stage, and her chorus of hexed elves has taken the seats. Collect verse cards, set your list and perform: clean shows climb the bill.",
       "hint": [
-        "Open the Bass pipe for power, the Treble for luck and loot, or the Chime for Allure and rares.",
-        "Catches add Harmony Notes. Play all three pipes in one cycle for a Grand Chord: bonus Notes and Resonance.",
-        "At 12 Notes Maestro Brimchime answers the chord. Clockwork traps cannot touch him.",
-        "Catch him for the Grand Organ Key, the second half of the Carol Seal."
+        "Elves drop verse cards. Fill the Setlist and perform it: each verse plays a few hunts, then is used up.",
+        "Catches earn Applause and lift you up the bill, for more slots. Each verse played with no escape is flawless.",
+        "Flawless verses earn a Cue Card (calls Mumblesnow) and, as Headliner, an Invitation (calls Diva).",
+        "Catch Diva Glacianne for the Sunken Bell Key, the way down to the Sunken Bell-Vault."
       ]
     },
     "sunken_bell_vault": {
