@@ -789,6 +789,19 @@ function playObjective(p: PlayerState, rng: Rng, log: Log): PlayerState {
       if (target && s.anchor === 0 && count(p, o.anchorItem) > 0 && !(p.catches[target.id])) { const r = objectiveAction(content, p, 'anchor', rng); if (r.ok) p = r.player; }
     }
   }
+  // Snowlight Playhouse: when the hand fills the setlist, perform it (calming verses first, an Encore last). Otherwise keep hunting for cards.
+  if (s?.type === 'setlist' && !s.show) {
+    const o = loc.objective as Extract<NonNullable<typeof loc.objective>, { type: 'setlist' }>;
+    const slots = [...o.billings].reverse().find((b) => s.applause >= b.from)!.slots;
+    const order = ['verse_overture', 'verse_lullaby', 'verse_round', 'verse_hymn', 'verse_crescendo', 'verse_ballad', 'verse_jig', 'verse_encore'];
+    const have = order.flatMap((id) => Array<string>(Math.max(0, Math.floor(count(p, id)))).fill(id));
+    if (have.length >= slots) {
+      let q = p;
+      for (const id of have.slice(0, slots)) { const r = objectiveAction(content, q, `slot:${id}` as never, rng); if (r.ok) q = r.player; }
+      const r = objectiveAction(content, q, 'perform', rng);
+      if (r.ok) p = r.player;
+    }
+  }
   if (s?.type === 'dive') {
     const o = loc.objective as DiveObjective;
     if (attunementOf(o, p)) {
@@ -1292,7 +1305,7 @@ console.log('Boss key vs rank gate (key from the local boss, then the next area 
   });
 }
 console.log('Act II branches (hunts from reaching rank 5 to the Seal = both boss keys, and to every elf of both areas; eddy: each branch should take at least 1,000)');
-for (const [label, ids] of [['Tide', ['brine_shelf', 'thermal_vents']], ['Carol', ['chime_gallery', 'great_organ_spire']]] as const) {
+for (const [label, ids] of [['Tide', ['brine_shelf', 'thermal_vents']], ['Carol', ['chime_gallery', 'snowlight_playhouse']]] as const) {
   const locs = ids.map((id) => content.locations.find((l) => l.id === id)).filter((l): l is NonNullable<typeof l> => !!l);
   if (locs.length < 2) continue;
   const bosses = locs.map((l) => l.imps.find((m) => m.tier === 'boss')!.id);

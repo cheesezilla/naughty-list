@@ -98,7 +98,7 @@ export function TravelScreen() {
                 {needAfter && <small>Opens once you have unlocked the {needAfter.name}.</small>}
                 {!open && l.rank > player.rank && <small><b>Needs rank {rankName}</b> ({num((content.ranks[l.rank - 1]?.points ?? 0) - player.points)} more points).{needKey && !missingKey ? ` You already have the ${needKey.name}.` : ''}</small>}
                 {needKey && <small>{missingKey ? `Needs the ${needKey.name}: catch ${bossName} to get it.` : `${needKey.name} found.`}</small>}
-                {l.branch && <small><b>{l.branch === 'tide' ? 'Under-Ice (Tide branch)' : l.branch === 'carol' ? 'Frost-Chime Spire (Carol branch)' : 'The Sunken Bell-Vault (both branches meet)'}</b></small>}
+                {l.branch && <small><b>{l.branch === 'tide' ? 'Under-Ice (Tide branch)' : l.branch === 'carol' ? 'Frost-Chime Gallery (Carol branch)' : 'The Sunken Bell-Vault (both branches meet)'}</b></small>}
                 {seals.length > 0 && <small>{seals.map((x) => `${x.label} ${x.ok ? '✓' : '✗'}`).join(' · ')}: unlock with either Seal.</small>}
                 {l.requires && seals.length === 0 && !open && <small>{reqOk ? 'The Glacier Crest is yours.' : `Needs the ${keyName(l.requires.anyOf[0]![0]!)}: catch Cinderhoof to get it.`}</small>}
                 {l.requires && seals.length > 0 && !open && !reqOk && <small>A Seal is both boss keys of a branch: {l.requires.anyOf.map((set) => set.map(keyName).join(' + ')).join(', or ')}.</small>}

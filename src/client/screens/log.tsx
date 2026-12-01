@@ -150,6 +150,8 @@ export function eventText(ev: GameEvent, itemName: (id: string) => string, locNa
       if (ev.action.startsWith('dive_')) return <>Started a <b>dive</b> from depth {ev.action.slice(5)}</>;
       if (ev.action.startsWith('node_')) return <>Picked a <b>node</b> for the next leg</>;
       if (ev.action === 'surface') return <><b>Surfaced</b> with the salvage</>;
+      if (ev.action === 'perform') return <>Took the stage: a <b>show</b> begins</>;
+      if (ev.action === 'cancel_show') return <>Called off the <b>show</b></>;
       return ev.action === 'start_run' ? <>Started a <b>sleigh run</b></> : ev.action === 'abandon_run' ? <>Abandoned the <b>sleigh run</b></> : <>Took a <b>Rush order</b></>;
     }
     case 'travel': return <>Travelled to the <b>{locName(ev.location)}</b>{ev.unlockCost > 0 && ` and unlocked it for ${num(ev.unlockCost)} gold`}{ev.cheerReset && <> · the Cheer Meter starts fresh{ev.cheerReset.boons > 0 && ` and ${ev.cheerReset.boons === 1 ? 'a boon' : `${ev.cheerReset.boons} boons`} ended`}</>}</>;

@@ -6,19 +6,41 @@ import type { Rng } from './rng.js';
 import { diveAction, diveAfterHunt, diveFxList, divePhases, diveStake, freshDiveState, isDiveAction, type DiveState } from './dive.js';
 
 /** The Act II loops: each keeps a small saved state and exposes its current "phases", which gate elves and switch effects on. */
-export type PhaseObjective = Extract<Objective, { type: 'tidal_cycle' | 'pressure_boiler' | 'choir_board' | 'pipe_board' | 'dive' }>;
+export type PhaseObjective = Extract<Objective, { type: 'tidal_cycle' | 'pressure_boiler' | 'choir_board' | 'setlist' | 'dive' }>;
+
+/** A show in progress: the verses still to play, the one playing, and what the show has earned. */
+export interface Show {
+  queue: string[];
+  /** The verse playing now (empty between verses). */
+  cur: string;
+  left: number;
+  /** Hunts into the current verse (Crescendo). */
+  step: number;
+  /** An escape has spoiled the show: no lures at the end. */
+  marred: boolean;
+  /** An Overture is waiting: the next verse lasts twice as long. */
+  double: boolean;
+  /** The last verse that played (a Round repeats it). */
+  last: string;
+  /** Every verse played so far (an Encore replays them). */
+  played: string[];
+  encored: boolean;
+  /** Applause earned by this show. */
+  earned: number;
+  /** Verses played to the end with no escape. */
+  flawless: number;
+}
 export type PhaseState =
   | { type: 'tidal_cycle'; step: number; anchor: number; cycles: number; forced?: string }
   | { type: 'pressure_boiler'; pressure: number; ventWait: number; blowouts: number; forced?: string }
   | { type: 'choir_board'; lit: string[]; carols: number; grands: number; forced?: string }
-  | { type: 'pipe_board'; pipe: string; notes: Record<string, number>; used: string[]; chordDone: boolean; resonance: number; chords: number; grands: number; forced?: string }
+  | { type: 'setlist'; applause: number; shows: number; clean: number; /** The planned setlist: verse card ids, in play order. */ slots: string[]; show: Show | null; forced?: string }
   | DiveState;
 
 export const VOICES = ['strings', 'bell', 'brass', 'vocal'] as const;
-export const PIPES = ['bass', 'treble', 'chime'] as const;
 
 export const isPhaseObjective = (o: Objective | undefined): o is PhaseObjective =>
-  !!o && (o.type === 'tidal_cycle' || o.type === 'pressure_boiler' || o.type === 'choir_board' || o.type === 'pipe_board' || o.type === 'dive');
+  !!o && (o.type === 'tidal_cycle' || o.type === 'pressure_boiler' || o.type === 'choir_board' || o.type === 'setlist' || o.type === 'dive');
 
 /** A fresh state for an Act II loop. */
 export function freshPhaseState(o: PhaseObjective): PhaseState {
@@ -26,7 +48,7 @@ export function freshPhaseState(o: PhaseObjective): PhaseState {
     case 'tidal_cycle': return { type: 'tidal_cycle', step: 0, anchor: 0, cycles: 0 };
     case 'pressure_boiler': return { type: 'pressure_boiler', pressure: 0, ventWait: 0, blowouts: 0 };
     case 'choir_board': return { type: 'choir_board', lit: [], carols: 0, grands: 0 };
-    case 'pipe_board': return { type: 'pipe_board', pipe: '', notes: { bass: 0, treble: 0, chime: 0 }, used: [], chordDone: false, resonance: 0, chords: 0, grands: 0 };
+    case 'setlist': return { type: 'setlist', applause: 0, shows: 0, clean: 0, slots: [], show: null };
     case 'dive': return freshDiveState();
   }
 }
@@ -38,12 +60,16 @@ function entryAt(list: { id: string; from: number }[], n: number): string {
   return id;
 }
 
+/** The billing the player has reached, by Applause. */
+export const billingOf = (o: Extract<PhaseObjective, { type: 'setlist' }>, s: Extract<PhaseState, { type: 'setlist' }>) =>
+  [...o.billings].reverse().find((b) => s.applause >= b.from) ?? o.billings[0]!;
+
 /** The phases in play right now, for gating elves and picking effects. */
 export function activePhases(o: PhaseObjective, s: PhaseState): string[] {
   if (o.type === 'tidal_cycle' && s.type === 'tidal_cycle') return [entryAt(o.phases, s.step)];
   if (o.type === 'pressure_boiler' && s.type === 'pressure_boiler') return [entryAt(o.bands, s.pressure)];
   if (o.type === 'choir_board' && s.type === 'choir_board') return [s.lit.length >= o.finaleAt ? 'finale' : 'opening'];
-  if (o.type === 'pipe_board' && s.type === 'pipe_board') return s.pipe ? [s.pipe] : [];
+  if (o.type === 'setlist' && s.type === 'setlist') return [billingOf(o, s).id, ...(s.show?.cur ? [s.show.cur] : [])];
   if (o.type === 'dive' && s.type === 'dive') return divePhases(s);
   return [];
 }
@@ -55,10 +81,9 @@ export function currentPhases(p: PlayerState, location: Location): string[] {
   return isPhaseObjective(o) && s && s.type === o.type ? activePhases(o, s) : [];
 }
 
-/** Keys of the fx table that apply now: the active phases, lit Voices, or a running Resonance. */
+/** Keys of the fx table that apply now: the active phases or lit Voices. */
 function fxKeys(o: PhaseObjective, s: PhaseState): string[] {
   if (o.type === 'choir_board' && s.type === 'choir_board') return s.lit;
-  if (o.type === 'pipe_board' && s.type === 'pipe_board') return [...activePhases(o, s), ...(s.resonance > 0 ? ['resonance'] : [])];
   return activePhases(o, s);
 }
 
@@ -79,6 +104,11 @@ export function phaseFx(p: PlayerState, location: Location, trapType: string | n
     t.allure += f.allure ?? 0; t.loot *= f.loot ?? 1; t.trust += f.trust ?? 0;
     if (f.noPillage) t.noPillage = true;
     if (!f.onlyType || f.onlyType === trapType) { t.power *= f.power ?? 1; t.luck *= f.luck ?? 1; }
+  }
+  // Crescendo: the power of a verse grows with every hunt it plays.
+  if (o.type === 'setlist' && s.type === 'setlist' && s.show?.cur) {
+    const cr = o.verses.find((v) => v.id === s.show!.cur)?.crescendo;
+    if (cr) t.power *= 1 + cr * s.show.step;
   }
   return t;
 }
@@ -103,7 +133,7 @@ export function phaseStake(o: PhaseObjective, s: PhaseState): number {
   if (o.type === 'tidal_cycle' && s.type === 'tidal_cycle') return activePhases(o, s)[0] === o.phases.at(-1)!.id ? 1 : 0.4;
   if (o.type === 'pressure_boiler' && s.type === 'pressure_boiler') return Math.min(1, s.pressure / 100);
   if (o.type === 'choir_board' && s.type === 'choir_board') return Math.min(1, (s.carols + s.lit.length / VOICES.length) / o.grandAfter);
-  if (o.type === 'pipe_board' && s.type === 'pipe_board') return Math.min(1, PIPES.reduce((n, k) => n + (s.notes[k] ?? 0), 0) / (PIPES.length * o.need));
+  if (o.type === 'setlist' && s.type === 'setlist') return Math.min(1, s.applause / o.billings.at(-1)!.from);
   if (o.type === 'dive' && s.type === 'dive') return diveStake(s);
   return 0;
 }
@@ -156,7 +186,8 @@ export function phaseAfterHunt(
   if (o.type === 'pressure_boiler' && s.type === 'pressure_boiler') {
     if (s.ventWait > 0) s.ventWait -= 1;
     const before = s.pressure;
-    const next = before + (caught ? o.rise.catch : o.rise.escape);
+    const trap = content.items.traps.find((t) => t.id === p.setup.trap);
+    const next = before + (caught ? o.rise.catch : Math.round(o.rise.escape * (trap?.escapePressure ?? 1)));
     if (!caught && next > 100) {
       const lost = blowoutLoss(content, p, imp, o.blowout.goldCap);
       s.pressure = o.blowout.reset;
@@ -209,32 +240,28 @@ export function phaseAfterHunt(
     return;
   }
 
-  if (o.type === 'pipe_board' && s.type === 'pipe_board') {
-    if (s.resonance > 0) s.resonance -= 1;
-    if (!caught || !s.pipe) return;
-    const pipe = s.pipe as 'bass' | 'treble' | 'chime';
-    let gain = (big ? o.big : o.gain) + (imp.bonus?.progress ?? 0);
-    if (!s.used.includes(pipe)) s.used.push(pipe);
-    if (!s.chordDone && s.used.length >= PIPES.length) {
-      s.chordDone = true;
-      s.chords += 1;
-      gain += o.chord.notes;
-      s.resonance = o.chord.hunts;
-      bump(p, 'grandChords');
-      out.notes.push(`GRAND CHORD! +${o.chord.notes} Notes and Resonance for ${o.chord.hunts} hunts`);
+  if (o.type === 'setlist' && s.type === 'setlist') {
+    // The mini boss and the boss come on a lure, off stage: they never move the show along.
+    if (imp.tier === 'miniboss' || imp.tier === 'boss') return;
+    const show = s.show;
+    if (!show) return;
+    const verseName = (id: string) => o.verses.find((v) => v.id === id)?.name ?? id;
+    if (caught) {
+      const gain = o.applause[imp.tier] ?? 0;
+      const before = billingOf(o, s);
+      s.applause += gain;
+      show.earned += gain;
+      const after = billingOf(o, s);
+      if (after.id !== before.id) out.notes.push(`Top of the bill! You are now the ${after.name}: ${after.slots} verses a show`);
+      show.left -= 1;
+      show.step += 1;
+      if (show.left <= 0) show.flawless += 1;
+    } else {
+      show.marred = true;
+      show.left = 0;
+      out.notes.push(`The ${verseName(show.cur)} falls flat: the show is spoiled`);
     }
-    s.notes[pipe] = Math.min(o.need, (s.notes[pipe] ?? 0) + gain);
-    out.notes.push(`${pipe[0]!.toUpperCase()}${pipe.slice(1)} Notes ${s.notes[pipe]} of ${o.need}`);
-    if (PIPES.every((k) => (s.notes[k] ?? 0) >= o.need)) {
-      s.notes = { bass: 0, treble: 0, chime: 0 };
-      s.used = [];
-      s.chordDone = false;
-      s.grands += 1;
-      addItem(p, o.grand.item, o.grand.amount);
-      (out.items ??= []).push({ item: o.grand.item, amount: o.grand.amount });
-      bump(p, 'grandScores');
-      out.notes.push(`GRAND SCORE! All three pipes are full: ${o.grand.amount} ${name(o.grand.item)}, the bait that draws ${name(o.boss)}.`);
-    }
+    if (show.left <= 0) startNextVerse(content, p, location, o, s, out);
     return;
   }
 
@@ -246,11 +273,12 @@ export function phaseAfterHunt(
 /** Seals: a Seal is the set of keys of one branch. */
 export const hasKeys = (p: PlayerState, keys: string[]) => keys.every((k) => (p.keys ?? []).includes(k));
 
-export type PhaseAction = 'anchor' | 'vent' | `dive_${number}` | `node_${number}` | 'surface';
-export const phaseActions: string[] = ['anchor', 'vent'];
-export const isPhaseAction = (action: string): boolean => phaseActions.includes(action) || isDiveAction(action);
+export type PhaseAction = 'anchor' | 'vent' | `dive_${number}` | `node_${number}` | 'surface' | 'perform' | 'cancel_show' | 'clear_setlist' | `slot:${string}` | `unslot:${number}`;
+export const phaseActions: string[] = ['anchor', 'vent', 'perform', 'cancel_show', 'clear_setlist'];
+/** True for an action name the loops understand, including the setlist's `slot:<verse>` and `unslot:<n>`. */
+export const isPhaseAction = (a: string) => phaseActions.includes(a) || isDiveAction(a) || /^slot:[a-z0-9_]+$/.test(a) || /^unslot:\d+$/.test(a);
 
-/** Player actions on an Act II loop: drop the Ice-Anchor, vent steam, or dive (start, pick a node, surface). */
+/** Player actions on an Act II loop: drop the Ice-Anchor, vent steam, plan and perform a setlist, or dive (start, pick a node, surface). */
 export function phaseAction(content: Content, p: PlayerState, o: PhaseObjective, s: PhaseState, action: PhaseAction, rng: Rng = Math.random): ActionResult {
   const fail = (error: string): ActionResult => ({ ok: false, error });
   if (o.type === 'dive' && s.type === 'dive') return diveAction(content, p, o, s, action, rng);
@@ -269,13 +297,89 @@ export function phaseAction(content: Content, p: PlayerState, o: PhaseObjective,
     s.ventWait = o.vent.cooldown;
     return { ok: true, player: p };
   }
+  if (o.type === 'setlist' && s.type === 'setlist') return setlistAction(content, p, o, s, action);
   return fail('You can\'t do that here.');
 }
 
-/** The armed bait is the pipe: a pipe bait plays its own pipe, any other bait plays none. */
-export function syncPipe(location: Location, p: PlayerState, s: PhaseState): void {
-  const o = location.objective;
-  if (o?.type !== 'pipe_board' || s.type !== 'pipe_board') return;
-  const bait = p.setup.bait;
-  s.pipe = (Object.entries(o.pipeBaits).find(([, id]) => id === bait)?.[0]) ?? '';
+type SetlistObjective = Extract<PhaseObjective, { type: 'setlist' }>;
+type SetlistState = Extract<PhaseState, { type: 'setlist' }>;
+
+/** Starts the next verse of a show, working through the verses that play no hunts (Overture, Round, Encore). Ends the show when none is left. */
+function startNextVerse(content: Content, p: PlayerState, location: Location, o: SetlistObjective, s: SetlistState, out: ObjectiveResult): void {
+  const show = s.show!;
+  show.cur = ''; show.left = 0; show.step = 0;
+  while (show.queue.length) {
+    const qid = show.queue.shift();
+    let v = o.verses.find((x) => x.id === qid);
+    if (!v) continue;
+    if (v.kind === 'overture') { show.double = true; out.notes.push('Overture: the next verse lasts twice as long'); continue; }
+    if (v.kind === 'encore') {
+      if (!show.marred && !show.encored && show.played.length) { show.queue.push(...show.played); show.encored = true; out.notes.push('Encore! The whole show plays again'); }
+      else out.notes.push('The Encore falls silent');
+      continue;
+    }
+    if (v.kind === 'round') {
+      const prev = o.verses.find((x) => x.id === show.last);
+      if (!prev) { out.notes.push('The Round has nothing to repeat'); continue; }
+      v = prev;
+    }
+    show.cur = v.id; show.left = v.hunts * (show.double ? 2 : 1); show.double = false; show.last = v.id; show.played.push(v.id);
+    out.notes.push(`Now playing: ${v.name} (${show.left} hunts)`);
+    return;
+  }
+  // The curtain falls.
+  const name = (id: string) => content.items.baits.find((b) => b.id === id)?.name ?? id;
+  s.shows += 1;
+  s.show = null;
+  bump(p, 'shows');
+  const give = (item: string) => { addItem(p, item, 1); (out.items ??= []).push({ item, amount: 1 }); };
+  if (show.earned < o.cueApplause || show.flawless < o.cueFlawless) out.notes.push(`The curtain falls: ${show.flawless} flawless verse${show.flawless === 1 ? '' : 's'}, not enough for a lure (${o.cueFlawless} needed)`);
+  else {
+    s.clean += 1;
+    bump(p, 'cleanShows');
+    give(o.cue);
+    const top = billingOf(o, s).id === o.billings.at(-1)!.id && show.flawless >= o.inviteFlawless;
+    if (top) give(o.invite);
+    out.notes.push(`A fine show! The prompter hands you a ${name(o.cue)}${top ? ` and the house sends a ${name(o.invite)}` : ''}`);
+  }
+}
+
+/** Plan or perform the Setlist. */
+function setlistAction(content: Content, p: PlayerState, o: SetlistObjective, s: SetlistState, action: string): ActionResult {
+  const fail = (error: string): ActionResult => ({ ok: false, error });
+  const verse = (id: string) => o.verses.find((v) => v.id === id);
+  const itemName = (id: string) => content.items.materials.find((m) => m.id === id)?.name ?? id;
+  if (action.startsWith('slot:')) {
+    const id = action.slice(5);
+    if (!verse(id)) return fail('That is not a verse.');
+    if (s.slots.length >= billingOf(o, s).slots) return fail('Your setlist is full. Raise your billing for more slots.');
+    if (count(p, id) <= s.slots.filter((x) => x === id).length) return fail(`You have no more ${itemName(id)} cards to add.`);
+    s.slots.push(id);
+    return { ok: true, player: p };
+  }
+  if (action.startsWith('unslot:')) {
+    const i = Number(action.slice(7));
+    if (!Number.isInteger(i) || i < 0 || i >= s.slots.length) return fail('There is no verse in that slot.');
+    s.slots.splice(i, 1);
+    return { ok: true, player: p };
+  }
+  if (action === 'clear_setlist') { s.slots = []; return { ok: true, player: p }; }
+  if (action === 'cancel_show') {
+    if (!s.show) return fail('There is no show to cancel.');
+    s.show = null;
+    return { ok: true, player: p };
+  }
+  if (action === 'perform') {
+    if (s.show) return fail('A show is already on.');
+    if (!s.slots.length) return fail('Your setlist is empty.');
+    for (const id of new Set(s.slots)) if (count(p, id) < s.slots.filter((x) => x === id).length) return fail(`You are short of ${itemName(id)} cards.`);
+    for (const id of s.slots) addItem(p, id, -1);
+    s.show = { queue: [...s.slots], cur: '', left: 0, step: 0, marred: false, double: false, last: '', played: [], encored: false, earned: 0, flawless: 0 };
+    s.slots = [];
+    bump(p, 'showsStarted');
+    // Verses that play no hunts (Overture first) are worked through now; an all-silent setlist ends at once.
+    startNextVerse(content, p, content.locations.find((l) => l.id === p.location)!, o, s, { notes: [] });
+    return { ok: true, player: p };
+  }
+  return fail('You can\'t do that here.');
 }

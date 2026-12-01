@@ -2,7 +2,7 @@ import { powerTypes, type Content, type Imp, type Location, type PowerType } fro
 import { addItem, bump, type ActionResult, type PlayerState } from './player.js';
 import { gameData, itemOfKind } from './data.js';
 import type { Rng } from './rng.js';
-import { syncPipe, freshPhaseState, isPhaseAction, isPhaseObjective, phaseAction, phaseAfterHunt, phaseStake, phaseFx, phaseWeights, type PhaseAction, type PhaseState } from './phases.js';
+import { freshPhaseState, isPhaseAction, isPhaseObjective, phaseAction, phaseAfterHunt, phaseStake, phaseFx, phaseWeights, type PhaseAction, type PhaseState } from './phases.js';
 
 /** Saved progress on a location's own loop. The bait ladder needs none: it lives in the inventory. */
 export type ObjectiveState =
@@ -85,7 +85,6 @@ export function objectiveState(p: PlayerState, location: Location, rng?: Rng): O
     }
     all[location.id] = s;
   }
-  if (o.type === 'pipe_board' && s?.type === 'pipe_board') syncPipe(location, p, s);
   return s;
 }
 
@@ -211,7 +210,7 @@ export function afterHunt(
 
 export type ObjectiveAction = 'start_run' | 'abandon_run' | 'rush_order' | PhaseAction;
 export const objectiveActions: string[] = ['start_run', 'abandon_run', 'rush_order'];
-/** True for any action the objective endpoint accepts (the dive actions carry a number). */
+/** True for any action the objective endpoint accepts (dive and setlist actions carry an argument). */
 export const isObjectiveAction = (action: string): boolean => objectiveActions.includes(action) || isPhaseAction(action);
 
 /** Player actions on a location's loop: start a sleigh run, or take a Rush order. */
@@ -290,5 +289,5 @@ export function duelStake(content: Content, p: PlayerState, location: Location):
   return 0;
 }
 
-const phaseTypes = ['tidal_cycle', 'pressure_boiler', 'choir_board', 'pipe_board', 'dive'];
+const phaseTypes = ['tidal_cycle', 'pressure_boiler', 'choir_board', 'setlist', 'dive'];
 function isPhaseState(s: ObjectiveState): s is PhaseState { return phaseTypes.includes(s.type); }

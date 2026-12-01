@@ -189,18 +189,35 @@ export const Objective = z.discriminatedUnion('type', [
     grand: z.object({ item: id, amount: z.number().int().positive() }),
     ...bossPair,
   }),
-  /** Organ Spire: the armed bait is the pipe. Bass, Treble and Chime baits (dropped by commons) add Harmony Notes to their own pipe when they catch; when all three pipes are full, a Grand Score pays the bait that draws the boss. Catching on all three pipes in a cycle plays a Grand Chord. */
+  /**
+   * Snowlight Playhouse: commons and rares drop verse cards (materials). Before a show the player fills the Setlist (as many slots as the
+   * billing allows) and performs it: the verses play in order, a few hunts each, and are used up. A catch earns Applause, which raises the
+   * billing. An escape cuts the verse short and spoils the show. A clean show pays a Prompter's Cue Card (draws only the mini boss); a clean
+   * show at the top billing also pays a Royal Command Invitation (draws only the boss).
+   */
   z.object({
-    type: z.literal('pipe_board'),
-    /** Which bait plays which pipe. */
-    pipeBaits: z.object({ bass: id, treble: id, chime: id }),
-    /** Notes a catch adds to its pipe, and for a rare, mini boss or boss. */
-    gain: z.number().int().positive(), big: z.number().int().positive(),
-    /** Notes each pipe needs. */
-    need: z.number().int().positive(),
-    chord: z.object({ notes: z.number().int().nonnegative(), hunts: z.number().int().positive() }),
-    grand: z.object({ item: id, amount: z.number().int().positive() }),
-    fx: fxMap, ...bossPair,
+    type: z.literal('setlist'),
+    /** Billings in order; each is reached at `from` Applause and allows `slots` verses in a setlist. */
+    billings: z.array(z.object({ id, name: z.string(), from: z.number().int().nonnegative(), slots: z.number().int().positive() })).min(2),
+    /** Verse cards. `id` is the card's item id (also its key in `fx`). A verse lasts `hunts` hunts. */
+    verses: z.array(z.object({
+      id, name: z.string(), hunts: z.number().int().positive(),
+      /** `overture`: the next verse lasts twice as long. `round`: plays the previous verse again. `encore`: plays the whole show again once, if nothing has escaped. */
+      kind: z.enum(['overture', 'round', 'encore']).optional(),
+      /** Power added for every hunt into the verse (a fraction, stacking). */
+      crescendo: z.number().positive().optional(),
+    })).min(1),
+    /** Applause a catch earns, by tier. */
+    applause: z.partialRecord(ImpTier, z.number().int().nonnegative()),
+    /** Keys are billing ids and verse ids. */
+    fx: fxMap,
+    /** The lures a clean show pays: the Cue Card (any billing) and the Invitation (top billing). */
+    cue: id, invite: id,
+    /** A show must earn at least this much Applause to pay lures (so a one-verse show pays nothing). */
+    cueApplause: z.number().int().nonnegative(),
+    /** Flawless verses (played to the end with no escape) a show needs for the Cue Card, and for the Invitation at the top billing. */
+    cueFlawless: z.number().int().positive(), inviteFlawless: z.number().int().positive(),
+    ...bossPair,
   }),
   /**
    * Sunken Bell-Vault: dives. A dive has air (one per hunt) and runs in legs; before each leg the player picks a node. Salvage found on
@@ -267,6 +284,10 @@ export const Trap = z.object({
   allure: z.number().optional(), rank: z.number().int().positive(), price,
   /** Earned now, usable in a later release: its stats show as ??? and it cannot be equipped yet. Power and luck stay 0 so nothing leaks. */
   sealed: z.boolean().optional(),
+  /** Chance a catch keeps its bait (the Sleigh-Bell Carillon). */
+  keepBait: chance.optional(),
+  /** Multiplies the Pressure an escape adds at the Thermal Vents (the Boilerheart Geyser). */
+  escapePressure: z.number().nonnegative().optional(),
   flavour: Flavour.optional(),
 });
 export const Base = z.object({

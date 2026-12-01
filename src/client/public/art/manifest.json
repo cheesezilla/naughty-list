@@ -208,6 +208,19 @@
       "drawOver": "bases"
     },
     {
+      "id": "boilerheart_geyser",
+      "slot": "traps",
+      "file": "traps/boilerheart_geyser.svg",
+      "width": 600,
+      "height": 450,
+      "transparent": true,
+      "source": "generated",
+      "description": "Boilerheart Geyser: A Tide trap built round Scaldwick's own Boiler Heart. When an elf escapes at the Vents it adds only half the usual Pressure.",
+      "prompt": "Boilerheart Geyser (tide trap): A Tide trap built round Scaldwick's own Boiler Heart. When an elf escapes at the Vents it adds only half the usual Pressure.. Single trap sprite on a transparent background, 600x450, three-quarter front view, its bottom resting on y=340 so it sits on top of a base sprite. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos.",
+      "layer": "trap",
+      "drawOver": "bases"
+    },
+    {
       "id": "sleigh_bell_carillon",
       "slot": "traps",
       "file": "traps/sleigh_bell_carillon.svg",
@@ -215,8 +228,8 @@
       "height": 450,
       "transparent": true,
       "source": "generated",
-      "description": "Sleigh-Bell Carillon: A tower of sleigh bells tuned to the Organ Spire's chords. Strong, and lucky, and louder than anything else the hunters own.",
-      "prompt": "Sleigh-Bell Carillon (carol trap): A tower of sleigh bells tuned to the Organ Spire's chords. Strong, and lucky, and louder than anything else the hunters own.. Single trap sprite on a transparent background, 600x450, three-quarter front view, its bottom resting on y=340 so it sits on top of a base sprite. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos.",
+      "description": "Sleigh-Bell Carillon: A tower of sleigh bells tuned to the Playhouse's finale. Strong, lucky, and a catch may even keep its bait.",
+      "prompt": "Sleigh-Bell Carillon (carol trap): A tower of sleigh bells tuned to the Playhouse's finale. Strong, lucky, and a catch may even keep its bait.. Single trap sprite on a transparent background, 600x450, three-quarter front view, its bottom resting on y=340 so it sits on top of a base sprite. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos.",
       "layer": "trap",
       "drawOver": "bases"
     },
@@ -730,8 +743,8 @@
       "height": 512,
       "transparent": true,
       "source": "generated",
-      "description": "Hymn Gumdrop: A gumdrop that hums a hymn as it softens. The Spire's farm bait.",
-      "prompt": "Hymn Gumdrop: A gumdrop that hums a hymn as it softens. The Spire's farm bait.. Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+      "description": "Hymn Gumdrop: A gumdrop that hums a hymn as it softens. The Playhouse's farm bait.",
+      "prompt": "Hymn Gumdrop: A gumdrop that hums a hymn as it softens. The Playhouse's farm bait.. Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
     },
     {
       "id": "brass_cough_drop",
@@ -741,19 +754,8 @@
       "height": 512,
       "transparent": true,
       "source": "generated",
-      "description": "Brass Cough-Drop: A cough drop that tastes of polished brass. It draws the Spire's rares and mini boss.",
-      "prompt": "Brass Cough-Drop: A cough drop that tastes of polished brass. It draws the Spire's rares and mini boss.. Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
-    },
-    {
-      "id": "chord_glazed_tart",
-      "slot": "baits",
-      "file": "baits/chord_glazed_tart.svg",
-      "width": 512,
-      "height": 512,
-      "transparent": true,
-      "source": "generated",
-      "description": "Chord-Glazed Tart: A tart glazed with silver resin and organ reed. The strongest push bait in the Carol branch.",
-      "prompt": "Chord-Glazed Tart: A tart glazed with silver resin and organ reed. The strongest push bait in the Carol branch.. Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+      "description": "Brass Cough-Drop: A cough drop that tastes of polished brass. It draws the Playhouse's rares and mini boss.",
+      "prompt": "Brass Cough-Drop: A cough drop that tastes of polished brass. It draws the Playhouse's rares and mini boss.. Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
     },
     {
       "id": "silver_tongue_lozenge",
@@ -767,6 +769,28 @@
       "prompt": "Silver-Tongue Lozenge: Boss lure. A silvered lozenge that coaxes the Cantor down. Won from Grand Performances.. Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
     },
     {
+      "id": "prompters_cue_card",
+      "slot": "baits",
+      "file": "baits/prompters_cue_card.svg",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "generated",
+      "description": "Prompter's Cue Card: A cue card that calls Understudy Mumblesnow to the wings and nobody else. Earned by a clean show at the Playhouse.",
+      "prompt": "Prompter's Cue Card: A cue card that calls Understudy Mumblesnow to the wings and nobody else. Earned by a clean show at the Playhouse.. Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+    },
+    {
+      "id": "royal_command_invitation",
+      "slot": "baits",
+      "file": "baits/royal_command_invitation.svg",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "generated",
+      "description": "Royal Command Invitation: An invitation sealed in silver wax. It draws Diva Glacianne and nobody else. Earned by a clean show at Headliner.",
+      "prompt": "Royal Command Invitation: An invitation sealed in silver wax. It draws Diva Glacianne and nobody else. Earned by a clean show at Headliner.. Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+    },
+    {
       "id": "scalding_cinder_lure",
       "slot": "baits",
       "file": "baits/scalding_cinder_lure.svg",
@@ -776,39 +800,6 @@
       "source": "generated",
       "description": "Scalding Cinder-Lure: Boss lure. A cinder still glowing from Scaldwick's boiler.",
       "prompt": "Scalding Cinder-Lure: Boss lure. A cinder still glowing from Scaldwick's boiler.. Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
-    },
-    {
-      "id": "bass_pipe_bait",
-      "slot": "baits",
-      "file": "baits/bass_pipe_bait.svg",
-      "width": 512,
-      "height": 512,
-      "transparent": true,
-      "source": "generated",
-      "description": "Bass Pipe-Drop: A low, rumbling bait. Armed, it plays the Bass pipe and earns Bass Harmony Notes.",
-      "prompt": "Bass Pipe-Drop: A low, rumbling bait. Armed, it plays the Bass pipe and earns Bass Harmony Notes.. Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
-    },
-    {
-      "id": "treble_pipe_bait",
-      "slot": "baits",
-      "file": "baits/treble_pipe_bait.svg",
-      "width": 512,
-      "height": 512,
-      "transparent": true,
-      "source": "generated",
-      "description": "Treble Pipe-Drop: A thin, bright bait. Armed, it plays the Treble pipe and earns Treble Harmony Notes.",
-      "prompt": "Treble Pipe-Drop: A thin, bright bait. Armed, it plays the Treble pipe and earns Treble Harmony Notes.. Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
-    },
-    {
-      "id": "chime_pipe_bait",
-      "slot": "baits",
-      "file": "baits/chime_pipe_bait.svg",
-      "width": 512,
-      "height": 512,
-      "transparent": true,
-      "source": "generated",
-      "description": "Chime Pipe-Drop: A glassy bait that rings. Armed, it plays the Chime pipe and earns Chime Harmony Notes.",
-      "prompt": "Chime Pipe-Drop: A glassy bait that rings. Armed, it plays the Chime pipe and earns Chime Harmony Notes.. Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
     },
     {
       "id": "bell_rope_biscuit",
@@ -1328,6 +1319,17 @@
       "prompt": "Pressurized Core: A core of copper that hums with pressure.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
     },
     {
+      "id": "boiler_heart",
+      "slot": "materials",
+      "file": "materials/boiler_heart.svg",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "generated",
+      "description": "Boiler Heart: A fist of glowing brass that was the heart of Chief Scaldwick's boiler.",
+      "prompt": "Boiler Heart: A fist of glowing brass that was the heart of Chief Scaldwick's boiler.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+    },
+    {
       "id": "chilled_copper_valve",
       "slot": "materials",
       "file": "materials/chilled_copper_valve.svg",
@@ -1438,48 +1440,136 @@
       "prompt": "Prima's Sheet Music: Prima's score. A whole Full Carol on a page.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
     },
     {
-      "id": "organ_reed",
+      "id": "verse_jig",
       "slot": "materials",
-      "file": "materials/organ_reed.svg",
+      "file": "materials/verse_jig.svg",
       "width": 512,
       "height": 512,
       "transparent": true,
       "source": "generated",
-      "description": "Organ Reed: A reed from the great organ.",
-      "prompt": "Organ Reed: A reed from the great organ.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+      "description": "Jig Verse: The Jig is quick on its feet. While it plays, every catch pays half as much gold again for 3 hunts.",
+      "prompt": "Jig Verse: The Jig is quick on its feet. While it plays, every catch pays half as much gold again for 3 hunts.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
     },
     {
-      "id": "silver_organ_pipe",
+      "id": "verse_lullaby",
       "slot": "materials",
-      "file": "materials/silver_organ_pipe.svg",
+      "file": "materials/verse_lullaby.svg",
       "width": 512,
       "height": 512,
       "transparent": true,
       "source": "generated",
-      "description": "Silver Organ-Pipe: A pipe of pure silver from the Spire.",
-      "prompt": "Silver Organ-Pipe: A pipe of pure silver from the Spire.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+      "description": "Lullaby Verse: The Lullaby sends the elves sleepy. While it plays, every elf is 15% weaker for 3 hunts, so fewer escapes spoil the show.",
+      "prompt": "Lullaby Verse: The Lullaby sends the elves sleepy. While it plays, every elf is 15% weaker for 3 hunts, so fewer escapes spoil the show.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
     },
     {
-      "id": "maestros_baton",
+      "id": "verse_hymn",
       "slot": "materials",
-      "file": "materials/maestros_baton.svg",
+      "file": "materials/verse_hymn.svg",
       "width": 512,
       "height": 512,
       "transparent": true,
       "source": "generated",
-      "description": "Maestro's Baton: A baton that still smokes green.",
-      "prompt": "Maestro's Baton: A baton that still smokes green.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+      "description": "Hymn Verse: The Hymn rings true. While it plays, your trap's luck is half as strong again for 3 hunts.",
+      "prompt": "Hymn Verse: The Hymn rings true. While it plays, your trap's luck is half as strong again for 3 hunts.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
     },
     {
-      "id": "chord_ruby",
+      "id": "verse_ballad",
       "slot": "materials",
-      "file": "materials/chord_ruby.svg",
+      "file": "materials/verse_ballad.svg",
       "width": 512,
       "height": 512,
       "transparent": true,
       "source": "generated",
-      "description": "Chord-Ruby: A ruby that glows when a chord sounds.",
-      "prompt": "Chord-Ruby: A ruby that glows when a chord sounds.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+      "description": "Ballad Verse: The Ballad draws the connoisseurs. While it plays, rare elves are twice as likely to turn up for 3 hunts.",
+      "prompt": "Ballad Verse: The Ballad draws the connoisseurs. While it plays, rare elves are twice as likely to turn up for 3 hunts.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+    },
+    {
+      "id": "verse_crescendo",
+      "slot": "materials",
+      "file": "materials/verse_crescendo.svg",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "generated",
+      "description": "Crescendo Verse: The Crescendo swells. Your trap gains 8% power with every hunt it plays, building over 4 hunts.",
+      "prompt": "Crescendo Verse: The Crescendo swells. Your trap gains 8% power with every hunt it plays, building over 4 hunts.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+    },
+    {
+      "id": "verse_overture",
+      "slot": "materials",
+      "file": "materials/verse_overture.svg",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "generated",
+      "description": "Overture Verse: The Overture has no hunts of its own. It doubles the length of the verse that follows it, doubling its effect too.",
+      "prompt": "Overture Verse: The Overture has no hunts of its own. It doubles the length of the verse that follows it, doubling its effect too.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+    },
+    {
+      "id": "verse_round",
+      "slot": "materials",
+      "file": "materials/verse_round.svg",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "generated",
+      "description": "Round Verse: The Round has no hunts of its own. It repeats the verse that came before it in the setlist.",
+      "prompt": "Round Verse: The Round has no hunts of its own. It repeats the verse that came before it in the setlist.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+    },
+    {
+      "id": "verse_encore",
+      "slot": "materials",
+      "file": "materials/verse_encore.svg",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "generated",
+      "description": "Encore Verse: The Encore plays only for a perfect house. If nothing has escaped so far, every verse played in the show is played once more.",
+      "prompt": "Encore Verse: The Encore plays only for a perfect house. If nothing has escaped so far, every verse played in the show is played once more.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+    },
+    {
+      "id": "stage_tinsel",
+      "slot": "materials",
+      "file": "materials/stage_tinsel.svg",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "generated",
+      "description": "Stage Tinsel: Silver tinsel that dressed the Playhouse stage.",
+      "prompt": "Stage Tinsel: Silver tinsel that dressed the Playhouse stage.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+    },
+    {
+      "id": "understudys_script",
+      "slot": "materials",
+      "file": "materials/understudys_script.svg",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "generated",
+      "description": "Understudy's Script: A thumbed script with every line crossed out and rewritten in the Understudy's wobbly hand.",
+      "prompt": "Understudy's Script: A thumbed script with every line crossed out and rewritten in the Understudy's wobbly hand.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+    },
+    {
+      "id": "gilded_baton",
+      "slot": "materials",
+      "file": "materials/gilded_baton.svg",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "generated",
+      "description": "Gilded Baton: A baton gilded to the tip. Diva Glacianne conducts her whole company with it.",
+      "prompt": "Gilded Baton: A baton gilded to the tip. Diva Glacianne conducts her whole company with it.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+    },
+    {
+      "id": "footlight_ruby",
+      "slot": "materials",
+      "file": "materials/footlight_ruby.svg",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "generated",
+      "description": "Footlight Ruby: A ruby the size of a thumbnail, taken from the Playhouse footlights.",
+      "prompt": "Footlight Ruby: A ruby the size of a thumbnail, taken from the Playhouse footlights.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
     },
     {
       "id": "stained_glass_shard",
@@ -1493,15 +1583,15 @@
       "prompt": "Stained-Glass Shard: A shard of the great rose window.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
     },
     {
-      "id": "resonant_lead_weight",
+      "id": "counterweight_sandbag",
       "slot": "materials",
-      "file": "materials/resonant_lead_weight.svg",
+      "file": "materials/counterweight_sandbag.svg",
       "width": 512,
       "height": 512,
       "transparent": true,
       "source": "generated",
-      "description": "Resonant Lead-Weight: A lead weight that hums a bass note.",
-      "prompt": "Resonant Lead-Weight: A lead weight that hums a bass note.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+      "description": "Counterweight Sandbag: A heavy sandbag that once held a painted cloud in the flies.",
+      "prompt": "Counterweight Sandbag: A heavy sandbag that once held a painted cloud in the flies.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
     },
     {
       "id": "crystal_tuning_fork",
@@ -1590,28 +1680,6 @@
       "source": "generated",
       "description": "Resonant Bronze Shard: A shard of bronze from a sunken bell.",
       "prompt": "Resonant Bronze Shard: A shard of bronze from a sunken bell.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
-    },
-    {
-      "id": "boiler_heart",
-      "slot": "materials",
-      "file": "materials/boiler_heart.svg",
-      "width": 512,
-      "height": 512,
-      "transparent": true,
-      "source": "generated",
-      "description": "Boiler Heart: A warm copper heart that still ticks like a boiler.",
-      "prompt": "Boiler Heart: A warm copper heart that still ticks like a boiler.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
-    },
-    {
-      "id": "gilded_baton",
-      "slot": "materials",
-      "file": "materials/gilded_baton.svg",
-      "width": 512,
-      "height": 512,
-      "transparent": true,
-      "source": "generated",
-      "description": "Gilded Baton: A conductor's baton gilded in gold leaf.",
-      "prompt": "Gilded Baton: A conductor's baton gilded in gold leaf.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
     },
     {
       "id": "drowned_lamp_glass",
@@ -1801,15 +1869,15 @@
       "prompt": "The Chime Gallery banner, the Chime Gallery: a rose-pink hall with hanging crystal chimes on cords and a stone floor. Wide interior scene banner, 1170x470 (5:2), keep the centre floor area clear because the trap is drawn over it, slight dark vignette at the edges. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
     },
     {
-      "id": "great_organ_spire",
+      "id": "snowlight_playhouse",
       "slot": "locations",
-      "file": "locations/great_organ_spire.svg",
+      "file": "locations/snowlight_playhouse.svg",
       "width": 1170,
       "height": 470,
       "transparent": false,
       "source": "generated",
-      "description": "The Great Organ Spire banner: the Great Organ Spire: a lilac tower of tall silver organ pipes around a high round hall",
-      "prompt": "The Great Organ Spire banner, the Great Organ Spire: a lilac tower of tall silver organ pipes around a high round hall. Wide interior scene banner, 1170x470 (5:2), keep the centre floor area clear because the trap is drawn over it, slight dark vignette at the edges. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+      "description": "The Snowlight Playhouse banner: the Snowlight Playhouse: a frozen theatre with red velvet seats, a lit stage and a snow-dusted proscenium",
+      "prompt": "The Snowlight Playhouse banner, the Snowlight Playhouse: a frozen theatre with red velvet seats, a lit stage and a snow-dusted proscenium. Wide interior scene banner, 1170x470 (5:2), keep the centre floor area clear because the trap is drawn over it, slight dark vignette at the edges. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
     },
     {
       "id": "sunken_bell_vault",
@@ -1865,7 +1933,7 @@
           "x": 640,
           "y": 160
         },
-        "great_organ_spire": {
+        "snowlight_playhouse": {
           "x": 960,
           "y": 150
         },
@@ -2578,121 +2646,121 @@
       "location": "chime_gallery"
     },
     {
-      "id": "pedal_stomper",
+      "id": "curtain_climber",
       "slot": "imps",
-      "file": "imps/pedal_stomper.svg",
+      "file": "imps/curtain_climber.svg",
       "width": 512,
       "height": 512,
       "transparent": false,
       "source": "generated",
-      "description": "Pedal Stomper (common, The Great Organ Spire): Jumps wildly on the organ bass pedals, shaking snow off the spire.",
-      "prompt": "Portrait of Pedal Stomper, a common from the The Great Organ Spire: Jumps wildly on the organ bass pedals, shaking snow off the spire.. Square character portrait card, 512x512, rounded corners, head and shoulders facing the viewer, room-coloured background, frame colour shows tier (common plain, rare gold, mini boss silver, boss red and gold). Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos.",
+      "description": "Curtain Climber (common, The Snowlight Playhouse): Swings from the curtain ropes above a lit stage, dropping soot.",
+      "prompt": "Portrait of Curtain Climber, a common from the The Snowlight Playhouse: Swings from the curtain ropes above a lit stage, dropping soot.. Square character portrait card, 512x512, rounded corners, head and shoulders facing the viewer, room-coloured background, frame colour shows tier (common plain, rare gold, mini boss silver, boss red and gold). Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos.",
       "tier": "common",
-      "location": "great_organ_spire"
+      "location": "snowlight_playhouse"
     },
     {
-      "id": "bellows_imp",
+      "id": "stage_whisperer",
       "slot": "imps",
-      "file": "imps/bellows_imp.svg",
+      "file": "imps/stage_whisperer.svg",
       "width": 512,
       "height": 512,
       "transparent": false,
       "source": "generated",
-      "description": "Bellows Imp (common, The Great Organ Spire): Over-pumps the leather bellows with brimstone air until the pipes scream.",
-      "prompt": "Portrait of Bellows Imp, a common from the The Great Organ Spire: Over-pumps the leather bellows with brimstone air until the pipes scream.. Square character portrait card, 512x512, rounded corners, head and shoulders facing the viewer, room-coloured background, frame colour shows tier (common plain, rare gold, mini boss silver, boss red and gold). Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos.",
+      "description": "Stage Whisperer (common, The Snowlight Playhouse): Peers out of a prompt box with a megaphone, whispering the wrong lines.",
+      "prompt": "Portrait of Stage Whisperer, a common from the The Snowlight Playhouse: Peers out of a prompt box with a megaphone, whispering the wrong lines.. Square character portrait card, 512x512, rounded corners, head and shoulders facing the viewer, room-coloured background, frame colour shows tier (common plain, rare gold, mini boss silver, boss red and gold). Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos.",
       "tier": "common",
-      "location": "great_organ_spire"
+      "location": "snowlight_playhouse"
     },
     {
-      "id": "shatter_glass_soloist",
+      "id": "spotlight_hog",
       "slot": "imps",
-      "file": "imps/shatter_glass_soloist.svg",
+      "file": "imps/spotlight_hog.svg",
       "width": 512,
       "height": 512,
       "transparent": false,
       "source": "generated",
-      "description": "Shatter-Glass Soloist (common, The Great Organ Spire): Shrieks high enough to crack crystal lanterns and springs alike. Needs a Carol trap, or plain luck.",
-      "prompt": "Portrait of Shatter-Glass Soloist, a common from the The Great Organ Spire: Shrieks high enough to crack crystal lanterns and springs alike. Needs a Carol trap, or plain luck.. Square character portrait card, 512x512, rounded corners, head and shoulders facing the viewer, room-coloured background, frame colour shows tier (common plain, rare gold, mini boss silver, boss red and gold). Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos.",
+      "description": "Spotlight Hog (common, The Snowlight Playhouse): A round elf squeezed into the middle of a spotlight, clutching a bait tray.",
+      "prompt": "Portrait of Spotlight Hog, a common from the The Snowlight Playhouse: A round elf squeezed into the middle of a spotlight, clutching a bait tray.. Square character portrait card, 512x512, rounded corners, head and shoulders facing the viewer, room-coloured background, frame colour shows tier (common plain, rare gold, mini boss silver, boss red and gold). Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos.",
       "tier": "common",
-      "location": "great_organ_spire"
+      "location": "snowlight_playhouse"
     },
     {
-      "id": "phantom_organist",
+      "id": "gilt_mask_mime",
       "slot": "imps",
-      "file": "imps/phantom_organist.svg",
+      "file": "imps/gilt_mask_mime.svg",
       "width": 512,
       "height": 512,
       "transparent": false,
       "source": "generated",
-      "description": "Phantom Organist (rare, The Great Organ Spire): A cloaked figure playing six keys at once in stained-glass shadows. Clockwork cannot touch him.",
-      "prompt": "Portrait of Phantom Organist, a rare from the The Great Organ Spire: A cloaked figure playing six keys at once in stained-glass shadows. Clockwork cannot touch him.. Square character portrait card, 512x512, rounded corners, head and shoulders facing the viewer, room-coloured background, frame colour shows tier (common plain, rare gold, mini boss silver, boss red and gold). Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos.",
+      "description": "Gilt-Mask Mime (rare, The Snowlight Playhouse): A mime in a golden mask and white gloves, a heavy purse behind its back.",
+      "prompt": "Portrait of Gilt-Mask Mime, a rare from the The Snowlight Playhouse: A mime in a golden mask and white gloves, a heavy purse behind its back.. Square character portrait card, 512x512, rounded corners, head and shoulders facing the viewer, room-coloured background, frame colour shows tier (common plain, rare gold, mini boss silver, boss red and gold). Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos.",
       "tier": "rare",
-      "location": "great_organ_spire"
+      "location": "snowlight_playhouse"
     },
     {
-      "id": "bass_boomer_imp",
+      "id": "trapdoor_tumbler",
       "slot": "imps",
-      "file": "imps/bass_boomer_imp.svg",
+      "file": "imps/trapdoor_tumbler.svg",
       "width": 512,
       "height": 512,
       "transparent": false,
       "source": "generated",
-      "description": "Bass-Boomer Imp (rare, The Great Organ Spire): A brass-bellied imp vibrating inside the sub-bass pipes. Only comes with the Bass pipe open.",
-      "prompt": "Portrait of Bass-Boomer Imp, a rare from the The Great Organ Spire: A brass-bellied imp vibrating inside the sub-bass pipes. Only comes with the Bass pipe open.. Square character portrait card, 512x512, rounded corners, head and shoulders facing the viewer, room-coloured background, frame colour shows tier (common plain, rare gold, mini boss silver, boss red and gold). Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos.",
+      "description": "Trapdoor Tumbler (rare, The Snowlight Playhouse): A tumbling elf bursting out of a stage trapdoor in a puff of snow.",
+      "prompt": "Portrait of Trapdoor Tumbler, a rare from the The Snowlight Playhouse: A tumbling elf bursting out of a stage trapdoor in a puff of snow.. Square character portrait card, 512x512, rounded corners, head and shoulders facing the viewer, room-coloured background, frame colour shows tier (common plain, rare gold, mini boss silver, boss red and gold). Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos.",
       "tier": "rare",
-      "location": "great_organ_spire"
+      "location": "snowlight_playhouse"
     },
     {
-      "id": "echo_glass_choirboy",
+      "id": "curtain_call_cherub",
       "slot": "imps",
-      "file": "imps/echo_glass_choirboy.svg",
+      "file": "imps/curtain_call_cherub.svg",
       "width": 512,
       "height": 512,
       "transparent": false,
       "source": "generated",
-      "description": "Echo-Glass Choirboy (rare, The Great Organ Spire): A translucent crystal-voiced elf shimmering in the high rafters. Only comes with the Treble pipe open.",
-      "prompt": "Portrait of Echo-Glass Choirboy, a rare from the The Great Organ Spire: A translucent crystal-voiced elf shimmering in the high rafters. Only comes with the Treble pipe open.. Square character portrait card, 512x512, rounded corners, head and shoulders facing the viewer, room-coloured background, frame colour shows tier (common plain, rare gold, mini boss silver, boss red and gold). Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos.",
+      "description": "Curtain-Call Cherub (rare, The Snowlight Playhouse): A small winged elf taking a deep bow in front of a velvet curtain.",
+      "prompt": "Portrait of Curtain-Call Cherub, a rare from the The Snowlight Playhouse: A small winged elf taking a deep bow in front of a velvet curtain.. Square character portrait card, 512x512, rounded corners, head and shoulders facing the viewer, room-coloured background, frame colour shows tier (common plain, rare gold, mini boss silver, boss red and gold). Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos.",
       "tier": "rare",
-      "location": "great_organ_spire"
+      "location": "snowlight_playhouse"
     },
     {
-      "id": "rose_window_seraph",
+      "id": "marquee_seraph",
       "slot": "imps",
-      "file": "imps/rose_window_seraph.svg",
+      "file": "imps/marquee_seraph.svg",
       "width": 512,
       "height": 512,
       "transparent": false,
       "source": "generated",
-      "description": "Rose-Window Seraph (rare, The Great Organ Spire): A radiant stained-glass elf drawn only by the shimmering Chime pipe harmonics. Leaves a Star-Chime Charm and a good deal of trust.",
-      "prompt": "Portrait of Rose-Window Seraph, a rare from the The Great Organ Spire: A radiant stained-glass elf drawn only by the shimmering Chime pipe harmonics. Leaves a Star-Chime Charm and a good deal of trust.. Square character portrait card, 512x512, rounded corners, head and shoulders facing the viewer, room-coloured background, frame colour shows tier (common plain, rare gold, mini boss silver, boss red and gold). Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos.",
+      "description": "Marquee Seraph (rare, The Snowlight Playhouse): A glowing seraph perched on a lit theatre marquee, arms spread.",
+      "prompt": "Portrait of Marquee Seraph, a rare from the The Snowlight Playhouse: A glowing seraph perched on a lit theatre marquee, arms spread.. Square character portrait card, 512x512, rounded corners, head and shoulders facing the viewer, room-coloured background, frame colour shows tier (common plain, rare gold, mini boss silver, boss red and gold). Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos.",
       "tier": "rare",
-      "location": "great_organ_spire"
+      "location": "snowlight_playhouse"
     },
     {
-      "id": "conductor_discordia",
+      "id": "understudy_mumblesnow",
       "slot": "imps",
-      "file": "imps/conductor_discordia.svg",
+      "file": "imps/understudy_mumblesnow.svg",
       "width": 512,
       "height": 512,
       "transparent": false,
       "source": "generated",
-      "description": "Conductor Discordia (mini boss, The Great Organ Spire): Wields twin silver tuning-spears to direct the discordant wind-pipes.",
-      "prompt": "Portrait of Conductor Discordia, a mini boss from the The Great Organ Spire: Wields twin silver tuning-spears to direct the discordant wind-pipes.. Square character portrait card, 512x512, rounded corners, head and shoulders facing the viewer, room-coloured background, frame colour shows tier (common plain, rare gold, mini boss silver, boss red and gold). Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos.",
+      "description": "Understudy Mumblesnow (mini boss, The Snowlight Playhouse): A shy elf in an oversized costume clutching a crumpled script, mouthing lines.",
+      "prompt": "Portrait of Understudy Mumblesnow, a mini boss from the The Snowlight Playhouse: A shy elf in an oversized costume clutching a crumpled script, mouthing lines.. Square character portrait card, 512x512, rounded corners, head and shoulders facing the viewer, room-coloured background, frame colour shows tier (common plain, rare gold, mini boss silver, boss red and gold). Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos.",
       "tier": "miniboss",
-      "location": "great_organ_spire"
+      "location": "snowlight_playhouse"
     },
     {
-      "id": "maestro_brimchime",
+      "id": "diva_glacianne",
       "slot": "imps",
-      "file": "imps/maestro_brimchime.svg",
+      "file": "imps/diva_glacianne.svg",
       "width": 512,
       "height": 512,
       "transparent": false,
       "source": "generated",
-      "description": "Maestro Brimchime (boss, The Great Organ Spire): Scrinch's Choir-General, masked in tarnished organ-pipes and blasting green flames. Clockwork cannot touch him.",
-      "prompt": "Portrait of Maestro Brimchime, a boss from the The Great Organ Spire: Scrinch's Choir-General, masked in tarnished organ-pipes and blasting green flames. Clockwork cannot touch him.. Square character portrait card, 512x512, rounded corners, head and shoulders facing the viewer, room-coloured background, frame colour shows tier (common plain, rare gold, mini boss silver, boss red and gold). Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos.",
+      "description": "Diva Glacianne (boss, The Snowlight Playhouse): Scrinch's prima donna in a gown of ice with a very long train, one hand raised mid-aria.",
+      "prompt": "Portrait of Diva Glacianne, a boss from the The Snowlight Playhouse: Scrinch's prima donna in a gown of ice with a very long train, one hand raised mid-aria.. Square character portrait card, 512x512, rounded corners, head and shoulders facing the viewer, room-coloured background, frame colour shows tier (common plain, rare gold, mini boss silver, boss red and gold). Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos.",
       "tier": "boss",
-      "location": "great_organ_spire"
+      "location": "snowlight_playhouse"
     },
     {
       "id": "lantern_angler_elf",
