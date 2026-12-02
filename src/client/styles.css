@@ -863,8 +863,10 @@ body.pillaged .hunt-btn { animation: pillage-shake 0.45s ease-in-out; }
 .pipe-btn { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; min-height: 44px; }
 .pipe-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .prowl .pill { margin: 0 4px 4px 0; }
-/* Snowlight Playhouse: the setlist slots and the verse cards in hand wrap into rows of three */
-.order-slots.setlist-slots, .order-slots.verse-hand { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.order-slots.setlist-slots li:not(.done) { opacity: 0.6; }
+/* Snowlight Playhouse: the verse cards in hand wrap into rows of three; picked ones turn green */
+.order-slots.verse-hand { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.order-slots.verse-hand li.picked { background: var(--green); color: #fff; border: 2px solid var(--green); }
+.order-slots.verse-hand li:not(.have):not(.picked) { opacity: 0.5; }
+.setlist-count { text-align: center; margin: 8px 0 0; }
 .setlist-actions { display: flex; gap: 8px; margin: 8px 0; }
 .setlist-actions .primary-btn { flex: 1; }
