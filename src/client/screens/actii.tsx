@@ -73,11 +73,10 @@ export function PhasePanel({ o, s, location }: { o: Act2; s?: PhaseState; locati
               <li class={s.lit.includes(v) ? 'done' : ''}><b>{v[0]!.toUpperCase() + v.slice(1)}</b><span>{FX_TEXT[v]}</span></li>
             ))}
           </ol>
-          <ul class="tracker">
-            <li><span>Grand Performance</span><b>{s.carols}/{o.grandAfter} Full Carols</b></li>
-            <li><span>{data.items.get(o.gift.item)?.name ?? o.gift.item}</span><b>{num(count(player, o.gift.item))} owned</b></li>
-            <li><span>{data.items.get(o.grand.item)?.name ?? o.grand.item}</span><b>{num(count(player, o.grand.item))} owned</b></li>
-          </ul>
+          <table class="tracker">
+            <thead><tr><th>Grand Performance</th><th>{data.items.get(o.gift.item)?.name ?? o.gift.item}</th><th>{data.items.get(o.grand.item)?.name ?? o.grand.item}</th></tr></thead>
+            <tbody><tr><td><b>{s.carols}/{o.grandAfter}</b><small>Full Carols</small></td><td><b>{num(count(player, o.gift.item))}</b><small>owned</small></td><td><b>{num(count(player, o.grand.item))}</b><small>owned</small></td></tr></tbody>
+          </table>
         </>
       )}
       {s && o.type === 'setlist' && s.type === 'setlist' && <SetlistPanel o={o} s={s} location={location} run={run} />}
