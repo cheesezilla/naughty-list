@@ -1,5 +1,5 @@
 import type { Location, Objective } from '../../content/schema.js';
-import { attunementOf, count, divePhases, lungLevel, missCost, startAir, type DiveRun, type ObjectiveState, type PhaseState } from '../../engine/index.js';
+import { attunementOf, count, divePhases, tankLevel, nextTankCost, missCost, startAir, type DiveRun, type ObjectiveState, type PhaseState } from '../../engine/index.js';
 import { useGame } from '../game.js';
 import { Art } from '../lib/art.js';
 import { num } from '../lib/format.js';
@@ -197,7 +197,20 @@ function DivePanel({ o, s, run }: { o: DiveO; s: DiveS; run: (action: string, ms
       {a && att !== 'both' && <p class="panel-line small">Finish the {att === 'tide' ? 'Carol' : 'Tide'} route as well: Tide and Carol together give a 40 air tank, every perk, a secret depth 6, Bell Chamber nodes and a 75% salvage keep.</p>}
       {a && !r && (
         <>
-          <p class="panel-line">At the Landing. Deepest depth reached: <b>{s.deepest}</b> of {cap}. Dives so far: {s.dives}. Blackouts: {s.blackouts}. Lungs: level {lungLevel(o, s) + 1} of {o.lung.length}{lungLevel(o, s) + 1 < o.lung.length ? ` (next at ${o.lung[lungLevel(o, s) + 1]!.dives} finished dives, you have ${s.done ?? s.dives})` : ' (full tank)'}.{s.rest > 0 ? ` Rest ${s.rest} more hunt${s.rest === 1 ? '' : 's'} before the next dive.` : ''}</p>
+          <p class="panel-line">At the Landing. Deepest depth reached: <b>{s.deepest}</b> of {cap}. Dives so far: {s.dives}. Blackouts: {s.blackouts}.{s.rest > 0 ? ` Rest ${s.rest} more hunt${s.rest === 1 ? '' : 's'} before the next dive.` : ''}</p>
+          <div class="panel-line">
+            <b>Air tank: level {tankLevel(s) + 1} of {o.tank.length}, {Math.round(o.tank[tankLevel(s)]!.share * 100)}% of the {a.air} air ({startAir(o, a, s)} air a dive).</b>
+            {nextTankCost(o, s) !== null
+              ? <> Next level: {Math.round(o.tank[tankLevel(s) + 1]!.share * 100)}% ({Math.round(a.air * o.tank[tankLevel(s) + 1]!.share)} air) for {nextTankCost(o, s)} {item(o.modules.item)}s. You have {count(player, o.modules.item)}.</>
+              : ' Full tank.'}
+            <ol class="small">
+              {o.tank.map((l, i) => (
+                <li style={i === tankLevel(s) ? 'font-weight:800' : i < tankLevel(s) ? 'opacity:.6' : ''}>Level {i + 1}: {Math.round(l.share * 100)}% · {Math.round(a.air * l.share)} air · {i === 0 ? 'start' : `${l.modules} modules`}{i < tankLevel(s) ? ' ✓' : i === tankLevel(s) ? ' (now)' : ''}</li>
+              ))}
+            </ol>
+            {nextTankCost(o, s) !== null && <button type="button" class="pipe-btn" disabled={count(player, o.modules.item) < nextTankCost(o, s)!} onClick={() => run('upgrade', 'Air tank upgraded.')}><b>Upgrade air tank</b><span>{nextTankCost(o, s)} {item(o.modules.item)}s</span></button>}
+            <small class="muted">{item(o.modules.item)}s drop from caught elves on a dive (about {Math.round(o.modules.chance[0]! * 100)}% at depth 1 up to {Math.round(o.modules.chance[o.modules.chance.length - 1]! * 100)}% at depth {o.modules.chance.length}; rares, mini bosses and bosses drop more). Wreck legs double the drops and Bell Chambers add half again. Modules stay in the dive bag until you surface.</small>
+          </div>
           {s.rest === 0 && <p class="choose-warn">Choose a depth to dive from.</p>}
           <ol class="order-slots voices">
             {Array.from({ length: Math.min(s.deepest, cap) }, (_, i) => i + 1).map((d) => (

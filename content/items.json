@@ -153,6 +153,7 @@
     { "id": "tide_silk_ribbon", "name": "Tide-Silk Ribbon", "sellPrice": 350 },
     { "id": "resonant_bronze_shard", "name": "Resonant Bronze Shard", "sellPrice": 300 },
     {"id": "drowned_lamp_glass", "name": "Drowned Lamp-Glass", "sellPrice": 400},
+    {"id": "air_module", "name": "Air Module", "sellPrice": 150, "carryCap": 60},
     {"id": "tideline_chart", "name": "Tideline Chart", "sellPrice": 900},
     {"id": "trench_chart", "name": "Trench Chart", "sellPrice": 1100},
     {"id": "abyss_chart", "name": "Abyss Chart", "sellPrice": 1300}

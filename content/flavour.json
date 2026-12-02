@@ -600,6 +600,11 @@
       "description": "Dust ground from the Vault's pearls.",
       "backstory": "Dust ground from the Vault's pearls. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
     },
+    "air_module": {
+      "tagline": "A brass lung that stretches your air tank.",
+      "description": "A small brass lung-valve that fits a diver's air tank.",
+      "backstory": "Hunters find these on the elves of the Vault. Stack enough at the Landing and the tank holds more air for every dive after."
+    },
     "sunken_bronze": {
       "tagline": "Bronze from the sunken bells.",
       "description": "Bronze from the Vault's bells.",

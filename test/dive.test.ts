@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  attunementOf, lungLevel, startAir, missCost, count, depthCap, diveAction, diveAfterHunt, freshPhaseState, grantKeys, hunt, newPlayer, phaseWeights, phaseFx, seededRng, stowLoot,
+  addItem, attunementOf, tankLevel, startAir, missCost, moduleLoot, count, depthCap, diveAction, diveAfterHunt, freshPhaseState, grantKeys, hunt, newPlayer, phaseWeights, phaseFx, seededRng, stowLoot,
   type DiveObjective, type DiveState, type PlayerState,
 } from '../src/engine/index.js';
 import { content } from './helpers.js';
@@ -16,7 +16,7 @@ function diver(routes: ('tide' | 'carol')[] = ['tide']): { p: PlayerState; s: Di
   p.unlocked = content.locations.map((l) => l.id);
   for (const r of routes) p.catches[o.routes[r][0]!] = 1;
   const s = freshPhaseState(o) as DiveState;
-  s.done = 999; // full lungs unless a test says otherwise
+  s.tank = o.tank.length - 1; // full tank unless a test says otherwise
   p.objectives = { ...p.objectives, [vault.id]: s };
   return { p, s };
 }
@@ -99,20 +99,37 @@ describe('Dive runs', () => {
     expect(o.attune.tide.missAir).toBeGreaterThan(1);
     expect(o.attune.carol.missAir).toBeLessThan(o.attune.tide.missAir);
   });
-  it('trains the lungs: a new diver starts with a small tank that grows with finished dives', () => {
+  it('upgrades the air tank with Air Modules at the Landing, each level costing more', () => {
     const { p, s } = diver(['tide']);
-    s.done = 0;
+    s.tank = 0;
     const a = o.attune.tide;
     expect(startAir(o, a, s)).toBeLessThan(a.air / 2);
+    const costs = o.tank.slice(1).map((l) => l.modules);
+    expect(costs).toEqual([...costs].sort((x, y) => x - y));
+    expect(diveAction(content, p, o, s, 'upgrade', rng).ok).toBe(false);
+    addItem(p, o.modules.item, costs[0]! - 1);
+    expect(diveAction(content, p, o, s, 'upgrade', rng).ok).toBe(false);
+    addItem(p, o.modules.item, 1);
+    expect(diveAction(content, p, o, s, 'upgrade', rng).ok).toBe(true);
+    expect(tankLevel(s)).toBe(1);
+    expect(count(p, o.modules.item)).toBe(0);
+    expect(startAir(o, a, s)).toBeGreaterThan(Math.round(a.air * o.tank[0]!.share));
     diveAction(content, p, o, s, 'dive_1', rng);
-    const first = s.run!.air;
-    hunts(p, s, o.legHunts);
-    diveAction(content, p, o, s, 'surface', rng);
-    expect(s.done).toBe(1);
-    s.done = o.lung[o.lung.length - 1]!.dives;
+    addItem(p, o.modules.item, 99);
+    expect(diveAction(content, p, o, s, 'upgrade', rng).ok).toBe(false); // not mid-dive
+    s.run = null;
+    s.tank = o.tank.length - 1;
     expect(startAir(o, a, s)).toBe(a.air);
-    expect(startAir(o, a, s)).toBeGreaterThan(first);
-    expect(lungLevel(o, s)).toBe(o.lung.length - 1);
+    expect(diveAction(content, p, o, s, 'upgrade', rng).ok).toBe(false); // already full
+  });
+  it('drops more Air Modules deeper down and from rarer elves, and only on a dive', () => {
+    const { s } = diver(['tide']);
+    expect(moduleLoot(o, s, 'common')).toBeNull();
+    s.run = { depth: 1, air: 10, hunts: 0, legs: 0, node: null, charted: false, offer: [], ahead: [], salvage: {} };
+    const shallow = moduleLoot(o, s, 'common')!.chance;
+    s.run.depth = 5;
+    expect(moduleLoot(o, s, 'common')!.chance).toBeGreaterThan(shallow);
+    expect(moduleLoot(o, s, 'rare')!.chance).toBeGreaterThan(moduleLoot(o, s, 'common')!.chance);
   });
   it('makes an escape cost more air the deeper the dive', () => {
     const a = o.attune.tide;

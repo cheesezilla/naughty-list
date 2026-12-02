@@ -230,8 +230,10 @@ export const Objective = z.discriminatedUnion('type', [
     type: z.literal('dive'),
     /** Hunts in a leg. */
     legHunts: z.number().int().positive(),
-    /** Lung levels: from this many completed dives the diver starts with this share of the route's air. */
-    lung: z.array(z.object({ dives: z.number().int().nonnegative(), share: z.number().positive().max(1) })).min(1),
+    /** Air-tank levels: the diver starts with this share of the route's air; reaching a level costs this many Air Modules (the first level is free). */
+    tank: z.array(z.object({ modules: z.number().int().nonnegative(), share: z.number().positive().max(1) })).min(1),
+    /** Air Modules drop from caught elves on a dive: a chance per depth (index 0 is depth 1) times a tier multiplier. Loot boosts (Wreck, Bell Chamber, charms) apply. */
+    modules: z.object({ item: id, chance: z.array(chance).min(1), tierMult: z.record(z.string(), z.number().positive()) }),
     /** Extra air an escape costs at each depth (index 0 is depth 1). */
     missDepth: z.array(z.number().int().nonnegative()).min(1),
     /** Deepest depth without the secret one (attunement `both` raises it). */

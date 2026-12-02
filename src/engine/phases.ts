@@ -273,7 +273,7 @@ export function phaseAfterHunt(
 /** Seals: a Seal is the set of keys of one branch. */
 export const hasKeys = (p: PlayerState, keys: string[]) => keys.every((k) => (p.keys ?? []).includes(k));
 
-export type PhaseAction = 'anchor' | 'vent' | `dive_${number}` | `node_${number}` | 'surface' | 'perform' | 'cancel_show' | 'clear_setlist' | `slot:${string}` | `unslot:${number}`;
+export type PhaseAction = 'anchor' | 'vent' | `dive_${number}` | `node_${number}` | 'surface' | 'upgrade' | 'perform' | 'cancel_show' | 'clear_setlist' | `slot:${string}` | `unslot:${number}`;
 export const phaseActions: string[] = ['anchor', 'vent', 'perform', 'cancel_show', 'clear_setlist'];
 /** True for an action name the loops understand, including the setlist's `slot:<verse>` and `unslot:<n>`. */
 export const isPhaseAction = (a: string) => phaseActions.includes(a) || isDiveAction(a) || /^slot:[a-z0-9_]+$/.test(a) || /^unslot:\d+$/.test(a);

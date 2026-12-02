@@ -4,7 +4,7 @@ import { baitWorksHere, catchChance, effectiveness, impWeights, luckFactor, setu
 import { addItem, bump, count, rankFor, type PlayerState } from './player.js';
 import { pickWeighted, type Rng } from './rng.js';
 import { currentPhases, phaseFx } from './phases.js';
-import { stowLoot } from './dive.js';
+import { moduleLoot, stowLoot } from './dive.js';
 import { afterHunt, objectiveState, duelStake, objectiveWeights, resetObjective, type ObjectiveResult } from './objectives.js';
 import { isPushing, modsOf } from './mods.js';
 import { cheerAddPips, cheerAfterHunt, tickBoons, type CheerNote } from './cheer.js';
@@ -245,7 +245,9 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
       entry.key = location.key.id;
     }
     const phasesNow = currentPhases(p, location);
-    for (const l of imp.loot ?? []) {
+    const dive = location.objective?.type === 'dive' ? p.objectives?.[location.id] : undefined;
+    const mod = dive?.type === 'dive' && location.objective?.type === 'dive' ? moduleLoot(location.objective, dive, imp.tier) : null;
+    for (const l of mod ? [...(imp.loot ?? []), mod] : imp.loot ?? []) {
       if (l.phases && !l.phases.some((ph) => phasesNow.includes(ph))) continue;
       const ch = Math.min(1, l.chance * perks.loot * fx.loot);
       // Appraiser (Curio Society 10): rare drops roll twice.
