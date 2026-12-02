@@ -197,7 +197,7 @@ function DivePanel({ o, s, run }: { o: DiveO; s: DiveS; run: (action: string, ms
   const offerText = (n: { id: string; charted?: boolean }) => `${node(n.id)?.name ?? n.id}${n.charted ? ' (charted)' : ''}`;
   return (
     <>
-      <p class="panel-line"><b>Attunement: {att ? ROUTE_NAME[att] : 'none yet'}.</b> {a ? a.text : 'Beat Chief Scaldwick (Tide route) or the Carol route boss to learn to dive. The other route upgrades every dive.'}</p>
+      <p class="panel-line"><b>Attunement: {att ? ROUTE_NAME[att] : 'none yet'}.</b> {a ? a.text : 'Beat Baron Slagfrost (Tide route) or the Carol route boss to learn to dive. The other route upgrades every dive.'}</p>
       {a && att !== 'both' && <p class="panel-line small">Finish the {att === 'tide' ? 'Carol' : 'Tide'} route as well: Tide and Carol together give a 40 air tank, every perk, a secret depth 6, Bell Chamber nodes and a 75% salvage keep.</p>}
       {a && !r && (
         <>

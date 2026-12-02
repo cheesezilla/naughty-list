@@ -231,7 +231,7 @@ describe('Earned boss lures and the Ice-Anchor', () => {
     return p;
   };
 
-  it('draws only Scaldwick with the Cinder-Lure at Critical Boil', () => {
+  it('draws only Slagfrost with the Cinder-Lure at Critical Boil', () => {
     for (let seed = 1; seed <= 20; seed++) {
       const r = hunt(content, vents(90, 'scalding_cinder_lure'), seededRng(seed));
       expect(r.ok && r.entry.imp).toBe('chief_scaldwick');
@@ -250,7 +250,7 @@ describe('Earned boss lures and the Ice-Anchor', () => {
     expect(count(r.player, 'scalding_cinder_lure')).toBe(4);
   });
 
-  it('never meets Scaldwick without his lure', () => {
+  it('never meets Slagfrost without his lure', () => {
     for (let seed = 1; seed <= 200; seed++) {
       const r = hunt(content, vents(90, 'spiced_kelp_chowder'), seededRng(seed));
       expect(r.ok && r.entry.imp).not.toBe('chief_scaldwick');
