@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  attunementOf, count, depthCap, diveAction, diveAfterHunt, freshPhaseState, grantKeys, hunt, newPlayer, phaseWeights, phaseFx, seededRng, stowLoot,
+  attunementOf, lungLevel, startAir, missCost, count, depthCap, diveAction, diveAfterHunt, freshPhaseState, grantKeys, hunt, newPlayer, phaseWeights, phaseFx, seededRng, stowLoot,
   type DiveObjective, type DiveState, type PlayerState,
 } from '../src/engine/index.js';
 import { content } from './helpers.js';
@@ -16,6 +16,7 @@ function diver(routes: ('tide' | 'carol')[] = ['tide']): { p: PlayerState; s: Di
   p.unlocked = content.locations.map((l) => l.id);
   for (const r of routes) p.catches[o.routes[r][0]!] = 1;
   const s = freshPhaseState(o) as DiveState;
+  s.done = 999; // full lungs unless a test says otherwise
   p.objectives = { ...p.objectives, [vault.id]: s };
   return { p, s };
 }
@@ -97,6 +98,27 @@ describe('Dive runs', () => {
     }
     expect(o.attune.tide.missAir).toBeGreaterThan(1);
     expect(o.attune.carol.missAir).toBeLessThan(o.attune.tide.missAir);
+  });
+  it('trains the lungs: a new diver starts with a small tank that grows with finished dives', () => {
+    const { p, s } = diver(['tide']);
+    s.done = 0;
+    const a = o.attune.tide;
+    expect(startAir(o, a, s)).toBeLessThan(a.air / 2);
+    diveAction(content, p, o, s, 'dive_1', rng);
+    const first = s.run!.air;
+    hunts(p, s, o.legHunts);
+    diveAction(content, p, o, s, 'surface', rng);
+    expect(s.done).toBe(1);
+    s.done = o.lung[o.lung.length - 1]!.dives;
+    expect(startAir(o, a, s)).toBe(a.air);
+    expect(startAir(o, a, s)).toBeGreaterThan(first);
+    expect(lungLevel(o, s)).toBe(o.lung.length - 1);
+  });
+  it('makes an escape cost more air the deeper the dive', () => {
+    const a = o.attune.tide;
+    expect(missCost(o, a, 1)).toBe(a.missAir);
+    expect(missCost(o, a, 5)).toBeGreaterThan(missCost(o, a, 2));
+    expect(missCost(o, a, 6)).toBeGreaterThanOrEqual(missCost(o, a, 5));
   });
   it('picks a node before a leg and not in the middle of one', () => {
     const { p, s } = diver();

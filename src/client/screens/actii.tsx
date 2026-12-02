@@ -1,5 +1,5 @@
 import type { Location, Objective } from '../../content/schema.js';
-import { attunementOf, count, divePhases, type DiveRun, type ObjectiveState, type PhaseState } from '../../engine/index.js';
+import { attunementOf, count, divePhases, lungLevel, missCost, startAir, type DiveRun, type ObjectiveState, type PhaseState } from '../../engine/index.js';
 import { useGame } from '../game.js';
 import { Art } from '../lib/art.js';
 import { num } from '../lib/format.js';
@@ -194,16 +194,16 @@ function DivePanel({ o, s, run }: { o: DiveO; s: DiveS; run: (action: string, ms
   return (
     <>
       <p class="panel-line"><b>Attunement: {att ? ROUTE_NAME[att] : 'none yet'}.</b> {a ? a.text : 'Beat Chief Scaldwick (Tide route) or the Carol route boss to learn to dive. The other route upgrades every dive.'}</p>
-      {a && att !== 'both' && <p class="panel-line small">Finish the {att === 'tide' ? 'Carol' : 'Tide'} route as well: Tide and Carol together give 40 air, every perk, a secret depth 6, Bell Chamber nodes and a 75% salvage keep.</p>}
+      {a && att !== 'both' && <p class="panel-line small">Finish the {att === 'tide' ? 'Carol' : 'Tide'} route as well: Tide and Carol together give a 40 air tank, every perk, a secret depth 6, Bell Chamber nodes and a 75% salvage keep.</p>}
       {a && !r && (
         <>
-          <p class="panel-line">At the Landing. Deepest depth reached: <b>{s.deepest}</b> of {cap}. Dives so far: {s.dives}. Blackouts: {s.blackouts}.{s.rest > 0 ? ` Rest ${s.rest} more hunt${s.rest === 1 ? '' : 's'} before the next dive.` : ''}</p>
+          <p class="panel-line">At the Landing. Deepest depth reached: <b>{s.deepest}</b> of {cap}. Dives so far: {s.dives}. Blackouts: {s.blackouts}. Lungs: level {lungLevel(o, s) + 1} of {o.lung.length}{lungLevel(o, s) + 1 < o.lung.length ? ` (next at ${o.lung[lungLevel(o, s) + 1]!.dives} finished dives, you have ${s.done ?? s.dives})` : ' (full tank)'}.{s.rest > 0 ? ` Rest ${s.rest} more hunt${s.rest === 1 ? '' : 's'} before the next dive.` : ''}</p>
           {s.rest === 0 && <p class="choose-warn">Choose a depth to dive from.</p>}
           <ol class="order-slots voices">
             {Array.from({ length: Math.min(s.deepest, cap) }, (_, i) => i + 1).map((d) => (
               <li>
-                <button type="button" class="pipe-btn" disabled={s.rest > 0} onClick={() => run(`dive_${d}`, `Diving from depth ${d}: ${a.air} air.`)}>
-                  <b>Dive from depth {d}</b><span>{a.air} air, {o.legHunts} hunts a leg</span>
+                <button type="button" class="pipe-btn" disabled={s.rest > 0} onClick={() => run(`dive_${d}`, `Diving from depth ${d}: ${startAir(o, a, s)} air.`)}>
+                  <b>Dive from depth {d}</b><span>{startAir(o, a, s)} air (full tank {a.air}), a miss costs {missCost(o, a, d)}, {o.legHunts} hunts a leg</span>
                 </button>
               </li>
             ))}

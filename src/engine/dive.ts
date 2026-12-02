@@ -37,6 +37,8 @@ export interface DiveState {
   /** Hunts at the Landing before the next dive. */
   rest: number;
   dives: number;
+  /** Dives finished (surfaced after a leg or blacked out): they train the lungs. Missing in old saves: dives started. */
+  done?: number;
   blackouts: number;
   forced?: string;
 }
@@ -50,6 +52,18 @@ export function attunementOf(o: DiveObjective, p: PlayerState): AttuneKey | null
   const carol = caught(o.routes.carol);
   return tide && carol ? 'both' : tide ? 'tide' : carol ? 'carol' : null;
 }
+/** Lung level (0-based) from the dives finished. */
+export const lungLevel = (o: DiveObjective, s: DiveState): number => {
+  const n = s.done ?? s.dives;
+  let lvl = 0;
+  o.lung.forEach((l, i) => { if (n >= l.dives) lvl = i; });
+  return lvl;
+};
+/** Air a dive starts with: the route's tank times the lung level's share. */
+export const startAir = (o: DiveObjective, a: Attune, s: DiveState): number => Math.max(1, Math.round(a.air * o.lung[lungLevel(o, s)]!.share));
+/** Air an escape costs at a depth: the route's miss cost plus the depth's extra. */
+export const missCost = (o: DiveObjective, a: Attune, depth: number): number => a.missAir + (o.missDepth[Math.min(depth, o.missDepth.length) - 1] ?? 0);
+
 export const attuneFor = (o: DiveObjective, p: PlayerState): Attune | null => {
   const k = attunementOf(o, p);
   return k ? o.attune[k] : null;
@@ -142,7 +156,7 @@ export function diveAfterHunt(content: Content, p: PlayerState, location: Locati
   if (!r) { if (s.rest > 0) s.rest -= 1; return; }
   const a = attuneFor(o, p)!;
   // A catch costs 1 air; an escape costs the attunement's miss cost, because the diver kicks hard after a slippery elf.
-  const cost = caught ? 1 : a.missAir;
+  const cost = caught ? 1 : missCost(o, a, r.depth);
   r.air -= cost;
   r.hunts += 1;
   if (!caught) out.notes.push(`The elf slips away and the chase costs ${cost} air.`);
@@ -161,6 +175,7 @@ export function diveAfterHunt(content: Content, p: PlayerState, location: Locati
   if (r.air <= 0) {
     const { kept, lost } = bank(content, p, r, a.keep, rng);
     s.run = null;
+    s.done = (s.done ?? s.dives - 1) + 1;
     s.rest = o.rest.blackout;
     s.blackouts += 1;
     bump(p, 'blackouts');
@@ -205,7 +220,7 @@ export function diveAction(content: Content, p: PlayerState, o: DiveObjective, s
     if (s.rest > 0) return fail(`You are still at the Landing: ${s.rest} more hunt${s.rest === 1 ? '' : 's'} before the next dive.`);
     if (n > Math.min(s.deepest, depthCap(o, p))) return fail(`You have not reached depth ${n} yet.`);
     const cap = depthCap(o, p);
-    s.run = { depth: n, air: a.air, hunts: 0, legs: 0, node: null, charted: false, offer: rollOffers(o, p, n, rng), ahead: rollOffers(o, p, Math.min(cap, n + 1), rng), salvage: {} };
+    s.run = { depth: n, air: startAir(o, a, s), hunts: 0, legs: 0, node: null, charted: false, offer: rollOffers(o, p, n, rng), ahead: rollOffers(o, p, Math.min(cap, n + 1), rng), salvage: {} };
     s.dives += 1;
     bump(p, 'dives');
     return { ok: true, player: p };
@@ -232,6 +247,7 @@ export function diveAction(content: Content, p: PlayerState, o: DiveObjective, s
     if (!r) return fail('You are not diving.');
     if (r.hunts > 0 || r.node) return fail('You can only surface between legs.');
     bank(content, p, r, 1);
+    if (r.legs > 0) s.done = (s.done ?? s.dives - 1) + 1;
     s.run = null;
     s.rest = o.rest.surface;
     bump(p, 'surfaced');
