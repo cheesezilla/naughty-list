@@ -722,7 +722,7 @@
 },
     "admirals_signal_flare": {
       "tagline": "Boss lure: draws only Admiral Brimwake.",
-      "description": "Made from three wreck charts. Armed, it draws Admiral Brimwake and nobody else. Each flare is one try.",
+      "description": "Made from three wreck charts. Armed on an Admiral's Lair leg at depth 5, it draws Admiral Brimwake and nobody else. Each flare is one try.",
       "backstory": "The three charts, laid together, show where the Admiral hid his own signal. He cannot resist the flare that answers it."
 },
     "boiler_heart": {

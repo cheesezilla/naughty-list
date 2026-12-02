@@ -100,7 +100,7 @@ export function diveFxList(o: DiveObjective, s: DiveState, p: PlayerState): Fx[]
 export function rollOffers(o: DiveObjective, p: PlayerState, depth: number, rng: Rng): DiveOffer[] {
   const att = attunementOf(o, p);
   const cap = depthCap(o, p);
-  const pool = o.nodes.filter((n) => n.from <= depth && (!n.needs || n.needs === att) && !(n.id === 'current' && depth >= cap));
+  const pool = o.nodes.filter((n) => n.from <= depth && (n.to === undefined || depth <= n.to) && (!n.needs || n.needs === att) && !(n.id === 'current' && depth >= cap));
   const out: DiveOffer[] = [];
   const left = [...pool];
   while (out.length < o.offers && left.length) {

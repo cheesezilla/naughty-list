@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  addItem, attunementOf, tankLevel, startAir, missCost, moduleLoot, count, depthCap, diveAction, diveAfterHunt, freshPhaseState, grantKeys, hunt, newPlayer, phaseWeights, phaseFx, seededRng, stowLoot,
+  addItem, rollOffers, attunementOf, tankLevel, startAir, missCost, moduleLoot, count, depthCap, diveAction, diveAfterHunt, freshPhaseState, grantKeys, hunt, newPlayer, phaseWeights, phaseFx, seededRng, stowLoot,
   type DiveObjective, type DiveState, type PlayerState,
 } from '../src/engine/index.js';
 import { content } from './helpers.js';
@@ -210,13 +210,28 @@ describe('Dive runs', () => {
     expect(w()[at('abyssal_crown_crab')]).toBe(0);
     expect(vault.imps.find((i) => i.id === 'admiral_brimwake')!.weight).toBe(0);
   });
-  it('draws only Brimwake with his flare, anywhere in the Vault', () => {
-    for (let seed = 1; seed <= 10; seed++) {
-      const { p } = diver();
+  it('draws Brimwake only with his flare armed in the Admiral\'s Lair, offered at depth 5 and nowhere else', () => {
+    for (const depth of [1, 2, 3, 4, 6]) {
+      for (let i = 0; i < 40; i++) expect(rollOffers(o, diver(['tide', 'carol']).p, depth, seededRng(i)).some((n) => n.id === 'lair')).toBe(false);
+    }
+    expect([...Array(60).keys()].some((i) => rollOffers(o, diver().p, 5, seededRng(i)).some((n) => n.id === 'lair'))).toBe(true);
+    const fight = (node: string | null, flare: boolean, seed: number) => {
+      const { p, s } = diver();
+      s.deepest = 5;
+      diveAction(content, p, o, s, 'dive_5', rng);
+      s.run!.offer = [{ id: node ?? 'reef' }];
+      if (node) diveAction(content, p, o, s, 'node_0', rng);
       p.inventory.admirals_signal_flare = 2;
-      p.setup.bait = 'admirals_signal_flare';
+      p.setup.bait = flare ? 'admirals_signal_flare' : 'bell_rope_biscuit';
+      p.inventory.bell_rope_biscuit = 10;
       const r = hunt(content, p, seededRng(seed));
-      expect(r.ok && r.entry.imp).toBe('admiral_brimwake');
+      return r.ok ? r.entry.imp : null;
+    };
+    for (let seed = 1; seed <= 10; seed++) {
+      expect(fight('lair', true, seed)).toBe('admiral_brimwake');
+      expect(fight('lair', false, seed)).not.toBe('admiral_brimwake');
+      expect(fight('reef', true, seed)).not.toBe('admiral_brimwake');
+      expect(fight(null, true, seed)).not.toBe('admiral_brimwake');
     }
   });
   it('banks hunt loot into the dive bag through hunt()', () => {

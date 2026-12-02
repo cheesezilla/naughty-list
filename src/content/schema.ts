@@ -246,6 +246,8 @@ export const Objective = z.discriminatedUnion('type', [
       id, name: z.string(), text: z.string(), weight: z.number().positive(),
       /** Shallowest depth the node is offered at. */
       from: z.number().int().positive(),
+      /** Deepest depth the node is offered at (none: every depth from `from`). */
+      to: z.number().int().positive().optional(),
       /** Only offered to a diver with this attunement. */
       needs: z.enum(['both']).optional(),
     })).min(2),
