@@ -721,8 +721,8 @@
       "backstory": "The whistle still smells of brine. Undertow cannot hear it without turning his wheel to answer."
 },
     "admirals_signal_flare": {
-      "tagline": "Boss lure: draws only Commander Brimwake.",
-      "description": "Made from three wreck charts. Armed on an Admiral's Lair leg at depth 5, it draws Commander Brimwake and nobody else. Each flare is one try.",
+      "tagline": "Boss lure: draws only Commodore Gleamtusk.",
+      "description": "Made from three wreck charts. Armed on an Admiral's Lair leg at depth 5, it draws Commodore Gleamtusk and nobody else. Each flare is one try.",
       "backstory": "The three charts, laid together, show where the Admiral hid his own signal. He cannot resist the flare that answers it."
 },
     "boiler_heart": {
@@ -1184,10 +1184,10 @@
       "rumour": "A ship's wheel turns by itself in the flooded dark."
     },
     "admiral_brimwake": {
-      "tagline": "Emperor penguin commander of the cold seas.",
-      "description": "A towering emperor penguin in a frost-crusted captain's cap, riding a whirlpool round the Great Polar Bell.",
-      "backstory": "Commander Brimwake was the proudest emperor penguin of the cold seas, until Scrinch's soot clouded the water and hexed him. He now sweeps the flooded vault with a flipper-slap that raises whirlpools, and his colony of hexed penguins slides along behind him. Starlight is swallowed whole in the dark around him. He holds the Soot-Iron Key to the Brimstone Flues.",
-      "rumour": "Something big slides through the black water under the Great Polar Bell, barking orders."
+      "tagline": "Narwhal commodore of the cold seas.",
+      "description": "A towering narwhal with a gleaming spiral tusk and a frost-crusted captain's cap, circling in a whirlpool round the Great Polar Bell.",
+      "backstory": "Commodore Gleamtusk was the proudest narwhal of the cold seas, until Scrinch's soot clouded the water and hexed him. He now sweeps the flooded vault with a spiral tusk that raises whirlpools, and his pod of hexed narwhals sings along behind him. Starlight is swallowed whole in the dark around him. He holds the Soot-Iron Key to the Brimstone Flues.",
+      "rumour": "A long tusk scrapes the Great Polar Bell with every pass of something huge in the black water."
     }
   }
 }
