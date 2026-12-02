@@ -100,11 +100,11 @@
     "sunken_bell_vault": {
       "intro": "Centuries ago Santa's Great Polar Bell sank into the flooded heart of the glacier. Anyone who beat Chief Scaldwick or the Carol route's end boss carries a Sunken Bell Key, and the Vault opens to it. Down here you dive.",
       "hint": [
-        "Dive from any depth you have reached. A hunt uses one air, and every 5 hunts is a leg, one depth down.",
-        "Before each leg pick a node: Reef (gold), Wreck (loot, some charted), Grotto (rares), Air Pocket or Current.",
-        "Loot on a dive stays in the bag. Surface between legs to bank it, or lose part of it if the air runs out.",
+        "Dive from any depth you reached. A catch costs 1 air, an escape more, deeper more. Every 5 hunts is a leg, a depth down.",
+        "Pick a node each leg: Reef, Wreck (most loot), Grotto, Air Pocket, Current, or at depth 5 maybe the Admiral's Lair.",
+        "Elves drop Air Modules; spend them at the Landing to grow your air tank (3, 8, 23, then 58). Surface to bank the bag.",
         "Finish both the Tide and Carol routes for the best dives, 75% salvage kept and a secret depth 6.",
-        "A charted wreck at depth 2 holds Undertow's whistle. Depths 3, 4 and 5 hold charts for Brimwake's flare."
+        "Wreck charts make Brimwake's flare. Arm it and pick the Admiral's Lair at depth 5 to challenge him."
       ]
     }
   },

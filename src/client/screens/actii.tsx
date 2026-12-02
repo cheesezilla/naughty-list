@@ -1,5 +1,5 @@
 import type { Location, Objective } from '../../content/schema.js';
-import { attunementOf, count, divePhases, type DiveRun, type ObjectiveState, type PhaseState } from '../../engine/index.js';
+import { attunementOf, count, divePhases, tankLevel, nextTankCost, missCost, startAir, type DiveRun, type ObjectiveState, type PhaseState } from '../../engine/index.js';
 import { useGame } from '../game.js';
 import { Art } from '../lib/art.js';
 import { num } from '../lib/format.js';
@@ -39,7 +39,7 @@ export function PhaseInfo({ o, s, location }: { o: Act2; s?: PhaseState; locatio
       )}
       {gated.length > prowling.length && <p class="panel-line small">Also here, in other phases: {gated.filter((i) => !prowling.includes(i)).map((i) => i.name).join(', ')}.</p>}
       {o.type === 'setlist' && <p class="panel-line">Each verse plays for a few hunts and is used up. A catch earns Applause; an escape cuts the verse short. Verses played to the end with no escape are flawless: {o.cueFlawless} flawless verses (and {o.cueApplause}+ Applause) pay a Cue Card (draws {name(o.miniboss)}); at {o.billings.at(-1)!.name}, {o.inviteFlawless} also pay an Invitation (draws {name(o.boss)}).</p>}
-      {o.type === 'dive' && <p class="panel-line small">Admiral Undertow and Admiral Brimwake come only to their lures: the Brass Ship's Whistle (a charted wreck at depth 2) and the Admiral's Signal Flare (made from the charts of depths 3, 4 and 5).</p>}
+      {o.type === 'dive' && <p class="panel-line small">Admiral Undertow and Admiral Brimwake come only to their lures: the Brass Ship's Whistle (a charted wreck at depth 2) and the Admiral's Signal Flare (made from the charts of depths 3, 4 and 5). Brimwake can only be challenged with the flare armed on an Admiral's Lair leg, which shows up at depth 5.</p>}
     </div>
   );
 }
@@ -194,16 +194,29 @@ function DivePanel({ o, s, run }: { o: DiveO; s: DiveS; run: (action: string, ms
   return (
     <>
       <p class="panel-line"><b>Attunement: {att ? ROUTE_NAME[att] : 'none yet'}.</b> {a ? a.text : 'Beat Chief Scaldwick (Tide route) or the Carol route boss to learn to dive. The other route upgrades every dive.'}</p>
-      {a && att !== 'both' && <p class="panel-line small">Finish the {att === 'tide' ? 'Carol' : 'Tide'} route as well: Tide and Carol together give 40 air, every perk, a secret depth 6, Bell Chamber nodes and a 75% salvage keep.</p>}
+      {a && att !== 'both' && <p class="panel-line small">Finish the {att === 'tide' ? 'Carol' : 'Tide'} route as well: Tide and Carol together give a 40 air tank, every perk, a secret depth 6, Bell Chamber nodes and a 75% salvage keep.</p>}
       {a && !r && (
         <>
           <p class="panel-line">At the Landing. Deepest depth reached: <b>{s.deepest}</b> of {cap}. Dives so far: {s.dives}. Blackouts: {s.blackouts}.{s.rest > 0 ? ` Rest ${s.rest} more hunt${s.rest === 1 ? '' : 's'} before the next dive.` : ''}</p>
+          <div class="panel-line">
+            <b>Air tank: level {tankLevel(s) + 1} of {o.tank.length}, {Math.round(o.tank[tankLevel(s)]!.share * 100)}% of the {a.air} air ({startAir(o, a, s)} air a dive).</b>
+            {nextTankCost(o, s) !== null
+              ? <> Next level: {Math.round(o.tank[tankLevel(s) + 1]!.share * 100)}% ({Math.round(a.air * o.tank[tankLevel(s) + 1]!.share)} air) for {nextTankCost(o, s)} {item(o.modules.item)}s. You have {count(player, o.modules.item)}.</>
+              : ' Full tank.'}
+            <ol class="small">
+              {o.tank.map((l, i) => (
+                <li style={i === tankLevel(s) ? 'font-weight:800' : i < tankLevel(s) ? 'opacity:.6' : ''}>Level {i + 1}: {Math.round(l.share * 100)}% · {Math.round(a.air * l.share)} air · {i === 0 ? 'start' : `${l.modules} modules`}{i < tankLevel(s) ? ' ✓' : i === tankLevel(s) ? ' (now)' : ''}</li>
+              ))}
+            </ol>
+            {nextTankCost(o, s) !== null && <button type="button" class="pipe-btn" disabled={count(player, o.modules.item) < nextTankCost(o, s)!} onClick={() => run('upgrade', 'Air tank upgraded.')}><b>Upgrade air tank</b><span>{nextTankCost(o, s)} {item(o.modules.item)}s</span></button>}
+            <small class="muted">{item(o.modules.item)}s drop from caught elves on a dive (about {Math.round(o.modules.chance[0]! * 100)}% at depth 1 up to {Math.round(o.modules.chance[o.modules.chance.length - 1]! * 100)}% at depth {o.modules.chance.length}; rares, mini bosses and bosses drop more). Wreck legs double the drops and Bell Chambers add half again. Modules stay in the dive bag until you surface.</small>
+          </div>
           {s.rest === 0 && <p class="choose-warn">Choose a depth to dive from.</p>}
           <ol class="order-slots voices dive-picks">
             {Array.from({ length: Math.min(s.deepest, cap) }, (_, i) => i + 1).map((d) => (
               <li>
-                <button type="button" class="pipe-btn" disabled={s.rest > 0} onClick={() => run(`dive_${d}`, `Diving from depth ${d}: ${a.air} air.`)}>
-                  <b>Dive from depth {d}</b><span>{a.air} air, {o.legHunts} hunts a leg</span>
+                <button type="button" class="pipe-btn" disabled={s.rest > 0} onClick={() => run(`dive_${d}`, `Diving from depth ${d}: ${startAir(o, a, s)} air.`)}>
+                  <b>Dive from depth {d}</b><span>{startAir(o, a, s)} air (full tank {a.air}), a miss costs {missCost(o, a, d)}, {o.legHunts} hunts a leg</span>
                 </button>
               </li>
             ))}

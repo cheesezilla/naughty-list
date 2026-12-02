@@ -37,6 +37,8 @@ export interface DiveState {
   /** Hunts at the Landing before the next dive. */
   rest: number;
   dives: number;
+  /** Air-tank level (0-based), bought with Air Modules at the Landing. */
+  tank?: number;
   blackouts: number;
   forced?: string;
 }
@@ -50,6 +52,25 @@ export function attunementOf(o: DiveObjective, p: PlayerState): AttuneKey | null
   const carol = caught(o.routes.carol);
   return tide && carol ? 'both' : tide ? 'tide' : carol ? 'carol' : null;
 }
+/** Air-tank level (0-based). */
+export const tankLevel = (s: DiveState): number => s.tank ?? 0;
+/** Air a dive starts with: the route's tank times the tank level's share. */
+export const startAir = (o: DiveObjective, a: Attune, s: DiveState): number => Math.max(1, Math.round(a.air * o.tank[Math.min(tankLevel(s), o.tank.length - 1)]!.share));
+/** Air Modules the next tank level costs, or null at the top. */
+export const nextTankCost = (o: DiveObjective, s: DiveState): number | null => o.tank[tankLevel(s) + 1]?.modules ?? null;
+/**
+ * The Air Module drop of a caught elf on a dive, as a loot entry for the normal loot roll (so Wreck, Bell Chamber and charm loot boosts count).
+ * Null at the Landing or when the tier never drops one.
+ */
+export function moduleLoot(o: DiveObjective, s: DiveState, tier: string): { item: string; chance: number; amount?: number; phases?: string[] } | null {
+  if (!s.run) return null;
+  const mult = o.modules.tierMult[tier] ?? 0;
+  const base = o.modules.chance[Math.min(s.run.depth, o.modules.chance.length) - 1] ?? 0;
+  return mult > 0 && base > 0 ? { item: o.modules.item, chance: Math.min(1, base * mult) } : null;
+}
+/** Air an escape costs at a depth: the route's miss cost plus the depth's extra. */
+export const missCost = (o: DiveObjective, a: Attune, depth: number): number => a.missAir + (o.missDepth[Math.min(depth, o.missDepth.length) - 1] ?? 0);
+
 export const attuneFor = (o: DiveObjective, p: PlayerState): Attune | null => {
   const k = attunementOf(o, p);
   return k ? o.attune[k] : null;
@@ -79,7 +100,7 @@ export function diveFxList(o: DiveObjective, s: DiveState, p: PlayerState): Fx[]
 export function rollOffers(o: DiveObjective, p: PlayerState, depth: number, rng: Rng): DiveOffer[] {
   const att = attunementOf(o, p);
   const cap = depthCap(o, p);
-  const pool = o.nodes.filter((n) => n.from <= depth && (!n.needs || n.needs === att) && !(n.id === 'current' && depth >= cap));
+  const pool = o.nodes.filter((n) => n.from <= depth && (n.to === undefined || depth <= n.to) && (!n.needs || n.needs === att) && !(n.id === 'current' && depth >= cap));
   const out: DiveOffer[] = [];
   const left = [...pool];
   while (out.length < o.offers && left.length) {
@@ -133,16 +154,19 @@ const stamp = (n: Record<string, number>) => Object.values(n).reduce((a, b) => a
 export interface DiveNotes { notes: string[]; items?: { item: string; amount: number }[] }
 
 /**
- * Moves the dive on after a hunt: one air, one hunt of the leg; a finished leg pays a Charted Wreck find and goes a depth down;
+ * Moves the dive on after a hunt: one air for a catch (the route's miss cost for an escape), one hunt of the leg; a finished leg pays a Charted Wreck find and goes a depth down;
  * no air left is a blackout, which loses part of the salvage.
  */
-export function diveAfterHunt(content: Content, p: PlayerState, location: Location, o: DiveObjective, s: DiveState, out: DiveNotes, rng: Rng): void {
+export function diveAfterHunt(content: Content, p: PlayerState, location: Location, o: DiveObjective, s: DiveState, out: DiveNotes, rng: Rng, caught = true): void {
   const name = (id: string) => itemOfKind(gameData(content), id, 'material')?.name ?? itemOfKind(gameData(content), id, 'bait')?.name ?? id;
   const r = s.run;
   if (!r) { if (s.rest > 0) s.rest -= 1; return; }
-  r.air -= 1;
-  r.hunts += 1;
   const a = attuneFor(o, p)!;
+  // A catch costs 1 air; an escape costs the attunement's miss cost, because the diver kicks hard after a slippery elf.
+  const cost = caught ? 1 : missCost(o, a, r.depth);
+  r.air -= cost;
+  r.hunts += 1;
+  if (!caught) out.notes.push(`The elf slips away and the chase costs ${cost} air.`);
   if (r.hunts >= o.legHunts) {
     if (r.charted) {
       // A charted wreck holds the find the diver has the fewest of, among those at this depth or shallower (the shallowest on a tie).
@@ -188,8 +212,8 @@ function descend(o: DiveObjective, p: PlayerState, s: DiveState, r: DiveRun, a: 
   void a;
 }
 
-export type DiveAction = `dive_${number}` | `node_${number}` | 'surface';
-export const isDiveAction = (action: string): boolean => /^dive_[1-9]$/.test(action) || /^node_[0-9]$/.test(action) || action === 'surface';
+export type DiveAction = `dive_${number}` | `node_${number}` | 'surface' | 'upgrade';
+export const isDiveAction = (action: string): boolean => /^dive_[1-9]$/.test(action) || /^node_[0-9]$/.test(action) || action === 'surface' || action === 'upgrade';
 
 /** Player actions on a dive: start from an unlocked depth, pick a node before a leg, surface between legs. */
 export function diveAction(content: Content, p: PlayerState, o: DiveObjective, s: DiveState, action: string, rng: Rng): ActionResult {
@@ -202,9 +226,19 @@ export function diveAction(content: Content, p: PlayerState, o: DiveObjective, s
     if (s.rest > 0) return fail(`You are still at the Landing: ${s.rest} more hunt${s.rest === 1 ? '' : 's'} before the next dive.`);
     if (n > Math.min(s.deepest, depthCap(o, p))) return fail(`You have not reached depth ${n} yet.`);
     const cap = depthCap(o, p);
-    s.run = { depth: n, air: a.air, hunts: 0, legs: 0, node: null, charted: false, offer: rollOffers(o, p, n, rng), ahead: rollOffers(o, p, Math.min(cap, n + 1), rng), salvage: {} };
+    s.run = { depth: n, air: startAir(o, a, s), hunts: 0, legs: 0, node: null, charted: false, offer: rollOffers(o, p, n, rng), ahead: rollOffers(o, p, Math.min(cap, n + 1), rng), salvage: {} };
     s.dives += 1;
     bump(p, 'dives');
+    return { ok: true, player: p };
+  }
+  if (action === 'upgrade') {
+    if (s.run) return fail('Upgrade the air tank at the Landing, not mid-dive.');
+    const cost = nextTankCost(o, s);
+    if (cost === null) return fail('Your air tank is already full size.');
+    if (count(p, o.modules.item) < cost) return fail(`You need ${cost} Air Modules for the next tank upgrade.`);
+    addItem(p, o.modules.item, -cost);
+    s.tank = tankLevel(s) + 1;
+    bump(p, 'tankUpgrades');
     return { ok: true, player: p };
   }
   const r = s.run;

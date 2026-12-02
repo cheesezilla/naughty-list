@@ -816,6 +816,12 @@
   },
   {
    "slot": "materials",
+   "id": "air_module",
+   "name": "Air Module",
+   "look": "A small brass lung-valve with a round gauge and two little tubes."
+  },
+  {
+   "slot": "materials",
    "id": "tideline_chart",
    "name": "Tideline Chart",
    "look": "A rolled oilcloth chart marked with a wavy line."

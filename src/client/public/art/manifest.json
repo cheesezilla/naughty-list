@@ -1693,6 +1693,17 @@
       "prompt": "Drowned Lamp-Glass: A smooth shard of lamp glass, tumbled by deep water.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
     },
     {
+      "id": "air_module",
+      "slot": "materials",
+      "file": "materials/air_module.svg",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "generated",
+      "description": "Air Module: A small brass lung-valve with a round gauge and two little tubes.",
+      "prompt": "Air Module: A small brass lung-valve with a round gauge and two little tubes.. Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+    },
+    {
       "id": "tideline_chart",
       "slot": "materials",
       "file": "materials/tideline_chart.svg",

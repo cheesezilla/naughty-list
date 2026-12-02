@@ -94,6 +94,8 @@ export type Fx = z.infer<typeof Fx>;
 const Attunement = z.object({
   /** Air at the start of a dive. */
   air: z.number().int().positive(),
+  /** Air an escape costs (a catch costs 1). */
+  missAir: z.number().int().positive(),
   /** Air a Current costs, and the air an Air Pocket gives. */
   currentCost: z.number().int().nonnegative(), pocketAir: z.number().int().positive(),
   /** Rare weight multiplier in a Grotto. */
@@ -228,6 +230,12 @@ export const Objective = z.discriminatedUnion('type', [
     type: z.literal('dive'),
     /** Hunts in a leg. */
     legHunts: z.number().int().positive(),
+    /** Air-tank levels: the diver starts with this share of the route's air; reaching a level costs this many Air Modules (the first level is free). */
+    tank: z.array(z.object({ modules: z.number().int().nonnegative(), share: z.number().positive().max(1) })).min(1),
+    /** Air Modules drop from caught elves on a dive: a chance per depth (index 0 is depth 1) times a tier multiplier. Loot boosts (Wreck, Bell Chamber, charms) apply. */
+    modules: z.object({ item: id, chance: z.array(chance).min(1), tierMult: z.record(z.string(), z.number().positive()) }),
+    /** Extra air an escape costs at each depth (index 0 is depth 1). */
+    missDepth: z.array(z.number().int().nonnegative()).min(1),
     /** Deepest depth without the secret one (attunement `both` raises it). */
     maxDepth: z.number().int().positive(),
     /** Nodes offered before each leg. */
@@ -238,6 +246,8 @@ export const Objective = z.discriminatedUnion('type', [
       id, name: z.string(), text: z.string(), weight: z.number().positive(),
       /** Shallowest depth the node is offered at. */
       from: z.number().int().positive(),
+      /** Deepest depth the node is offered at (none: every depth from `from`). */
+      to: z.number().int().positive().optional(),
       /** Only offered to a diver with this attunement. */
       needs: z.enum(['both']).optional(),
     })).min(2),

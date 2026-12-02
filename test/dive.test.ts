@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  attunementOf, count, depthCap, diveAction, diveAfterHunt, freshPhaseState, grantKeys, hunt, newPlayer, phaseWeights, phaseFx, seededRng, stowLoot,
+  addItem, rollOffers, attunementOf, tankLevel, startAir, missCost, moduleLoot, count, depthCap, diveAction, diveAfterHunt, freshPhaseState, grantKeys, hunt, newPlayer, phaseWeights, phaseFx, seededRng, stowLoot,
   type DiveObjective, type DiveState, type PlayerState,
 } from '../src/engine/index.js';
 import { content } from './helpers.js';
@@ -16,6 +16,7 @@ function diver(routes: ('tide' | 'carol')[] = ['tide']): { p: PlayerState; s: Di
   p.unlocked = content.locations.map((l) => l.id);
   for (const r of routes) p.catches[o.routes[r][0]!] = 1;
   const s = freshPhaseState(o) as DiveState;
+  s.tank = o.tank.length - 1; // full tank unless a test says otherwise
   p.objectives = { ...p.objectives, [vault.id]: s };
   return { p, s };
 }
@@ -84,6 +85,57 @@ describe('Dive runs', () => {
     s.rest = 0;
     diveAction(content, p, o, s, 'dive_2', rng);
     expect(s.run!.depth).toBe(2);
+  });
+  it('costs 1 air for a catch and the route\'s miss cost for an escape, less for Carol', () => {
+    for (const [k, routes] of [['tide', ['tide']], ['carol', ['carol']]] as const) {
+      const { p, s } = diver([...routes]);
+      diveAction(content, p, o, s, 'dive_1', rng);
+      const out = notes();
+      diveAfterHunt(content, p, vault, o, s, out, rng, true);
+      expect(s.run!.air).toBe(o.attune[k].air - 1);
+      diveAfterHunt(content, p, vault, o, s, out, rng, false);
+      expect(s.run!.air).toBe(o.attune[k].air - 1 - o.attune[k].missAir);
+    }
+    expect(o.attune.tide.missAir).toBeGreaterThan(1);
+    expect(o.attune.carol.missAir).toBeLessThan(o.attune.tide.missAir);
+  });
+  it('upgrades the air tank with Air Modules at the Landing, each level costing more', () => {
+    const { p, s } = diver(['tide']);
+    s.tank = 0;
+    const a = o.attune.tide;
+    expect(startAir(o, a, s)).toBeLessThan(a.air / 2);
+    const costs = o.tank.slice(1).map((l) => l.modules);
+    expect(costs).toEqual([...costs].sort((x, y) => x - y));
+    expect(diveAction(content, p, o, s, 'upgrade', rng).ok).toBe(false);
+    addItem(p, o.modules.item, costs[0]! - 1);
+    expect(diveAction(content, p, o, s, 'upgrade', rng).ok).toBe(false);
+    addItem(p, o.modules.item, 1);
+    expect(diveAction(content, p, o, s, 'upgrade', rng).ok).toBe(true);
+    expect(tankLevel(s)).toBe(1);
+    expect(count(p, o.modules.item)).toBe(0);
+    expect(startAir(o, a, s)).toBeGreaterThan(Math.round(a.air * o.tank[0]!.share));
+    diveAction(content, p, o, s, 'dive_1', rng);
+    addItem(p, o.modules.item, 99);
+    expect(diveAction(content, p, o, s, 'upgrade', rng).ok).toBe(false); // not mid-dive
+    s.run = null;
+    s.tank = o.tank.length - 1;
+    expect(startAir(o, a, s)).toBe(a.air);
+    expect(diveAction(content, p, o, s, 'upgrade', rng).ok).toBe(false); // already full
+  });
+  it('drops more Air Modules deeper down and from rarer elves, and only on a dive', () => {
+    const { s } = diver(['tide']);
+    expect(moduleLoot(o, s, 'common')).toBeNull();
+    s.run = { depth: 1, air: 10, hunts: 0, legs: 0, node: null, charted: false, offer: [], ahead: [], salvage: {} };
+    const shallow = moduleLoot(o, s, 'common')!.chance;
+    s.run.depth = 5;
+    expect(moduleLoot(o, s, 'common')!.chance).toBeGreaterThan(shallow);
+    expect(moduleLoot(o, s, 'rare')!.chance).toBeGreaterThan(moduleLoot(o, s, 'common')!.chance);
+  });
+  it('makes an escape cost more air the deeper the dive', () => {
+    const a = o.attune.tide;
+    expect(missCost(o, a, 1)).toBe(a.missAir);
+    expect(missCost(o, a, 5)).toBeGreaterThan(missCost(o, a, 2));
+    expect(missCost(o, a, 6)).toBeGreaterThanOrEqual(missCost(o, a, 5));
   });
   it('picks a node before a leg and not in the middle of one', () => {
     const { p, s } = diver();
@@ -158,13 +210,28 @@ describe('Dive runs', () => {
     expect(w()[at('abyssal_crown_crab')]).toBe(0);
     expect(vault.imps.find((i) => i.id === 'admiral_brimwake')!.weight).toBe(0);
   });
-  it('draws only Brimwake with his flare, anywhere in the Vault', () => {
-    for (let seed = 1; seed <= 10; seed++) {
-      const { p } = diver();
+  it('draws Brimwake only with his flare armed in the Admiral\'s Lair, offered at depth 5 and nowhere else', () => {
+    for (const depth of [1, 2, 3, 4, 6]) {
+      for (let i = 0; i < 40; i++) expect(rollOffers(o, diver(['tide', 'carol']).p, depth, seededRng(i)).some((n) => n.id === 'lair')).toBe(false);
+    }
+    expect([...Array(60).keys()].some((i) => rollOffers(o, diver().p, 5, seededRng(i)).some((n) => n.id === 'lair'))).toBe(true);
+    const fight = (node: string | null, flare: boolean, seed: number) => {
+      const { p, s } = diver();
+      s.deepest = 5;
+      diveAction(content, p, o, s, 'dive_5', rng);
+      s.run!.offer = [{ id: node ?? 'reef' }];
+      if (node) diveAction(content, p, o, s, 'node_0', rng);
       p.inventory.admirals_signal_flare = 2;
-      p.setup.bait = 'admirals_signal_flare';
+      p.setup.bait = flare ? 'admirals_signal_flare' : 'bell_rope_biscuit';
+      p.inventory.bell_rope_biscuit = 10;
       const r = hunt(content, p, seededRng(seed));
-      expect(r.ok && r.entry.imp).toBe('admiral_brimwake');
+      return r.ok ? r.entry.imp : null;
+    };
+    for (let seed = 1; seed <= 10; seed++) {
+      expect(fight('lair', true, seed)).toBe('admiral_brimwake');
+      expect(fight('lair', false, seed)).not.toBe('admiral_brimwake');
+      expect(fight('reef', true, seed)).not.toBe('admiral_brimwake');
+      expect(fight(null, true, seed)).not.toBe('admiral_brimwake');
     }
   });
   it('banks hunt loot into the dive bag through hunt()', () => {

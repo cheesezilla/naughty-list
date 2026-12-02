@@ -600,6 +600,11 @@
       "description": "Dust ground from the Vault's pearls.",
       "backstory": "Dust ground from the Vault's pearls. Hunters pick it up on every catch that drops it, and Santa's crafters are always asking for more."
     },
+    "air_module": {
+      "tagline": "A brass lung that stretches your air tank.",
+      "description": "A small brass lung-valve that fits a diver's air tank.",
+      "backstory": "Hunters find these on the elves of the Vault. Stack enough at the Landing and the tank holds more air for every dive after."
+    },
     "sunken_bronze": {
       "tagline": "Bronze from the sunken bells.",
       "description": "Bronze from the Vault's bells.",
@@ -717,7 +722,7 @@
 },
     "admirals_signal_flare": {
       "tagline": "Boss lure: draws only Admiral Brimwake.",
-      "description": "Made from three wreck charts. Armed, it draws Admiral Brimwake and nobody else. Each flare is one try.",
+      "description": "Made from three wreck charts. Armed on an Admiral's Lair leg at depth 5, it draws Admiral Brimwake and nobody else. Each flare is one try.",
       "backstory": "The three charts, laid together, show where the Admiral hid his own signal. He cannot resist the flare that answers it."
 },
     "boiler_heart": {
