@@ -389,7 +389,7 @@
    "name": "Maelstrom Bell",
    "type": "tide",
    "level": 10,
-   "power": 4050,
+   "power": 8910,
    "gold": 70000,
    "parts": {
     "abyssal_rivet": 1,
@@ -442,7 +442,7 @@
    "name": "Furnace-Heart Geyser",
    "type": "tide",
    "level": 10,
-   "power": 40500,
+   "power": 57375,
    "gold": 160000,
    "parts": {
     "boiler_heart": 1,
