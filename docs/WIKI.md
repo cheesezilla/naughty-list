@@ -473,7 +473,7 @@ When you catch **Madame Shredwell**, the elves you freed go home to their trade 
 
 **Levels** run 1 to 10 and need 12,500 XP in all, so level 10 is an optional endgame grind (roughly 8,500 hunts with the badge worn). XP comes from:
 
-- **Contracts**: each guild posts one small job in your current area (shown on the Hunt screen). Finishing one pays a little XP (6 to 11) to that guild even when you are not wearing it. After 40 hunts the guild posts a different random one, again and again.
+- **Contracts**: each guild posts one small job in your current area (open them in the Guild Hall; the Hunt screen only shows your worn badge as a pill in the gear box, which opens the guild). Finishing one pays a little XP (6 to 11) to that guild even when you are not wearing it. After 40 hunts the guild posts a different random one, again and again.
 - **Trials**: hard feats (hold 250,000 gold, complete the Naughty List, catch Cinderhoof five times with Frost traps...). Each pays 420 XP, and the first time you pass one you also earn its title. A guild posts one trial at a time; 400 hunts after you pass it, it posts another at random. A trial you passed before can come back as a fresh count (for example, catch 50 more rares); one-off feats such as completing the Naughty List do not.
 - **Hunting with the badge on**: 0.7 XP a catch, and a bonus for each repeat mini boss or boss catch, doubled when the catch suits the guild.
 - **Welcome story**: the first time you open each guild, a popup tells its story and why you might wear its badge.

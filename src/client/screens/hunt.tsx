@@ -11,7 +11,7 @@ import { LogRow } from './log.js';
 import { HintSheet, ObjectivePanel } from './objective.js';
 import { TypeMedal } from '../lib/medal.js';
 import { HuntDock, TrustStrip } from './cheer.js';
-import { GuildCard_Hunt } from './guilds.js';
+import { GuildPill } from './guilds.js';
 import { TYPE_NAME } from '../lib/format.js';
 
 /** Catch chance once an imp is attracted, averaged over the imps this bait draws. */
@@ -157,6 +157,7 @@ export function HuntScreen() {
                 <span><small>Charm</small><br /><b>{charm ? charm.name : 'No charm'}</b>{charm && ` ×${num(count(player, charm.id))}`}</span>
               </button>
             </div>
+            <GuildPill />
           </div>
 
           {location.baits && !(player.setup.bait && location.baits.includes(player.setup.bait)) && (
@@ -177,7 +178,6 @@ export function HuntScreen() {
           <StageCard />
           <SessionCard />
           <ObjectivePanel location={location} onHint={() => setHint(true)} />
-          <GuildCard_Hunt />
 
           <div class="section-head"><h2>Hunt log</h2><span>newest first</span></div>
           <div class="log">

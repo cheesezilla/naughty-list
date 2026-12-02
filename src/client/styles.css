@@ -842,8 +842,7 @@ body.pillaged .hunt-btn { animation: pillage-shake 0.45s ease-in-out; }
 .master-popup, .guilds-popup { padding: 22px 18px; text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center; }
 .master-glow { padding: 14px; border-radius: 50%; background: radial-gradient(circle, rgba(255,226,120,.8), transparent 70%); }
 .guild-badges { display: flex; gap: 6px; justify-content: center; }
-.guild-hunt { display: flex; flex-direction: column; gap: 6px; }
-.guild-hunt .section-head h2 { font-size: 16px; color: var(--ink); }
+.guild-pill { margin-top: 10px; align-self: flex-start; }
 .chip-btn { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 3px 10px; background: var(--gold-soft); color: var(--ink); font-weight: 800; font-size: 13px; }
 .contract-row { display: flex; align-items: center; gap: 8px; text-align: left; color: var(--ink); padding: 4px 0; width: 100%; }
 .contract-row > span:nth-child(2) { flex: 1; font-size: 13px; line-height: 1.25; }

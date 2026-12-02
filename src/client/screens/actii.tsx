@@ -18,8 +18,6 @@ const FX_TEXT: Record<string, string> = {
 export function PhasePanel({ o, s, location }: { o: Act2; s?: PhaseState; location: Location }) {
   const { data, player, act } = useGame();
   const name = (id: string) => location.imps.find((i) => i.id === id)?.name ?? id;
-  // After the boss is caught once, its chord or carol encore takes twice as long.
-  const encore = o.type === 'choir_board' && (player.catches[o.boss] ?? 0) > 0 ? 2 : 1;
   const run = (action: string, msg: string) => act('/api/objective', { action }, msg);
   const phases = (() => {
     if (!s) return [] as string[];
@@ -75,7 +73,11 @@ export function PhasePanel({ o, s, location }: { o: Act2; s?: PhaseState; locati
               <li class={s.lit.includes(v) ? 'done' : ''}><b>{v[0]!.toUpperCase() + v.slice(1)}</b><span>{FX_TEXT[v]}</span></li>
             ))}
           </ol>
-          <p class="panel-line">Grand Performance: <b>{s.carols} of {o.grandAfter * encore}</b> Full Carols. Misses never put a Voice out. A Full Carol pays {num(o.gift.gold)} gold and {o.gift.trust} trust. {name(o.miniboss)} and {name(o.boss)} are drawn by better bait, not forced.</p>
+          <div class="tiles">
+            <div class="tile"><b>{s.carols}/{o.grandAfter}</b><span>Full Carols for a Grand Performance</span></div>
+            <div class="tile"><b>{num(count(player, o.gift.item))}</b><span>{data.items.get(o.gift.item)?.name ?? o.gift.item} owned</span></div>
+            <div class="tile"><b>{num(count(player, o.grand.item))}</b><span>{data.items.get(o.grand.item)?.name ?? o.grand.item} owned</span></div>
+          </div>
         </>
       )}
       {s && o.type === 'setlist' && s.type === 'setlist' && <SetlistPanel o={o} s={s} location={location} run={run} />}

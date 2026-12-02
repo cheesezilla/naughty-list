@@ -400,36 +400,17 @@ export function GuildsOpenPopup({ onClose }: { onClose: () => void }) {
   );
 }
 
-/** Hunt screen: the badge chip and this area's open contracts. */
-export function GuildCard_Hunt() {
-  const { content, data, player } = useGame();
+/** The equipped guild badge and its level: a pill that opens that guild's page (or the guild list when none is worn). Nothing before the guilds open. */
+export function GuildPill() {
+  const { content, player } = useGame();
   const g = content.guilds;
   if (!g || !player.guilds?.open) return null;
-  const s = player.guilds;
-  const loc = player.location;
-  const rows = g.guilds.map((d) => ({ d, c: currentContract(content, player, d.id, loc) })).filter((r) => r.c);
-  const act = s.active ? g.guilds.find((d) => d.id === s.active) : undefined;
+  const act = player.guilds.active ? g.guilds.find((d) => d.id === player.guilds!.active) : undefined;
   const perks = guildPerks(content, player);
   return (
-    <div class="card guild-hunt">
-      <div class="section-head">
-        <h2>Guilds</h2>
-        <button class="chip-btn" onClick={() => go(act ? `guild/${act.id}` : 'guilds')}>
-          {act ? <><GuildBadge id={act.id} size={22} /> {act.short} Lv {perks.id === 'tinkers' ? perks.benchLevel : guildLevel(content, player, act.id)}{perks.bench ? ` · ${perks.bench}` : ''}</> : 'Choose a badge'}
-        </button>
-      </div>
-      {rows.length === 0 && <small class="muted">No contracts posted in the {data.locations.get(loc)?.name}.</small>}
-      {rows.map(({ d, c }) => {
-        const pr = contractProgress(content, player, c!);
-        return (
-          <button class="contract-row" onClick={() => go(`guild/${d.id}`)}>
-            <GuildBadge id={d.id} size={24} />
-            <span><b>{c!.name}</b><br /><small class="muted">{contractText(content, c!)}</small></span>
-            <span class="contract-prog"><span class="favour-bar"><i style={{ width: `${Math.round((pr.have / pr.need) * 100)}%` }} /></span><small>{num(pr.have)}/{num(pr.need)}</small></span>
-          </button>
-        );
-      })}
-    </div>
+    <button class="chip-btn guild-pill" onClick={() => go(act ? `guild/${act.id}` : 'guilds')} aria-label={act ? `Open the ${act.name} guild` : 'Choose a guild badge'}>
+      {act ? <><GuildBadge id={act.id} size={22} /> {act.short} Lv {perks.id === 'tinkers' ? perks.benchLevel : guildLevel(content, player, act.id)}{perks.bench ? ` · ${perks.bench}` : ''}</> : 'Choose a badge'}
+    </button>
   );
 }
 
