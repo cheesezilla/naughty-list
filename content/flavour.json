@@ -381,9 +381,9 @@
       "backstory": "A silvered lozenge that coaxes the Cantor down from the gallery. It can't be bought or crafted: only a Grand Performance earns it."
     },
     "scalding_cinder_lure": {
-      "tagline": "Boss lure: draws only Chief Scaldwick, at Critical Boil.",
-      "description": "Armed at Critical Boil, it draws Chief Scaldwick and nobody else. Lower, it fizzles and the catch fails. Elves caught at Critical Boil may drop one.",
-      "backstory": "A cinder from Scaldwick's own boiler. He never lets one out of his sight, so he only comes up for it when the pressure is right at the top."
+      "tagline": "Boss lure: draws only Baron Slagfrost, at Critical Boil.",
+      "description": "Armed at Critical Boil, it draws Baron Slagfrost and nobody else. Lower, it fizzles and the catch fails. Elves caught at Critical Boil may drop one.",
+      "backstory": "A coal button off Slagfrost's own magma coat. He never lets one out of his sight, so he only waddles up for it when the pressure is right at the top."
     },
     "bell_rope_biscuit": {
       "tagline": "A tough biscuit that soaks up the sea.",
@@ -647,13 +647,13 @@
     },
     "boilerheart_geyser": {
       "tagline": "A boiler's heart that spits back at escapees.",
-      "description": "A Tide trap built round Scaldwick's own Boiler Heart. When an elf escapes at the Vents it adds only half the usual Pressure.",
-      "backstory": "Scaldwick's Boiler Heart still beats. Pipe it into a trap and the steam it spits scares elves into running slower, so a miss at the Thermal Vents builds only half the pressure."
+      "description": "A Tide trap built round Slagfrost's own furnace heart. When an elf escapes at the Vents it adds only half the usual Pressure.",
+      "backstory": "Slagfrost's furnace heart still beats. Pipe it into a trap and the steam it spits scares elves into running slower, so a miss at the Thermal Vents builds only half the pressure."
     },
     "boiler_heart": {
-      "tagline": "The red-hot heart of Scaldwick's boiler.",
-      "description": "A fist of glowing brass that was the heart of Chief Scaldwick's boiler.",
-      "backstory": "Chief Scaldwick swore he had no heart. It turns out it was just a boiler, and it still ticks. Hunters crafting a Geyser ask for it by name."
+      "tagline": "The red-hot furnace heart of Slagfrost's belly.",
+      "description": "A fist of glowing magma that was the furnace heart in Baron Slagfrost's belly.",
+      "backstory": "Baron Slagfrost swore he had no heart. It turns out it was just a furnace, and it still ticks. Hunters crafting a Geyser ask for it by name."
     },
     "verse_jig": {
       "tagline": "A lively tune: gold x1.5 for 2 hunts.",
@@ -703,7 +703,7 @@
     "pressure_lamp": {
       "tagline": "A Tide-route lamp: raw power for the deep.",
       "description": "A heavy lamp fed by the Boiler Heart, with a lens made of Drowned Lamp-Glass. It hits harder than any trap in the Vault and gives up some luck for it.",
-      "backstory": "Chief Scaldwick's boiler still beats inside this lamp. Hunters say the beam hums when the pressure is right."
+      "backstory": "Baron Slagfrost's furnace heart still beats inside this lamp. Hunters say the beam hums when the pressure is right."
 },
     "choir_lamp": {
       "tagline": "A Carol-route lamp: luck and a long reach.",
@@ -726,8 +726,8 @@
       "backstory": "The three charts, laid together, show where the Admiral hid his own signal. He cannot resist the flare that answers it."
 },
     "boiler_heart": {
-      "tagline": "The heart of Chief Scaldwick's boiler.",
-      "description": "Dropped by Chief Scaldwick. The Tide route's relic: Pressure-Lamps and the Twin-Seal Star-Lamp need one.",
+      "tagline": "The furnace heart of Baron Slagfrost.",
+      "description": "Dropped by Baron Slagfrost. The Tide route's relic: Pressure-Lamps and the Twin-Seal Star-Lamp need one.",
       "backstory": "It is still warm. Hunters are asked not to put it near the cocoa."
 },
     "gilded_baton": {
@@ -1028,10 +1028,10 @@
       "rumour": "A diving suit clanks past the boilers, trailing steam."
     },
     "chief_scaldwick": {
-      "tagline": "Scrinch's chief vent engineer, riveted in copper.",
-      "description": "Scrinch's Chief Vent Engineer in riveted copper boiler plate. Only walks out when the grotto is at the boil.",
-      "backstory": "Scaldwick keeps the boilers at the edge of bursting on Scrinch's orders. Frost slides off his plating without a mark, so only the water-and-wave of a Tide trap will hurt him. He holds the Boiler-Valve Key.",
-      "rumour": "The pressure gauge is at the red line, and someone is stoking it on purpose."
+      "tagline": "A snowman of glowing magma, steaming at the seams.",
+      "description": "A hexed snowman of molten rock with a furnace heart and a scorched top hat. He only waddles out when the grotto is at the boil.",
+      "backstory": "Scrinch's elves rolled him from brimstone slag and he came out hot, hammy and proud of his glowing cinder carrot. Frost slides off his crust without a hiss, so only the water-and-wave of a Tide trap will cool him down. He holds the Boiler-Valve Key, and he will melt your boots if you ask for it nicely.",
+      "rumour": "Footprints of scorched ice lead to the vents, and the puddles there are boiling."
     },
     "flat_note_fiddler": {
       "tagline": "Saws a frozen bow in rosin-stained mittens.",

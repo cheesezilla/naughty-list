@@ -74,9 +74,9 @@
       "intro": "Down the shaft, the glacier's heart is a boiling grotto of brass steam-pipes. Scrinch's engineers stoke it to the brink, and every hunt makes the pressure climb. Vent it, ride it, or blow out.",
       "hint": [
         "Pressure rises with every hunt. Tap Vent steam to drop it by 25 (then it cools for a few hunts).",
-        "Critical Boil (80+) pays most. Its elves may drop a Cinder-Lure: arm it there to call Chief Scaldwick.",
+        "Critical Boil (80+) pays most. Its elves may drop a Cinder-Lure: arm it there to call Baron Slagfrost.",
         "A miss past 100 is a Blowout: Pressure falls to 20 and the grotto takes gold.",
-        "Catch Chief Scaldwick for the Boiler-Valve Key, the second half of the Tide Seal."
+        "Catch Baron Slagfrost for the Boiler-Valve Key, the second half of the Tide Seal."
       ]
     },
     "chime_gallery": {
@@ -98,7 +98,7 @@
       ]
     },
     "sunken_bell_vault": {
-      "intro": "Centuries ago Santa's Great Polar Bell sank into the flooded heart of the glacier. Anyone who beat Chief Scaldwick or the Carol route's end boss carries a Sunken Bell Key, and the Vault opens to it. Down here you dive.",
+      "intro": "Centuries ago Santa's Great Polar Bell sank into the flooded heart of the glacier. Anyone who beat Baron Slagfrost or the Carol route's end boss carries a Sunken Bell Key, and the Vault opens to it. Down here you dive.",
       "hint": [
         "Dive from any depth you reached. A catch costs 1 air, an escape more, deeper more. Every 5 hunts is a leg, a depth down.",
         "Pick a node each leg: Reef, Wreck (most loot), Grotto, Air Pocket, Current, or at depth 5 maybe the Admiral's Lair.",
