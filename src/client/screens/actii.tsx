@@ -199,7 +199,7 @@ function DivePanel({ o, s, run }: { o: DiveO; s: DiveS; run: (action: string, ms
         <>
           <p class="panel-line">At the Landing. Deepest depth reached: <b>{s.deepest}</b> of {cap}. Dives so far: {s.dives}. Blackouts: {s.blackouts}.{s.rest > 0 ? ` Rest ${s.rest} more hunt${s.rest === 1 ? '' : 's'} before the next dive.` : ''}</p>
           {s.rest === 0 && <p class="choose-warn">Choose a depth to dive from.</p>}
-          <ol class="order-slots voices">
+          <ol class="order-slots voices dive-picks">
             {Array.from({ length: Math.min(s.deepest, cap) }, (_, i) => i + 1).map((d) => (
               <li>
                 <button type="button" class="pipe-btn" disabled={s.rest > 0} onClick={() => run(`dive_${d}`, `Diving from depth ${d}: ${a.air} air.`)}>
@@ -218,7 +218,7 @@ function DivePanel({ o, s, run }: { o: DiveO; s: DiveS; run: (action: string, ms
           {r.hunts === 0 && !r.node && (
             <>
               <p class="choose-warn">Choose a leg for the next stretch (or surface).</p>
-              <ol class="order-slots voices">
+              <ol class="order-slots voices dive-picks">
                 {r.offer.map((n, i) => (
                   <li>
                     <button type="button" class="pipe-btn" onClick={() => run(`node_${i}`, `${node(n.id)?.name}.`)}>
