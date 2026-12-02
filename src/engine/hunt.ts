@@ -142,7 +142,7 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
   // area's objective progress.
   const bossOf = location.imps.find((i) => i.tier === 'boss');
   const last = p.tally?.bossDuelHunt;
-  // A boss that only comes to its lure (Slagfrost, Hornsby) can only be duelled with that lure armed, in its phase.
+  // A boss that only comes to its lure (Slagfrost, Featherfrost) can only be duelled with that lure armed, in its phase.
   const lureOnly = !!bossOf && bossOf.weight === 0 && !!bossOf.baitWeights;
   const lured = !lureOnly || (!!p.setup.bait && (bossOf!.baitWeights![p.setup.bait] ?? 0) > 0 && (!bossOf!.phases || bossOf!.phases.some((ph) => currentPhases(p, location).includes(ph))));
   const duel = !!(mods.bossDuel && bossOf && lured && (last === undefined || p.stats.hunts - last > mods.bossDuel.cooldown) && duelStake(content, p, location) >= c.cheer.duelMinStake);

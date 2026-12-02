@@ -376,9 +376,9 @@
       "backstory": "A cough drop that tastes of polished brass. It draws the Playhouse's rares and mini boss. Every elf in the area has a favourite, and this is the one hunters carry."
     },
     "silver_tongue_lozenge": {
-      "tagline": "Boss lure: draws only Maestro Hornsby.",
-      "description": "Armed in the Chime Gallery, it draws Maestro Hornsby and nobody else. It can't be bought or crafted: only Grand Performances win it.",
-      "backstory": "A silvered lozenge that coaxes the Maestro down from the gallery. It can't be bought or crafted: only a Grand Performance earns it."
+      "tagline": "Boss lure: draws only Dame Featherfrost.",
+      "description": "Armed in the Chime Gallery, it draws Dame Featherfrost and nobody else. It can't be bought or crafted: only Grand Performances win it.",
+      "backstory": "A silvered lozenge that coaxes the Dame down from the gallery. It can't be bought or crafted: only a Grand Performance earns it."
     },
     "scalding_cinder_lure": {
       "tagline": "Boss lure: draws only Baron Slagfrost, at Critical Boil.",
@@ -1076,10 +1076,10 @@
       "rumour": "A Full Carol brings the biggest bell in the Gallery crashing down."
     },
     "cantor_frostnote": {
-      "tagline": "Nutcracker maestro, wound far too tight.",
-      "description": "A music-box nutcracker conducting a blizzard of discordant chimes. He appears after three Full Carols and holds the Chime-Master's Key.",
-      "backstory": "Maestro Hornsby was the pride of the Gallery, a wind-up nutcracker conductor whose jaw clacked the beat for every carol. Scrinch's hex wound his spring one turn too tight, and now the baton never stops and the chimes never agree. The blizzard of notes he raises is so loud that only a Carol trap, tuned to the same hymn, can cut through.",
-      "rumour": "Three Full Carols and a jaw starts clacking the beat from the rafters."
+      "tagline": "Snowy owl soprano, hitting every note too hard.",
+      "description": "A grand snowy owl opera diva who sings the Gallery into a blizzard of discordant chimes. She appears after three Full Carols and holds the Chime-Master's Key.",
+      "backstory": "Dame Featherfrost was the Gallery's first soprano, a snowy owl whose aria could hush a whole choir loft. Scrinch's hex left brimstone soot on her wingtips and turned every high note a little too sharp, and now the chimes shatter and ring out of tune whenever she takes a bow. Only a Carol trap, tuned to the same hymn, can cut through the blizzard of notes she raises.",
+      "rumour": "Three Full Carols and a voice from the rafters takes the high note."
     },
     "curtain_climber": {
       "tagline": "Scrambles up the curtain ropes.",
