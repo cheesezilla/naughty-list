@@ -376,7 +376,7 @@
    "name": "Abyssal Pail",
    "type": "tide",
    "level": 10,
-   "power": 11475,
+   "power": 11880,
    "gold": 60000,
    "parts": {
     "tideglass_shard": 3,
@@ -389,7 +389,7 @@
    "name": "Maelstrom Bell",
    "type": "tide",
    "level": 10,
-   "power": 8100,
+   "power": 8910,
    "gold": 70000,
    "parts": {
     "abyssal_rivet": 1,
@@ -402,7 +402,7 @@
    "name": "Leviathan Bathysphere",
    "type": "tide",
    "level": 10,
-   "power": 15525,
+   "power": 22680,
    "gold": 120000,
    "parts": {
     "abyssal_rivet": 2,
@@ -416,7 +416,7 @@
    "name": "Gilded Fanfare",
    "type": "carol",
    "level": 10,
-   "power": 7020,
+   "power": 6075,
    "gold": 65000,
    "parts": {
     "brass_clapper": 1,
@@ -429,7 +429,7 @@
    "name": "Glacial Cornet",
    "type": "carol",
    "level": 10,
-   "power": 10530,
+   "power": 11745,
    "gold": 100000,
    "parts": {
     "resonant_crystal": 1,
@@ -442,7 +442,7 @@
    "name": "Furnace-Heart Geyser",
    "type": "tide",
    "level": 10,
-   "power": 21600,
+   "power": 57375,
    "gold": 160000,
    "parts": {
     "boiler_heart": 1,
@@ -456,7 +456,7 @@
    "name": "Grand Playhouse Carillon",
    "type": "carol",
    "level": 10,
-   "power": 20250,
+   "power": 20790,
    "gold": 140000,
    "parts": {
     "footlight_ruby": 2,
@@ -470,7 +470,7 @@
    "name": "Beacon Lantern",
    "type": "starlight",
    "level": 10,
-   "power": 18900,
+   "power": 15120,
    "gold": 160000,
    "parts": {
     "steam_pearl": 2,
@@ -483,7 +483,7 @@
    "name": "Boilerlight Lamp",
    "type": "starlight",
    "level": 10,
-   "power": 32400,
+   "power": 29025,
    "gold": 260000,
    "parts": {
     "steam_pearl": 2,
@@ -496,7 +496,7 @@
    "name": "Cantata Lamp",
    "type": "starlight",
    "level": 10,
-   "power": 27000,
+   "power": 26325,
    "gold": 260000,
    "parts": {
     "steam_pearl": 2,
@@ -509,7 +509,7 @@
    "name": "Dual-Beacon Star-Lamp",
    "type": "starlight",
    "level": 10,
-   "power": 35100,
+   "power": 45900,
    "gold": 400000,
    "parts": {
     "steam_pearl": 3,
