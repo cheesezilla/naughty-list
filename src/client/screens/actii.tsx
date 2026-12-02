@@ -149,28 +149,31 @@ function SetlistPanel({ o, s, location, run }: { o: SetlistObjective; s: Setlist
           <button class="outline-btn dark" onClick={() => run('cancel_show', 'Show called off.')}>Call off the show</button>
         </div>
       )}
-      <h4>Your verse cards</h4>
-      <ol class="order-slots voices verse-hand">
-        {o.verses.map((v) => {
-          const have = count(player, v.id);
-          const picked = queued(v.id);
-          const full = s.slots.length >= bill.slots;
-          // A tap adds the verse to the setlist; once every copy is picked, or the setlist is full, a tap on a picked verse takes one back.
-          const remove = picked > 0 && (picked >= have || full);
-          return (
-            <li class={picked > 0 ? 'picked' : have > 0 ? 'have' : ''}>
-              <button type="button" class="pipe-btn" aria-pressed={picked > 0} disabled={!!show || (!remove && (have <= picked || full))} onClick={() => run(remove ? `unslot:${s.slots.lastIndexOf(v.id)}` : `slot:${v.id}`, '')}>
-                <b>{v.name} x{have}{picked > 0 ? ` (${picked} picked)` : ''}</b><span>{data.items.get(v.id)?.flavour?.tagline ?? ''}</span>
-              </button>
-            </li>
-          );
-        })}
-      </ol>
-      <p class="panel-line setlist-count"><b>Select cards to start a performance: {s.slots.length}/{bill.slots} selected</b></p>
-      <div class="setlist-actions">
-        <button class="primary-btn" disabled={!!show || s.slots.length === 0} onClick={() => run('perform', 'The curtain rises.')}>{show ? 'A show is on' : 'Start performance'}</button>
-        <button class="outline-btn dark" disabled={s.slots.length === 0} onClick={() => run('clear_setlist', '')}>Clear selection</button>
-      </div>
+      {!show && (
+        <>
+          <h4>Your verse cards</h4>
+          <ol class="order-slots voices verse-hand">
+            {o.verses.map((v) => {
+              const have = count(player, v.id);
+              const picked = queued(v.id);
+              const full = s.slots.length >= bill.slots;
+              // Each tap adds one more copy until the setlist is full or no copies remain; only Clear selection takes picks back.
+              return (
+                <li class={picked > 0 ? 'picked' : have > 0 ? 'have' : ''}>
+                  <button type="button" class="pipe-btn" aria-pressed={picked > 0} disabled={have <= picked || full} onClick={() => run(`slot:${v.id}`, '')}>
+                    <b>{v.name} x{have}{picked > 0 ? ` (${picked} picked)` : ''}</b><span>{data.items.get(v.id)?.flavour?.tagline ?? ''}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+          <p class="panel-line setlist-count"><b>Select cards to start a performance: {s.slots.length}/{bill.slots} selected</b></p>
+          <div class="setlist-actions">
+            <button class="primary-btn" disabled={s.slots.length === 0} onClick={() => run('perform', 'The curtain rises.')}>Start performance</button>
+            <button class="outline-btn dark" disabled={s.slots.length === 0} onClick={() => run('clear_setlist', '')}>Clear selection</button>
+          </div>
+        </>
+      )}
     </>
   );
 }
