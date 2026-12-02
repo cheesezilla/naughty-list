@@ -14,23 +14,42 @@ const FX_TEXT: Record<string, string> = {
   pressurized: 'elves +15% power, gold and points +30%, rares x2', critical: 'elves +30% power, gold and points +60%, rares x2',
 };
 
+/** Which phase ids are on now (drives which gated elves are prowling). */
+function phasesOf(o: Act2, s?: PhaseState): string[] {
+  if (!s) return [];
+  if (o.type === 'tidal_cycle' && s.type === 'tidal_cycle') return [[...o.phases].reverse().find((p) => s.step >= p.from)!.id];
+  if (o.type === 'pressure_boiler' && s.type === 'pressure_boiler') return [[...o.bands].reverse().find((b) => s.pressure >= b.from)!.id];
+  if (o.type === 'choir_board' && s.type === 'choir_board') return [s.lit.length >= o.finaleAt ? 'finale' : 'opening'];
+  if (o.type === 'setlist' && s.type === 'setlist') return [[...o.billings].reverse().find((b) => s.applause >= b.from)!.id, ...(s.show?.cur ? [s.show.cur] : [])];
+  if (o.type === 'dive' && s.type === 'dive') return divePhases(s);
+  return [];
+}
+
+/** The descriptive text for an Act II box, shown in its "How does this work?" sheet so the box itself stays a compact tracker. */
+export function PhaseInfo({ o, s, location }: { o: Act2; s?: PhaseState; location: Location }) {
+  const { player } = useGame();
+  const name = (id: string) => location.imps.find((i) => i.id === id)?.name ?? id;
+  const phases = phasesOf(o, s);
+  const prowling = location.imps.filter((i) => i.phases?.some((p) => phases.includes(p)));
+  const gated = location.imps.filter((i) => i.phases);
+  return (
+    <div class="hint-about phase-info">
+      {prowling.length > 0 && (
+        <p class="panel-line prowl">Now prowling: {prowling.map((i) => <span class={`pill ${(player.catches[i.id] ?? 0) > 0 ? 'green' : ''}`}>{i.name}{(player.catches[i.id] ?? 0) > 0 ? ' ✓' : ''}</span>)}</p>
+      )}
+      {gated.length > prowling.length && <p class="panel-line small">Also here, in other phases: {gated.filter((i) => !prowling.includes(i)).map((i) => i.name).join(', ')}.</p>}
+      {o.type === 'setlist' && <p class="panel-line">Each verse plays for a few hunts and is used up. A catch earns Applause; an escape cuts the verse short. Verses played to the end with no escape are flawless: {o.cueFlawless} flawless verses (and {o.cueApplause}+ Applause) pay a Cue Card (draws {name(o.miniboss)}); at {o.billings.at(-1)!.name}, {o.inviteFlawless} also pay an Invitation (draws {name(o.boss)}).</p>}
+      {o.type === 'dive' && <p class="panel-line small">Admiral Undertow and Admiral Brimwake come only to their lures: the Brass Ship's Whistle (a charted wreck at depth 2) and the Admiral's Signal Flare (made from the charts of depths 3, 4 and 5).</p>}
+    </div>
+  );
+}
+
 /** The Act II loops: a tide, a boiler, a choir, a setlist and the Sunken Vault. One panel, a mechanic strip and its buttons. */
 export function PhasePanel({ o, s, location }: { o: Act2; s?: PhaseState; location: Location }) {
   const { data, player, act } = useGame();
   const name = (id: string) => location.imps.find((i) => i.id === id)?.name ?? id;
   const run = (action: string, msg: string) => act('/api/objective', { action }, msg);
-  const phases = (() => {
-    if (!s) return [] as string[];
-    if (o.type === 'tidal_cycle' && s.type === 'tidal_cycle') return [[...o.phases].reverse().find((p) => s.step >= p.from)!.id];
-    if (o.type === 'pressure_boiler' && s.type === 'pressure_boiler') return [[...o.bands].reverse().find((b) => s.pressure >= b.from)!.id];
-    if (o.type === 'choir_board' && s.type === 'choir_board') return [s.lit.length >= o.finaleAt ? 'finale' : 'opening'];
-    if (o.type === 'setlist' && s.type === 'setlist') return [[...o.billings].reverse().find((b) => s.applause >= b.from)!.id, ...(s.show?.cur ? [s.show.cur] : [])];
-    if (o.type === 'dive' && s.type === 'dive') return divePhases(s);
-    return [];
-  })();
-  // The elves the current phase brings: gated elves whose phase is on now, with a tick once caught.
-  const prowling = location.imps.filter((i) => i.phases?.some((p) => phases.includes(p)));
-  const gated = location.imps.filter((i) => i.phases);
+  const phases = phasesOf(o, s);
   const title = { tidal_cycle: 'Tidal Cycle', pressure_boiler: 'Pressure Boiler', choir_board: '4-Part Choir Board', setlist: 'The Setlist', dive: 'Sunken Dives' }[o.type];
   const icon = { tidal_cycle: ['materials', 'sea_salt_crystal'], pressure_boiler: ['materials', 'copper_scale'], choir_board: ['materials', 'silver_resin'], setlist: ['materials', 'verse_jig'], dive: ['materials', 'abyssal_pearl_dust'] }[o.type];
   return (
@@ -82,10 +101,6 @@ export function PhasePanel({ o, s, location }: { o: Act2; s?: PhaseState; locati
       )}
       {s && o.type === 'setlist' && s.type === 'setlist' && <SetlistPanel o={o} s={s} location={location} run={run} />}
       {s && o.type === 'dive' && s.type === 'dive' && <DivePanel o={o} s={s} run={run} />}
-      {prowling.length > 0 && (
-        <p class="panel-line prowl">Now prowling: {prowling.map((i) => <span class={`pill ${(player.catches[i.id] ?? 0) > 0 ? 'green' : ''}`}>{i.name}{(player.catches[i.id] ?? 0) > 0 ? ' ✓' : ''}</span>)}</p>
-      )}
-      {gated.length > prowling.length && <p class="panel-line small">Also here, in other phases: {gated.filter((i) => !prowling.includes(i)).map((i) => i.name).join(', ')}.</p>}
     </>
   );
 }
@@ -156,7 +171,6 @@ function SetlistPanel({ o, s, location, run }: { o: SetlistObjective; s: Setlist
         <button class="primary-btn" disabled={!!show || s.slots.length === 0} onClick={() => run('perform', 'The curtain rises.')}>{show ? 'A show is on' : 'Start performance'}</button>
         <button class="outline-btn dark" disabled={s.slots.length === 0} onClick={() => run('clear_setlist', '')}>Clear selection</button>
       </div>
-      <p class="panel-line">Each verse plays for a few hunts and is used up. A catch earns Applause; an escape cuts the verse short. Verses played to the end with no escape are flawless: {o.cueFlawless} flawless verses (and {o.cueApplause}+ Applause) pay a Cue Card (draws {name(o.miniboss)}); at {o.billings.at(-1)!.name}, {o.inviteFlawless} also pay an Invitation (draws {name(o.boss)}).</p>
     </>
   );
 }
@@ -184,6 +198,7 @@ function DivePanel({ o, s, run }: { o: DiveO; s: DiveS; run: (action: string, ms
       {a && !r && (
         <>
           <p class="panel-line">At the Landing. Deepest depth reached: <b>{s.deepest}</b> of {cap}. Dives so far: {s.dives}. Blackouts: {s.blackouts}.{s.rest > 0 ? ` Rest ${s.rest} more hunt${s.rest === 1 ? '' : 's'} before the next dive.` : ''}</p>
+          {s.rest === 0 && <p class="choose-warn">Choose a depth to dive from.</p>}
           <ol class="order-slots voices">
             {Array.from({ length: Math.min(s.deepest, cap) }, (_, i) => i + 1).map((d) => (
               <li>
@@ -202,6 +217,7 @@ function DivePanel({ o, s, run }: { o: DiveO; s: DiveS; run: (action: string, ms
           <p class="panel-line">Salvage in the bag (lost in part if the air runs out; {Math.round(a!.keep * 100)}% kept): {bag.length ? bag.map(([id, n]) => `${n} ${item(id)}`).join(', ') : 'nothing yet'}.</p>
           {r.hunts === 0 && !r.node && (
             <>
+              <p class="choose-warn">Choose a leg for the next stretch (or surface).</p>
               <ol class="order-slots voices">
                 {r.offer.map((n, i) => (
                   <li>
@@ -218,7 +234,6 @@ function DivePanel({ o, s, run }: { o: DiveO; s: DiveS; run: (action: string, ms
           {(r.hunts > 0 || r.node) && <p class="panel-line small">You can pick a node or surface between legs.</p>}
         </>
       )}
-      <p class="panel-line small">Admiral Undertow and Admiral Brimwake come only to their lures: the Brass Ship's Whistle (a charted wreck at depth 2) and the Admiral's Signal Flare (made from the charts of depths 3, 4 and 5).</p>
     </>
   );
 }

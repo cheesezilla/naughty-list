@@ -361,7 +361,7 @@ Start a run and get Readiness to 100 within 40 hunts. Common catches add 5, rare
 
 ### Act II loops
 
-Every Act II area has a loop that decides which elves can come next. The Hunt screen shows it in a panel; the **Now prowling** line lists the elves the current phase brings.
+Every Act II area has a loop that decides which elves can come next. The Hunt screen shows it in a panel; tap **How does this work?** on that panel to see which elves the current phase brings (**Now prowling**), which wait for other phases, and the area's extra rules. In the Sunken Bell-Vault a red line above the buttons reminds you to choose a depth or a leg.
 
 **Boss lures.** Some Act II bosses never turn up on their own. You earn their **lure** by hunting in the area (it is never sold), and a lure draws only its boss, so each one is a single boss fight. The item card says *Boss lure*. Today: the Scalding Cinder-Lure (Chief Scaldwick), the Spiced Throat-Drop (Bell-Ringer Bellows), the Silver-Tongue Lozenge (Cantor Frostnote), the Prompter's Cue Card (Understudy Mumblesnow) and the Royal Command Invitation (Diva Glacianne).
 
