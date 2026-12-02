@@ -867,6 +867,11 @@ body.pillaged .hunt-btn { animation: pillage-shake 0.45s ease-in-out; }
 .order-slots.dive-picks li:has(.pipe-btn:active:not(:disabled)) { transform: translateY(2px); box-shadow: 0 1px 0 var(--red-dark); }
 .order-slots.dive-picks .pipe-btn { padding: 8px 4px; box-sizing: border-box; }
 .order-slots.dive-picks li:has(.pipe-btn:disabled) { background: var(--red-soft); color: var(--red-dark); box-shadow: none; }
+.tank-row { display: flex; align-items: flex-end; gap: 10px; margin: 6px 0; }
+.tank-row ol { flex: 1; margin: 0; }
+.tank-upgrade { all: unset; cursor: not-allowed; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 110px; min-height: 44px; padding: 8px 10px; text-align: center; border-radius: 10px; font-size: 0.85rem; background: #d9d9d9; color: #777; }
+.tank-upgrade.can { cursor: pointer; background: var(--red); color: #fff; border: 2px solid var(--red-dark); box-shadow: 0 3px 0 var(--red-dark); }
+.tank-upgrade.can:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--red-dark); }
 .prowl .pill { margin: 0 4px 4px 0; }
 /* Snowlight Playhouse: the verse cards in hand wrap into rows of three; picked ones turn green */
 .order-slots.verse-hand { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }

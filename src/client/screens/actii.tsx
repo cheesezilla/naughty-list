@@ -27,7 +27,7 @@ function phasesOf(o: Act2, s?: PhaseState): string[] {
 
 /** The descriptive text for an Act II box, shown in its "How does this work?" sheet so the box itself stays a compact tracker. */
 export function PhaseInfo({ o, s, location }: { o: Act2; s?: PhaseState; location: Location }) {
-  const { player } = useGame();
+  const { data, player } = useGame();
   const name = (id: string) => location.imps.find((i) => i.id === id)?.name ?? id;
   const phases = phasesOf(o, s);
   const prowling = location.imps.filter((i) => i.phases?.some((p) => phases.includes(p)));
@@ -39,6 +39,7 @@ export function PhaseInfo({ o, s, location }: { o: Act2; s?: PhaseState; locatio
       )}
       {gated.length > prowling.length && <p class="panel-line small">Also here, in other phases: {gated.filter((i) => !prowling.includes(i)).map((i) => i.name).join(', ')}.</p>}
       {o.type === 'setlist' && <p class="panel-line">Each verse plays for a few hunts and is used up. A catch earns Applause; an escape cuts the verse short. Verses played to the end with no escape are flawless: {o.cueFlawless} flawless verses (and {o.cueApplause}+ Applause) pay a Cue Card (draws {name(o.miniboss)}); at {o.billings.at(-1)!.name}, {o.inviteFlawless} also pay an Invitation (draws {name(o.boss)}).</p>}
+      {o.type === 'dive' && <p class="panel-line small">{data.items.get(o.modules.item)?.name ?? o.modules.item}s drop from caught elves on a dive (about {Math.round(o.modules.chance[0]! * 100)}% at depth 1 up to {Math.round(o.modules.chance[o.modules.chance.length - 1]! * 100)}% at depth {o.modules.chance.length}; rares, mini bosses and bosses drop more). Wreck legs double the drops and Bell Chambers add half again. Modules stay in the dive bag until you surface.</p>}
       {o.type === 'dive' && <p class="panel-line small">Admiral Undertow and Admiral Brimwake come only to their lures: the Brass Ship's Whistle (a charted wreck at depth 2) and the Admiral's Signal Flare (made from the charts of depths 3, 4 and 5). Brimwake can only be challenged with the flare armed on an Admiral's Lair leg, which shows up at depth 5.</p>}
     </div>
   );
@@ -206,13 +207,16 @@ function DivePanel({ o, s, run }: { o: DiveO; s: DiveS; run: (action: string, ms
             {nextTankCost(o, s) !== null
               ? <> Next level: {Math.round(o.tank[tankLevel(s) + 1]!.share * 100)}% ({Math.round(a.air * o.tank[tankLevel(s) + 1]!.share)} air) for {nextTankCost(o, s)} {item(o.modules.item)}s. You have {count(player, o.modules.item)}.</>
               : ' Full tank.'}
+            <div class="tank-row">
             <ol class="small">
               {o.tank.map((l, i) => (
                 <li style={i === tankLevel(s) ? 'font-weight:800' : i < tankLevel(s) ? 'opacity:.6' : ''}>Level {i + 1}: {Math.round(l.share * 100)}% · {Math.round(a.air * l.share)} air · {i === 0 ? 'start' : `${l.modules} modules`}{i < tankLevel(s) ? ' ✓' : i === tankLevel(s) ? ' (now)' : ''}</li>
               ))}
             </ol>
-            {nextTankCost(o, s) !== null && <button type="button" class="pipe-btn" disabled={count(player, o.modules.item) < nextTankCost(o, s)!} onClick={() => run('upgrade', 'Air tank upgraded.')}><b>Upgrade air tank</b><span>{nextTankCost(o, s)} {item(o.modules.item)}s</span></button>}
-            <small class="muted">{item(o.modules.item)}s drop from caught elves on a dive (about {Math.round(o.modules.chance[0]! * 100)}% at depth 1 up to {Math.round(o.modules.chance[o.modules.chance.length - 1]! * 100)}% at depth {o.modules.chance.length}; rares, mini bosses and bosses drop more). Wreck legs double the drops and Bell Chambers add half again. Modules stay in the dive bag until you surface.</small>
+              {(() => { const cost = nextTankCost(o, s); const can = cost !== null && count(player, o.modules.item) >= cost; return (
+                <button type="button" class={`tank-upgrade${can ? ' can' : ''}`} disabled={!can} onClick={() => run('upgrade', 'Air tank upgraded.')}><b>{cost === null ? 'Full tank' : 'Upgrade air tank'}</b>{cost !== null && <span>{cost} {item(o.modules.item)}s</span>}</button>
+              ); })()}
+            </div>
           </div>
           {s.rest === 0 && <p class="choose-warn">Choose a depth to dive from.</p>}
           <ol class="order-slots voices dive-picks">
