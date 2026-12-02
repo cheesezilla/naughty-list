@@ -134,36 +134,28 @@ function SetlistPanel({ o, s, location, run }: { o: SetlistObjective; s: Setlist
           <button class="outline-btn dark" onClick={() => run('cancel_show', 'Show called off.')}>Call off the show</button>
         </div>
       )}
-      <h4>Setlist ({s.slots.length} of {bill.slots} slots)</h4>
-      <ol class="order-slots setlist-slots">
-        {Array.from({ length: bill.slots }, (_, i) => {
-          const id = s.slots[i];
-          return (
-            <li class={id ? 'done' : ''}>
-              {id
-                ? <button type="button" class="pipe-btn" onClick={() => run(`unslot:${i}`, '')}><b>{i + 1}. {verse(id).name}</b><span>tap to remove</span></button>
-                : <span>{i + 1}. empty</span>}
-            </li>
-          );
-        })}
-      </ol>
-      <div class="setlist-actions">
-        <button class="primary-btn" disabled={!!show || s.slots.length === 0} onClick={() => run('perform', 'The curtain rises.')}>{show ? 'A show is on' : 'Perform the setlist'}</button>
-        <button class="outline-btn dark" disabled={s.slots.length === 0} onClick={() => run('clear_setlist', '')}>Clear</button>
-      </div>
       <h4>Your verse cards</h4>
       <ol class="order-slots voices verse-hand">
         {o.verses.map((v) => {
           const have = count(player, v.id);
+          const picked = queued(v.id);
+          const full = s.slots.length >= bill.slots;
+          // A tap adds the verse to the setlist; once every copy is picked, or the setlist is full, a tap on a picked verse takes one back.
+          const remove = picked > 0 && (picked >= have || full);
           return (
-            <li class={have > 0 ? 'done' : ''}>
-              <button type="button" class="pipe-btn" disabled={have <= queued(v.id) || s.slots.length >= bill.slots} onClick={() => run(`slot:${v.id}`, '')}>
-                <b>{v.name} x{have}</b><span>{data.items.get(v.id)?.flavour?.tagline ?? ''}</span>
+            <li class={picked > 0 ? 'picked' : have > 0 ? 'have' : ''}>
+              <button type="button" class="pipe-btn" aria-pressed={picked > 0} disabled={!!show || (!remove && (have <= picked || full))} onClick={() => run(remove ? `unslot:${s.slots.lastIndexOf(v.id)}` : `slot:${v.id}`, '')}>
+                <b>{v.name} x{have}{picked > 0 ? ` (${picked} picked)` : ''}</b><span>{data.items.get(v.id)?.flavour?.tagline ?? ''}</span>
               </button>
             </li>
           );
         })}
       </ol>
+      <p class="panel-line setlist-count"><b>Select cards to start a performance: {s.slots.length}/{bill.slots} selected</b></p>
+      <div class="setlist-actions">
+        <button class="primary-btn" disabled={!!show || s.slots.length === 0} onClick={() => run('perform', 'The curtain rises.')}>{show ? 'A show is on' : 'Start performance'}</button>
+        <button class="outline-btn dark" disabled={s.slots.length === 0} onClick={() => run('clear_setlist', '')}>Clear selection</button>
+      </div>
       <p class="panel-line">Each verse plays for a few hunts and is used up. A catch earns Applause; an escape cuts the verse short. Verses played to the end with no escape are flawless: {o.cueFlawless} flawless verses (and {o.cueApplause}+ Applause) pay a Cue Card (draws {name(o.miniboss)}); at {o.billings.at(-1)!.name}, {o.inviteFlawless} also pay an Invitation (draws {name(o.boss)}).</p>
     </>
   );
