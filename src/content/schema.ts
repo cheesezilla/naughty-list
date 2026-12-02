@@ -94,6 +94,8 @@ export type Fx = z.infer<typeof Fx>;
 const Attunement = z.object({
   /** Air at the start of a dive. */
   air: z.number().int().positive(),
+  /** Air an escape costs (a catch costs 1). */
+  missAir: z.number().int().positive(),
   /** Air a Current costs, and the air an Air Pocket gives. */
   currentCost: z.number().int().nonnegative(), pocketAir: z.number().int().positive(),
   /** Rare weight multiplier in a Grotto. */

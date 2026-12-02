@@ -266,7 +266,7 @@ export function phaseAfterHunt(
   }
 
   if (o.type === 'dive' && s.type === 'dive') {
-    diveAfterHunt(content, p, location, o, s, out, rng);
+    diveAfterHunt(content, p, location, o, s, out, rng, caught);
   }
 }
 

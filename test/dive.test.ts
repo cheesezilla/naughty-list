@@ -85,6 +85,19 @@ describe('Dive runs', () => {
     diveAction(content, p, o, s, 'dive_2', rng);
     expect(s.run!.depth).toBe(2);
   });
+  it('costs 1 air for a catch and the route\'s miss cost for an escape, less for Carol', () => {
+    for (const [k, routes] of [['tide', ['tide']], ['carol', ['carol']]] as const) {
+      const { p, s } = diver([...routes]);
+      diveAction(content, p, o, s, 'dive_1', rng);
+      const out = notes();
+      diveAfterHunt(content, p, vault, o, s, out, rng, true);
+      expect(s.run!.air).toBe(o.attune[k].air - 1);
+      diveAfterHunt(content, p, vault, o, s, out, rng, false);
+      expect(s.run!.air).toBe(o.attune[k].air - 1 - o.attune[k].missAir);
+    }
+    expect(o.attune.tide.missAir).toBeGreaterThan(1);
+    expect(o.attune.carol.missAir).toBeLessThan(o.attune.tide.missAir);
+  });
   it('picks a node before a leg and not in the middle of one', () => {
     const { p, s } = diver();
     diveAction(content, p, o, s, 'dive_1', rng);

@@ -133,16 +133,19 @@ const stamp = (n: Record<string, number>) => Object.values(n).reduce((a, b) => a
 export interface DiveNotes { notes: string[]; items?: { item: string; amount: number }[] }
 
 /**
- * Moves the dive on after a hunt: one air, one hunt of the leg; a finished leg pays a Charted Wreck find and goes a depth down;
+ * Moves the dive on after a hunt: one air for a catch (the route's miss cost for an escape), one hunt of the leg; a finished leg pays a Charted Wreck find and goes a depth down;
  * no air left is a blackout, which loses part of the salvage.
  */
-export function diveAfterHunt(content: Content, p: PlayerState, location: Location, o: DiveObjective, s: DiveState, out: DiveNotes, rng: Rng): void {
+export function diveAfterHunt(content: Content, p: PlayerState, location: Location, o: DiveObjective, s: DiveState, out: DiveNotes, rng: Rng, caught = true): void {
   const name = (id: string) => itemOfKind(gameData(content), id, 'material')?.name ?? itemOfKind(gameData(content), id, 'bait')?.name ?? id;
   const r = s.run;
   if (!r) { if (s.rest > 0) s.rest -= 1; return; }
-  r.air -= 1;
-  r.hunts += 1;
   const a = attuneFor(o, p)!;
+  // A catch costs 1 air; an escape costs the attunement's miss cost, because the diver kicks hard after a slippery elf.
+  const cost = caught ? 1 : a.missAir;
+  r.air -= cost;
+  r.hunts += 1;
+  if (!caught) out.notes.push(`The elf slips away and the chase costs ${cost} air.`);
   if (r.hunts >= o.legHunts) {
     if (r.charted) {
       // A charted wreck holds the find the diver has the fewest of, among those at this depth or shallower (the shallowest on a tie).
