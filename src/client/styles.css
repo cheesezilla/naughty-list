@@ -870,3 +870,5 @@ body.pillaged .hunt-btn { animation: pillage-shake 0.45s ease-in-out; }
 .setlist-count { text-align: center; margin: 8px 0 0; }
 .setlist-actions { display: flex; gap: 8px; margin: 8px 0; }
 .setlist-actions .primary-btn { flex: 1; }
+.choose-warn { margin: 6px 0; color: #c0261b; font-weight: 700; font-size: 14px; }
+.phase-info { margin-bottom: 10px; }
