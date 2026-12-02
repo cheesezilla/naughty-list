@@ -1,0 +1,2287 @@
+{
+ "opensOn": "madame_shredwell",
+ "xpTable": [
+  100,
+  200,
+  350,
+  550,
+  800,
+  1100,
+  1500,
+  2000,
+  2600,
+  3300
+ ],
+ "contractCooldown": 40,
+ "trialCooldown": 400,
+ "switchCooldown": 25,
+ "xp": {
+  "catch": 0.7,
+  "freedBoss": 17.5,
+  "fitMult": 2,
+  "secondBench": 1.2
+ },
+ "donate": {
+  "maxShare": 0.5,
+  "chunk": 50,
+  "pricePerXp": {
+   "wrapping_room": 100,
+   "toy_workshop": 600,
+   "reindeer_stables": 2700,
+   "brine_shelf": 5500,
+   "thermal_vents": 8000,
+   "chime_gallery": 5500,
+   "snowlight_playhouse": 8000,
+   "sunken_bell_vault": 14000
+  }
+ },
+ "tuneShare": 0.25,
+ "tuneBonus": 0.08,
+ "guilds": [
+  {
+   "id": "provisioners",
+   "name": "The Provisioners' Guild",
+   "short": "Provisioners",
+   "build": "Farmer",
+   "blurb": "Cooks of the Cookie Pantry who make every scrap of push bait go further. More boss attempts from each costly bait, never more gold.",
+   "fit": "the catch was made on push bait",
+   "perLevel": "+2.5% chance to keep your push bait when an elf escapes (25% at level 10)",
+   "perks": [
+    {
+     "level": 3,
+     "name": "Lean Larder",
+     "text": "Pillage chance on an escape is 20% lower."
+    },
+    {
+     "level": 6,
+     "name": "Tight Pantry",
+     "text": "Pillage takes 30% less gold and bait."
+    },
+    {
+     "level": 10,
+     "name": "Second Helping",
+     "text": "Every 5th boss escape always keeps your push bait."
+    }
+   ],
+   "tagline": "Every crumb counts.",
+   "story": "Behind the Cookie Pantry's flour sacks, the Provisioners run the cold larders that kept the lair fed through every Scrinch winter. They know to the crumb what a night of hexed raiding costs, and they have never forgiven a single stolen ginger loaf.",
+   "why": "Wear the badge and the larder fights for you. When an elf slips the trap, the Provisioners often keep your push bait on the shelf, and the next raid takes less. It never makes you richer, it just makes every pricey bait last for more boss attempts."
+  },
+  {
+   "id": "lantern",
+   "name": "The Lantern Watch",
+   "short": "Lantern Watch",
+   "build": "Portrait collector",
+   "blurb": "Lamplighters and scouts who lead you to the elves you have not met yet. Better Allure, more new portraits.",
+   "fit": "the catch was made on a bait with Allure above 1",
+   "perLevel": "+1.5% Allure (+15% at level 10)",
+   "perks": [
+    {
+     "level": 3,
+     "name": "Fresh Faces",
+     "text": "Elves you have no portrait of are met 25% more often."
+    },
+    {
+     "level": 6,
+     "name": "Jackpot Lanterns",
+     "text": "Jackpot elves are met 30% more often. Waits for the Counting House."
+    },
+    {
+     "level": 10,
+     "name": "Watchfire",
+     "text": "A rare, mini boss or boss shows up at least once every 12 hunts."
+    }
+   ],
+   "tagline": "Light finds the lost.",
+   "story": "The Lantern Watch walks the dark corridors of the lair at dusk, trimming wicks and counting faces. Every freed elf they have not yet met is a lamp left unlit, and they have never been able to leave a lamp unlit.",
+   "why": "Wear the badge and the Watch hangs lanterns on your bait. Allure rises, and elves whose portraits are still blank are met more often. If you are chasing the full Naughty List, this is the badge to wear."
+  },
+  {
+   "id": "tinkers",
+   "name": "The Tinkers' Guild",
+   "short": "Tinkers",
+   "build": "Trapping specialist",
+   "blurb": "Toymakers with a bench for every power type. Level a bench, then forge master traps no other badge can get.",
+   "fit": "the catch was made with your focus bench type",
+   "perLevel": "Five bench tracks, one per power type. See Benches.",
+   "perks": [],
+   "tagline": "Every trap deserves a better trap.",
+   "story": "The Tinkers took over the back benches of the Workshop long before Santa came to the North Pole. Each bench belongs to one power type, and each bench keeps one secret: the master trap, a trap rebuilt so well that nothing else can touch it.",
+   "why": "Wear the badge, pick a bench to focus, and its power type hits harder. Level a bench high enough and the Tinkers will forge the master version of your trap, which is stronger than anything the Emporium sells. Masters stay yours under any badge."
+  },
+  {
+   "id": "curio",
+   "name": "The Curio Society",
+   "short": "Curio Society",
+   "build": "Artifact collector",
+   "blurb": "Archivists who sift every loot pile twice. More crafting parts from each catch, so recipes fill faster.",
+   "fit": "the catch dropped a crafting part",
+   "perLevel": "+3% loot drop chance (+30% at level 10)",
+   "perks": [
+    {
+     "level": 3,
+     "name": "Spare Shards",
+     "text": "Commons have a 30% chance to drop 1 extra shard of the area's part."
+    },
+    {
+     "level": 6,
+     "name": "Second Part",
+     "text": "Bosses have a 25% chance to drop a second crafting part."
+    },
+    {
+     "level": 10,
+     "name": "Appraiser",
+     "text": "Rare drops roll twice."
+    }
+   ],
+   "tagline": "There is always a little more.",
+   "story": "The Curio Society sorts, labels and shelves everything the elves leave behind: buttons, bells, bent reeds, odd gears. They will tell you that no loot pile is ever really empty, only searched by someone in a hurry.",
+   "why": "Wear the badge and the archivists go through the pile with you. Elves drop crafting parts more often, so Workshop recipes fill up faster. Pick this badge when you are short of parts for the next craft."
+  },
+  {
+   "id": "merrymakers",
+   "name": "The Merrymakers",
+   "short": "Merrymakers",
+   "build": "Cheer",
+   "blurb": "Carollers who feed Santa's trust. Trust grows faster and earned trust perks are amplified. Never power.",
+   "fit": "a boon was active during the catch",
+   "perLevel": "+4% Santa's trust from catches (+40% at level 10)",
+   "perks": [
+    {
+     "level": 2,
+     "name": "Hearth Song",
+     "text": "Warm Welcome starts each visit with 2 pips instead of 1."
+    },
+    {
+     "level": 3,
+     "name": "Fresh Start",
+     "text": "The first 200 trust points in every area count double."
+    },
+    {
+     "level": 4,
+     "name": "Gentler Hands",
+     "text": "Gentle Hands goes from a 50% to a 75% chance."
+    },
+    {
+     "level": 5,
+     "name": "Carol of Thanks",
+     "text": "Each boon you pick adds 9 trust in that area."
+    },
+    {
+     "level": 6,
+     "name": "Wide Choice",
+     "text": "Boon draws offer 1 more card in areas at trust 3 or higher."
+    },
+    {
+     "level": 7,
+     "name": "Longer Calm",
+     "text": "Steady Cheer lasts 5 hunts longer."
+    },
+    {
+     "level": 8,
+     "name": "Encore Boons",
+     "text": "Lasting Joy goes from +25% to +40% boon length."
+    },
+    {
+     "level": 9,
+     "name": "Santa's Ledger",
+     "text": "Past the top trust level, a Grand Gift every 675 points instead of 900."
+    },
+    {
+     "level": 10,
+     "name": "Encore",
+     "text": "One free Overcharge menu each visit to an area at trust 5, and Cheer Master's +1 pip also counts on uncommon catches."
+    }
+   ],
+   "tagline": "Sing it so Santa hears.",
+   "story": "The Merrymakers carol from room to room, and wherever they sing, Santa's trust in that area grows a little faster. They claim the elves hex less when they are being serenaded, and nobody has found proof that they are wrong.",
+   "why": "Wear the badge and every catch earns Santa's trust faster, and the trust perks you have already earned are amplified. It never adds power, so Boss Duel is unaffected. This is the badge for a Cheer build."
+  }
+ ],
+ "benches": [
+  {
+   "type": "clockwork",
+   "name": "Clockwork Bench",
+   "sig": "Overwind",
+   "sigText": "Every 5th hunt fires at double power."
+  },
+  {
+   "type": "starlight",
+   "name": "Starlight Lens Room",
+   "sig": "Second Light",
+   "sigText": "An escape has a 25% chance of a free second catch roll."
+  },
+  {
+   "type": "frost",
+   "name": "Frost Forge",
+   "sig": "Deep Freeze",
+   "sigText": "A boss that escapes is chilled: the next attempt at it gets +20% power (stacks twice)."
+  },
+  {
+   "type": "carol",
+   "name": "Carol Organ Loft",
+   "sig": "Harmony",
+   "sigText": "Luck counts double against commons and uncommons."
+  },
+  {
+   "type": "tide",
+   "name": "Tide Basin",
+   "sig": "Undertow",
+   "sigText": "Half the gold lost to pillage is washed back."
+  }
+ ],
+ "mastery": [
+  {
+   "level": 0,
+   "text": "+1.5% power with traps of the type for every level (+15% at level 10)"
+  },
+  {
+   "level": 3,
+   "text": "Tuning: tune any trap of the type at the bench for +8% power for good. Also x1.1 power against mini bosses while focused."
+  },
+  {
+   "level": 6,
+   "text": "A boss's resistance to the type eases by 0.15 while focused."
+  },
+  {
+   "level": 8,
+   "text": "+5% power against bosses while focused."
+  },
+  {
+   "level": 10,
+   "text": "The bench's signature effect is active on every master variant of the type."
+  }
+ ],
+ "masters": [
+  {
+   "of": "starlit_stocking",
+   "id": "comet_tail_stocking",
+   "name": "Comet-Tail Stocking",
+   "type": "starlight",
+   "level": 4,
+   "power": 81,
+   "gold": 2500,
+   "parts": {
+    "sugar_glass": 3,
+    "golden_ribbon": 1
+   }
+  },
+  {
+   "of": "jack_in_the_box",
+   "id": "grand_jack_automaton",
+   "name": "Grand Jack Automaton",
+   "type": "clockwork",
+   "level": 4,
+   "power": 203,
+   "gold": 3000,
+   "parts": {
+    "brass_spring": 2,
+    "sugar_glass": 2
+   }
+  },
+  {
+   "of": "star_lantern",
+   "id": "lodestar_lantern",
+   "name": "Lodestar Lantern",
+   "type": "starlight",
+   "level": 6,
+   "power": 405,
+   "gold": 8000,
+   "parts": {
+    "golden_ribbon": 3,
+    "enchanted_wrapping": 2
+   }
+  },
+  {
+   "of": "carol_horn",
+   "id": "cathedral_bellows",
+   "name": "Cathedral Bellows",
+   "type": "carol",
+   "level": 6,
+   "power": 810,
+   "gold": 8000,
+   "parts": {
+    "hymn_reed": 5,
+    "carol_songsheet": 2
+   }
+  },
+  {
+   "of": "icicle_jar",
+   "id": "hoarfrost_reliquary",
+   "name": "Hoarfrost Reliquary",
+   "type": "frost",
+   "level": 6,
+   "power": 675,
+   "gold": 8000,
+   "parts": {
+    "enchanted_wrapping": 3,
+    "sugar_glass": 3
+   }
+  },
+  {
+   "of": "nutcracker_jaws",
+   "id": "ironjaw_colossus",
+   "name": "Ironjaw Colossus",
+   "type": "clockwork",
+   "level": 8,
+   "power": 1215,
+   "gold": 20000,
+   "parts": {
+    "toymakers_gear": 4,
+    "clockwork_heart": 1
+   }
+  },
+  {
+   "of": "constellation_wreath",
+   "id": "polaris_crown",
+   "name": "Polaris Crown",
+   "type": "starlight",
+   "level": 8,
+   "power": 1890,
+   "gold": 24000,
+   "parts": {
+    "enchanted_wrapping": 4,
+    "toymakers_gear": 3
+   }
+  },
+  {
+   "of": "snow_globe_prison",
+   "id": "glacier_heart",
+   "name": "Glacier Heart",
+   "type": "frost",
+   "level": 10,
+   "power": 2430,
+   "gold": 60000,
+   "parts": {
+    "silver_sleighbell": 3,
+    "steam_pearl": 1
+   }
+  },
+  {
+   "of": "sleigh_bell_snapper",
+   "id": "grand_escapement",
+   "name": "Grand Escapement",
+   "type": "clockwork",
+   "level": 10,
+   "power": 3510,
+   "gold": 70000,
+   "parts": {
+    "silver_sleighbell": 4,
+    "clockwork_heart": 2
+   }
+  },
+  {
+   "of": "tidepool_pail",
+   "id": "abyssal_pail",
+   "name": "Abyssal Pail",
+   "type": "tide",
+   "level": 10,
+   "power": 11880,
+   "gold": 60000,
+   "parts": {
+    "tideglass_shard": 3,
+    "steam_pearl": 1
+   }
+  },
+  {
+   "of": "whirlpool_bell",
+   "id": "maelstrom_bell",
+   "name": "Maelstrom Bell",
+   "type": "tide",
+   "level": 10,
+   "power": 8910,
+   "gold": 70000,
+   "parts": {
+    "abyssal_rivet": 1,
+    "nacre_relic": 2
+   }
+  },
+  {
+   "of": "bathysphere_crusher",
+   "id": "leviathan_bathysphere",
+   "name": "Leviathan Bathysphere",
+   "type": "tide",
+   "level": 10,
+   "power": 22680,
+   "gold": 120000,
+   "parts": {
+    "abyssal_rivet": 2,
+    "pressurized_core": 1,
+    "steam_pearl": 2
+   }
+  },
+  {
+   "of": "tinsel_trumpet",
+   "id": "gilded_fanfare",
+   "name": "Gilded Fanfare",
+   "type": "carol",
+   "level": 10,
+   "power": 6075,
+   "gold": 65000,
+   "parts": {
+    "brass_clapper": 1,
+    "golden_tuning_fork": 2
+   }
+  },
+  {
+   "of": "frost_chime_cornet",
+   "id": "glacial_cornet",
+   "name": "Glacial Cornet",
+   "type": "carol",
+   "level": 10,
+   "power": 11745,
+   "gold": 100000,
+   "parts": {
+    "resonant_crystal": 1,
+    "stained_glass_shard": 3
+   }
+  },
+  {
+   "of": "boilerheart_geyser",
+   "id": "furnace_heart_geyser",
+   "name": "Furnace-Heart Geyser",
+   "type": "tide",
+   "level": 10,
+   "power": 57375,
+   "gold": 160000,
+   "parts": {
+    "boiler_heart": 1,
+    "pressurized_core": 1,
+    "steam_pearl": 2
+   }
+  },
+  {
+   "of": "sleigh_bell_carillon",
+   "id": "grand_playhouse_carillon",
+   "name": "Grand Playhouse Carillon",
+   "type": "carol",
+   "level": 10,
+   "power": 20790,
+   "gold": 140000,
+   "parts": {
+    "footlight_ruby": 2,
+    "understudys_script": 1,
+    "steam_pearl": 1
+   }
+  },
+  {
+   "of": "lighthouse_lantern",
+   "id": "beacon_lantern",
+   "name": "Beacon Lantern",
+   "type": "starlight",
+   "level": 10,
+   "power": 15120,
+   "gold": 160000,
+   "parts": {
+    "steam_pearl": 2,
+    "drowned_lamp_glass": 4
+   }
+  },
+  {
+   "of": "pressure_lamp",
+   "id": "boilerlight_lamp",
+   "name": "Boilerlight Lamp",
+   "type": "starlight",
+   "level": 10,
+   "power": 29025,
+   "gold": 260000,
+   "parts": {
+    "steam_pearl": 2,
+    "boiler_heart": 1
+   }
+  },
+  {
+   "of": "choir_lamp",
+   "id": "cantata_lamp",
+   "name": "Cantata Lamp",
+   "type": "starlight",
+   "level": 10,
+   "power": 26325,
+   "gold": 260000,
+   "parts": {
+    "steam_pearl": 2,
+    "gilded_baton": 1
+   }
+  },
+  {
+   "of": "twin_seal_star_lamp",
+   "id": "dual_beacon_star_lamp",
+   "name": "Dual-Beacon Star-Lamp",
+   "type": "starlight",
+   "level": 10,
+   "power": 45900,
+   "gold": 400000,
+   "parts": {
+    "steam_pearl": 3,
+    "maelstrom_core": 1
+   }
+  }
+ ],
+ "contracts": [
+  {
+   "id": "pv_w1",
+   "guild": "provisioners",
+   "location": "wrapping_room",
+   "name": "Fill the larder",
+   "xp": 6,
+   "rule": {
+    "type": "gold",
+    "n": 1500
+   }
+  },
+  {
+   "id": "pv_w2",
+   "guild": "provisioners",
+   "location": "wrapping_room",
+   "name": "Push for it",
+   "xp": 7,
+   "rule": {
+    "type": "catch",
+    "n": 20,
+    "push": true
+   }
+  },
+  {
+   "id": "pv_w3",
+   "guild": "provisioners",
+   "location": "wrapping_room",
+   "name": "Spoolwick, twice",
+   "xp": 8,
+   "rule": {
+    "type": "catch",
+    "n": 2,
+    "imp": "spoolwick"
+   }
+  },
+  {
+   "id": "pv_t1",
+   "guild": "provisioners",
+   "location": "toy_workshop",
+   "name": "A full pantry",
+   "xp": 7,
+   "rule": {
+    "type": "gold",
+    "n": 12000
+   }
+  },
+  {
+   "id": "pv_t2",
+   "guild": "provisioners",
+   "location": "toy_workshop",
+   "name": "Push harder",
+   "xp": 8,
+   "rule": {
+    "type": "catch",
+    "n": 25,
+    "push": true
+   }
+  },
+  {
+   "id": "pv_t3",
+   "guild": "provisioners",
+   "location": "toy_workshop",
+   "name": "Hammerhand, thrice",
+   "xp": 10,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "hammerhand"
+   }
+  },
+  {
+   "id": "pv_s1",
+   "guild": "provisioners",
+   "location": "reindeer_stables",
+   "name": "Stock the stables",
+   "xp": 8,
+   "rule": {
+    "type": "gold",
+    "n": 60000
+   }
+  },
+  {
+   "id": "pv_s2",
+   "guild": "provisioners",
+   "location": "reindeer_stables",
+   "name": "Push through the cold",
+   "xp": 10,
+   "rule": {
+    "type": "catch",
+    "n": 30,
+    "push": true
+   }
+  },
+  {
+   "id": "pv_s3",
+   "guild": "provisioners",
+   "location": "reindeer_stables",
+   "name": "Antler Ripper, thrice",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "antler_ripper"
+   }
+  },
+  {
+   "id": "lw_w1",
+   "guild": "lantern",
+   "location": "wrapping_room",
+   "name": "A glint in the dark",
+   "xp": 6,
+   "rule": {
+    "type": "catch",
+    "n": 2,
+    "imp": "glitterbug"
+   }
+  },
+  {
+   "id": "lw_w2",
+   "guild": "lantern",
+   "location": "wrapping_room",
+   "name": "Rare finds",
+   "xp": 7,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "tier": "rare"
+   }
+  },
+  {
+   "id": "lw_w3",
+   "guild": "lantern",
+   "location": "wrapping_room",
+   "name": "Spoolwick on the list",
+   "xp": 8,
+   "rule": {
+    "type": "catch",
+    "n": 1,
+    "imp": "spoolwick"
+   }
+  },
+  {
+   "id": "lw_t1",
+   "guild": "lantern",
+   "location": "toy_workshop",
+   "name": "Catch the Wind-up Elf",
+   "xp": 8,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "windup_elf"
+   }
+  },
+  {
+   "id": "lw_t2",
+   "guild": "lantern",
+   "location": "toy_workshop",
+   "name": "Rare finds, again",
+   "xp": 8,
+   "rule": {
+    "type": "catch",
+    "n": 5,
+    "tier": "rare"
+   }
+  },
+  {
+   "id": "lw_t3",
+   "guild": "lantern",
+   "location": "toy_workshop",
+   "name": "Hammerhand on the list",
+   "xp": 10,
+   "rule": {
+    "type": "catch",
+    "n": 2,
+    "imp": "hammerhand"
+   }
+  },
+  {
+   "id": "lw_s1",
+   "guild": "lantern",
+   "location": "reindeer_stables",
+   "name": "The Carrot Crook",
+   "xp": 10,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "carrot_crook"
+   }
+  },
+  {
+   "id": "lw_s2",
+   "guild": "lantern",
+   "location": "reindeer_stables",
+   "name": "Rare finds in the cold",
+   "xp": 10,
+   "rule": {
+    "type": "catch",
+    "n": 6,
+    "tier": "rare"
+   }
+  },
+  {
+   "id": "lw_s3",
+   "guild": "lantern",
+   "location": "reindeer_stables",
+   "name": "Antler Ripper on the list",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 2,
+    "imp": "antler_ripper"
+   }
+  },
+  {
+   "id": "tk_w1",
+   "guild": "tinkers",
+   "location": "wrapping_room",
+   "name": "Starlight practice",
+   "xp": 6,
+   "rule": {
+    "type": "catch",
+    "n": 30,
+    "trapType": "starlight"
+   },
+   "bench": "starlight"
+  },
+  {
+   "id": "tk_w2",
+   "guild": "tinkers",
+   "location": "wrapping_room",
+   "name": "Clockwork practice",
+   "xp": 6,
+   "rule": {
+    "type": "catch",
+    "n": 20,
+    "trapType": "clockwork"
+   },
+   "bench": "clockwork"
+  },
+  {
+   "id": "tk_w3",
+   "guild": "tinkers",
+   "location": "wrapping_room",
+   "name": "Carol against Shredwell",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 1,
+    "imp": "madame_shredwell",
+    "trapType": "carol"
+   },
+   "bench": "carol"
+  },
+  {
+   "id": "tk_t1",
+   "guild": "tinkers",
+   "location": "toy_workshop",
+   "name": "Grimbolt, no charm",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 1,
+    "imp": "general_grimbolt",
+    "trapType": "clockwork",
+    "noCharm": true
+   },
+   "bench": "clockwork"
+  },
+  {
+   "id": "tk_t2",
+   "guild": "tinkers",
+   "location": "toy_workshop",
+   "name": "Starlight rares",
+   "xp": 8,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "tier": "rare",
+    "trapType": "starlight"
+   },
+   "bench": "starlight"
+  },
+  {
+   "id": "tk_t3",
+   "guild": "tinkers",
+   "location": "toy_workshop",
+   "name": "Frost practice",
+   "xp": 7,
+   "rule": {
+    "type": "catch",
+    "n": 30,
+    "trapType": "frost"
+   },
+   "bench": "frost"
+  },
+  {
+   "id": "tk_s1",
+   "guild": "tinkers",
+   "location": "reindeer_stables",
+   "name": "Antler Ripper on ice",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "antler_ripper",
+    "trapType": "frost"
+   },
+   "bench": "frost"
+  },
+  {
+   "id": "tk_s2",
+   "guild": "tinkers",
+   "location": "reindeer_stables",
+   "name": "Clockwork rares",
+   "xp": 8,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "tier": "rare",
+    "trapType": "clockwork"
+   },
+   "bench": "clockwork"
+  },
+  {
+   "id": "tk_s3",
+   "guild": "tinkers",
+   "location": "reindeer_stables",
+   "name": "Starlight practice, again",
+   "xp": 7,
+   "rule": {
+    "type": "catch",
+    "n": 40,
+    "trapType": "starlight"
+   },
+   "bench": "starlight"
+  },
+  {
+   "id": "cs_w1",
+   "guild": "curio",
+   "location": "wrapping_room",
+   "name": "Sugar twists",
+   "xp": 6,
+   "rule": {
+    "type": "loot",
+    "item": "sugar_twist",
+    "n": 10
+   }
+  },
+  {
+   "id": "cs_w2",
+   "guild": "curio",
+   "location": "wrapping_room",
+   "name": "Golden ribbon",
+   "xp": 7,
+   "rule": {
+    "type": "loot",
+    "item": "golden_ribbon",
+    "n": 2
+   }
+  },
+  {
+   "id": "cs_w3",
+   "guild": "curio",
+   "location": "wrapping_room",
+   "name": "Enchanted wrapping",
+   "xp": 8,
+   "rule": {
+    "type": "loot",
+    "item": "enchanted_wrapping",
+    "n": 1
+   }
+  },
+  {
+   "id": "cs_t1",
+   "guild": "curio",
+   "location": "toy_workshop",
+   "name": "Sugar glass",
+   "xp": 7,
+   "rule": {
+    "type": "loot",
+    "item": "sugar_glass",
+    "n": 3
+   }
+  },
+  {
+   "id": "cs_t2",
+   "guild": "curio",
+   "location": "toy_workshop",
+   "name": "Toymaker's Gears",
+   "xp": 8,
+   "rule": {
+    "type": "loot",
+    "item": "toymakers_gear",
+    "n": 3
+   }
+  },
+  {
+   "id": "cs_t3",
+   "guild": "curio",
+   "location": "toy_workshop",
+   "name": "A Clockwork Heart",
+   "xp": 10,
+   "rule": {
+    "type": "loot",
+    "item": "clockwork_heart",
+    "n": 1
+   }
+  },
+  {
+   "id": "cs_s1",
+   "guild": "curio",
+   "location": "reindeer_stables",
+   "name": "Silver sleighbells",
+   "xp": 8,
+   "rule": {
+    "type": "loot",
+    "item": "silver_sleighbell",
+    "n": 3
+   }
+  },
+  {
+   "id": "cs_s2",
+   "guild": "curio",
+   "location": "reindeer_stables",
+   "name": "A Steam Pearl",
+   "xp": 10,
+   "rule": {
+    "type": "loot",
+    "item": "steam_pearl",
+    "n": 1
+   }
+  },
+  {
+   "id": "cs_s3",
+   "guild": "curio",
+   "location": "reindeer_stables",
+   "name": "Brimstone coal",
+   "xp": 11,
+   "rule": {
+    "type": "loot",
+    "item": "brimstone_coal",
+    "n": 1
+   }
+  },
+  {
+   "id": "mm_w1",
+   "guild": "merrymakers",
+   "location": "wrapping_room",
+   "name": "Raise Santa's trust",
+   "xp": 8,
+   "rule": {
+    "type": "trust_up"
+   }
+  },
+  {
+   "id": "mm_w2",
+   "guild": "merrymakers",
+   "location": "wrapping_room",
+   "name": "Two boons at once",
+   "xp": 8,
+   "rule": {
+    "type": "boons",
+    "n": 2
+   }
+  },
+  {
+   "id": "mm_w3",
+   "guild": "merrymakers",
+   "location": "wrapping_room",
+   "name": "Cheerful catches",
+   "xp": 7,
+   "rule": {
+    "type": "catch",
+    "n": 30,
+    "boon": true
+   }
+  },
+  {
+   "id": "mm_t1",
+   "guild": "merrymakers",
+   "location": "toy_workshop",
+   "name": "Raise Santa's trust",
+   "xp": 10,
+   "rule": {
+    "type": "trust_up"
+   }
+  },
+  {
+   "id": "mm_t2",
+   "guild": "merrymakers",
+   "location": "toy_workshop",
+   "name": "Two boons at once",
+   "xp": 10,
+   "rule": {
+    "type": "boons",
+    "n": 2
+   }
+  },
+  {
+   "id": "mm_t3",
+   "guild": "merrymakers",
+   "location": "toy_workshop",
+   "name": "Cheerful catches",
+   "xp": 8,
+   "rule": {
+    "type": "catch",
+    "n": 30,
+    "boon": true
+   }
+  },
+  {
+   "id": "mm_s1",
+   "guild": "merrymakers",
+   "location": "reindeer_stables",
+   "name": "Raise Santa's trust",
+   "xp": 11,
+   "rule": {
+    "type": "trust_up"
+   }
+  },
+  {
+   "id": "mm_s2",
+   "guild": "merrymakers",
+   "location": "reindeer_stables",
+   "name": "Two boons at once",
+   "xp": 11,
+   "rule": {
+    "type": "boons",
+    "n": 2
+   }
+  },
+  {
+   "id": "mm_s3",
+   "guild": "merrymakers",
+   "location": "reindeer_stables",
+   "name": "Cheerful catches",
+   "xp": 10,
+   "rule": {
+    "type": "catch",
+    "n": 30,
+    "boon": true
+   }
+  },
+  {
+   "id": "pv_br1",
+   "guild": "provisioners",
+   "location": "brine_shelf",
+   "name": "Fill the strongbox",
+   "xp": 9,
+   "rule": {
+    "type": "gold",
+    "n": 250000
+   }
+  },
+  {
+   "id": "pv_br2",
+   "guild": "provisioners",
+   "location": "brine_shelf",
+   "name": "Push through the deep",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 40,
+    "push": true
+   }
+  },
+  {
+   "id": "pv_br3",
+   "guild": "provisioners",
+   "location": "brine_shelf",
+   "name": "The mini boss, thrice",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "squall_caller_pip"
+   }
+  },
+  {
+   "id": "lw_br1",
+   "guild": "lantern",
+   "location": "brine_shelf",
+   "name": "A rare portrait",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "tidepool_mimic"
+   }
+  },
+  {
+   "id": "lw_br2",
+   "guild": "lantern",
+   "location": "brine_shelf",
+   "name": "Rare finds in the deep",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 6,
+    "tier": "rare"
+   }
+  },
+  {
+   "id": "lw_br3",
+   "guild": "lantern",
+   "location": "brine_shelf",
+   "name": "The best rare of the room",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 2,
+    "imp": "pearl_diver"
+   }
+  },
+  {
+   "id": "tk_br1",
+   "guild": "tinkers",
+   "location": "brine_shelf",
+   "name": "The mini boss, by the book",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "squall_caller_pip",
+    "trapType": "tide"
+   },
+   "bench": "tide"
+  },
+  {
+   "id": "tk_br2",
+   "guild": "tinkers",
+   "location": "brine_shelf",
+   "name": "Rares on the right trap",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "tier": "rare",
+    "trapType": "tide"
+   },
+   "bench": "tide"
+  },
+  {
+   "id": "tk_br3",
+   "guild": "tinkers",
+   "location": "brine_shelf",
+   "name": "Practice makes the master",
+   "xp": 9,
+   "rule": {
+    "type": "catch",
+    "n": 60,
+    "trapType": "tide"
+   },
+   "bench": "tide"
+  },
+  {
+   "id": "cs_br1",
+   "guild": "curio",
+   "location": "brine_shelf",
+   "name": "Gather the local materials",
+   "xp": 9,
+   "rule": {
+    "type": "loot",
+    "item": "sea_salt_crystal",
+    "n": 12
+   }
+  },
+  {
+   "id": "cs_br2",
+   "guild": "curio",
+   "location": "brine_shelf",
+   "name": "A prize for the cabinet",
+   "xp": 11,
+   "rule": {
+    "type": "loot",
+    "item": "tideglass_shard",
+    "n": 2
+   }
+  },
+  {
+   "id": "cs_br3",
+   "guild": "curio",
+   "location": "brine_shelf",
+   "name": "The boss part",
+   "xp": 12,
+   "rule": {
+    "type": "loot",
+    "item": "abyssal_ice_core",
+    "n": 1
+   }
+  },
+  {
+   "id": "mm_br1",
+   "guild": "merrymakers",
+   "location": "brine_shelf",
+   "name": "Raise Santa's trust",
+   "xp": 12,
+   "rule": {
+    "type": "trust_up"
+   }
+  },
+  {
+   "id": "mm_br2",
+   "guild": "merrymakers",
+   "location": "brine_shelf",
+   "name": "Two boons at once",
+   "xp": 11,
+   "rule": {
+    "type": "boons",
+    "n": 2
+   }
+  },
+  {
+   "id": "mm_br3",
+   "guild": "merrymakers",
+   "location": "brine_shelf",
+   "name": "Cheerful catches",
+   "xp": 10,
+   "rule": {
+    "type": "catch",
+    "n": 40,
+    "boon": true
+   }
+  },
+  {
+   "id": "pv_th1",
+   "guild": "provisioners",
+   "location": "thermal_vents",
+   "name": "Fill the strongbox",
+   "xp": 9,
+   "rule": {
+    "type": "gold",
+    "n": 400000
+   }
+  },
+  {
+   "id": "pv_th2",
+   "guild": "provisioners",
+   "location": "thermal_vents",
+   "name": "Push through the deep",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 40,
+    "push": true
+   }
+  },
+  {
+   "id": "pv_th3",
+   "guild": "provisioners",
+   "location": "thermal_vents",
+   "name": "The mini boss, thrice",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "boil_boss_barnaby"
+   }
+  },
+  {
+   "id": "lw_th1",
+   "guild": "lantern",
+   "location": "thermal_vents",
+   "name": "A rare portrait",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "coolant_hermit"
+   }
+  },
+  {
+   "id": "lw_th2",
+   "guild": "lantern",
+   "location": "thermal_vents",
+   "name": "Rare finds in the deep",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 6,
+    "tier": "rare"
+   }
+  },
+  {
+   "id": "lw_th3",
+   "guild": "lantern",
+   "location": "thermal_vents",
+   "name": "The best rare of the room",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 2,
+    "imp": "magma_diver_bell"
+   }
+  },
+  {
+   "id": "tk_th1",
+   "guild": "tinkers",
+   "location": "thermal_vents",
+   "name": "The mini boss, by the book",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "boil_boss_barnaby",
+    "trapType": "tide"
+   },
+   "bench": "tide"
+  },
+  {
+   "id": "tk_th2",
+   "guild": "tinkers",
+   "location": "thermal_vents",
+   "name": "Rares on the right trap",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "tier": "rare",
+    "trapType": "tide"
+   },
+   "bench": "tide"
+  },
+  {
+   "id": "tk_th3",
+   "guild": "tinkers",
+   "location": "thermal_vents",
+   "name": "Practice makes the master",
+   "xp": 9,
+   "rule": {
+    "type": "catch",
+    "n": 60,
+    "trapType": "tide"
+   },
+   "bench": "tide"
+  },
+  {
+   "id": "cs_th1",
+   "guild": "curio",
+   "location": "thermal_vents",
+   "name": "Gather the local materials",
+   "xp": 9,
+   "rule": {
+    "type": "loot",
+    "item": "copper_scale",
+    "n": 12
+   }
+  },
+  {
+   "id": "cs_th2",
+   "guild": "curio",
+   "location": "thermal_vents",
+   "name": "A prize for the cabinet",
+   "xp": 11,
+   "rule": {
+    "type": "loot",
+    "item": "steam_pearl",
+    "n": 2
+   }
+  },
+  {
+   "id": "cs_th3",
+   "guild": "curio",
+   "location": "thermal_vents",
+   "name": "The boss part",
+   "xp": 12,
+   "rule": {
+    "type": "loot",
+    "item": "pressurized_core",
+    "n": 1
+   }
+  },
+  {
+   "id": "mm_th1",
+   "guild": "merrymakers",
+   "location": "thermal_vents",
+   "name": "Raise Santa's trust",
+   "xp": 12,
+   "rule": {
+    "type": "trust_up"
+   }
+  },
+  {
+   "id": "mm_th2",
+   "guild": "merrymakers",
+   "location": "thermal_vents",
+   "name": "Two boons at once",
+   "xp": 11,
+   "rule": {
+    "type": "boons",
+    "n": 2
+   }
+  },
+  {
+   "id": "mm_th3",
+   "guild": "merrymakers",
+   "location": "thermal_vents",
+   "name": "Cheerful catches",
+   "xp": 10,
+   "rule": {
+    "type": "catch",
+    "n": 40,
+    "boon": true
+   }
+  },
+  {
+   "id": "pv_ch1",
+   "guild": "provisioners",
+   "location": "chime_gallery",
+   "name": "Fill the strongbox",
+   "xp": 9,
+   "rule": {
+    "type": "gold",
+    "n": 250000
+   }
+  },
+  {
+   "id": "pv_ch2",
+   "guild": "provisioners",
+   "location": "chime_gallery",
+   "name": "Push through the deep",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 40,
+    "push": true
+   }
+  },
+  {
+   "id": "pv_ch3",
+   "guild": "provisioners",
+   "location": "chime_gallery",
+   "name": "The mini boss, thrice",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "bell_ringer_bellows"
+   }
+  },
+  {
+   "id": "lw_ch1",
+   "guild": "lantern",
+   "location": "chime_gallery",
+   "name": "A rare portrait",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "glass_harmonica_imp"
+   }
+  },
+  {
+   "id": "lw_ch2",
+   "guild": "lantern",
+   "location": "chime_gallery",
+   "name": "Rare finds in the deep",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 6,
+    "tier": "rare"
+   }
+  },
+  {
+   "id": "lw_ch3",
+   "guild": "lantern",
+   "location": "chime_gallery",
+   "name": "The best rare of the room",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 2,
+    "imp": "grand_finale_prima"
+   }
+  },
+  {
+   "id": "tk_ch1",
+   "guild": "tinkers",
+   "location": "chime_gallery",
+   "name": "The mini boss, by the book",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "bell_ringer_bellows",
+    "trapType": "carol"
+   },
+   "bench": "carol"
+  },
+  {
+   "id": "tk_ch2",
+   "guild": "tinkers",
+   "location": "chime_gallery",
+   "name": "Rares on the right trap",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "tier": "rare",
+    "trapType": "carol"
+   },
+   "bench": "carol"
+  },
+  {
+   "id": "tk_ch3",
+   "guild": "tinkers",
+   "location": "chime_gallery",
+   "name": "Practice makes the master",
+   "xp": 9,
+   "rule": {
+    "type": "catch",
+    "n": 60,
+    "trapType": "carol"
+   },
+   "bench": "carol"
+  },
+  {
+   "id": "cs_ch1",
+   "guild": "curio",
+   "location": "chime_gallery",
+   "name": "Gather the local materials",
+   "xp": 9,
+   "rule": {
+    "type": "loot",
+    "item": "silver_resin",
+    "n": 12
+   }
+  },
+  {
+   "id": "cs_ch2",
+   "guild": "curio",
+   "location": "chime_gallery",
+   "name": "A prize for the cabinet",
+   "xp": 11,
+   "rule": {
+    "type": "loot",
+    "item": "golden_tuning_fork",
+    "n": 2
+   }
+  },
+  {
+   "id": "cs_ch3",
+   "guild": "curio",
+   "location": "chime_gallery",
+   "name": "The boss part",
+   "xp": 12,
+   "rule": {
+    "type": "loot",
+    "item": "resonant_crystal",
+    "n": 1
+   }
+  },
+  {
+   "id": "mm_ch1",
+   "guild": "merrymakers",
+   "location": "chime_gallery",
+   "name": "Raise Santa's trust",
+   "xp": 12,
+   "rule": {
+    "type": "trust_up"
+   }
+  },
+  {
+   "id": "mm_ch2",
+   "guild": "merrymakers",
+   "location": "chime_gallery",
+   "name": "Two boons at once",
+   "xp": 11,
+   "rule": {
+    "type": "boons",
+    "n": 2
+   }
+  },
+  {
+   "id": "mm_ch3",
+   "guild": "merrymakers",
+   "location": "chime_gallery",
+   "name": "Cheerful catches",
+   "xp": 10,
+   "rule": {
+    "type": "catch",
+    "n": 40,
+    "boon": true
+   }
+  },
+  {
+   "id": "pv_gr1",
+   "guild": "provisioners",
+   "location": "snowlight_playhouse",
+   "name": "Fill the strongbox",
+   "xp": 9,
+   "rule": {
+    "type": "gold",
+    "n": 400000
+   }
+  },
+  {
+   "id": "pv_gr2",
+   "guild": "provisioners",
+   "location": "snowlight_playhouse",
+   "name": "Push through the deep",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 40,
+    "push": true
+   }
+  },
+  {
+   "id": "pv_gr3",
+   "guild": "provisioners",
+   "location": "snowlight_playhouse",
+   "name": "The mini boss, thrice",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "understudy_mumblesnow"
+   }
+  },
+  {
+   "id": "lw_gr1",
+   "guild": "lantern",
+   "location": "snowlight_playhouse",
+   "name": "A rare portrait",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "curtain_call_cherub"
+   }
+  },
+  {
+   "id": "lw_gr2",
+   "guild": "lantern",
+   "location": "snowlight_playhouse",
+   "name": "Rare finds in the deep",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 6,
+    "tier": "rare"
+   }
+  },
+  {
+   "id": "lw_gr3",
+   "guild": "lantern",
+   "location": "snowlight_playhouse",
+   "name": "The best rare of the room",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 2,
+    "imp": "marquee_seraph"
+   }
+  },
+  {
+   "id": "tk_gr1",
+   "guild": "tinkers",
+   "location": "snowlight_playhouse",
+   "name": "The mini boss, by the book",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "understudy_mumblesnow",
+    "trapType": "carol"
+   },
+   "bench": "carol"
+  },
+  {
+   "id": "tk_gr2",
+   "guild": "tinkers",
+   "location": "snowlight_playhouse",
+   "name": "Rares on the right trap",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "tier": "rare",
+    "trapType": "carol"
+   },
+   "bench": "carol"
+  },
+  {
+   "id": "tk_gr3",
+   "guild": "tinkers",
+   "location": "snowlight_playhouse",
+   "name": "Practice makes the master",
+   "xp": 9,
+   "rule": {
+    "type": "catch",
+    "n": 60,
+    "trapType": "carol"
+   },
+   "bench": "carol"
+  },
+  {
+   "id": "cs_gr1",
+   "guild": "curio",
+   "location": "snowlight_playhouse",
+   "name": "Gather the local materials",
+   "xp": 9,
+   "rule": {
+    "type": "loot",
+    "item": "stage_tinsel",
+    "n": 12
+   }
+  },
+  {
+   "id": "cs_gr2",
+   "guild": "curio",
+   "location": "snowlight_playhouse",
+   "name": "A prize for the cabinet",
+   "xp": 11,
+   "rule": {
+    "type": "loot",
+    "item": "stained_glass_shard",
+    "n": 2
+   }
+  },
+  {
+   "id": "cs_gr3",
+   "guild": "curio",
+   "location": "snowlight_playhouse",
+   "name": "The boss part",
+   "xp": 12,
+   "rule": {
+    "type": "loot",
+    "item": "gilded_baton",
+    "n": 1
+   }
+  },
+  {
+   "id": "mm_gr1",
+   "guild": "merrymakers",
+   "location": "snowlight_playhouse",
+   "name": "Raise Santa's trust",
+   "xp": 12,
+   "rule": {
+    "type": "trust_up"
+   }
+  },
+  {
+   "id": "mm_gr2",
+   "guild": "merrymakers",
+   "location": "snowlight_playhouse",
+   "name": "Two boons at once",
+   "xp": 11,
+   "rule": {
+    "type": "boons",
+    "n": 2
+   }
+  },
+  {
+   "id": "mm_gr3",
+   "guild": "merrymakers",
+   "location": "snowlight_playhouse",
+   "name": "Cheerful catches",
+   "xp": 10,
+   "rule": {
+    "type": "catch",
+    "n": 40,
+    "boon": true
+   }
+  },
+  {
+   "id": "pv_su1",
+   "guild": "provisioners",
+   "location": "sunken_bell_vault",
+   "name": "Fill the strongbox",
+   "xp": 9,
+   "rule": {
+    "type": "gold",
+    "n": 700000
+   }
+  },
+  {
+   "id": "pv_su2",
+   "guild": "provisioners",
+   "location": "sunken_bell_vault",
+   "name": "Push through the deep",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 40,
+    "push": true
+   }
+  },
+  {
+   "id": "pv_su3",
+   "guild": "provisioners",
+   "location": "sunken_bell_vault",
+   "name": "The mini boss, thrice",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "admiral_undertow"
+   }
+  },
+  {
+   "id": "lw_su1",
+   "guild": "lantern",
+   "location": "sunken_bell_vault",
+   "name": "A rare portrait",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "whirlpool_kelpie_imp"
+   }
+  },
+  {
+   "id": "lw_su2",
+   "guild": "lantern",
+   "location": "sunken_bell_vault",
+   "name": "Rare finds in the deep",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 6,
+    "tier": "rare"
+   }
+  },
+  {
+   "id": "lw_su3",
+   "guild": "lantern",
+   "location": "sunken_bell_vault",
+   "name": "The best rare of the room",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 2,
+    "imp": "abyssal_crown_crab"
+   }
+  },
+  {
+   "id": "tk_su1",
+   "guild": "tinkers",
+   "location": "sunken_bell_vault",
+   "name": "The mini boss, by the book",
+   "xp": 12,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "admiral_undertow",
+    "trapType": "tide"
+   },
+   "bench": "tide"
+  },
+  {
+   "id": "tk_su2",
+   "guild": "tinkers",
+   "location": "sunken_bell_vault",
+   "name": "Rares on the right trap",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "tier": "rare",
+    "trapType": "tide"
+   },
+   "bench": "tide"
+  },
+  {
+   "id": "tk_su3",
+   "guild": "tinkers",
+   "location": "sunken_bell_vault",
+   "name": "Practice makes the master",
+   "xp": 9,
+   "rule": {
+    "type": "catch",
+    "n": 60,
+    "trapType": "tide"
+   },
+   "bench": "tide"
+  },
+  {
+   "id": "cs_su1",
+   "guild": "curio",
+   "location": "sunken_bell_vault",
+   "name": "Gather the local materials",
+   "xp": 9,
+   "rule": {
+    "type": "loot",
+    "item": "abyssal_pearl_dust",
+    "n": 12
+   }
+  },
+  {
+   "id": "cs_su2",
+   "guild": "curio",
+   "location": "sunken_bell_vault",
+   "name": "A prize for the cabinet",
+   "xp": 11,
+   "rule": {
+    "type": "loot",
+    "item": "steam_pearl",
+    "n": 2
+   }
+  },
+  {
+   "id": "cs_su3",
+   "guild": "curio",
+   "location": "sunken_bell_vault",
+   "name": "The boss part",
+   "xp": 12,
+   "rule": {
+    "type": "loot",
+    "item": "maelstrom_core",
+    "n": 1
+   }
+  },
+  {
+   "id": "mm_su1",
+   "guild": "merrymakers",
+   "location": "sunken_bell_vault",
+   "name": "Raise Santa's trust",
+   "xp": 12,
+   "rule": {
+    "type": "trust_up"
+   }
+  },
+  {
+   "id": "mm_su2",
+   "guild": "merrymakers",
+   "location": "sunken_bell_vault",
+   "name": "Two boons at once",
+   "xp": 11,
+   "rule": {
+    "type": "boons",
+    "n": 2
+   }
+  },
+  {
+   "id": "mm_su3",
+   "guild": "merrymakers",
+   "location": "sunken_bell_vault",
+   "name": "Cheerful catches",
+   "xp": 10,
+   "rule": {
+    "type": "catch",
+    "n": 40,
+    "boon": true
+   }
+  }
+ ],
+ "trials": [
+  {
+   "id": "tr_pv1",
+   "guild": "provisioners",
+   "name": "Deep Pockets",
+   "title": "Pantry Baron",
+   "xp": 420,
+   "rule": {
+    "type": "hold_gold",
+    "n": 250000
+   }
+  },
+  {
+   "id": "tr_pv2",
+   "guild": "provisioners",
+   "name": "Waste Not",
+   "title": "Thrifty Cook",
+   "xp": 420,
+   "rule": {
+    "type": "stat",
+    "stat": "kept",
+    "n": 30
+   },
+   "text": "Keep your push bait 30 times with the Provisioners' perk"
+  },
+  {
+   "id": "tr_pv3",
+   "guild": "provisioners",
+   "name": "A Fortune in Cookies",
+   "title": "Golden Spoon",
+   "xp": 420,
+   "rule": {
+    "type": "stat",
+    "stat": "goldEarned",
+    "n": 1000000
+   }
+  },
+  {
+   "id": "tr_lw1",
+   "guild": "lantern",
+   "name": "Every Face",
+   "title": "Keeper of Portraits",
+   "xp": 420,
+   "rule": {
+    "type": "portraits"
+   }
+  },
+  {
+   "id": "tr_lw2",
+   "guild": "lantern",
+   "name": "Rare Eyes",
+   "title": "Sharp-Eyed",
+   "xp": 420,
+   "rule": {
+    "type": "stat",
+    "stat": "rares",
+    "n": 50
+   },
+   "text": "Catch 50 rare elves"
+  },
+  {
+   "id": "tr_lw3",
+   "guild": "lantern",
+   "name": "Boss Spotter",
+   "title": "Boss Watcher",
+   "xp": 420,
+   "rule": {
+    "type": "stat",
+    "stat": "bossesCaught",
+    "n": 30
+   }
+  },
+  {
+   "id": "tr_cs1",
+   "guild": "curio",
+   "name": "Master Crafter",
+   "title": "Curator",
+   "xp": 420,
+   "rule": {
+    "type": "craft_all_traps"
+   }
+  },
+  {
+   "id": "tr_cs2",
+   "guild": "curio",
+   "name": "Busy Hands",
+   "title": "Tireless Crafter",
+   "xp": 420,
+   "rule": {
+    "type": "stat",
+    "stat": "crafted",
+    "n": 15
+   }
+  },
+  {
+   "id": "tr_cs3",
+   "guild": "curio",
+   "name": "Forged in Glory",
+   "title": "Master Forger",
+   "xp": 420,
+   "rule": {
+    "type": "stat",
+    "stat": "forged",
+    "n": 1
+   },
+   "text": "Forge a master trap",
+   "repeat": false
+  },
+  {
+   "id": "tr_mm1",
+   "guild": "merrymakers",
+   "name": "Welcome Everywhere",
+   "title": "Santa's Friend",
+   "xp": 420,
+   "rule": {
+    "type": "trust_areas",
+    "level": 3,
+    "n": 3
+   }
+  },
+  {
+   "id": "tr_mm2",
+   "guild": "merrymakers",
+   "name": "Merry Picker",
+   "title": "Chorus Leader",
+   "xp": 420,
+   "rule": {
+    "type": "stat",
+    "stat": "boonsPicked",
+    "n": 25
+   },
+   "text": "Pick 25 Cheer boons"
+  },
+  {
+   "id": "tr_mm3",
+   "guild": "merrymakers",
+   "name": "Santa's Pet Project",
+   "title": "Gift Bearer",
+   "xp": 420,
+   "rule": {
+    "type": "stat",
+    "stat": "grands",
+    "n": 3
+   },
+   "text": "Receive 3 Grand Gifts"
+  },
+  {
+   "id": "tr_tk1",
+   "guild": "tinkers",
+   "bench": "clockwork",
+   "name": "Grimbolt Breaker",
+   "title": "Master Clockmaker",
+   "xp": 420,
+   "rule": {
+    "type": "catch_with",
+    "imp": "general_grimbolt",
+    "trapType": "clockwork",
+    "n": 5
+   }
+  },
+  {
+   "id": "tr_tk2",
+   "guild": "tinkers",
+   "bench": "starlight",
+   "name": "Shredwell Slayer",
+   "title": "Starlit Tinker",
+   "xp": 420,
+   "rule": {
+    "type": "catch_with",
+    "imp": "madame_shredwell",
+    "trapType": "starlight",
+    "n": 5
+   }
+  },
+  {
+   "id": "tr_tk3",
+   "guild": "tinkers",
+   "bench": "frost",
+   "name": "Cinderhoof Chiller",
+   "title": "Frost Master",
+   "xp": 420,
+   "rule": {
+    "type": "catch_with",
+    "imp": "cinderhoof",
+    "trapType": "frost",
+    "n": 5
+   }
+  },
+  {
+   "id": "tr_tk4",
+   "guild": "tinkers",
+   "bench": "carol",
+   "name": "Sing Down Shredwell",
+   "title": "Carol Master",
+   "xp": 420,
+   "rule": {
+    "type": "catch_with",
+    "imp": "madame_shredwell",
+    "trapType": "carol",
+    "n": 3
+   }
+  },
+  {
+   "id": "tr_pv4",
+   "guild": "provisioners",
+   "name": "Deep-Sinker",
+   "title": "Deep Sinker",
+   "xp": 420,
+   "rule": {
+    "type": "stat",
+    "stat": "kept",
+    "n": 100
+   },
+   "text": "Keep your push bait 100 times with the Provisioners' perk"
+  },
+  {
+   "id": "tr_lw4",
+   "guild": "lantern",
+   "name": "Tide-Watcher",
+   "title": "Tide Watcher",
+   "xp": 420,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "rime_shark_skiff"
+   }
+  },
+  {
+   "id": "tr_lw5",
+   "guild": "lantern",
+   "name": "Vent-Spotter",
+   "title": "Vent Spotter",
+   "xp": 420,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "magma_diver_bell"
+   }
+  },
+  {
+   "id": "tr_lw6",
+   "guild": "lantern",
+   "name": "Vault Archivist",
+   "title": "Vault Archivist",
+   "xp": 420,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "abyssal_crown_crab"
+   }
+  },
+  {
+   "id": "tr_cs4",
+   "guild": "curio",
+   "name": "Pearl Alchemist",
+   "title": "Pearl Alchemist",
+   "xp": 420,
+   "rule": {
+    "type": "stat",
+    "stat": "craft:steam_core_charm",
+    "n": 3
+   },
+   "text": "Craft three batches of Steam-Core Charms"
+  },
+  {
+   "id": "tr_mm4",
+   "guild": "merrymakers",
+   "name": "Beloved of the Glacier",
+   "title": "Glacier Friend",
+   "xp": 420,
+   "rule": {
+    "type": "trust_areas",
+    "level": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "tr_tk5",
+   "guild": "tinkers",
+   "bench": "tide",
+   "name": "Master of the Basin",
+   "title": "Tide Master",
+   "xp": 420,
+   "rule": {
+    "type": "catch_with",
+    "imp": "lady_rime_tide",
+    "trapType": "tide",
+    "n": 5
+   }
+  },
+  {
+   "id": "tr_tk6",
+   "guild": "tinkers",
+   "bench": "carol",
+   "name": "Playhouse Virtuoso",
+   "title": "Playhouse Virtuoso",
+   "xp": 420,
+   "rule": {
+    "type": "catch_with",
+    "imp": "diva_glacianne",
+    "trapType": "carol",
+    "n": 5
+   }
+  }
+ ],
+ "shards": {
+  "cookie_pantry": "candied_peel",
+  "wrapping_room": "sugar_twist",
+  "toy_workshop": "brass_spring",
+  "reindeer_stables": "candied_peel",
+  "carol_loft": "hymn_reed",
+  "brine_shelf": "sea_salt_crystal",
+  "thermal_vents": "copper_scale",
+  "chime_gallery": "silver_resin",
+  "snowlight_playhouse": "stage_tinsel",
+  "sunken_bell_vault": "abyssal_pearl_dust"
+ }
+}

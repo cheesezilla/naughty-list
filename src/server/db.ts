@@ -87,6 +87,25 @@ export const RENAMED_ITEMS: Record<string, string> = {
   grizzlewick: 'cinderhoof',
   boss_foreman_grimbolt: 'boss_general_grimbolt',
   boss_grizzlewick: 'boss_cinderhoof',
+  // The Great Organ Spire became the Snowlight Playhouse: the area, its key, its elves (one for one) and its materials.
+  great_organ_spire: 'snowlight_playhouse',
+  grand_organ_key: 'sunken_bell_key',
+  pedal_stomper: 'curtain_climber',
+  bellows_imp: 'stage_whisperer',
+  shatter_glass_soloist: 'spotlight_hog',
+  phantom_organist: 'gilt_mask_mime',
+  bass_boomer_imp: 'trapdoor_tumbler',
+  echo_glass_choirboy: 'curtain_call_cherub',
+  rose_window_seraph: 'marquee_seraph',
+  conductor_discordia: 'understudy_mumblesnow',
+  maestro_brimchime: 'diva_glacianne',
+  boss_maestro_brimchime: 'boss_diva_glacianne',
+  organ_reed: 'stage_tinsel',
+  silver_organ_pipe: 'understudys_script',
+  maestros_baton: 'gilded_baton',
+  chord_ruby: 'footlight_ruby',
+  resonant_lead_weight: 'counterweight_sandbag',
+  grand_spire_carillon: 'grand_playhouse_carillon',
 };
 
 /** Rows kept per player (hunts and events). Older rows are pruned every 100 hunts. */

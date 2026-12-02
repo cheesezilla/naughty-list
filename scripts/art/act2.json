@@ -1,0 +1,850 @@
+{
+ "imps": [
+  {
+   "id": "slush_skimmer",
+   "location": "brine_shelf",
+   "look": "A hexed elf who skates across half-frozen brine pools scooping slush into Santa's cocoa vats."
+  },
+  {
+   "id": "barnacle_biter",
+   "location": "brine_shelf",
+   "look": "Wears frozen shells gnawed from the ice pillars. Clumsy, but the shell is tougher than it looks."
+  },
+  {
+   "id": "kelp_tangler",
+   "location": "brine_shelf",
+   "look": "Snarls traps in freezing sea-kelp and pockets your bait while you pry the lines loose."
+  },
+  {
+   "id": "pearl_diver",
+   "location": "brine_shelf",
+   "look": "Dives into glowing brine pockets hoarding sunken sleigh coins and lost pearls. Seldom seen, and always carrying a fortune."
+  },
+  {
+   "id": "tidepool_mimic",
+   "location": "brine_shelf",
+   "look": "A mischievous elf hiding inside a giant frosted clam on the exposed mudflats. Only out at low tide."
+  },
+  {
+   "id": "lantern_jelly_herald",
+   "location": "brine_shelf",
+   "look": "A bioluminescent sea-elf drifting on a glowing jellyfish through the incoming swells. Comes only as the tide rises."
+  },
+  {
+   "id": "rime_shark_skiff",
+   "location": "brine_shelf",
+   "look": "A swift deep-water raider surfing an ice-fin wave across the flooded shelf. Only at high tide."
+  },
+  {
+   "id": "squall_caller_pip",
+   "location": "brine_shelf",
+   "look": "Blows an ice-crusted conch horn across the flooded ledges, calling up a squall whenever the tide is high."
+  },
+  {
+   "id": "lady_rime_tide",
+   "location": "brine_shelf",
+   "look": "Once Santa's Chief Glacier Architect. She commands the tides in the jagged sea-ice and keeps the Glacier Rudder Key."
+  },
+  {
+   "id": "valve_hisser",
+   "location": "thermal_vents",
+   "look": "Clings to the brass steam pipes puffing scalding brimstone mist at anyone who comes near."
+  },
+  {
+   "id": "silt_scuttler",
+   "location": "thermal_vents",
+   "look": "Dredges hot brimstone mud to clog Santa's clean water intakes."
+  },
+  {
+   "id": "grotto_crooner",
+   "location": "thermal_vents",
+   "look": "Sings flat, echoing notes down the brass steam pipes to rattle the glacier. A Carol trap hushes him."
+  },
+  {
+   "id": "gilded_geyser_sprite",
+   "location": "thermal_vents",
+   "look": "Rides erupting mineral geysers coated in gold-flecked sulphur scale. Seldom seen, richly paid."
+  },
+  {
+   "id": "coolant_hermit",
+   "location": "thermal_vents",
+   "look": "A shy copper-shelled elf who creeps out only while the grotto is cool and quiet. Vent the steam to see her."
+  },
+  {
+   "id": "sulfur_alchemist",
+   "location": "thermal_vents",
+   "look": "Brews volatile mineral elixirs over the mid-heat vents. Only bubbling when the grotto is Pressurized."
+  },
+  {
+   "id": "magma_diver_bell",
+   "location": "thermal_vents",
+   "look": "A legendary diver glowing orange inside a brass helmet, surfacing only right before a Blowout. Always carries a Steam Pearl."
+  },
+  {
+   "id": "boil_boss_barnaby",
+   "location": "thermal_vents",
+   "look": "A diver-suited stoker with a red-hot brass pipe-wrench, who shows up when the pressure is high."
+  },
+  {
+   "id": "chief_scaldwick",
+   "location": "thermal_vents",
+   "look": "A hexed snowman of molten rock with a furnace heart and a scorched top hat. He only waddles out when the grotto is at the boil."
+  },
+  {
+   "id": "flat_note_fiddler",
+   "location": "chime_gallery",
+   "look": "Saws on a frozen bow with rosin-stained mittens. Catching him lights the Strings Voice."
+  },
+  {
+   "id": "chime_tapper",
+   "location": "chime_gallery",
+   "look": "Strikes the dangling icicle chimes out of rhythm. Catching him lights the Bell Voice."
+  },
+  {
+   "id": "muffled_bell_boy",
+   "location": "chime_gallery",
+   "look": "Stuffs velvet mufflers into the bells and pockets lozenges while you pry them out. Catching him lights the Brass Voice."
+  },
+  {
+   "id": "gilded_songbird_elf",
+   "location": "chime_gallery",
+   "look": "Sings golden trills in the beams, shaking loose coins. Catching her lights the Vocal Voice, or whichever one is still dark."
+  },
+  {
+   "id": "glass_harmonica_imp",
+   "location": "chime_gallery",
+   "look": "Spins wet mittens around frozen crystal bowls before the brass joins in. Only plays while the Choir is still warming up."
+  },
+  {
+   "id": "grand_finale_prima",
+   "location": "chime_gallery",
+   "look": "A proud soprano who refuses to take the stage until three Voices are ready. Her Sheet Music counts as a Full Carol."
+  },
+  {
+   "id": "bell_ringer_bellows",
+   "location": "chime_gallery",
+   "look": "Swings a massive hand-bell. He arrives each time the Choir finishes a Full Carol."
+  },
+  {
+   "id": "cantor_frostnote",
+   "location": "chime_gallery",
+   "look": "A grand snowy owl opera diva in a rose-magenta feathered collar, hitting glass-shattering high notes over a blizzard of discordant chimes. She appears after three Full Carols and holds the Chime-Master's Key."
+  },
+  {
+   "id": "curtain_climber",
+   "location": "snowlight_playhouse",
+   "look": "Swings from the curtain ropes above a lit stage, dropping soot."
+  },
+  {
+   "id": "stage_whisperer",
+   "location": "snowlight_playhouse",
+   "look": "Peers out of a prompt box with a megaphone, whispering the wrong lines."
+  },
+  {
+   "id": "spotlight_hog",
+   "location": "snowlight_playhouse",
+   "look": "A round elf squeezed into the middle of a spotlight, clutching a bait tray."
+  },
+  {
+   "id": "gilt_mask_mime",
+   "location": "snowlight_playhouse",
+   "look": "A mime in a golden mask and white gloves, a heavy purse behind its back."
+  },
+  {
+   "id": "trapdoor_tumbler",
+   "location": "snowlight_playhouse",
+   "look": "A tumbling elf bursting out of a stage trapdoor in a puff of snow."
+  },
+  {
+   "id": "curtain_call_cherub",
+   "location": "snowlight_playhouse",
+   "look": "A small winged elf taking a deep bow in front of a velvet curtain."
+  },
+  {
+   "id": "marquee_seraph",
+   "location": "snowlight_playhouse",
+   "look": "A glowing seraph perched on a lit theatre marquee, arms spread."
+  },
+  {
+   "id": "understudy_mumblesnow",
+   "location": "snowlight_playhouse",
+   "look": "A shy elf in an oversized costume clutching a crumpled script, mouthing lines."
+  },
+  {
+   "id": "diva_glacianne",
+   "location": "snowlight_playhouse",
+   "look": "Scrinch's prima donna in a gown of ice with a very long train, one hand raised mid-aria."
+  },
+  {
+   "id": "lantern_angler_elf",
+   "location": "sunken_bell_vault",
+   "look": "Creeps along the flooded vault floor with a stolen star-lantern on a fishing rod."
+  },
+  {
+   "id": "bell_divers_imp",
+   "location": "sunken_bell_vault",
+   "look": "Swings from sunken bronze bell-ropes underwater, ringing flat alerts."
+  },
+  {
+   "id": "siren_shell_imp",
+   "location": "sunken_bell_vault",
+   "look": "Blows echoing abyssal shells that rattle traps with water and sound alike."
+  },
+  {
+   "id": "trench_hoarder",
+   "location": "sunken_bell_vault",
+   "look": "Hoards the trench's treasure in a sack with no bottom. A jackpot, and a pearl now and then."
+  },
+  {
+   "id": "whirlpool_kelpie_imp",
+   "location": "sunken_bell_vault",
+   "look": "Rides the whirlpool whenever the Tide Sluice is open. Leaves Tide-Silk Ribbon and fills the Vault Lock."
+  },
+  {
+   "id": "drowned_carillonneur",
+   "location": "sunken_bell_vault",
+   "look": "Plays the sunken bells whenever the Sunken Chime is ringing. Leaves a Bronze Shard and lifts the Cheer."
+  },
+  {
+   "id": "abyssal_crown_crab",
+   "location": "sunken_bell_vault",
+   "look": "A crab in a crown, only seen once the Vault Lock is at 80% or more. Always carries a Steam Pearl and a lump of Brimstone Coal."
+  },
+  {
+   "id": "admiral_undertow",
+   "location": "sunken_bell_vault",
+   "look": "Hexed captain of Santa's sunken bell-barge, wielding a brass ship's wheel."
+  },
+  {
+   "id": "admiral_brimwake",
+   "location": "sunken_bell_vault",
+   "look": "Scrinch's Abyssal Commander: a towering narwhal with a gleaming spiral tusk and a frost-crusted captain's cap, commanding a whirlpool around the Great Polar Bell."
+  }
+ ],
+ "items": [
+  {
+   "slot": "traps",
+   "id": "whirlpool_bell",
+   "name": "Whirlpool Bell",
+   "type": "tide",
+   "look": "A brass bell whose clapper stirs a small whirlpool. When a sea-elf dips close, the whirl closes over it."
+  },
+  {
+   "slot": "traps",
+   "id": "tinsel_trumpet",
+   "name": "Tinsel Trumpet",
+   "type": "carol",
+   "look": "A trumpet wrapped in tinsel. Hexed musicians cannot help marching toward the note, and then the bell snaps shut."
+  },
+  {
+   "slot": "traps",
+   "id": "bathysphere_crusher",
+   "name": "Bathysphere Crusher",
+   "type": "tide",
+   "look": "A riveted brass diving bell with a hydraulic jaw. It closes on whatever swims in, and it is built from the best the Tide branch has to offer."
+  },
+  {
+   "slot": "traps",
+   "id": "frost_chime_cornet",
+   "name": "Frost-Chime Cornet",
+   "type": "carol",
+   "look": "The Carol Horn upgraded with a frost-chime bell and golden tuning forks. Luck rides every note."
+  },
+  {
+   "slot": "traps",
+   "id": "sleigh_bell_carillon",
+   "name": "Sleigh-Bell Carillon",
+   "type": "carol",
+   "look": "A tower of sleigh bells tuned to the Playhouse's finale. Strong, lucky, and a catch may even keep its bait."
+  },
+  {
+   "slot": "bases",
+   "id": "driftwood_raft",
+   "name": "Driftwood Raft",
+   "type": null,
+   "look": "A raft of salt-bleached driftwood. Cheap bait looks richer floating on it."
+  },
+  {
+   "slot": "bases",
+   "id": "pearl_inlaid_coral_pedestal",
+   "name": "Pearl-Inlaid Coral Pedestal",
+   "type": null,
+   "look": "A coral pedestal inlaid with pearls. Lucky, and happiest under a Tide trap."
+  },
+  {
+   "slot": "bases",
+   "id": "diving_bell_plinth",
+   "name": "Diving Bell Plinth",
+   "type": null,
+   "look": "A plinth cut from a diving-bell's iron base. Heavy, and it adds the most power to a Tide trap."
+  },
+  {
+   "slot": "bases",
+   "id": "resonant_soundboard",
+   "name": "Resonant Soundboard",
+   "type": null,
+   "look": "A spruce soundboard that carries a Carol trap's note farther. Luck and Cheer, and it loves a Carol trap."
+  },
+  {
+   "slot": "bases",
+   "id": "chime_bell_pedestal",
+   "name": "Chime-Bell Pedestal",
+   "type": null,
+   "look": "The Wishing Star Pedestal re-cast with a chime-bell. Brilliant against elves that resist your trap."
+  },
+  {
+   "slot": "baits",
+   "id": "salted_minnow_drop",
+   "name": "Salted Minnow-Drop",
+   "type": null,
+   "look": "A hard candy shaped like a minnow, dusted with sea salt. Cheap, and the Shelf's elves nibble it by the dozen."
+  },
+  {
+   "slot": "baits",
+   "id": "starfish_taffy",
+   "name": "Starfish Taffy",
+   "type": null,
+   "look": "A starfish of pulled taffy. Pricey, and it draws the Shelf's rares and bosses."
+  },
+  {
+   "slot": "baits",
+   "id": "boiled_sea_biscuit",
+   "name": "Boiled Sea-Biscuit",
+   "type": null,
+   "look": "A sea biscuit boiled until it keeps its shape. The Vents' farm bait."
+  },
+  {
+   "slot": "baits",
+   "id": "spiced_kelp_chowder",
+   "name": "Spiced Kelp Chowder",
+   "type": null,
+   "look": "A pot of spiced kelp chowder, hot enough to draw the Vents' rares and bosses."
+  },
+  {
+   "slot": "baits",
+   "id": "salted_brine_broth",
+   "name": "Salted Brine-Broth",
+   "type": null,
+   "look": "A rich broth brewed from Sea-Salt Crystals and chowder. The strongest push bait in the Tide branch."
+  },
+  {
+   "slot": "baits",
+   "id": "peppermint_lozenge",
+   "name": "Peppermint Lozenge",
+   "type": null,
+   "look": "A peppermint lozenge that chimes as it dissolves. The Gallery's farm bait."
+  },
+  {
+   "slot": "baits",
+   "id": "mulled_clove_candy",
+   "name": "Mulled Clove Candy",
+   "type": null,
+   "look": "A clove candy simmered in mulled cider. The Gallery's push bait."
+  },
+  {
+   "slot": "baits",
+   "id": "spiced_throat_drop",
+   "name": "Spiced Throat-Drop",
+   "type": null,
+   "look": "Boss lure. A spiced drop the Bell-Ringer cannot resist. Won from Full Carols."
+  },
+  {
+   "slot": "baits",
+   "id": "hymn_gumdrop",
+   "name": "Hymn Gumdrop",
+   "type": null,
+   "look": "A gumdrop that hums a hymn as it softens. The Playhouse's farm bait."
+  },
+  {
+   "slot": "baits",
+   "id": "brass_cough_drop",
+   "name": "Brass Cough-Drop",
+   "type": null,
+   "look": "A cough drop that tastes of polished brass. It draws the Playhouse's rares and mini boss."
+  },
+  {
+   "slot": "baits",
+   "id": "silver_tongue_lozenge",
+   "name": "Silver-Tongue Lozenge",
+   "type": null,
+   "look": "Boss lure. A silvered lozenge that coaxes the Dame down. Won from Grand Performances."
+  },
+  {
+   "slot": "baits",
+   "id": "scalding_cinder_lure",
+   "name": "Scalding Cinder-Lure",
+   "type": null,
+   "look": "Boss lure. A coal button still glowing from Slagfrost's magma coat."
+  },
+  {
+   "slot": "baits",
+   "id": "bell_rope_biscuit",
+   "name": "Bell-Rope Biscuit",
+   "type": null,
+   "look": "A biscuit baked hard as bell-rope. The Vault's farm bait."
+  },
+  {
+   "slot": "baits",
+   "id": "pearl_barnacle_bun",
+   "name": "Pearl Barnacle Bun",
+   "type": null,
+   "look": "A bun baked round a barnacle and a pearl. Pricey, and it draws the Vault's rares and the Admiral."
+  },
+  {
+   "slot": "baits",
+   "id": "silk_ribbon_sweetbread",
+   "name": "Silk-Ribbon Sweetbread",
+   "type": null,
+   "look": "A sweetbread bound in Tide-Silk Ribbon. The strongest push bait in the game."
+  },
+  {
+   "slot": "charms",
+   "id": "clam_shell_ward",
+   "name": "Clam-Shell Ward",
+   "type": null,
+   "look": "A small clam shell charm. It brings luck to the hunt."
+  },
+  {
+   "slot": "charms",
+   "id": "pressure_valve_charm",
+   "name": "Pressure-Valve Charm",
+   "type": null,
+   "look": "A small copper valve on a chain. Extra luck and a little power, to steady the Vents."
+  },
+  {
+   "slot": "charms",
+   "id": "star_chime_charm",
+   "name": "Star-Chime Charm",
+   "type": null,
+   "look": "A small star-shaped chime. Extra power and luck for a hunt."
+  },
+  {
+   "slot": "charms",
+   "id": "tuning_fork_charm",
+   "name": "Tuning-Fork Charm",
+   "type": null,
+   "look": "A pocket tuning fork. It adds power and luck to the trap for one hunt."
+  },
+  {
+   "slot": "charms",
+   "id": "encore_charm",
+   "name": "Encore Charm",
+   "type": null,
+   "look": "A programme charm for the encore. It adds a Cheer pip to every catch and softens every miss."
+  },
+  {
+   "slot": "charms",
+   "id": "steam_core_charm",
+   "name": "Steam-Core Charm",
+   "type": null,
+   "look": "A charm pressed from Steam Pearl and copper. +50% power for a hunt, nothing better for a boss."
+  },
+  {
+   "slot": "charms",
+   "id": "abyssal_pearl_charm",
+   "name": "Abyssal Pearl Charm",
+   "type": null,
+   "look": "A charm cut from Steam Pearl and tideglass. A huge Allure boost for a hunt, and extra luck."
+  },
+  {
+   "slot": "charms",
+   "id": "resonant_pearl_charm",
+   "name": "Resonant Pearl Charm",
+   "type": null,
+   "look": "A pearl charm tuned to stained glass. Great luck for a hunt, and extra power with Tide or Carol traps."
+  },
+  {
+   "slot": "charms",
+   "id": "hearth_steam_cheer_charm",
+   "name": "Hearth-Steam Cheer Charm",
+   "type": null,
+   "look": "A charm of steam and pearl-dust. More Cheer on every catch and gentler misses."
+  },
+  {
+   "slot": "materials",
+   "id": "sea_salt_crystal",
+   "name": "Sea-Salt Crystal",
+   "look": "A crystal of sea salt, crafted into Thermal Vents baits."
+  },
+  {
+   "slot": "materials",
+   "id": "ice_anchor",
+   "name": "Ice-Anchor",
+   "look": "An anchor of sea ice that holds the tide."
+  },
+  {
+   "slot": "materials",
+   "id": "frost_kelp",
+   "name": "Frost Kelp",
+   "look": "A coil of frozen kelp."
+  },
+  {
+   "slot": "materials",
+   "id": "frozen_conch",
+   "name": "Frozen Conch",
+   "look": "A conch frozen solid. Crafts the Bathysphere Crusher."
+  },
+  {
+   "slot": "materials",
+   "id": "frozen_conch_shard",
+   "name": "Frozen Conch Shard",
+   "look": "A shard of frozen conch. Three make a whole one."
+  },
+  {
+   "slot": "materials",
+   "id": "abyssal_ice_core",
+   "name": "Abyssal Ice-Core",
+   "look": "A core of ice from beneath the Brine Shelf."
+  },
+  {
+   "slot": "materials",
+   "id": "tideglass_shard",
+   "name": "Tideglass Shard",
+   "look": "A shard of tide-polished glass."
+  },
+  {
+   "slot": "materials",
+   "id": "nacre_relic",
+   "name": "Nacre Relic",
+   "look": "A relic of mother-of-pearl, prized by Tide crafters."
+  },
+  {
+   "slot": "materials",
+   "id": "jelly_lantern_oil",
+   "name": "Jelly-Lantern Oil",
+   "look": "A flask of glowing oil. Warm, and cheerful."
+  },
+  {
+   "slot": "materials",
+   "id": "frost_brine_jelly",
+   "name": "Frost-Brine Jelly",
+   "look": "A cold jelly of brine and kelp."
+  },
+  {
+   "slot": "materials",
+   "id": "copper_scale",
+   "name": "Copper Scale",
+   "look": "A scale of copper from the grotto's pipes."
+  },
+  {
+   "slot": "materials",
+   "id": "brass_diving_seal",
+   "name": "Brass Diving-Seal",
+   "look": "A heavy seal ring from Barnaby's diving suit."
+  },
+  {
+   "slot": "materials",
+   "id": "pressurized_core",
+   "name": "Pressurized Core",
+   "look": "A core of copper that hums with pressure."
+  },
+  {
+   "slot": "materials",
+   "id": "chilled_copper_valve",
+   "name": "Chilled Copper Valve",
+   "look": "A copper valve that stays cool to the touch."
+  },
+  {
+   "slot": "materials",
+   "id": "brimstone_brine_vial",
+   "name": "Brimstone Brine-Vial",
+   "look": "A vial of brine that bubbles without a flame."
+  },
+  {
+   "slot": "materials",
+   "id": "abyssal_rivet",
+   "name": "Abyssal Rivet",
+   "look": "A rivet from the deepest plates. Tinkers prize it for master traps."
+  },
+  {
+   "slot": "materials",
+   "id": "silver_resin",
+   "name": "Silver Resin",
+   "look": "Silver resin from the Gallery's fiddlers."
+  },
+  {
+   "slot": "materials",
+   "id": "velvet_muffler",
+   "name": "Velvet Muffler",
+   "look": "A velvet muffler that fits a bell."
+  },
+  {
+   "slot": "materials",
+   "id": "brass_clapper",
+   "name": "Brass Clapper",
+   "look": "The brass clapper of Bellows's bell."
+  },
+  {
+   "slot": "materials",
+   "id": "resonant_crystal",
+   "name": "Resonant Crystal",
+   "look": "A crystal that rings on its own."
+  },
+  {
+   "slot": "materials",
+   "id": "golden_tuning_fork",
+   "name": "Golden Tuning-Fork",
+   "look": "A golden tuning fork, perfectly pitched."
+  },
+  {
+   "slot": "materials",
+   "id": "crystal_bowl",
+   "name": "Crystal Bowl",
+   "look": "A bowl of crystal that sings."
+  },
+  {
+   "slot": "materials",
+   "id": "primas_sheet_music",
+   "name": "Prima's Sheet Music",
+   "look": "Prima's score. A whole Full Carol on a page."
+  },
+  {
+   "slot": "materials",
+   "id": "stage_tinsel",
+   "name": "Stage Tinsel",
+   "look": "Silver tinsel that dressed the Playhouse stage."
+  },
+  {
+   "slot": "materials",
+   "id": "understudys_script",
+   "name": "Understudy's Script",
+   "look": "A thumbed script with every line crossed out and rewritten in the Understudy's wobbly hand."
+  },
+  {
+   "slot": "materials",
+   "id": "gilded_baton",
+   "name": "Gilded Baton",
+   "look": "A baton gilded to the tip. Diva Glacianne conducts her whole company with it."
+  },
+  {
+   "slot": "materials",
+   "id": "footlight_ruby",
+   "name": "Footlight Ruby",
+   "look": "A ruby the size of a thumbnail, taken from the Playhouse footlights."
+  },
+  {
+   "slot": "materials",
+   "id": "stained_glass_shard",
+   "name": "Stained-Glass Shard",
+   "look": "A shard of the great rose window."
+  },
+  {
+   "slot": "materials",
+   "id": "counterweight_sandbag",
+   "name": "Counterweight Sandbag",
+   "look": "A heavy sandbag that once held a painted cloud in the flies."
+  },
+  {
+   "slot": "materials",
+   "id": "crystal_tuning_fork",
+   "name": "Crystal Tuning-Fork",
+   "look": "A tuning fork of clear crystal."
+  },
+  {
+   "slot": "materials",
+   "id": "abyssal_pearl_dust",
+   "name": "Abyssal Pearl-Dust",
+   "look": "Dust ground from the Vault's pearls."
+  },
+  {
+   "slot": "materials",
+   "id": "sunken_bronze",
+   "name": "Sunken Bronze",
+   "look": "Bronze from the Vault's bells."
+  },
+  {
+   "slot": "materials",
+   "id": "echoing_conch",
+   "name": "Echoing Conch",
+   "look": "A conch that never stops echoing."
+  },
+  {
+   "slot": "materials",
+   "id": "sunken_compass",
+   "name": "Sunken Compass",
+   "look": "A compass that points to the Great Polar Bell."
+  },
+  {
+   "slot": "materials",
+   "id": "maelstrom_core",
+   "name": "Maelstrom Core",
+   "look": "The still centre of the Admiral's whirlpool."
+  },
+  {
+   "slot": "materials",
+   "id": "tide_silk_ribbon",
+   "name": "Tide-Silk Ribbon",
+   "look": "A silk ribbon spun from the tide."
+  },
+  {
+   "slot": "materials",
+   "id": "resonant_bronze_shard",
+   "name": "Resonant Bronze Shard",
+   "look": "A shard of bronze from a sunken bell."
+  },
+  {
+   "slot": "baits",
+   "id": "prompters_cue_card",
+   "name": "Prompter's Cue Card",
+   "type": null,
+   "look": "A cue card that calls Understudy Mumblesnow to the wings and nobody else. Earned by a clean show at the Playhouse."
+  },
+  {
+   "slot": "baits",
+   "id": "royal_command_invitation",
+   "name": "Royal Command Invitation",
+   "type": null,
+   "look": "An invitation sealed in silver wax. It draws Diva Glacianne and nobody else. Earned by a clean show at Headliner."
+  },
+  {
+   "slot": "traps",
+   "id": "boilerheart_geyser",
+   "name": "Boilerheart Geyser",
+   "type": "tide",
+   "look": "A Tide trap built round Slagfrost's own furnace heart. When an elf escapes at the Vents it adds only half the usual Pressure."
+  },
+  {
+   "slot": "materials",
+   "id": "boiler_heart",
+   "name": "Boiler Heart",
+   "type": null,
+   "look": "A fist of glowing magma that was the furnace heart in Baron Slagfrost's belly."
+  },
+  {
+   "slot": "materials",
+   "id": "verse_jig",
+   "name": "Jig Verse",
+   "type": null,
+   "look": "The Jig is quick on its feet. While it plays, every catch pays half as much gold again for 3 hunts."
+  },
+  {
+   "slot": "materials",
+   "id": "verse_lullaby",
+   "name": "Lullaby Verse",
+   "type": null,
+   "look": "The Lullaby sends the elves sleepy. While it plays, every elf is 15% weaker for 3 hunts, so fewer escapes spoil the show."
+  },
+  {
+   "slot": "materials",
+   "id": "verse_hymn",
+   "name": "Hymn Verse",
+   "type": null,
+   "look": "The Hymn rings true. While it plays, your trap's luck is half as strong again for 3 hunts."
+  },
+  {
+   "slot": "materials",
+   "id": "verse_ballad",
+   "name": "Ballad Verse",
+   "type": null,
+   "look": "The Ballad draws the connoisseurs. While it plays, rare elves are twice as likely to turn up for 3 hunts."
+  },
+  {
+   "slot": "materials",
+   "id": "verse_crescendo",
+   "name": "Crescendo Verse",
+   "type": null,
+   "look": "The Crescendo swells. Your trap gains 8% power with every hunt it plays, building over 4 hunts."
+  },
+  {
+   "slot": "materials",
+   "id": "verse_overture",
+   "name": "Overture Verse",
+   "type": null,
+   "look": "The Overture has no hunts of its own. It doubles the length of the verse that follows it, doubling its effect too."
+  },
+  {
+   "slot": "materials",
+   "id": "verse_round",
+   "name": "Round Verse",
+   "type": null,
+   "look": "The Round has no hunts of its own. It repeats the verse that came before it in the setlist."
+  },
+  {
+   "slot": "materials",
+   "id": "verse_encore",
+   "name": "Encore Verse",
+   "type": null,
+   "look": "The Encore plays only for a perfect house. If nothing has escaped so far, every verse played in the show is played once more."
+  },
+  {
+   "slot": "traps",
+   "id": "lighthouse_lantern",
+   "name": "Lighthouse Lantern",
+   "type": "starlight",
+   "look": "A brass lantern with a lighthouse lens, glowing gold over dark water."
+  },
+  {
+   "slot": "traps",
+   "id": "pressure_lamp",
+   "name": "Pressure-Lamp",
+   "type": "starlight",
+   "look": "A heavy riveted lamp with a glowing red boiler core."
+  },
+  {
+   "slot": "traps",
+   "id": "choir_lamp",
+   "name": "Choir-Lamp",
+   "type": "starlight",
+   "look": "A slim silver lamp wound with a golden baton, humming a note."
+  },
+  {
+   "slot": "traps",
+   "id": "twin_seal_star_lamp",
+   "name": "Twin-Seal Star-Lamp",
+   "type": "starlight",
+   "look": "A twin-lensed star lamp: one red seal, one blue, and a gold star between."
+  },
+  {
+   "slot": "baits",
+   "id": "brass_ships_whistle",
+   "name": "Brass Ship's Whistle",
+   "type": null,
+   "look": "Boss lure. A salt-crusted brass whistle."
+  },
+  {
+   "slot": "baits",
+   "id": "admirals_signal_flare",
+   "name": "Admiral's Signal Flare",
+   "type": null,
+   "look": "Boss lure. A flare in brass and red, stamped with three charts."
+  },
+  {
+   "slot": "materials",
+   "id": "drowned_lamp_glass",
+   "name": "Drowned Lamp-Glass",
+   "look": "A smooth shard of lamp glass, tumbled by deep water."
+  },
+  {
+   "slot": "materials",
+   "id": "air_module",
+   "name": "Air Module",
+   "look": "A small brass lung-valve with a round gauge and two little tubes."
+  },
+  {
+   "slot": "materials",
+   "id": "tideline_chart",
+   "name": "Tideline Chart",
+   "look": "A rolled oilcloth chart marked with a wavy line."
+  },
+  {
+   "slot": "materials",
+   "id": "trench_chart",
+   "name": "Trench Chart",
+   "look": "A small folded chart with a deep trench inked on it."
+  },
+  {
+   "slot": "materials",
+   "id": "abyss_chart",
+   "name": "Abyss Chart",
+   "look": "A dark chart with faintly glowing ink."
+  }
+ ],
+ "colors": {
+  "brine_shelf": "#5fa8c8",
+  "thermal_vents": "#d1763a",
+  "chime_gallery": "#c0566f",
+  "great_organ_spire": "#8c5bb5",
+  "sunken_bell_vault": "#2f6f8f",
+  "snowlight_playhouse": "#8c5bb5"
+ }
+}

@@ -7,10 +7,13 @@ import { num, TYPE_NAME } from '../lib/format.js';
 import { go } from '../lib/route.js';
 import { TypeMedal } from '../lib/medal.js';
 import { Sheet } from '../ui.js';
+import { isAct2, isAct2State, PhaseInfo, PhasePanel } from './actii.js';
 
 /** "How to clear <location>": the steps from story.json and the area's intro. */
 export function HintSheet({ location, onClose }: { location: Location; onClose: () => void }) {
-  const { content } = useGame();
+  const { content, player } = useGame();
+  const o = location.objective;
+  const st = player.objectives?.[location.id];
   const text = content.story?.locations?.[location.id];
   const ladder = location.objective?.type === 'bait_ladder';
   return (
@@ -18,9 +21,10 @@ export function HintSheet({ location, onClose }: { location: Location; onClose: 
       <div class={`hint-sheet loc-${location.id}`}>
         <h2>How to clear the {location.name}</h2>
         <ol>{text?.hint.map((h) => <li>{h}</li>)}</ol>
+        {isAct2(o) && <PhaseInfo o={o} s={isAct2State(st) ? st : undefined} location={location} />}
         {text && <div class="hint-about"><b>About this room</b><p>{text.intro}</p></div>}
         <div class="hint-buttons">
-          {ladder && <button class="outline-btn" onClick={() => { onClose(); go('workshop'); }}>Open Workshop</button>}
+          {ladder && <button class="outline-btn" onClick={() => { onClose(); go('workshop'); }}>Open HQ</button>}
           <button class="primary-btn" onClick={onClose}>Close</button>
         </div>
       </div>
@@ -38,6 +42,7 @@ export function ObjectivePanel({ location, onHint }: { location: Location; onHin
     <section class={`objective-panel loc-${location.id}`} aria-label={`${location.name} goal`}>
       {o.type === 'bait_ladder' && <LadderPanel o={o} location={location} />}
       {o.type === 'order_board' && <OrderPanel o={o} s={s?.type === 'order_board' ? s : undefined} location={location} />}
+      {isAct2(o) && <PhasePanel o={o} s={isAct2State(s) ? s : undefined} location={location} />}
       {o.type === 'sleigh_run' && <SleighPanel o={o} s={s?.type === 'sleigh_run' ? s : undefined} location={location} />}
       <button class="text-btn panel-help" onClick={onHint}>How does this work?</button>
     </section>

@@ -2,8 +2,9 @@ import type { Boon, Content, Imp } from '../content/schema.js';
 import { gameData, itemOfKind } from './data.js';
 import { isPushing, type Mods } from './mods.js';
 import { duelStake } from './objectives.js';
-import type { ActionResult, PlayerState } from './player.js';
+import { bump, count, type ActionResult, type PlayerState } from './player.js';
 import { trustPerks } from './trust.js';
+import { guildPerks, guildsOf } from './guilds.js';
 import { pickWeighted, type Rng } from './rng.js';
 
 /** The Cheer Meter, saved per player. Created on first use; a Start over wipes it with the rest of the save. */
@@ -18,6 +19,8 @@ export interface CheerState {
   /** Draws since one showed a rare or better / a legendary, for the pity rules. */
   sinceRare: number;
   sinceLegendary: number;
+  /** The free Overcharge menu of a level 10 Merrymaker has been used on this visit. */
+  encoreUsed?: boolean;
   /** Hunts left of Steady Cheer (Santa's trust): misses cost no pips. */
   steady?: number;
   /** The boon picked last time cannot appear in the next draw. */
@@ -59,7 +62,8 @@ export function cheerAfterHunt(content: Content, p: PlayerState, imp: Imp, caugh
     if (!locked) {
       // A Cheer charm adds at most one pip; Cheer Surge doubles the total.
       const add = Math.min(1, Math.max(charm?.all ?? 0, isBig(imp) ? charm?.rare ?? 0 : 0));
-      const total = s.pips + ((isBig(imp) ? c.bigCatchPips + perks.bigPips : c.catchPips) + add) * mods.pipMult * (isPushing(content, p) ? c.pushPipMult : 1);
+      const base = isBig(imp) || (perks.bigUncommon && imp.tier === 'uncommon') ? c.bigCatchPips + perks.bigPips : c.catchPips;
+      const total = s.pips + (base + add) * mods.pipMult * (isPushing(content, p) ? c.pushPipMult : 1);
       s.pips = Math.min(s.held ? c.max : c.full, total);
       if (!s.held && total > c.full) s.carry += total - c.full;
       gained = s.pips - before;
@@ -80,6 +84,7 @@ export function cheerAfterHunt(content: Content, p: PlayerState, imp: Imp, caugh
 export function resetCheerOnTravel(p: PlayerState): { pips: number; boons: number } | null {
   const s = p.cheer;
   if (!s) return null;
+  delete s.encoreUsed;
   const lost = { pips: s.pips, boons: s.active.length };
   if (!lost.pips && !lost.boons && !s.held && !s.carry && !s.draw && !s.steady) return null;
   s.steady = 0;
@@ -98,7 +103,9 @@ export function tickBoons(p: PlayerState): void {
 /** Boons that can be drawn right now: Boss Duel needs a boss in the current location, is not already in play and is not cooling down. */
 function eligible(content: Content, p: PlayerState): Boon[] {
   const loc = gameData(content).locations.get(p.location);
-  const hasBoss = !!loc?.imps.some((i) => i.tier === 'boss');
+  // A boss that only comes to its lure can only be duelled by a player holding that lure.
+  const boss = loc?.imps.find((i) => i.tier === 'boss');
+  const hasBoss = !!boss && (boss.weight > 0 || !boss.baitWeights || Object.keys(boss.baitWeights).some((b) => count(p, b) > 0));
   const last = p.tally?.bossDuelHunt;
   return content.boons.filter((b) => {
     if (b.id === p.cheer?.lastPicked) return false;
@@ -126,7 +133,8 @@ export function drawCards(content: Content, p: PlayerState, rng: Rng): { cards: 
   const w = [tier.weights.common, tier.weights.rare, tier.weights.legendary];
   const forceLegendary = s.sinceLegendary >= c.pity.legendary;
   const forceRare = s.sinceRare >= c.pity.rare;
-  for (let i = 0; i < tier.cards; i++) {
+  const wide = trustPerks(content, p, p.location).wide ? 1 : 0;
+  for (let i = 0; i < tier.cards + wide; i++) {
     let b: Boon | undefined;
     if (i === 0 && forceLegendary) b = pickOf(['legendary'], [1]);
     else if (i === 0 && forceRare) b = pickOf(['rare', 'legendary'], [w[1]!, w[2]!]);
@@ -153,6 +161,8 @@ export function cheerAction(content: Content, player: PlayerState, action: Cheer
       if (s.draw) return { ok: true, player: p };
       if (s.pips < c.full) return { ok: false, error: `The meter needs ${c.full} pips to cash in.` };
       s.draw = drawCards(content, p, rng);
+      // Encore (Merrymakers 10, trust 5): one free Overcharge menu each visit.
+      if (!s.draw.perks?.length && !s.encoreUsed && trustPerks(content, p, p.location).encore) { s.draw.perks = ['second_pick', 'long', 'blessing']; s.encoreUsed = true; }
       return { ok: true, player: p };
     case 'hold':
       if (s.draw) return { ok: false, error: 'Pick a boon first.' };
@@ -188,6 +198,9 @@ export function cheerAction(content: Content, player: PlayerState, action: Cheer
       // A boon picked while pushing may Surge and last much longer. One roll per pick, so the rng stream is untouched elsewhere.
       const surge = c.surgeChance > 0 && isPushing(content, p) && !boon.effect.bossDuel && rng() < c.surgeChance;
       const perks = trustPerks(content, p, p.location);
+      bump(p, 'boonsPicked');
+      // Carol of Thanks (Merrymakers 5): each pick adds trust here, paid on the next catch so levels and gifts are never skipped.
+      if (guildPerks(content, p).merry >= 5) { const g = guildsOf(p); (g.bonusTrust ??= {})[p.location] = (g.bonusTrust[p.location] ?? 0) + 9; }
       const base = Math.ceil(boon.hunts * (1 + (s.draw.longer ? c.longBoons : 0) + perks.longer)) * (s.draw.copies ?? 1);
       const hunts = surge ? Math.ceil(base * c.surgeMult) : base;
       const have = s.active.find((a) => a.id === boon.id);

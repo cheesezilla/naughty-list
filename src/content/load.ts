@@ -42,6 +42,7 @@ export function loadContent(dir: string): Content {
     achievements: existsSync(join(dir, 'achievements.json')) ? read('achievements.json') : [],
     boons: existsSync(join(dir, 'boons.json')) ? read('boons.json') : [],
     events: existsSync(join(dir, 'events.json')) ? read('events.json') : undefined,
+    guilds: existsSync(join(dir, 'guilds.json')) ? read('guilds.json') : undefined,
   });
   problems.push(...checkReferences(content));
   if (problems.length > 0) {

@@ -4,6 +4,7 @@
 import {
   P, g, ol, line, circle, ellipse, rect, path, poly, sparkle, star, gear, snowflake, hollyLeaf, berries, shade, rng,
 } from './lib.js';
+import { act2Chambers } from './act2.js';
 
 // ---------------------------------------------------------------- helpers
 
@@ -350,6 +351,7 @@ export function travelMap() {
       path(`M${MAP_PINS.carol_loft.x - 50} ${MAP_PINS.carol_loft.y + 20} H${MAP_PINS.carol_loft.x + 50} M${MAP_PINS.carol_loft.x - 50} ${MAP_PINS.carol_loft.y + 36} H${MAP_PINS.carol_loft.x + 50}`, line(4, P.cocoa)) + circle(MAP_PINS.carol_loft.x - 14, MAP_PINS.carol_loft.y + 30, 8, { fill: P.ink })),
     chamber(MAP_PINS.reindeer_stables.x, MAP_PINS.reindeer_stables.y, 140, 84, '#7a5233',
       rect(MAP_PINS.reindeer_stables.x - 70, MAP_PINS.reindeer_stables.y + 6, 70, 40, ol(P.goldBright, 6), 6) + rect(MAP_PINS.reindeer_stables.x + 10, MAP_PINS.reindeer_stables.y + 6, 60, 40, ol(P.goldBright, 6), 6)),
+    act2Chambers(),
     // the front door at the base
     path('M720 900 L720 830 Q720 780 780 780 Q840 780 840 830 L840 900 Z', ol(P.red, 10)),
     path('M736 900 L736 836 Q736 796 780 796 Q824 796 824 836 L824 900 Z', { fill: P.goldBright }),

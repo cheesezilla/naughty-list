@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { allureRate, baitWorksHere, count, huntOdds, priceOf, type Setup } from '../../engine/index.js';
+import { allureRate, baitWorksHere, count, huntOdds, lureReady, priceOf, type Setup } from '../../engine/index.js';
 import { useGame } from '../game.js';
 import { Art, Icon } from '../lib/art.js';
 import { num, pct, plural } from '../lib/format.js';
@@ -11,6 +11,7 @@ import { LogRow } from './log.js';
 import { HintSheet, ObjectivePanel } from './objective.js';
 import { TypeMedal } from '../lib/medal.js';
 import { HuntDock, TrustStrip } from './cheer.js';
+import { GuildPill } from './guilds.js';
 import { TYPE_NAME } from '../lib/format.js';
 
 /** Catch chance once an imp is attracted, averaged over the imps this bait draws. */
@@ -45,7 +46,7 @@ export function StatTip({ text }: { text: string }) {
 
 export function StatRow({ setup }: { setup: Setup }) {
   const { content, player } = useGame();
-  const odds = huntOdds(content, setup, player.location);
+  const odds = huntOdds(content, setup, player.location, player);
   return (
     <div class="stat-row">
       <div><b>{num(odds.stats.power)}</b><span>Power<StatTip text={TIPS.power} /></span></div>
@@ -57,7 +58,7 @@ export function StatRow({ setup }: { setup: Setup }) {
 /** Attraction and catch chance as five-tier power bars; exact rates stay hidden from players. */
 export function RateBars({ setup }: { setup: Setup }) {
   const { content, player } = useGame();
-  const odds = huntOdds(content, setup, player.location);
+  const odds = huntOdds(content, setup, player.location, player);
   return (
     <div class="rate-bars">
       <div><span>Allure<StatTip text={TIPS.allure} /></span><PowerBar rate={allureRate(odds.stats.allure)} /></div>
@@ -156,11 +157,19 @@ export function HuntScreen() {
                 <span><small>Charm</small><br /><b>{charm ? charm.name : 'No charm'}</b>{charm && ` ×${num(count(player, charm.id))}`}</span>
               </button>
             </div>
+            <GuildPill />
           </div>
 
           {location.baits && !(player.setup.bait && location.baits.includes(player.setup.bait)) && (
             <div class="card wrong-bait" role="alert">
               <b>Wrong bait for the {location.name}.</b> {bait ? `${bait.name} won't tempt the elves here: every catch fails.` : 'You have no bait armed.'} Use {location.baits.map((id) => data.items.get(id)?.name ?? id).join(' or ')}.
+              <button class="small-btn" onClick={() => setSheet('bait')}>Change bait</button>
+            </div>
+          )}
+
+          {lureReady(content, player, player.location, player.setup.bait) === false && baitWorksHere(location, player.setup.bait) && (
+            <div class="card wrong-bait" role="alert">
+              <b>{bait!.name} would fizzle right now.</b> Its boss can't come in this phase, so the lure would be used up and the catch would fail.
               <button class="small-btn" onClick={() => setSheet('bait')}>Change bait</button>
             </div>
           )}
@@ -331,8 +340,8 @@ function BaitSheet({ initial, onClose }: { initial: 'bait' | 'charm'; onClose: (
     .filter((i) => count(player, i.id) > 0 && (tab !== 'bait' || prefs.showAllBaits || !here?.baits || here.baits.includes(i.id) || i.id === current));
   const chosen = pick === undefined ? current : pick;
   const item = chosen ? data.items.get(chosen) : undefined;
-  const before = huntOdds(content, player.setup, player.location);
-  const after = huntOdds(content, { ...player.setup, [tab]: chosen }, player.location);
+  const before = huntOdds(content, player.setup, player.location, player);
+  const after = huntOdds(content, { ...player.setup, [tab]: chosen }, player.location, player);
   const rare = item?.kind === 'bait' && item.price === null;
   const wrongHere = (id: string | null) => tab === 'bait' && !!here?.baits && !(id && here.baits.includes(id));
   const goodNames = here?.baits?.map((id) => data.items.get(id)?.name ?? id).join(' or ');

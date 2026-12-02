@@ -1,7 +1,8 @@
 import type { Imp, Location } from '../content/schema.js';
 import { gameData, itemOfKind, type GameData } from './data.js';
 import type { Content } from '../content/schema.js';
-import type { Setup } from './player.js';
+import type { PlayerState, Setup } from './player.js';
+import { fightMods } from './guilds.js';
 
 export interface SetupStats {
   power: number;
@@ -21,7 +22,8 @@ export function setupStats(content: Content, setup: Setup, location: Location, e
 
   const rawPower = (trap?.power ?? 0) + (base?.power ?? 0) + (charm?.power ?? 0);
   const affinity = base?.affinity && trap && base.affinity.types.includes(trap.type) ? base.affinity.powerBonus : 0;
-  const power = rawPower * (1 + (charm?.powerBonus ?? 0) + affinity);
+  const charmAffinity = charm?.affinity && trap && charm.affinity.types.includes(trap.type) ? charm.affinity.powerBonus : 0;
+  const power = rawPower * (1 + (charm?.powerBonus ?? 0) + affinity + charmAffinity);
   const luck = (trap?.luck ?? 0) + (base?.luck ?? 0) + (charm?.luck ?? 0);
 
   let allure = 0;
@@ -75,7 +77,8 @@ export function impWeights(data: GameData, location: Location, baitId: string | 
   const bait = itemOfKind(data, baitId, 'bait');
   const rare = bait?.rareMultiplier ?? 1;
   return location.imps.map((imp) => {
-    const w = (baitId ? imp.baitWeights?.[baitId] : undefined) ?? imp.weight;
+    // A boss lure draws only the elves that name it; everything else stays away.
+    const w = (baitId ? imp.baitWeights?.[baitId] : undefined) ?? (bait?.lure ? 0 : imp.weight);
     if (imp.tier === 'common') return w;
     const a = imp.tier === 'uncommon' ? 1 : allure;
     return w * rare * a;
@@ -98,18 +101,24 @@ export interface HuntOdds {
 }
 
 /** Exact expected outcome of one hunt with this setup, used by the UI and the simulator. */
-export function huntOdds(content: Content, setup: Setup, locationId: string): HuntOdds {
+export function huntOdds(content: Content, setup: Setup, locationId: string, player?: PlayerState): HuntOdds {
   const data = gameData(content);
   const location = data.locations.get(locationId);
   if (!location) throw new Error(`unknown location ${locationId}`);
   const stats = setupStats(content, setup, location);
   const weights = impWeights(data, location, setup.bait, stats.allure);
   const total = weights.reduce((s, w) => s + w, 0) || 1;
-  const imps = location.imps.map((imp, i) => ({
-    imp,
-    encounter: weights[i]! / total,
-    catchChance: baitWorksHere(location, setup.bait) ? catchChance(stats, imp, content.constants.catchCap, luckFactor(content.constants, imp)) : 0,
-  }));
+  // With a player, the Tinkers' benches and tuning count (the setup is the one being previewed, so it stands in for the player's).
+  const who = player ? { ...player, setup } : undefined;
+  const imps = location.imps.map((imp, i) => {
+    const fm = who ? fightMods(content, who, imp, true) : undefined;
+    const s = fm ? { ...stats, power: stats.power * fm.power } : stats;
+    return {
+      imp,
+      encounter: weights[i]! / total,
+      catchChance: baitWorksHere(location, setup.bait) ? catchChance(s, fm?.imp ?? imp, content.constants.catchCap, luckFactor(content.constants, imp) * (fm?.luck ?? 1)) : 0,
+    };
+  });
   let catchPerHunt = 0;
   let expectedGold = 0;
   let expectedPoints = 0;

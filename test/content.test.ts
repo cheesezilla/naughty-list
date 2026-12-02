@@ -28,17 +28,24 @@ describe('content files', () => {
       const tiers = loc.imps.map((i) => i.tier).sort();
       if (loc.id === 'cookie_pantry') expect(tiers, loc.id).toEqual(['common', 'common', 'rare', 'uncommon', 'uncommon']);
       else if (loc.side) expect(tiers, loc.id).toEqual(['common', 'common', 'common', 'miniboss', 'rare']);
+      else if (loc.requires) expect(tiers.filter((t) => t !== 'rare'), loc.id).toEqual(['boss', 'common', 'common', 'common', 'miniboss']), expect(tiers.filter((t) => t === 'rare').length, loc.id).toBeGreaterThanOrEqual(3);
       else expect(tiers, loc.id).toEqual(['boss', 'common', 'common', 'common', 'miniboss', 'rare']);
     }
   });
 
   it('put boss keys only on locations that have a boss and a next location to open', () => {
-    const chain = content.locations.filter((l) => !l.side);
+    const chain = content.locations.filter((l) => !l.side && !l.requires);
     chain.forEach((l, i) => {
-      if (l.key) { expect(l.imps.some((m) => m.tier === 'boss'), l.id).toBe(true); expect(chain[i + 1], l.id).toBeDefined(); }
+      if (l.key) { expect(l.imps.some((m) => m.tier === 'boss'), l.id).toBe(true); expect(i + 1 < chain.length || content.locations.some((x) => x.requires?.anyOf.flat().includes(l.key!.id)), l.id).toBe(true); }
     });
     for (const l of content.locations.filter((x) => x.side)) expect(l.key, l.id).toBeUndefined();
-    expect(new Set(content.locations.flatMap((l) => (l.key ? [l.key.id] : []))).size).toBe(2);
+    // Act I's chain keys (3), the Glacier Crest on the last of them, and one key per Act II area.
+    // The Sunken Bell Key is the one shared key: either route's end boss (Slagfrost or Diva) drops it.
+    const keyIds = content.locations.flatMap((l) => (l.key ? [l.key.id] : []));
+    expect(keyIds.filter((id) => id === 'sunken_bell_key').length).toBe(2);
+    expect(new Set(keyIds).size).toBe(keyIds.length - 1);
+    // Every key a branch area asks for is dropped by a boss somewhere.
+    for (const l of content.locations.filter((x) => x.requires)) for (const k of l.requires!.anyOf.flat()) expect(content.locations.some((x) => x.key?.id === k), k).toBe(true);
   });
 
   it('catch broken references', () => {

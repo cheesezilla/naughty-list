@@ -7,7 +7,12 @@
     "wrapping_room":    { "traps": ["starlit_stocking", "jack_in_the_box", "star_lantern", "icicle_jar", "carol_horn"], "meant": ["star_lantern"], "base": "candy_cane_platform" },
     "carol_loft":       { "traps": ["starlit_stocking", "jack_in_the_box", "star_lantern", "icicle_jar"], "meant": ["star_lantern", "icicle_jar", "jack_in_the_box"], "base": "candy_cane_platform" },
     "toy_workshop":     { "traps": ["starlit_stocking", "jack_in_the_box", "star_lantern", "icicle_jar", "carol_horn", "nutcracker_jaws"], "meant": ["nutcracker_jaws"], "base": "ice_block" },
-    "reindeer_stables": { "traps": ["jack_in_the_box", "star_lantern", "icicle_jar", "carol_horn", "nutcracker_jaws", "constellation_wreath", "snow_globe_prison"], "meant": ["snow_globe_prison"], "base": "yule_log_base" }
+    "reindeer_stables": { "traps": ["jack_in_the_box", "star_lantern", "icicle_jar", "carol_horn", "nutcracker_jaws", "constellation_wreath", "snow_globe_prison"], "meant": ["snow_globe_prison"], "base": "yule_log_base" },
+    "brine_shelf":      { "traps": ["snow_globe_prison", "sleigh_bell_snapper", "tidepool_pail", "whirlpool_bell"], "meant": ["tidepool_pail", "whirlpool_bell"], "base": "driftwood_raft" },
+    "thermal_vents":    { "traps": ["snow_globe_prison", "tidepool_pail", "whirlpool_bell", "bathysphere_crusher"], "meant": ["bathysphere_crusher"], "base": "pearl_inlaid_coral_pedestal" },
+    "chime_gallery":    { "traps": ["snow_globe_prison", "carol_horn", "tinsel_trumpet"], "meant": ["tinsel_trumpet"], "base": "resonant_soundboard" },
+    "snowlight_playhouse": { "traps": ["tinsel_trumpet", "frost_chime_cornet"], "meant": ["frost_chime_cornet"], "base": "chime_bell_pedestal" },
+    "sunken_bell_vault": { "traps": ["bathysphere_crusher", "sleigh_bell_carillon"], "meant": ["bathysphere_crusher", "sleigh_bell_carillon"], "base": "diving_bell_plinth" }
   },
 
   "recommended": {
@@ -16,7 +21,12 @@
     "wrapping_room":    { "traps": ["carol_horn", "star_lantern", "icicle_jar", "constellation_wreath"], "bases": ["candy_cane_platform", "toffee_anvil"], "charm": "mistletoe_charm" },
     "carol_loft":       { "traps": ["star_lantern", "icicle_jar", "carol_horn"], "bases": ["candy_cane_platform"], "charm": "mistletoe_charm" },
     "toy_workshop":     { "traps": ["nutcracker_jaws", "constellation_wreath", "carol_horn"], "bases": ["ice_block", "yule_log_base"], "charm": "windup_key_charm" },
-    "reindeer_stables": { "traps": ["snow_globe_prison", "sleigh_bell_snapper"], "bases": ["gingerbread_cottage", "sleigh_runner", "yule_log_base"], "charm": "windup_key_charm" }
+    "reindeer_stables": { "traps": ["snow_globe_prison", "sleigh_bell_snapper"], "bases": ["gingerbread_cottage", "sleigh_runner", "yule_log_base"], "charm": "windup_key_charm" },
+    "brine_shelf":      { "traps": ["whirlpool_bell", "tidepool_pail"], "bases": ["driftwood_raft"], "charm": "windup_key_charm" },
+    "thermal_vents":    { "traps": ["bathysphere_crusher", "whirlpool_bell"], "bases": ["pearl_inlaid_coral_pedestal", "diving_bell_plinth"], "charm": "windup_key_charm" },
+    "chime_gallery":    { "traps": ["tinsel_trumpet"], "bases": ["resonant_soundboard"], "charm": "mistletoe_charm" },
+    "snowlight_playhouse": { "traps": ["frost_chime_cornet", "tinsel_trumpet"], "bases": ["chime_bell_pedestal", "resonant_soundboard"], "charm": "mistletoe_charm" },
+    "sunken_bell_vault": { "traps": ["lighthouse_lantern", "pressure_lamp", "choir_lamp"], "bases": ["diving_bell_plinth", "pearl_inlaid_coral_pedestal"], "charm": "mistletoe_charm" }
   },
 
   "recommendedGap": { "_note": "eddy 28 Nov: recommended gear is almost always needed to catch the local boss at a reasonable rate, so a boss must be at least this many points easier with recommended gear than with beginner gear.", "boss": 0.10 },
@@ -76,6 +86,32 @@
     "minGearHunts": { "wrapping_room": 40, "toy_workshop": 40, "reindeer_stables": 40 }
   },
 
-  "accepted": [],
+  "ladder": {
+    "_note": "Act II trap ladders (eddy, 1 Dec): every step up a line adds at least minGap points on commons in every phase, and every trap catches less as the loop climbs. tiers = traps from weakest to strongest (a tier with two traps is two alternatives); base = the base worn in that area (the line's affinity base, the same for every trap).",
+    "minGap": 10,
+    "charm": "windup_key_charm",
+    "lines": [
+      { "id": "tide", "name": "Tide traps", "tiers": [["whirlpool_bell"], ["tidepool_pail"], ["bathysphere_crusher"], ["boilerheart_geyser"]], "areas": [{ "area": "brine_shelf", "base": "driftwood_raft" }, { "area": "thermal_vents", "base": "pearl_inlaid_coral_pedestal" }] },
+      { "id": "carol", "name": "Carol traps", "tiers": [["tinsel_trumpet"], ["frost_chime_cornet"], ["sleigh_bell_carillon"]], "areas": [{ "area": "chime_gallery", "base": "resonant_soundboard" }, { "area": "snowlight_playhouse", "base": "chime_bell_pedestal" }] },
+      { "id": "starlight", "name": "Starlight traps", "tiers": [["lighthouse_lantern"], ["choir_lamp", "pressure_lamp"], ["twin_seal_star_lamp"]], "areas": [{ "area": "sunken_bell_vault", "base": "chime_bell_pedestal" }] }
+    ]
+  },
+  "accepted": [
+      {
+          "rule": "guild-master-easy",
+          "subject": "Spoolwick",
+          "why": "A maxed Tinkers build (bench level 10 plus master traps, about 7,000 focused hunts) returning to an early boss: a trophy build against the area's own endgame line, not the intended path. The real endgame boss, Cinderhoof, stays at about 34% (inside its band)."
+      },
+      {
+          "rule": "guild-master-easy",
+          "subject": "Madame Shredwell",
+          "why": "A maxed Tinkers build (bench level 10 plus master traps, about 7,000 focused hunts) returning to an early boss: a trophy build against the area's own endgame line, not the intended path. The real endgame boss, Cinderhoof, stays at about 34% (inside its band)."
+      },
+      {
+          "rule": "guild-master-easy",
+          "subject": "General Grimbolt",
+          "why": "A maxed Tinkers build (bench level 10 plus master traps, about 7,000 focused hunts) returning to an early boss: a trophy build against the area's own endgame line, not the intended path. The real endgame boss, Cinderhoof, stays at about 34% (inside its band)."
+      }
+  ],
   "_acceptedNote": "Flags eddy has reviewed and accepted: { \"rule\": \"cheese\", \"subject\": \"Carol Horn in Toy Workshop\", \"why\": \"...\" }. They are listed in the report but no longer warn in CI."
 }

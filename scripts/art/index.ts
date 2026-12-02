@@ -14,6 +14,7 @@ import { type Asset, GENERATED_MARKER, svg } from './lib.js';
 import { traps, bases, baits, charms, materials, trapTypes, SPRITE_W, SPRITE_H, FLOOR } from './items.js';
 import { drawImp, drawLockedImp, type Tier } from './imps.js';
 import { icon, keyArt, locations, travelMap, MAP_PINS } from './world.js';
+import { act2Imps, act2Items, act2Item, act2Location, act2Ranks, MAP_EXTRA, ACT2_LOCATIONS } from './act2.js';
 import { ranks, icons, drawIcon, howto } from './ui.js';
 
 export const ART_DIR = 'src/client/public/art';
@@ -114,6 +115,14 @@ const LOCATION_LOOKS: Record<string, string> = {
   reindeer_stables: 'the reindeer stables: wooden stall doors, a harness of gold bells across the wall, lanterns, hay bales, loose straw and a bucket of carrots',
 };
 
+const ACT2_LOOK: Record<string, string> = {
+  brine_shelf: 'the Brine Shelf: a frozen sea-cave of pale blue ice, rippling tide lines on the walls and icicle spires',
+  thermal_vents: 'the Thermal Vents: copper pipes venting steam over a glowing vent, rusty brown rock walls',
+  chime_gallery: 'the Chime Gallery: a rose-pink hall with hanging crystal chimes on cords and a stone floor',
+  snowlight_playhouse: 'the Snowlight Playhouse: a frozen theatre with red velvet seats, a lit stage and a snow-dusted proscenium',
+  sunken_bell_vault: 'the Sunken Bell-Vault: a deep teal flooded vault with a giant gold bell hanging in the centre',
+};
+
 function main() {
   const force = process.argv.includes('--force');
   const content = loadContent('content');
@@ -142,8 +151,9 @@ function main() {
   ];
   for (const [slot, list, table, w, h, transparent] of itemGroups) {
     for (const item of list) {
-      const draw = need(table, item.id, slot.slice(0, -1));
-      const look = need(ITEM_LOOKS, item.id, 'item description');
+      const a2 = act2Items.find((x) => x.slot === slot && x.id === item.id);
+      const draw = a2 && !table[item.id] ? () => act2Item(a2) : need(table, item.id, slot.slice(0, -1));
+      const look = a2 && !ITEM_LOOKS[item.id] ? a2.look : need(ITEM_LOOKS, item.id, 'item description');
       add({
         id: item.id, slot, width: w, height: h, transparent,
         description: `${item.name}: ${look}`,
@@ -161,16 +171,16 @@ function main() {
 
   // locations and map
   for (const loc of content.locations) {
-    const look = need(LOCATION_LOOKS, loc.id, 'location description');
-    add({ id: loc.id, slot: 'locations', width: 1170, height: 470, transparent: false, description: `${loc.name} banner: ${look}`, look: `${loc.name} banner, ${look}`, body: need(locations, loc.id, 'location')() });
+    const look = ACT2_LOCATIONS.includes(loc.id) ? ACT2_LOOK[loc.id]! : need(LOCATION_LOOKS, loc.id, 'location description');
+    add({ id: loc.id, slot: 'locations', width: 1170, height: 470, transparent: false, description: `${loc.name} banner: ${look}`, look: `${loc.name} banner, ${look}`, body: ACT2_LOCATIONS.includes(loc.id) ? act2Location(loc.id) : need(locations, loc.id, 'location')() });
   }
-  for (const loc of content.locations) need(MAP_PINS as Record<string, { x: number; y: number }>, loc.id, 'map pin');
-  add({ id: 'lair_map', slot: 'map', width: 1600, height: 900, transparent: false, description: "Travel map: cutaway of Santa's mountain lair with one chamber per location", look: "travel map of Santa's secret North Pole lair: a cutaway snowy mountain at night with four chambers joined by tunnels (pantry with cookie jars, wrapping room with presents, toy workshop with gears, reindeer stables with hay), a red front door at the base, aurora, compass rose", body: travelMap(), extra: { pins: MAP_PINS } });
+  for (const loc of content.locations) need({ ...MAP_PINS, ...MAP_EXTRA } as Record<string, { x: number; y: number }>, loc.id, 'map pin');
+  add({ id: 'lair_map', slot: 'map', width: 1600, height: 900, transparent: false, description: "Travel map: cutaway of Santa's mountain lair with one chamber per location", look: "travel map of Santa's secret North Pole lair: a cutaway snowy mountain at night with four chambers joined by tunnels (pantry with cookie jars, wrapping room with presents, toy workshop with gears, reindeer stables with hay), a red front door at the base, aurora, compass rose", body: travelMap(), extra: { pins: { ...MAP_PINS, ...MAP_EXTRA } } });
 
   // imps
   for (const loc of content.locations) {
     for (const imp of loc.imps) {
-      const { body, look } = drawImp({ id: imp.id, name: imp.name, tier: imp.tier as Tier, location: loc.id });
+      const { body, look } = drawImp({ id: imp.id, name: imp.name, tier: imp.tier as Tier, location: loc.id, look: act2Imps.get(imp.id)?.look });
       const tier = imp.tier === 'miniboss' ? 'mini boss' : imp.tier;
       add({ id: imp.id, slot: 'imps', width: 512, height: 512, transparent: false, description: `${imp.name} (${tier}, ${loc.name}): ${look}`, look: `portrait of ${imp.name}, a ${tier} from the ${loc.name}: ${look}`, body, extra: { tier: imp.tier, location: loc.id } });
     }
@@ -179,7 +189,7 @@ function main() {
 
   // ranks
   for (const r of content.ranks) {
-    const badge = need(ranks, String(r.rank), 'rank badge') as unknown as (typeof ranks)[number];
+    const badge = (act2Ranks[r.rank] ?? need(ranks, String(r.rank), 'rank badge')) as unknown as (typeof ranks)[number];
     add({ id: `rank_${r.rank}`, slot: 'ranks', width: 256, height: 256, transparent: true, description: `Rank ${r.rank} badge (${r.name}): ${badge.look}`, look: `rank badge for "${r.name}" (rank ${r.rank} of ${content.ranks.length}): ${badge.look}`, body: badge.draw(), extra: { rank: r.rank } });
   }
 

@@ -22,7 +22,10 @@ export function loadArt(): Promise<void> {
   return loading;
 }
 
-export const artEntry = (slot: string, id: string) => manifest?.get(`${slot}/${id}`);
+/** Pictures that stand in for another id (master traps wear their base trap's art until their own is painted). */
+const aliases = new Map<string, string>();
+export const aliasArt = (slot: string, id: string, to: string) => { aliases.set(`${slot}/${id}`, to); };
+export const artEntry = (slot: string, id: string) => manifest?.get(`${slot}/${aliases.get(`${slot}/${id}`) ?? id}`);
 export function artUrl(slot: string, id: string): string | undefined {
   const a = artEntry(slot, id);
   return a ? base + a.file : undefined;

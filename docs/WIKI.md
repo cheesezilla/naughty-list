@@ -12,6 +12,7 @@ Everything about the game for players: every area, elf, item and rule, with a fu
   - [Toy Workshop](#toy-workshop)
   - [Reindeer Stables](#reindeer-stables)
   - [Carol Loft](#carol-loft)
+  - [Act II: the Under-Ice and the Frost-Chime Gallery](#act-ii-the-under-ice-and-the-frost-chime-gallery)
 - [Elves and bosses](#elves-and-bosses)
 - [Ranks](#ranks)
 - [Traps](#traps)
@@ -29,6 +30,8 @@ Everything about the game for players: every area, elf, item and rule, with a fu
 - [Cheer Meter](#cheer-meter)
 - [Random events](#random-events)
   - [Santa's trust](#santas-trust)
+- [Elf Guilds](#elf-guilds)
+- [Hunters and profiles](#hunters-and-profiles)
 - [Scrinch](#scrinch)
 - [Achievements](#achievements)
 - [Goals and tips](#goals-and-tips)
@@ -49,7 +52,7 @@ Everything about the game for players: every area, elf, item and rule, with a fu
 
 You arm a **trap**, a **base**, a **bait** and optionally a **charm**, then press **Hunt**. **There is no wait timer**: every press is a hunt, and bait (gold) is the only pacing. Gold buys better gear, points raise your rank, and each area's boss drops a key and crafting parts for the next step. The first release covers ranks 1 to 5 and four main areas plus one side area.
 
-Shops: the **Elf Emporium** sells gear and bait. **Santa's Workshop** crafts what bosses and elves drop. The **Naughty List** screen is the collection of every elf you have caught.
+Shops: the **Elf Emporium** sells gear and bait. **HQ** (the old Santa's Workshop) crafts what bosses and elves drop and holds the Guild Hall. The **Naughty List** screen is the collection of every elf you have caught.
 
 ## Locations
 
@@ -98,6 +101,20 @@ Rank 2 · unlock 600 gold · side area · Weak to: Clockwork Frost Starlight
 The draughty attic above the Wrapping Room, where hexed carollers sing flat on purpose. A side trip: nothing here is needed to move on, but it is where Carol traps are made.
 
 Elves: Tin Whistler, Hoarse Caroller, Mistletoe Mumbler, Silver Piper, Choirmaster Hollowvoice
+
+### Act II: the Under-Ice and the Frost-Chime Gallery
+
+Beating Cinderhoof drops the **Glacier Crest**, which opens a fork at Rank 5. Pick a branch (you can do both, in either order). Each branch has two areas, a rare-elf loop of its own, and a boss. Finishing a branch (the Tide route's Baron Slagfrost, or the Carol route's end boss) drops the **Sunken Bell Key**, which opens the Sunken Bell-Vault. The route you finished decides how you dive there, and finishing both gives the best dives.
+
+| Branch | Area | Rank · fee | Loop | Boss and key |
+|---|---|---|---|---|
+| Tide | The Brine Shelf | 5 · 15,000 | Tidal Cycle | Lady Rime-Tide, Glacier Rudder Key |
+| Tide | The Thermal Vents | 5 · 20,000 (after the Brine Shelf) | Pressure Boiler | Baron Slagfrost, Sunken Bell Key |
+| Carol | The Chime Gallery | 5 · 15,000 | Choir Board | Dame Featherfrost, Chime-Master's Key |
+| Carol | The Snowlight Playhouse | 5 · 20,000 (after the Chime Gallery) | Setlist | Diva Glacianne, Sunken Bell Key |
+| Either | The Sunken Bell-Vault | 5 · 40,000 (with the Sunken Bell Key) | Dives | Commodore Gleamtusk, Soot-Iron Key |
+
+Each area has three commons, a rare that can drop a good material, a few phase-gated rares, a mini boss and a boss. Tide areas are home to Tide traps, Carol areas to Carol traps. Plan on well over a thousand hunts per branch and several thousand hunts for each of Ranks 6 and 7.
 
 ## Elves and bosses
 
@@ -158,7 +175,7 @@ Tiers: **common** and **uncommon** fill most hunts, **rare** elves are about 5%,
 
 ## Ranks
 
-Rank depends on points only (earned from catches). Points needed grow about 4× per rank. Rank 5 is the end of the first release.
+Rank depends on points only (earned from catches). Points needed grow about 4× per rank. Ranks 6 and 7 come with Act II and take several thousand hunts each.
 
 | Rank | Title            | Points needed |
 |------|------------------|---------------|
@@ -166,7 +183,9 @@ Rank depends on points only (earned from catches). Points needed grow about 4× 
 | 2    | **Elf Deputy**   | 2,500         |
 | 3    | **Hex Tracker**  | 12,000        |
 | 4    | **Frost Warden** | 46,000        |
-| 5    | **Yule Marshal** | 160,000       |
+| 5    | **Yule Marshal** | 217,000       |
+| 6    | **Bell-Warden**  | 30,000,000     |
+| 7    | **Abyssal Marshal** | 100,000,000 |
 
 ## Traps
 
@@ -340,6 +359,21 @@ Each order is 3 slots, each asking for a trap type. A catch with the right type 
 
 Start a run and get Readiness to 100 within 40 hunts. Common catches add 5, rares 12, the Antler Ripper (mini boss, appears from 50 readiness) 20. Escapes from the Bell Thief (−8) or Harness Snipper (−5) set you back. Launching pays 8,000 gold and a Silver Sleighbell, then **Cinderhoof** ambushes the sleigh. A run is a gold sink: catches pay their full gold, but if you hunt a run with budget bait (Hay Biscuit) the sleigh thief robs you of **4,000 gold every time an elf escapes**, and Hay Biscuit only draws small fry, so every catch adds 10% less readiness (rounded, at least 1). Premium bait (Hot Cocoa) keeps him away and draws the full range, so Hot Cocoa is the bait for a run unless your escapes are rare. Either way a run is a net loss until it launches. A failed run pays 30 gold per readiness. You can **abandon a run at any time** (Readiness goes back to 0, launches already made stay) and start again. Earn gold with the run off, then pay for the run.
 
+### Act II loops
+
+Every Act II area has a loop that decides which elves can come next. The Hunt screen shows it in a panel; tap **How does this work?** on that panel to see which elves the current phase brings (**Now prowling**), which wait for other phases, and the area's extra rules. In the Sunken Bell-Vault a red line above the buttons reminds you to choose a depth or a leg.
+
+**Boss lures.** Some Act II bosses never turn up on their own. You earn their **lure** by hunting in the area (it is never sold), and a lure draws only its boss, so each one is a single boss fight. The item card says *Boss lure*. Today: the Scalding Cinder-Lure (Baron Slagfrost), the Spiced Throat-Drop (Bell-Ringer Bellows), the Silver-Tongue Lozenge (Dame Featherfrost), the Prompter's Cue Card (Understudy Mumblesnow) and the Royal Command Invitation (Diva Glacianne).
+
+- **Brine Shelf, Tidal Cycle.** The tide turns every hunt through Low, Rising and High Tide. Higher tides make every elf stronger, so each trap catches less as the tide rises (Rising x1.25, High Tide x1.6 their power). Each tide brings its own rare, the mini boss Squall-Caller Pip and Lady Rime-Tide come at High Tide, and higher tides drop more materials. Sea-Salt Crystal and Frost Kelp from the Shelf are what you craft the Thermal Vents baits from; Pip and Lady Rime-Tide can drop strong baits and the Bathysphere Crusher parts. Drop an **Ice-Anchor** to hold the tide for 5 hunts. Anchors are not crafted: Squall-Caller Pip always drops one (two at High Tide, where every drop doubles) and commons drop one now and then. You can carry 5, so spend them: hold High Tide to hunt Pip and Lady Rime-Tide, or hold Rising for its rare.
+- **Thermal Vents, Pressure Boiler.** Pressure rises with every hunt (3 on a catch, 6 on an escape) through Simmering, Pressurized and Critical Boil. Higher bands pay more but make elves stronger. **Baron Slagfrost only comes to his lure:** any elf caught at Critical Boil may drop a **Scalding Cinder-Lure** (5% for commons, more for rares and Boil-Boss Barnaby). Arm it at Critical Boil and Slagfrost is the elf you meet. Armed below Critical Boil it fizzles: it is used up and the catch fails, and the Hunt screen warns you first. So the choice is how long to ride the steam without venting, at the risk of a blowout. **Vent** takes 25 off (5-hunt cooldown). An escape past 100 is a **blowout**: pressure drops to 20 and the grotto takes some gold.
+- **Chime Gallery, Choir Board.** Each common is a Voice (Strings, Bell, Brass) and a rare adds Vocal. Light all four for a **Full Carol** and a Choir Gift. Each Full Carol also pays a **Spiced Throat-Drop**, the lure for Bell-Ringer Bellows (the phase rares drop one too). 20 Full Carols are a **Grand Performance** that pays four **Silver-Tongue Lozenges**, the lure for Dame Featherfrost. Neither lure can be bought or crafted, and each draws only its own elf, so every lure is one fight. The Gallery's shop push bait for rares is now the **Mulled Clove Candy** (5,000 gold).
+- **Snowlight Playhouse, Setlist.** Elves drop **verse cards**: commons about 12% of the time, rares more. Before a show you tap verse cards in your hand to pick them (they turn green; the line under the cards shows X/Y selected, with Y 4 at the Opening Act, 5 at the Supporting Act and 6 as Headliner) and press Start performance. Each tap on a card adds one more copy until the setlist is full or you have no more copies, and only Clear selection takes picks back (always to 0). The cards and buttons are hidden while a show is running. The verses play in the order you set, two or three hunts each, and are used up: Jig (gold x1.5), Lullaby (elves weaker), Hymn (luck x1.5), Ballad (rare elves twice as likely), Crescendo (power grows every hunt), Overture (doubles the next verse), Round (plays the last verse again) and Encore (plays the whole show again, if nothing has escaped). Every catch in a show earns **Applause**, which lifts you from Opening Act to Supporting Act to Headliner: stronger, richer elves and new rares at each step. An escape cuts the verse short and cancels any Encore. A verse played to the end with no escape is **flawless**: two flawless verses in a show pay a **Prompter's Cue Card**, which draws only Understudy Mumblesnow, and at Headliner three pay a **Royal Command Invitation**, which draws only Diva Glacianne. Lures are one fight each. Catch the Diva for the **Sunken Bell Key**. The Sleigh-Bell Carillon (Carol trap) is built from her Gilded Baton.
+- **Sunken Bell-Vault, Dives.** Starlight traps are at home here (power x1.25) and every elf is weak to Starlight. At the Landing you hunt normally (loot is thin). A **dive** gives you **air**: a catch costs 1, but an escape costs more (2 or 3 by route, and 1 to 3 more the deeper you are), so a bad run drains the tank fast. New divers start with a small tank (40% of the route's air) and upgrade it at the Landing with **Air Modules**, which drop from elves you catch on a dive: about 12% a catch at depth 1, rising to 40% at depth 6, with rares, mini bosses and bosses dropping more. Wreck legs (loot x2) and Bell Chambers boost the drops, and modules sit in your dive bag until you surface (a blackout loses part of them). Tank levels: 55% for 3 modules, 70% for 8, 85% for 23 and the full tank for 58 (each level costs about twice the dives of the last, so a diver should expect roughly 2 dives for level 2, 4 for level 3, 8 for level 4 and 16 for the full tank, more if you skip Wreck legs). The Vault panel shows your tank levels with an Upgrade button beside them (red when you can afford the next level, grey otherwise). A dive runs in **legs** of 5 hunts, each one depth deeper. Deeper elves are stronger and pay more gold, points and rares. Before each leg you pick a node: **Reef** (gold x1.2, weaker elves), **Wreck** (loot x2, stronger elves; some are **charted** and hold a find), **Grotto** (rares), **Air Pocket** (extra air), **Current** (skips the leg for a little air) **Admiral's Lair** (depth 5 only, where Gleamtusk waits for the flare) or, with both routes, a **Bell Chamber**. Loot found on a dive stays in your **dive bag** until you **surface** (between legs); if the air runs out you black out and lose part of the bag, and you must rest at the Landing (8 hunts after surfacing, 14 after a blackout) before the next dive. Reaching a depth unlocks it for good, and you can start a dive from any depth you have reached.
+- **Dive attunement.** The route you finished decides your dives: **Tide** (Baron Slagfrost) has a full tank of 40 air, but a miss costs 3 (4 to 6 deeper down), with free Currents and Tide traps +15% power but weaker Grottos; **Carol** a full tank of 28 air and a miss costs only 2 (3 to 5 deeper down), with bigger Air Pockets, a look at the next leg, Grottos x2.5 and Carol traps Luck x1.25; **both routes** give a full 40 air, a miss costs 2 (3 to 5 deeper down), all of those perks, Bell Chamber nodes, a secret depth 6 and 75% of the bag kept on a blackout.
+- **Vault boss lures.** Admiral Undertow comes only to the **Brass Ship's Whistle**, found in a charted wreck at depth 2. Commodore Gleamtusk comes only to the **Admiral's Signal Flare**, made from the Tideline, Trench and Abyss Charts (charted wrecks at depths 3, 4 and 5); three charts make two flares. He can only be challenged on an **Admiral's Lair** leg, a node that turns up at random among the choices at depth 5 and nowhere else, with the flare armed. Pick the Lair without the flare and it is a calm leg; arm the flare anywhere else and it draws nothing.
+- **The Starlight lamp line.** Starlight tops out at 1,400 power before the Vault, so the Vault has its own line, crafted from dive salvage. The **Lighthouse Lantern** (11,200 power, Luck 12) is the entry trap: it needs a Star Lantern, pearl dust, sunken bronze and echoing conch (conch drops from depth 2). From it you make a route lamp from depth 4 and 5 **Drowned Lamp-Glass** and the route's relic: the **Pressure-Lamp** (21,500, Luck 10, with Baron Slagfrost's Boiler Heart) for hunters who like raw power, or the **Choir-Lamp** (19,500, Luck 22, with the Carol route boss's Gilded Baton) for luck and rares. The **Twin-Seal Star-Lamp** (34,000, Luck 20) fuses both lamps, so it needs both routes. It is the best trap in Act II.
+
 ### Carol Loft
 
 An optional side area off the Wrapping Room with no boss key. Choirmaster Hollowvoice drops the Carol Songsheet; with Hymn Reeds it crafts the Carol Horn.
@@ -353,7 +387,9 @@ To enter a new area you need **rank, gold fee and the boss key** of the area bef
 | Cookie Pantry    | none             | none                  | Wrapping Room (rank 2, 250 gold)      |
 | Wrapping Room    | Madame Shredwell | Gift-Tag Key          | Toy Workshop (rank 3, 1,500 gold)     |
 | Toy Workshop     | General Grimbolt | Cog Key               | Reindeer Stables (rank 4, 5,000 gold) |
-| Reindeer Stables | Cinderhoof       | none (end of release) | later areas                           |
+| Reindeer Stables | Cinderhoof       | Glacier Crest         | The Brine Shelf, Thermal Vents, Chime Gallery, Snowlight Playhouse (rank 5) |
+| Thermal Vents (Tide route) | Baron Slagfrost | Sunken Bell Key | Sunken Bell-Vault (rank 5, 40,000 gold) |
+| Carol route end boss (Diva Glacianne, Snowlight Playhouse) | Sunken Bell Key | Sunken Bell-Vault (rank 5, 40,000 gold) |
 
 ## Cheer Meter
 
@@ -423,6 +459,35 @@ A slow track, one per area, that never goes down. **Every catch in an area earns
 
 After level 5, every further 900 trust in that area brings another Grand Gift. Expect level 1, and maybe 2, in the areas you spend a long time in, and level 5 only in an area you keep coming back to.
 
+## Elf Guilds
+
+When you catch **Madame Shredwell**, the elves you freed go home to their trade guilds, and the **Guild Hall** opens (HQ, second tab). There are five guilds. You wear **one badge at a time** and get only that guild's perks, but every guild levels up side by side from its **contracts**. Switching badges is free, then you wait 25 hunts before the next switch. Levels are never lost.
+
+| Guild | Build | What it gives while worn |
+|-------|-------|--------------------------|
+| The Provisioners' Guild | Farmer | A chance to keep your push bait when an elf escapes (up to 25%), less pillage. Never extra gold. |
+| The Lantern Watch | Portrait collector | More Allure, meet elves you have no portrait of more often, a guaranteed rare or better every 12 hunts at level 10. |
+| The Tinkers' Guild | Trapping specialist | Five benches (one per power type). Power for your focus type, Tuning, and **master traps**. |
+| The Curio Society | Artifact collector | More loot, spare shards from commons, a second part from bosses, rare drops roll twice. |
+| The Merrymakers | Cheer | Boost Santa's trust perks in the area you are in and earn trust faster. Never power, so Boss Duel is unaffected. |
+
+**Levels** run 1 to 10 and need 12,500 XP in all, so level 10 is an optional endgame grind (roughly 8,500 hunts with the badge worn). XP comes from:
+
+- **Contracts**: each guild posts one small job in your current area (open them in the Guild Hall; the Hunt screen only shows your worn badge as a pill in the gear box, which opens the guild). Finishing one pays a little XP (6 to 11) to that guild even when you are not wearing it. After 40 hunts the guild posts a different random one, again and again.
+- **Trials**: hard feats (hold 250,000 gold, complete the Naughty List, catch Cinderhoof five times with Frost traps...). Each pays 420 XP, and the first time you pass one you also earn its title. A guild posts one trial at a time; 400 hunts after you pass it, it posts another at random. A trial you passed before can come back as a fresh count (for example, catch 50 more rares); one-off feats such as completing the Naughty List do not.
+- **Hunting with the badge on**: 0.7 XP a catch, and a bonus for each repeat mini boss or boss catch, doubled when the catch suits the guild.
+- **Welcome story**: the first time you open each guild, a popup tells its story and why you might wear its badge.
+- **Master collection and benches**: the Tinkers' screen holds the master trap shelf, and its five benches sit in tabs (one per power type, a star marks your focus).
+- **Donations**: pay gold for XP; the donate card is the first thing on each guild's screen. At most half of a guild's XP can be bought.
+
+**The Tinkers' benches.** Wear the Tinkers and pick a **focus** bench: Clockwork, Starlight, Frost or Carol (Tide waits for a later area). The bench levels from catches with traps of its type. Every level adds power with that type; level 3 unlocks **Tuning** (+8% power on a trap, permanent); level 6 eases boss resistance to the type; level 8 adds power against bosses; level 10 wakes the bench's signature effect on master traps.
+
+**Master traps.** Every trap has a master version with its own name and about 35% more power and 2 more luck. At the bench you spend the trap itself, gold and parts. Rank 1 traps need bench level 4, rank 2 level 6, rank 3 level 8, and later traps level 10. Masters work under any badge and are shown on the Master Collection shelf.
+
+## Hunters and profiles
+
+**More > Hunters** ranks everyone in the lair by points or by Naughty List size, with a feed of rare and boss catches below. Tap a hunter to open their profile: their rank, the **guild badge** they wear and its level, where they are hunting right now, their **trap loadout** (trap, bait, base and charm), and their totals for hunts, catches, elves on the list and badges. Profiles show only public things. Gold, the inventory and your own Naughty List details stay private.
+
 ## Scrinch
 
 **Scrinch** is the horned devil who rules the hexed elves. He is the story villain only: there are no Scrinch challenges, tolls or penalties in random events.
@@ -437,7 +502,7 @@ First steps (6)
 - **Slippery Little Thing** bronze: An elf escapes your trap for the first time.
 - **Elf Emporium Regular** bronze: Buy your first item in the Elf Emporium.
 - **New Trap Smell** bronze: Equip a trap other than the starter Starlit Stocking.
-- **Workshop Apprentice** bronze: Craft your first item in Santa's Workshop.
+- **Workshop Apprentice** bronze: Craft your first item at HQ.
 - **Deeper into the Lair** bronze: Unlock and travel to a second location.
 
 Hunting (12)
@@ -542,6 +607,9 @@ The shop.
 Grand Gift  
 A rare, free, powerful reward from Santa or Mrs. Claus.
 
+Guild  
+One of five trade guilds of freed elves. You wear one badge at a time; contracts level all of them.
+
 H  
 Average gold of an area's commons; the unit events pay in.
 
@@ -553,6 +621,9 @@ The power type an area's elves are mostly weak to.
 
 Hunt log  
 The running record of everything that happens.
+
+Master trap  
+A stronger version of a trap, forged at a Tinkers' bench from the trap itself, gold and parts.
 
 Naughty List  
 Both the collection of caught elves and a top-tier gear name.

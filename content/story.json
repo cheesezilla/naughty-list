@@ -60,6 +60,52 @@
         "Hot Cocoa bait draws the rarer elves, so use it on a sleigh run for the best results.",
         "Reach 100 Readiness to launch the sleigh. Launch it twice and Cinderhoof comes out to face you."
       ]
+    },
+    "brine_shelf": {
+      "intro": "When Cinderhoof fell, its brimstone embers melted a shaft through the glacier and opened a hidden sea beneath the Pole. This is its first shelf: half-frozen brine where hexed sea elves skate on slush and the tide turns every twelve hunts.",
+      "hint": [
+        "Drop an Ice-Anchor to hold the tide 5 hunts. Pip always drops one, commons sometimes do. Carry up to 5.",
+        "Low tide: Tidepool Mimic. Rising: Lantern-Jelly Herald. High tide: Rime-Shark Skiff, Pip and Lady Rime-Tide.",
+        "Catch Lady Rime-Tide for the Glacier Rudder Key, the first half of the Tide Seal.",
+        "Craft the Bathysphere Crusher from her Ice-Core and Pip's Frozen Conch."
+      ]
+    },
+    "thermal_vents": {
+      "intro": "Down the shaft, the glacier's heart is a boiling grotto of brass steam-pipes. Scrinch's engineers stoke it to the brink, and every hunt makes the pressure climb. Vent it, ride it, or blow out.",
+      "hint": [
+        "Pressure rises with every hunt. Tap Vent steam to drop it by 25 (then it cools for a few hunts).",
+        "Critical Boil (80+) pays most. Its elves may drop a Cinder-Lure: arm it there to call Baron Slagfrost.",
+        "A miss past 100 is a Blowout: Pressure falls to 20 and the grotto takes gold.",
+        "Catch Baron Slagfrost for the Boiler-Valve Key, the second half of the Tide Seal."
+      ]
+    },
+    "chime_gallery": {
+      "intro": "Above the Carol Loft the tremor shattered the mufflers on Santa's highest bell tower. The Gallery's frozen rafters are full of hexed musicians. Light all four Choir Voices and the Choir has to play a Full Carol.",
+      "hint": [
+        "Strings, Bell and Brass Voices are lit by the three commons. Any rare lights Vocal, or the dark one.",
+        "Each lit Voice pays a bonus. Misses never put a Voice out.",
+        "A Full Carol earns a Throat-Drop (calls Bellows). A Grand Performance earns Lozenges (call Dame Featherfrost).",
+        "Catch Dame Featherfrost for the Chime-Master's Key, the first half of the Carol Seal."
+      ]
+    },
+    "snowlight_playhouse": {
+      "intro": "Santa's frozen theatre, still lit by snowlight. Scrinch's prima donna has taken the stage, and her chorus of hexed elves has taken the seats. Collect verse cards, set your list and perform: clean shows climb the bill.",
+      "hint": [
+        "Elves drop verse cards. Fill the Setlist and perform it: each verse plays a few hunts, then is used up.",
+        "Catches earn Applause and lift you up the bill, for more slots. Each verse played with no escape is flawless.",
+        "Flawless verses earn a Cue Card (calls Mumblesnow) and, as Headliner, an Invitation (calls Diva).",
+        "Catch Diva Glacianne for the Sunken Bell Key, the way down to the Sunken Bell-Vault."
+      ]
+    },
+    "sunken_bell_vault": {
+      "intro": "Centuries ago Santa's Great Polar Bell sank into the flooded heart of the glacier. Anyone who beat Baron Slagfrost or the Carol route's end boss carries a Sunken Bell Key, and the Vault opens to it. Down here you dive.",
+      "hint": [
+        "Dive from any depth you reached. A catch costs 1 air, an escape more, deeper more. Every 5 hunts is a leg, a depth down.",
+        "Pick a node each leg: Reef, Wreck (most loot), Grotto, Air Pocket, Current, or at depth 5 maybe the Admiral's Lair.",
+        "Elves drop Air Modules; spend them at the Landing to grow your air tank (3, 8, 23, then 58). Surface to bank the bag.",
+        "Finish both the Tide and Carol routes for the best dives, 75% salvage kept and a secret depth 6.",
+        "Wreck charts make Gleamtusk's flare. Arm it and pick the Admiral's Lair at depth 5 to challenge him."
+      ]
     }
   },
   "welcome": {

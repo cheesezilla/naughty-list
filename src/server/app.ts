@@ -3,10 +3,10 @@ import fastifyStatic from '@fastify/static';
 import fastifyCookie from '@fastify/cookie';
 import { existsSync } from 'node:fs';
 import { randomInt } from 'node:crypto';
-import type { Content } from '../content/schema.js';
+import type { Content, PowerType } from '../content/schema.js';
 import {
-  addItem, buy, checkAchievements, cheerAction, cheerFill, craft, equip, eventAction, eventChoiceText, forceEvent, gameData, grantKeys, hunt, newPlayer, objectiveAction, rankFor, sell, travel,
-  type ActionResult, type CheerAction, type EventAction, type JournalRow, type PlayerState, type Rng, type Setup,
+  addItem, adminGuildLevel, buy, checkAchievements, cheerAction, cheerFill, craft, equip, eventAction, eventChoiceText, forceEvent, forgeMaster, gameData, grantKeys, guildDonate, guildLevel, guildFocus, guildsOf, guildSwitch, guildTune, hunt, newPlayer, isObjectiveAction, objectiveAction, rankFor, sell, travel,
+  type ActionResult, type CheerAction, type ObjectiveAction, type EventAction, type JournalRow, type PlayerState, type Rng, type Setup,
 } from '../engine/index.js';
 import { Store, type GameEvent, type HistoryFilter, type UserRow } from './db.js';
 import { hashPassword, hashToken, newToken, validPassword, validUsername, verifyPassword } from './auth.js';
@@ -229,6 +229,20 @@ export async function buildApp(opts: AppOptions): Promise<FastifyInstance> {
       return { player: p };
     });
 
+    // A guild's welcome story was closed: remember the guild.
+    game.post('/api/guild-visited', async (req) => {
+      const p = loadPlayer(req.user!.id);
+      const id = str((req.body as Record<string, unknown> | undefined)?.guild);
+      if (content.guilds?.guilds.some((d) => d.id === id)) {
+        const s = guildsOf(p);
+        if (!(s.visited ??= []).includes(id)) {
+          s.visited.push(id);
+          store.savePlayer(req.user!.id, p, now());
+        }
+      }
+      return { player: p };
+    });
+
     // The release notes popup was closed: remember the current version.
     game.post('/api/release-seen', async (req) => {
       const p = loadPlayer(req.user!.id);
@@ -263,6 +277,22 @@ export async function buildApp(opts: AppOptions): Promise<FastifyInstance> {
           : r.entry,
       })),
     }));
+
+    // One hunter's public profile: rank, loadout, location and the guild badge worn. No gold, inventory or progress details.
+    game.get<{ Params: { username: string } }>('/api/hunters/:username', async (req, reply) => {
+      const u = store.userByName(req.params.username);
+      const st = u ? store.player(u.id) : undefined;
+      if (!u || !st) return reply.code(404).send({ error: 'No hunter by that name.' });
+      const g = st.guilds;
+      const guild = g?.open && g.active && content.guilds?.guilds.some((d) => d.id === g.active)
+        ? { id: g.active, level: guildLevel(content, st, g.active) } : null;
+      return {
+        username: u.username, you: u.id === req.user!.id, joinedAt: u.created_at,
+        rank: st.rank, points: st.points, impsOnList: Object.keys(st.catches).length,
+        hunts: st.stats.hunts, caught: st.stats.caught, badges: Object.keys(st.achievements ?? {}).length,
+        location: st.location, setup: st.setup, guild,
+      };
+    });
 
     game.post('/api/account/password', async (req, reply) => {
       const { current, next } = (req.body ?? {}) as Record<string, unknown>;
@@ -355,15 +385,34 @@ export async function buildApp(opts: AppOptions): Promise<FastifyInstance> {
     }));
     game.post('/api/objective', playerAction((p, b) => {
       const action = str(b.action);
-      if (action !== 'start_run' && action !== 'abandon_run' && action !== 'rush_order') return { ok: false, error: 'Unknown action.' };
-      return objectiveAction(content, p, action, rng);
-    }, (_before, after, b) => ({ type: 'objective', location: after.location, action: str(b.action) as 'start_run' | 'abandon_run' | 'rush_order' })));
+      if (!isObjectiveAction(action)) return { ok: false, error: 'Unknown action.' };
+      return objectiveAction(content, p, action as ObjectiveAction, rng);
+    }, (_before, after, b) => {
+      const action = str(b.action);
+      // Planning a setlist (adding or removing a verse) is not worth a journal row; performing or cancelling a show is.
+      if (action.startsWith('slot:') || action.startsWith('unslot:') || action === 'clear_setlist') return null;
+      return { type: 'objective', location: after.location, action: action as 'perform' };
+    }));
     // Cheer Meter: draw (cash in), hold (Overcharge), reroll and pick. Only a pick is logged.
     game.post('/api/cheer', playerAction((p, b) => {
       const action = str(b.action);
       if (!['draw', 'hold', 'reroll', 'pick', 'perk'].includes(action)) return { ok: false, error: 'Unknown Cheer action.' };
       return cheerAction(content, p, action as CheerAction, rng, str(b.boon));
     }, (_before, _after, b) => (str(b.action) === 'pick' ? { type: 'cheer_pick', boon: str(b.boon) } : null)));
+    // Elf Guilds: wear a badge, set the Tinkers' focus bench, donate for XP, tune a trap, forge a master trap.
+    game.post('/api/guild', playerAction((p, b) => {
+      switch (str(b.action)) {
+        case 'switch': return guildSwitch(content, p, str(b.guild), b.focus === undefined ? undefined : (str(b.focus) as PowerType));
+        case 'focus': return guildFocus(content, p, str(b.focus) as PowerType);
+        case 'donate': return guildDonate(content, p, str(b.key));
+        case 'tune': return guildTune(content, p, str(b.trap));
+        case 'forge': return forgeMaster(content, p, str(b.master));
+        default: return { ok: false, error: 'Unknown guild action.' };
+      }
+    }, (before, after, b) => ({
+      type: 'guild', action: str(b.action) as 'switch', guild: str(b.guild) || undefined, bench: str(b.focus) || (str(b.key).startsWith('tinkers:') ? str(b.key).slice(8) : undefined),
+      item: str(b.master) || str(b.trap) || undefined, gold: before.gold - after.gold || undefined,
+    })));
     // Random events: answer the boon card (a, b, decline).
     game.post('/api/event', playerAction((p, b) => {
       const action = str(b.action);
@@ -440,6 +489,13 @@ export async function buildApp(opts: AppOptions): Promise<FastifyInstance> {
           checkAchievements(content, p, now());
           grantKeys(content, p);
           break;
+        case 'guildlevel': {
+          // Sets a guild (or one Tinkers bench, key `tinkers:<type>`) to an exact level, up or down.
+          const r = adminGuildLevel(content, p, str(b.key), Number(b.level));
+          if (!r.ok) return reply.code(400).send({ error: r.error });
+          Object.assign(p, r.player);
+          break;
+        }
         case 'supplies':
           // 200 of every bait and charm, and 50 of every material, to try any setup or recipe.
           for (const i of [...content.items.baits, ...content.items.charms]) addItem(p, i.id, Math.max(0, 200 - (p.inventory[i.id] ?? 0)));

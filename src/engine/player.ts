@@ -1,9 +1,10 @@
-import type { Content } from '../content/schema.js';
+import type { Content, Location } from '../content/schema.js';
 import { gameData, itemOfKind, priceOf, sellValue } from './data.js';
 import type { ObjectiveState } from './objectives.js';
 import { resetCheerOnTravel, type CheerState } from './cheer.js';
 import { applyTrustOnArrival } from './trust.js';
 import type { EventsState } from './events.js';
+import type { GuildState } from './guilds.js';
 
 export interface Setup {
   trap: string;
@@ -50,6 +51,8 @@ export interface PlayerState {
   events?: EventsState;
   /** Santa's trust: points earned in each area, by location id. Missing in older saves. */
   trust?: Record<string, number>;
+  /** Elf Guilds: the badge worn, XP, contracts and trials. Missing in older saves. */
+  guilds?: GuildState;
   /** Admin speed-run settings. Only honoured for admin accounts, and only the admin endpoint sets it. */
   speedRun?: { reward: number; odds: boolean };
 }
@@ -187,9 +190,19 @@ export function equip(content: Content, player: PlayerState, slot: keyof Setup, 
   return { ok: true, player: p };
 }
 
+/** The main boss-key chain: Act I's areas in order. Side areas and the Act II branches (which use `requires`) are off it. */
+export const mainChain = (content: Content): Location[] => content.locations.filter((l) => !l.side && !l.requires);
+
+/** Every key of an Act II area: all the keys named in its `requires` sets. */
+export function requiredKeys(content: Content, loc: Location) {
+  const ids = new Set((loc.requires?.anyOf ?? []).flat());
+  const all = content.locations.map((l) => l.key).filter((k): k is NonNullable<typeof k> => !!k);
+  return all.filter((k) => ids.has(k.id));
+}
+
 /** The key a location needs before it can be unlocked: the one its predecessor's boss drops. */
 export function keyNeeded(content: Content, locationId: string) {
-  const chain = content.locations.filter((l) => !l.side);
+  const chain = mainChain(content);
   const i = chain.findIndex((l) => l.id === locationId);
   return i > 0 ? chain[i - 1]!.key : undefined;
 }
@@ -201,13 +214,19 @@ export function keyNeeded(content: Content, locationId: string) {
 export function grantKeys(content: Content, p: PlayerState): boolean {
   p.keys ??= [];
   let added = false;
-  const chain = content.locations.filter((l) => !l.side);
+  const chain = mainChain(content);
   chain.forEach((l, i) => {
     if (!l.key || p.keys!.includes(l.key.id)) return;
     const boss = l.imps.find((m) => m.tier === 'boss');
     const next = chain[i + 1];
     if ((boss && p.catches[boss.id]) || (next && p.unlocked.includes(next.id))) { p.keys!.push(l.key.id); added = true; }
   });
+  // Act II branches: a key comes with its boss.
+  for (const l of content.locations) {
+    if (!l.requires || !l.key || p.keys.includes(l.key.id)) continue;
+    const boss = l.imps.find((m) => m.tier === 'boss');
+    if (boss && p.catches[boss.id]) { p.keys.push(l.key.id); added = true; }
+  }
   return added;
 }
 
@@ -223,6 +242,13 @@ export function travel(content: Content, player: PlayerState, locationId: string
     }
     const before = loc.after ? data.locations.get(loc.after) : undefined;
     if (before && !p.unlocked.includes(before.id)) return fail(`${loc.name} opens once you have unlocked the ${before.name}.`);
+    if (loc.requires) {
+      const ok = loc.requires.anyOf.some((set) => set.every((k) => (p.keys ?? []).includes(k)));
+      if (!ok) {
+        const names = loc.requires.anyOf.map((set) => set.map((k) => requiredKeys(content, loc).find((x) => x.id === k)?.name ?? k).join(' and '));
+        return fail(`${loc.name} needs ${names.length > 1 ? 'either ' : ''}${names.join(', or ')}. Catch the local bosses to get ${names.length > 1 ? 'them' : 'it'}.`);
+      }
+    }
     const key = keyNeeded(content, locationId);
     if (key && !(p.keys ?? []).includes(key.id)) return fail(`${loc.name} needs the ${key.name}. Catch the local boss to get it.`);
     if (p.gold < loc.unlockCost) return fail(`Unlocking ${loc.name} costs ${loc.unlockCost} gold.`);

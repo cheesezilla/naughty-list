@@ -45,7 +45,7 @@ describe('server', () => {
     const h = await get('/api/health');
     expect(h.json()).toEqual({ ok: true, version: 'test' });
     expect(h.headers['x-app-version']).toBe('test');
-    expect((await get('/api/content')).json().locations).toHaveLength(5);
+    expect((await get('/api/content')).json().locations).toHaveLength(10);
     expect((await get('/api/setup-status')).json()).toEqual({ needsAdmin: true, signupsOpen: true });
   });
 
@@ -168,6 +168,21 @@ describe('server', () => {
     ]);
     // a common catch is not news
     expect(r.feed).toEqual([]);
+  });
+
+  it('shows another hunter\'s public profile with loadout, location and guild, and nothing private', async () => {
+    const admin = await signupAdmin();
+    await post('/api/hunt', {}, admin);
+    const sam = cookieOf(await post('/api/auth/signup', { username: 'sam', password: 'snowball99' }));
+    const r = await get('/api/hunters/eddy', sam);
+    expect(r.statusCode).toBe(200);
+    const p = r.json();
+    expect(p).toMatchObject({ username: 'eddy', you: false, rank: 1, points: 27, impsOnList: 1, guild: null });
+    expect(p.setup).toHaveProperty('trap');
+    expect(typeof p.location).toBe('string');
+    for (const k of ['gold', 'inventory', 'catches', 'password_hash']) expect(p).not.toHaveProperty(k);
+    expect((await get('/api/hunters/nobody', sam)).statusCode).toBe(404);
+    expect((await get('/api/hunters/eddy')).statusCode).toBe(401);
   });
 
   it('keeps the speed-run tools admin-only and applies boosts only to the admin', async () => {
@@ -354,7 +369,7 @@ describe('economy reset', () => {
 
   it('caps gold and points once, never lowers rank, and leaves everything else alone', () => {
     const s = new Store(':memory:');
-    const rich = make(s, 'rich', 5, 900_000, 5_000_000);
+    const rich = make(s, 'rich', 5, 900_000, 40_000_000);
     const mid = make(s, 'mid', 3, 100, 13_000);
     const four = make(s, 'four', 4, 99_999, 200_000);
     s.addFeedback(rich, 'rich', 'keep me', 2);
@@ -362,7 +377,7 @@ describe('economy reset', () => {
     expect(s.applyEconomyReset(reset, content.ranks)).toEqual({ capped: 2 });
     const after = s.player(rich)!;
     expect(after.gold).toBe(reset.goldByRank[3]);
-    expect(after.points).toBe(217000);
+    expect(after.points).toBe(217000 + Math.floor(reset.pointsGapShare * (content.ranks[5]!.points - 217000)));
     expect({ ...after, gold: 0, points: 0 }).toEqual({ ...before, gold: 0, points: 0 });
     expect(rankFor(content, after.points)).toBe(5);
     expect(s.player(mid)).toMatchObject({ gold: 100, points: 13_000 });
@@ -544,5 +559,20 @@ describe('session cookie name', () => {
     store = new Store(':memory:');
     app = await buildApp({ content, store, version: 'test', now: () => clock, rng: () => 0, cookieName: 'nl_session_test' });
     expect(await signup()).toMatch(/^nl_session_test=/);
+  });
+  it('guild actions: closed until the first boss, then switch with a cooldown and log the event', async () => {
+    const cookie = await signupAdmin();
+    const closed = await post('/api/guild', { action: 'switch', guild: 'curio' }, cookie);
+    expect(closed.statusCode).toBe(400);
+    const me = (await get('/api/me', cookie)).json().player as PlayerState;
+    me.guilds = { open: true, active: null, xp: {}, donated: {}, contracts: {}, cbase: {}, done: [], trials: [], tuned: [] };
+    store.savePlayer(1, me, clock);
+    const ok = await post('/api/guild', { action: 'switch', guild: 'curio' }, cookie);
+    expect(ok.statusCode).toBe(200);
+    expect(ok.json().player.guilds.active).toBe('curio');
+    expect(ok.json().log).toMatchObject({ kind: 'event', entry: { type: 'guild', action: 'switch', guild: 'curio' } });
+    const again = await post('/api/guild', { action: 'switch', guild: 'lantern' }, cookie);
+    expect(again.statusCode).toBe(400);
+    expect(again.json().error).toMatch(/25 hunts/);
   });
 });

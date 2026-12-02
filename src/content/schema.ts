@@ -56,11 +56,62 @@ export const Imp = z.object({
   jackpot: z.boolean().optional(),
   baitWeights: z.record(id, z.number().nonnegative()).optional(),
   effectiveness: z.partialRecord(PowerType, z.number().nonnegative()).optional(),
-  loot: z.array(z.object({ item: id, chance, amount: z.number().int().positive().optional() })).optional(),
+  /** `phases`: the drop only rolls while the area's loop is in one of these phases (Thermal Vents' Critical Boil lure). */
+  loot: z.array(z.object({ item: id, chance, amount: z.number().int().positive().optional(), phases: z.array(id).optional() })).optional(),
+  /** Only met while the area's own loop is in one of these phases (a tide, a pressure band, a pipe...). Missing: always. */
+  phases: z.array(id).optional(),
+  /** Choir Gallery: the Voice this elf lights when caught (`any` lights Vocal, or whichever Voice is still dark). */
+  lights: z.enum(['strings', 'bell', 'brass', 'vocal', 'any']).optional(),
+  /** Extras a catch pays: Cheer pips, Santa's trust, and progress on the area's own loop (Full Carols, Harmony Notes, Vault Lock). */
+  bonus: z.object({ pips: z.number().int().positive().optional(), trust: z.number().int().positive().optional(), progress: z.number().int().positive().optional() }).optional(),
   /** Replaces this imp's tier pillage rule, for example the bait thieves. */
   pillage: PillageRule.optional(),
   flavour: ImpFlavour.optional(),
 });
+
+/** What a phase of an area's own loop changes while it is active. Everything is optional; multipliers default to 1, additions to 0. */
+export const Fx = z.object({
+  /** Multiplies the elf's power (harder or easier catches). */
+  impPower: z.number().positive().optional(),
+  gold: z.number().positive().optional(), points: z.number().positive().optional(),
+  /** Multiplies the rare, mini boss and boss encounter weights. */
+  rare: z.number().positive().optional(),
+  /** Added to the setup's Allure rating after the cap. */
+  allure: z.number().optional(),
+  luck: z.number().positive().optional(), power: z.number().positive().optional(),
+  /** Multiplies loot chances and amounts. */
+  loot: z.number().positive().optional(),
+  /** Extra Santa's trust points per catch. */
+  trust: z.number().int().nonnegative().optional(),
+  noPillage: z.boolean().optional(),
+  /** `power` and `luck` only count for a trap of this type. */
+  onlyType: PowerType.optional(),
+  /** Short text for the panel. */
+  text: z.string().optional(),
+}).strict();
+export type Fx = z.infer<typeof Fx>;
+/** What a route does to a dive. */
+const Attunement = z.object({
+  /** Air at the start of a dive. */
+  air: z.number().int().positive(),
+  /** Air an escape costs (a catch costs 1). */
+  missAir: z.number().int().positive(),
+  /** Air a Current costs, and the air an Air Pocket gives. */
+  currentCost: z.number().int().nonnegative(), pocketAir: z.number().int().positive(),
+  /** Rare weight multiplier in a Grotto. */
+  grottoRare: z.number().positive(),
+  /** Legs ahead the diver can see (0: only the legs on offer now). */
+  scout: z.number().int().nonnegative(),
+  /** Share of the unbanked salvage kept when the air runs out. */
+  keep: chance,
+  maxDepth: z.number().int().positive(),
+  /** Extra fx for traps of a type (`onlyType`) or for everything. */
+  fx: z.array(Fx),
+  text: z.string(),
+});
+
+const fxMap = z.record(id, Fx);
+const bossPair = { miniboss: id, boss: id };
 
 /** A location's own loop. Counted in hunts, never in time. */
 export const Objective = z.discriminatedUnion('type', [
@@ -107,6 +158,108 @@ export const Objective = z.discriminatedUnion('type', [
     miniboss: id,
     boss: id,
   }),
+  /** Brine Shelf: a 12-hunt tide that ebbs, rises and floods; an Ice-Anchor holds it for a few hunts. */
+  z.object({
+    type: z.literal('tidal_cycle'),
+    /** Phases in order; each lasts until the next `from` (hunt number in the cycle, from 0). */
+    phases: z.array(z.object({ id, name: z.string(), from: z.number().int().nonnegative() })).min(2),
+    length: z.number().int().positive(),
+    anchorItem: id, anchorHunts: z.number().int().positive(),
+    /** Cheer pips when the tide turns. */
+    shiftPips: z.number().int().nonnegative(),
+    fx: fxMap, ...bossPair,
+  }),
+  /** Thermal Vents: Pressure climbs with every hunt; vent it to stay in a band, and a miss past 100 blows out. */
+  z.object({
+    type: z.literal('pressure_boiler'),
+    bands: z.array(z.object({ id, name: z.string(), from: z.number().int().nonnegative() })).min(2),
+    rise: z.object({ catch: z.number().nonnegative(), escape: z.number().nonnegative() }),
+    vent: z.object({ amount: z.number().int().positive(), cooldown: z.number().int().nonnegative() }),
+    /** A miss that would pass 100: Pressure falls to `reset` and the escaped elf takes `goldCap` x its gold (never below the gold floor). */
+    blowout: z.object({ reset: z.number().int().nonnegative(), goldCap: z.number().nonnegative() }),
+    fx: fxMap, ...bossPair,
+  }),
+  /** Chime Gallery: four Choir Voices light as elves are caught; a Full Carol pays a gift, and enough Full Carols (a Grand Performance) pay the bait that draws the boss. Misses never undo a Voice. */
+  z.object({
+    type: z.literal('choir_board'),
+    /** Voices lit that open the Finale phase. */
+    finaleAt: z.number().int().positive(),
+    fx: fxMap,
+    gift: z.object({ gold: z.number().int().nonnegative(), trust: z.number().int().nonnegative(), item: id, amount: z.number().int().positive() }),
+    /** Full Carols per Grand Performance, and what it pays (the top bait that draws the boss). */
+    grandAfter: z.number().int().positive(),
+    grand: z.object({ item: id, amount: z.number().int().positive() }),
+    ...bossPair,
+  }),
+  /**
+   * Snowlight Playhouse: commons and rares drop verse cards (materials). Before a show the player fills the Setlist (as many slots as the
+   * billing allows) and performs it: the verses play in order, a few hunts each, and are used up. A catch earns Applause, which raises the
+   * billing. An escape cuts the verse short and spoils the show. A clean show pays a Prompter's Cue Card (draws only the mini boss); a clean
+   * show at the top billing also pays a Royal Command Invitation (draws only the boss).
+   */
+  z.object({
+    type: z.literal('setlist'),
+    /** Billings in order; each is reached at `from` Applause and allows `slots` verses in a setlist. */
+    billings: z.array(z.object({ id, name: z.string(), from: z.number().int().nonnegative(), slots: z.number().int().positive() })).min(2),
+    /** Verse cards. `id` is the card's item id (also its key in `fx`). A verse lasts `hunts` hunts. */
+    verses: z.array(z.object({
+      id, name: z.string(), hunts: z.number().int().positive(),
+      /** `overture`: the next verse lasts twice as long. `round`: plays the previous verse again. `encore`: plays the whole show again once, if nothing has escaped. */
+      kind: z.enum(['overture', 'round', 'encore']).optional(),
+      /** Power added for every hunt into the verse (a fraction, stacking). */
+      crescendo: z.number().positive().optional(),
+    })).min(1),
+    /** Applause a catch earns, by tier. */
+    applause: z.partialRecord(ImpTier, z.number().int().nonnegative()),
+    /** Keys are billing ids and verse ids. */
+    fx: fxMap,
+    /** The lures a clean show pays: the Cue Card (any billing) and the Invitation (top billing). */
+    cue: id, invite: id,
+    /** A show must earn at least this much Applause to pay lures (so a one-verse show pays nothing). */
+    cueApplause: z.number().int().nonnegative(),
+    /** Flawless verses (played to the end with no escape) a show needs for the Cue Card, and for the Invitation at the top billing. */
+    cueFlawless: z.number().int().positive(), inviteFlawless: z.number().int().positive(),
+    ...bossPair,
+  }),
+  /**
+   * Sunken Bell-Vault: dives. A dive has air (one per hunt) and runs in legs; before each leg the player picks a node. Salvage found on
+   * a dive is only safe once the diver surfaces. Depths unlock for good by reaching them. The route finished (Tide, Carol or both)
+   * sets the Dive Attunement. The bosses come to their own lures, crafted from what the dives bring up.
+   */
+  z.object({
+    type: z.literal('dive'),
+    /** Hunts in a leg. */
+    legHunts: z.number().int().positive(),
+    /** Air-tank levels: the diver starts with this share of the route's air; reaching a level costs this many Air Modules (the first level is free). */
+    tank: z.array(z.object({ modules: z.number().int().nonnegative(), share: z.number().positive().max(1) })).min(1),
+    /** Air Modules drop from caught elves on a dive: a chance per depth (index 0 is depth 1) times a tier multiplier. Loot boosts (Wreck, Bell Chamber, charms) apply. */
+    modules: z.object({ item: id, chance: z.array(chance).min(1), tierMult: z.record(z.string(), z.number().positive()) }),
+    /** Extra air an escape costs at each depth (index 0 is depth 1). */
+    missDepth: z.array(z.number().int().nonnegative()).min(1),
+    /** Deepest depth without the secret one (attunement `both` raises it). */
+    maxDepth: z.number().int().positive(),
+    /** Nodes offered before each leg. */
+    offers: z.number().int().min(2),
+    /** Hunts at the Landing before the next dive (decompression), after a surfacing and after a blackout. */
+    rest: z.object({ surface: z.number().int().nonnegative(), blackout: z.number().int().nonnegative() }),
+    nodes: z.array(z.object({
+      id, name: z.string(), text: z.string(), weight: z.number().positive(),
+      /** Shallowest depth the node is offered at. */
+      from: z.number().int().positive(),
+      /** Deepest depth the node is offered at (none: every depth from `from`). */
+      to: z.number().int().positive().optional(),
+      /** Only offered to a diver with this attunement. */
+      needs: z.enum(['both']).optional(),
+    })).min(2),
+    /** Finds a Charted Wreck pays at the end of its leg: the one the diver holds least of among those at its depth or shallower. A wreck offer is charted with probability `chartChance` once a find is available. */
+    charts: z.array(z.object({ depth: z.number().int().positive(), item: id, amount: z.number().int().positive() })),
+    chartChance: chance,
+    /** Boss ids that finish each route; the first catch of any of them sets the attunement. Ids missing from the content are ignored. */
+    routes: z.object({ tide: z.array(id).min(1), carol: z.array(id).min(1) }),
+    attune: z.object({ tide: Attunement, carol: Attunement, both: Attunement }),
+    /** `landing`, `diving`, `drift` (no node chosen), a node id and `d1`..`d6` (depth). */
+    fx: fxMap, ...bossPair,
+  }),
 ]);
 
 export const Location = z.object({
@@ -119,6 +272,10 @@ export const Location = z.object({
   side: z.boolean().optional(),
   /** Another location that must be unlocked first (side areas). */
   after: id.optional(),
+  /** Act II: replaces the boss-key chain. The player needs every key of at least one of these sets (a Seal is a set of keys). */
+  requires: z.object({ anyOf: z.array(z.array(id).min(1)).min(1) }).optional(),
+  /** Which branch of the Rank 5 fork the area is on (shown on the travel map). */
+  branch: z.enum(['tide', 'carol', 'vault']).optional(),
   /** Power types recommended here, shown on the location banner. */
   homeTypes: z.array(PowerType).default([]),
   /** `farm` areas are where gold is earned (cheap bait); `sink` areas are where it is spent to push a boss or progress. Every area has both a farm segment (cheap bait) and a push segment (pricey bait). */
@@ -137,6 +294,10 @@ export const Trap = z.object({
   allure: z.number().optional(), rank: z.number().int().positive(), price,
   /** Earned now, usable in a later release: its stats show as ??? and it cannot be equipped yet. Power and luck stay 0 so nothing leaks. */
   sealed: z.boolean().optional(),
+  /** Chance a catch keeps its bait (the Sleigh-Bell Carillon). */
+  keepBait: chance.optional(),
+  /** Multiplies the Pressure an escape adds at the Thermal Vents (the Boilerheart Geyser). */
+  escapePressure: z.number().nonnegative().optional(),
   flavour: Flavour.optional(),
 });
 export const Base = z.object({
@@ -154,6 +315,9 @@ export const Bait = z.object({
   rareMultiplier: z.number().positive().optional(), rank: z.number().int().positive(), price,
   /** The bait's job in the farm-then-push loop: `floor` is the free fallback, `farm` the cheap bait that earns gold, `push` the pricey bait that raises rare, mini boss and boss odds. */
   role: z.enum(['floor', 'farm', 'push']).optional(),
+  /** A boss lure: earned by hunting, never sold. It draws only the elves whose `baitWeights` name it. If none of them can come
+   * right now (Slagfrost outside Critical Boil), the lure is used up and the catch fails, like a wrong bait. */
+  lure: z.boolean().optional(),
   flavour: Flavour.optional(),
 });
 export const Charm = z.object({
@@ -161,10 +325,17 @@ export const Charm = z.object({
   power: z.number().optional(), powerBonus: z.number().optional(), luck: z.number().optional(), allure: z.number().optional(),
   /** Cheer charm: extra meter pips on every catch (`all`), on rare-or-better catches (`rare`), and pips an escape costs less (`escape`). At most +1 pip a catch. */
   cheer: z.object({ all: z.number().int().min(0).max(1).optional(), rare: z.number().int().min(0).max(1).optional(), escape: z.number().int().min(0).optional() }).optional(),
+  /** Extra power (a fraction) when the trap's power type is one of `types`. */
+  affinity: z.object({ types: z.array(PowerType).min(1), powerBonus: z.number().positive() }).optional(),
   rank: z.number().int().positive(), price,
   flavour: Flavour.optional(),
 });
-export const Material = z.object({ id, name: z.string(), sellPrice: z.number().int().nonnegative(), flavour: Flavour.optional() });
+export const Material = z.object({
+  id, name: z.string(), sellPrice: z.number().int().nonnegative(),
+  /** Most a player can carry; drops past it are lost (the Ice-Anchor). */
+  carryCap: z.number().int().positive().optional(),
+  flavour: Flavour.optional(),
+});
 
 export const Items = z.object({
   traps: z.array(Trap), bases: z.array(Base), baits: z.array(Bait), charms: z.array(Charm), materials: z.array(Material),
@@ -377,6 +548,56 @@ export const Release = z.object({
   sections: z.array(z.object({ heading: z.string().min(1).max(60), items: z.array(z.string().min(1).max(300)).min(1).max(10) })).min(1).max(8),
 });
 
+/** content/guilds.json: the five Elf Guilds, their contracts and trials, and the Tinkers' benches and master traps. */
+const GuildRule = z.discriminatedUnion('type', [
+  /** Catch elves in the contract's area; filters narrow which catches count. */
+  z.object({ type: z.literal('catch'), n: z.number().int().positive(), imp: z.string().optional(), tier: ImpTier.optional(), trapType: PowerType.optional(), push: z.boolean().optional(), noCharm: z.boolean().optional(), boon: z.boolean().optional() }),
+  z.object({ type: z.literal('gold'), n: z.number().int().positive() }),
+  z.object({ type: z.literal('loot'), item: z.string(), n: z.number().int().positive() }),
+  z.object({ type: z.literal('trust_up') }),
+  z.object({ type: z.literal('boons'), n: z.number().int().positive() }),
+  z.object({ type: z.literal('hold_gold'), n: z.number().int().positive() }),
+  z.object({ type: z.literal('portraits') }),
+  z.object({ type: z.literal('craft_all_traps') }),
+  z.object({ type: z.literal('trust_areas'), level: z.number().int().positive(), n: z.number().int().positive() }),
+  z.object({ type: z.literal('catch_with'), imp: z.string(), trapType: PowerType, n: z.number().int().positive() }),
+  /** A lifetime counter: a player stat or a tally key. */
+  z.object({ type: z.literal('stat'), stat: z.string(), n: z.number().int().positive() }),
+]);
+export const GuildsFile = z.object({
+  /** The imp whose first catch opens the guilds. */
+  opensOn: z.string(),
+  /** XP for each level, level 1 first. */
+  xpTable: z.array(z.number().int().positive()).min(1),
+  /** Hunts before a guild posts its next contract in an area, after one is finished. */
+  contractCooldown: z.number().int().positive(),
+  /** Hunts before a guild posts its next trial. */
+  trialCooldown: z.number().int().positive(),
+  /** Hunts between guild switches (and between bench focus changes). */
+  switchCooldown: z.number().int().nonnegative(),
+  xp: z.object({ catch: z.number(), freedBoss: z.number(), fitMult: z.number(), secondBench: z.number() }),
+  /** Donations: at most `maxShare` of a guild's XP can be bought, in chunks of `chunk` XP at `pricePerXp` gold by the highest area reached. */
+  donate: z.object({ maxShare: z.number(), chunk: z.number().int().positive(), pricePerXp: z.record(z.string(), z.number()) }),
+  tuneShare: z.number(), tuneBonus: z.number(),
+  /** The part a Curio Society shard is, by location. */
+  shards: z.record(z.string(), z.string()),
+  guilds: z.array(z.object({
+    id: z.string(), name: z.string(), short: z.string(), build: z.string(), blurb: z.string(), tagline: z.string(), story: z.string(), why: z.string(), fit: z.string(), perLevel: z.string(),
+    perks: z.array(z.object({ level: z.number().int().positive(), name: z.string(), text: z.string(), locked: z.string().optional() })),
+  })).length(5),
+  benches: z.array(z.object({ type: PowerType, name: z.string(), sig: z.string(), sigText: z.string(), locked: z.string().optional() })),
+  mastery: z.array(z.object({ level: z.number().int().nonnegative(), text: z.string() })),
+  /** Every trap has a master variant: its own name, much higher stats, forged at the bench from the trap itself plus gold and parts. */
+  masters: z.array(z.object({
+    of: z.string(), id: z.string(), name: z.string(), type: PowerType, level: z.number().int().positive(),
+    power: z.number().positive(), gold: z.number().int().nonnegative(), parts: z.record(z.string(), z.number().int().positive()),
+  })),
+  contracts: z.array(z.object({ id: z.string(), guild: z.string(), location: z.string(), name: z.string(), xp: z.number().int().positive(), rule: GuildRule, bench: PowerType.optional() })),
+  trials: z.array(z.object({ id: z.string(), guild: z.string(), name: z.string(), title: z.string(), xp: z.number().int().positive(), rule: GuildRule, bench: PowerType.optional(), text: z.string().optional(), repeat: z.boolean().optional() })),
+});
+export type GuildsFile = z.infer<typeof GuildsFile>;
+export type GuildRule = z.infer<typeof GuildRule>;
+
 export const Content = z.object({
   constants: Constants,
   story: Story.optional(),
@@ -388,6 +609,7 @@ export const Content = z.object({
   achievements: z.array(Achievement).default([]),
   boons: z.array(Boon).default([]),
   events: EventsFile.default({ boons: [], grandGifts: [] }),
+  guilds: GuildsFile.optional(),
 });
 
 export type PowerType = z.infer<typeof PowerType>;

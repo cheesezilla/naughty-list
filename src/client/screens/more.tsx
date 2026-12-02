@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { keyNeeded, type GameEvent, type JournalEntry, type JournalRow, type PlayerState } from '../../engine/index.js';
+import { benchKey, keyNeeded, levelFor, type GameEvent, type JournalEntry, type JournalRow, type PlayerState } from '../../engine/index.js';
 import { api } from '../api.js';
 import { useGame } from '../game.js';
 import { Art, artEntry, Icon } from '../lib/art.js';
@@ -8,6 +8,8 @@ import { setPref, usePrefs } from '../lib/prefs.js';
 import { go } from '../lib/route.js';
 import { BackRow, Loading, MainScreen, RankProgress, Tabs, Toggle, useAsync } from '../ui.js';
 import { ImpThumb, StoryCard } from './log.js';
+import { ItemThumb } from './gear.js';
+import { GuildBadge, GuildPill } from './guilds.js';
 import { AchievementsTab, ReleaseNotes } from './achievements.js';
 import { BadgeMedal, TypeMedal } from '../lib/medal.js';
 
@@ -77,6 +79,12 @@ export function TravelScreen() {
           const missingKey = !open && needKey && !(player.keys ?? []).includes(needKey.id) ? needKey : undefined;
           const afterLoc = l.after ? content.locations.find((x) => x.id === l.after) : undefined;
           const needAfter = !open && afterLoc && !player.unlocked.includes(afterLoc.id) ? afterLoc : undefined;
+          // Act II: a branch area needs its key sets (a Seal is the set of both keys of a branch).
+          const keyName = (id: string) => content.locations.find((x) => x.key?.id === id)?.key?.name ?? id;
+          const seals = l.requires && l.requires.anyOf.length > 1 ? l.requires.anyOf.map((set, i) => ({ label: i === 0 ? 'Tide Seal' : 'Carol Seal', ok: set.every((k) => (player.keys ?? []).includes(k)), set })) : [];
+          const reqOk = !l.requires || l.requires.anyOf.some((set) => set.every((k) => (player.keys ?? []).includes(k)));
+          const missingReq = !open && !reqOk;
+          const baitsOwned = l.baits ? l.baits.reduce((n, id) => n + (player.inventory[id] ?? 0), 0) : 0;
           const bossName = needKey ? content.locations.find((x) => x.key?.id === needKey.id)?.imps.find((m) => m.tier === 'boss')?.name : undefined;
           return (
             <div class={`card loc-card ${here ? 'here' : ''} ${l.rank > player.rank ? 'locked' : ''}`}>
@@ -90,12 +98,18 @@ export function TravelScreen() {
                 {needAfter && <small>Opens once you have unlocked the {needAfter.name}.</small>}
                 {!open && l.rank > player.rank && <small><b>Needs rank {rankName}</b> ({num((content.ranks[l.rank - 1]?.points ?? 0) - player.points)} more points).{needKey && !missingKey ? ` You already have the ${needKey.name}.` : ''}</small>}
                 {needKey && <small>{missingKey ? `Needs the ${needKey.name}: catch ${bossName} to get it.` : `${needKey.name} found.`}</small>}
+                {l.branch && <small><b>{l.branch === 'tide' ? 'Under-Ice (Tide branch)' : l.branch === 'carol' ? 'Frost-Chime Gallery (Carol branch)' : 'The Sunken Bell-Vault (both branches meet)'}</b></small>}
+                {seals.length > 0 && <small>{seals.map((x) => `${x.label} ${x.ok ? '✓' : '✗'}`).join(' · ')}: unlock with either Seal.</small>}
+                {l.requires && seals.length === 0 && !open && <small>{reqOk ? 'The Glacier Crest is yours.' : `Needs the ${keyName(l.requires.anyOf[0]![0]!)}: catch Cinderhoof to get it.`}</small>}
+                {l.requires && seals.length > 0 && !open && !reqOk && <small>A Seal is both boss keys of a branch: {l.requires.anyOf.map((set) => set.map(keyName).join(' + ')).join(', or ')}.</small>}
+                {l.baits && l.id !== 'cookie_pantry' && <small>You own {num(baitsOwned)} of this area's bait.</small>}
                 {l.baits && <small>Bait that works here: <b>{l.baits.map((id) => data.items.get(id)?.name ?? id).join(', ')}</b>. Any other bait always fails.</small>}
                 <span class="weak-row"><small>Best traps</small>{l.homeTypes.map((t) => <TypeMedal type={t} size={22} />)}</span>
               </div>
               {here ? <span class="pill gold">You are here</span>
                 : l.rank > player.rank ? <span class="small muted">Needs {rankName}</span>
                 : missingKey ? <span class="small muted">Needs key</span>
+                : missingReq ? <span class="small muted">Needs {seals.length ? 'a Seal' : 'the Crest'}</span>
                 : needAfter ? <span class="small muted">Needs {needAfter.name}</span>
                 : <button class="primary-btn" disabled={!open && player.gold < l.unlockCost}
                     onClick={async () => {
@@ -122,6 +136,80 @@ interface Hunters {
   players: { username: string; rank: number; points: number; impsOnList: number; you: boolean }[];
   feed: ({ id: number; at: number; username: string } & ({ kind: 'hunt'; entry: JournalEntry } | { kind: 'event'; entry: GameEvent }))[];
 }
+interface HunterProfile {
+  username: string; you: boolean; joinedAt: number; rank: number; points: number; impsOnList: number; hunts: number; caught: number; badges: number;
+  location: string; setup: { trap: string; base: string; bait: string | null; charm: string | null };
+  guild: { id: string; level: number } | null;
+}
+
+/** Another hunter's public profile: rank, guild badge worn, trap loadout and where they are hunting. No gold or inventory. */
+export function HunterProfileScreen({ name }: { name: string }) {
+  const { content, data } = useGame();
+  const r = useAsync(() => api<HunterProfile>('GET', `/api/hunters/${encodeURIComponent(name)}`), [name]);
+  const h = r.data;
+  const rank = h ? content.ranks[h.rank - 1] : undefined;
+  const guild = h?.guild ? content.guilds?.guilds.find((g) => g.id === h.guild!.id) : undefined;
+  const loc = h ? data.locations.get(h.location) : undefined;
+  const tile = (value: string, label: string) => <div class="tile"><b>{value}</b><span>{label}</span></div>;
+  const slot = (label: string, id: string | null) => {
+    const item = id ? data.items.get(id) : undefined;
+    return (
+      <div class="loadout-slot">
+        {item ? <ItemThumb item={item} class="thumb" /> : <span class="thumb empty" aria-hidden="true" />}
+        <span><small>{label}</small><br /><b>{item?.name ?? 'None'}</b></span>
+      </div>
+    );
+  };
+  return (
+    <MainScreen tab="more">
+      <BackRow to="more/hunters" title={name} sub={h ? `Hunter since ${date(h.joinedAt)}` : undefined} />
+      <div class="pad stack">
+        {!h && !r.error && <Loading />}
+        {r.error && <p class="error">{r.error}</p>}
+        {h && (
+          <>
+            <section class="rank-hero" aria-label="Rank">
+              <Art slot="ranks" id={`rank_${h.rank}`} alt={`Rank ${h.rank}: ${rank?.name}`} class="rank-hero-art" />
+              <div class="rank-hero-info">
+                <b class="rank-hero-name">{h.username}{h.you && ' (you)'}</b>
+                <span class="rank-hero-rank">{rank?.name}</span>
+                <span class="rank-hero-pts">{num(h.points)} points</span>
+              </div>
+            </section>
+            <div class="card guild-card">
+              <small class="muted">Guild badge worn</small>
+              {guild && h.guild ? (
+                <div class="guild-head">
+                  <GuildBadge id={guild.id} />
+                  <span><b>{guild.name}</b><br /><small class="muted">{guild.build}</small></span>
+                  <span class="pill gold">Lv {h.guild.level}</span>
+                </div>
+              ) : <p class="muted">No guild badge yet.</p>}
+            </div>
+            <div class="card">
+              <small class="muted">Currently hunting in</small>
+              <p><b>{loc?.name ?? h.location}</b></p>
+            </div>
+            <h2 class="list-head">Trap loadout</h2>
+            <div class="card loadout">
+              {slot('Trap', h.setup.trap)}
+              {slot('Bait', h.setup.bait)}
+              {slot('Base', h.setup.base)}
+              {slot('Charm', h.setup.charm)}
+            </div>
+            <div class="tiles">
+              {tile(num(h.hunts), 'Hunts')}
+              {tile(num(h.caught), 'Catches')}
+              {tile(`${h.impsOnList}`, 'Elves on list')}
+              {tile(num(h.badges), 'Badges')}
+            </div>
+          </>
+        )}
+      </div>
+    </MainScreen>
+  );
+}
+
 export function HuntersScreen() {
   const { content, data } = useGame();
   const prefs = usePrefs();
@@ -138,10 +226,13 @@ export function HuntersScreen() {
         <ol class="leaderboard">
           {players.map((p, i) => (
             <li class={p.you ? 'you' : ''}>
-              <span class="place">{i + 1}</span>
-              <Art slot="ranks" id={`rank_${p.rank}`} class="thumb small" />
-              <span class="lb-name"><b>{p.username}{p.you && ' (you)'}</b><small>{content.ranks[p.rank - 1]?.name}</small></span>
-              <b class="lb-score">{by === 'points' ? num(p.points) : `${p.impsOnList} elves`}</b>
+              <button class="lb-open" onClick={() => go(`more/hunter/${encodeURIComponent(p.username)}`)} aria-label={`Open ${p.username}'s profile`}>
+                <span class="place">{i + 1}</span>
+                <Art slot="ranks" id={`rank_${p.rank}`} class="thumb small" />
+                <span class="lb-name"><b>{p.username}{p.you && ' (you)'}</b><small>{content.ranks[p.rank - 1]?.name}</small></span>
+                <b class="lb-score">{by === 'points' ? num(p.points) : `${p.impsOnList} elves`}</b>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
             </li>
           ))}
         </ol>
@@ -216,6 +307,7 @@ function RankHero() {
         <span class="rank-hero-pts">{num(player.points)} points</span>
       </div>
       <span class="rank-hero-next">{next ? `${num(next.points - player.points)} more points to ${next.name}` : 'Top rank for now'}</span>
+      <GuildPill />
       <RankProgress />
     </section>
   );
@@ -293,7 +385,7 @@ const HOWTO: { id: string; title: string; text: string }[] = [
   { id: 'power', title: 'Power', text: "Your trap, base and charm add up to your power. The higher it is compared with the elf's power, the better your catch chance." },
   { id: 'luck', title: 'Luck', text: 'Luck adds a bonus that ignores weakness and resistance. It is strongest against common elves and weakest against bosses, so build luck to catch the small fry quickly and power to catch bosses. Charms are the easiest way to get more.' },
   { id: 'trap_types', title: 'Trap types', text: "Clockwork, Starlight and Frost, plus Carol, made in the Carol Loft, and Tide, a water type from the Reindeer Stables. Some elves are weak to a type (×1.5 power) and some resist it (×0.5) or are immune. Each room's elves mostly share one weakness: Starlight in the Wrapping Room, Clockwork in the Toy Workshop, Frost in the Reindeer Stables. An elf's file and rumour hint at it." },
-  { id: 'loot', title: "Loot and Santa's Workshop", text: "Rare elves and bosses drop materials. Craft them in Santa's Workshop into gear and bait you can't buy." },
+  { id: 'loot', title: 'Loot and HQ', text: "Rare elves and bosses drop materials. Craft them at HQ into gear and bait you can't buy." },
   { id: 'pillage', title: 'Pillage', text: 'An elf that escapes may pillage you, taking gold, bait or points. Bosses do it most and take the most; ordinary elves only rarely. A pillage never takes your gold below 100 or costs you a rank.' },
   { id: 'ranks', title: 'Ranks', text: 'Catches earn points. New ranks open new rooms of the lair and new gear in the Elf Emporium.' },
 ];
@@ -363,6 +455,31 @@ export function SettingsScreen() {
 
 interface AdminPlayer { username: string; isAdmin: boolean; rank: number; points: number; hunts: number; lastActive: number }
 interface Restart { id: number; username: string; at: number; summary: { gold: number; points: number; rank: number; hunts: number; caught: number; impsOnList: number } }
+/** Admin: set a guild (or a Tinkers bench) to an exact level. */
+function GuildLevelRow({ run }: { run: (body: object, msg: string) => Promise<void> }) {
+  const { content, player } = useGame();
+  const g = content.guilds!;
+  const keys = [
+    ...g.guilds.filter((x) => x.id !== 'tinkers').map((x) => ({ key: x.id, name: x.short })),
+    ...g.benches.filter((b) => !b.locked).map((b) => ({ key: benchKey(b.type), name: `Tinkers: ${b.name}` })),
+  ];
+  const [key, setKey] = useState(keys[0]!.key);
+  const level = levelFor(content, player.guilds?.xp[key] ?? 0);
+  return (
+    <div class="admin-row">
+      <span><b>Guild level</b><small>{keys.find((k) => k.key === key)!.name} is level {level}. Sets it exactly, up or down; opens the guilds</small></span>
+      <span class="chips">
+        <select value={key} onChange={(e) => setKey((e.target as HTMLSelectElement).value)}>
+          {keys.map((k) => <option value={k.key}>{k.name}</option>)}
+        </select>
+        {Array.from({ length: g.xpTable.length + 1 }, (_, l) => (
+          <button class={`chip ${level === l ? 'on' : ''}`} onClick={() => run({ action: 'guildlevel', key, level: l }, `${keys.find((k) => k.key === key)!.name} set to level ${l}.`)}>{l}</button>
+        ))}
+      </span>
+    </div>
+  );
+}
+
 /** Admin-only testing tools; the server rejects every call from a non-admin and only touches the admin's own save. */
 function SpeedRun() {
   const { content, player, setPlayer, toast } = useGame();
@@ -408,6 +525,7 @@ function SpeedRun() {
           <span><b>Unlock all elf portraits</b><small>Gives every elf 1 catch on your list; badges and boss keys are granted quietly. Start over resets it</small></span>
           <button class="chip" onClick={() => run({ action: 'portraits' }, 'Every elf is on your Naughty List.')}>Unlock</button>
         </div>
+        {content.guilds && <GuildLevelRow run={run} />}
         <div class="admin-row">
           <span><b>Fill the Cheer Meter</b><small>Sets it to 15 and holds the charge</small></span>
           <button class="chip" onClick={() => run({ action: 'cheer' }, 'Cheer Meter filled.')}>Fill</button>

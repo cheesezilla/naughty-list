@@ -2,6 +2,7 @@ import { powerTypes, type Content, type Imp, type Location, type PowerType } fro
 import { addItem, bump, type ActionResult, type PlayerState } from './player.js';
 import { gameData, itemOfKind } from './data.js';
 import type { Rng } from './rng.js';
+import { freshPhaseState, isPhaseAction, isPhaseObjective, phaseAction, phaseAfterHunt, phaseStake, phaseFx, phaseWeights, type PhaseAction, type PhaseState } from './phases.js';
 
 /** Saved progress on a location's own loop. The bait ladder needs none: it lives in the inventory. */
 export type ObjectiveState =
@@ -26,7 +27,8 @@ export type ObjectiveState =
     readiness: number;
     launches: number;
     forced?: string;
-  };
+  }
+  | PhaseState;
 
 /** What a hunt did to the location's loop, for the hunt log. */
 export interface ObjectiveResult {
@@ -35,6 +37,10 @@ export interface ObjectiveResult {
   items?: { item: string; amount: number }[];
   /** Order-board catches counted by this hunt (they add Cheer pips). */
   orders?: number;
+  /** Cheer pips the area's loop adds (a tide turning, a catch that pays pips). */
+  pips?: number;
+  /** Gold the area took on a miss (a Blowout). */
+  lost?: number;
   /** A sleigh run ended this hunt. The hunt log shows it as its own entry, so the note text stays out of the catch row. */
   sleigh?: SleighEnd;
 }
@@ -70,7 +76,9 @@ export function objectiveState(p: PlayerState, location: Location, rng?: Rng): O
     all[location.id] = s;
   }
   if (!s || s.type !== o.type) {
-    if (o.type === 'order_board') {
+    if (isPhaseObjective(o)) {
+      s = freshPhaseState(o);
+    } else if (o.type === 'order_board') {
       s = { type: 'order_board', progress: { clockwork: 0, starlight: 0, frost: 0 }, finished: [], rushLeft: 0, ordersDone: 0, rushReady: false };
     } else {
       s = { type: 'sleigh_run', active: false, left: 0, readiness: 0, launches: 0 };
@@ -85,6 +93,7 @@ export function objectiveWeights(p: PlayerState, location: Location, weights: nu
   const o = location.objective;
   const s = p.objectives?.[location.id];
   if (!o || o.type === 'bait_ladder' || !s) return weights;
+  if (isPhaseObjective(o)) weights = phaseWeights(p, location, weights);
   if (s.forced) {
     const i = location.imps.findIndex((imp) => imp.id === s.forced);
     if (i >= 0) return weights.map((_, j) => (j === i ? 1 : 0));
@@ -111,6 +120,13 @@ export function afterHunt(
     addItem(p, item, amount);
     (out.items ??= []).push({ item, amount });
   };
+  if (isPhaseObjective(o)) {
+    if (!imp) return undefined;
+    const fx = phaseFx(p, location, trapType);
+    // The loop moves on after the hunt, judged by the phases the hunt was met in (fx was read before).
+    phaseAfterHunt(content, p, location, o, s as PhaseState, imp, caught, fx, out, rng);
+    return out.notes.length || out.pips || out.gold ? out : undefined;
+  }
   if (imp && s.forced === imp.id) delete s.forced;
 
   if (o.type === 'order_board' && s.type === 'order_board') {
@@ -192,7 +208,10 @@ export function afterHunt(
   return undefined;
 }
 
-export type ObjectiveAction = 'start_run' | 'abandon_run' | 'rush_order';
+export type ObjectiveAction = 'start_run' | 'abandon_run' | 'rush_order' | PhaseAction;
+export const objectiveActions: string[] = ['start_run', 'abandon_run', 'rush_order'];
+/** True for any action the objective endpoint accepts (dive and setlist actions carry an argument). */
+export const isObjectiveAction = (action: string): boolean => objectiveActions.includes(action) || isPhaseAction(action);
 
 /** Player actions on a location's loop: start a sleigh run, or take a Rush order. */
 export function objectiveAction(content: Content, player: PlayerState, action: ObjectiveAction, rng: Rng): ActionResult {
@@ -201,6 +220,7 @@ export function objectiveAction(content: Content, player: PlayerState, action: O
   if (!location || !o) return { ok: false, error: 'There is nothing to start here.' };
   const p = structuredClone(player);
   const s = objectiveState(p, location, rng);
+  if (isPhaseObjective(o) && s && isPhaseState(s)) return phaseAction(content, p, o, s, action as PhaseAction, rng);
   if (action === 'start_run' && o.type === 'sleigh_run' && s?.type === 'sleigh_run') {
     if (s.active) return { ok: false, error: 'A sleigh run is already going.' };
     if (s.forced) return { ok: false, error: 'Deal with the attack on the sleigh first.' };
@@ -227,6 +247,13 @@ export function resetObjective(p: PlayerState, location: Location): boolean {
   const s = p.objectives?.[location.id];
   if (!o || o.type === 'bait_ladder' || !s) return false;
   const all = p.objectives!;
+  if (o.type === 'dive' && s.type === 'dive') {
+    // Depths reached are permanent: a lost Boss Duel only ends the dive (the salvage is lost with it).
+    const had = !!s.run;
+    s.run = null;
+    return had;
+  }
+  if (isPhaseObjective(o)) { all[location.id] = freshPhaseState(o); return true; }
   all[location.id] = s.type === 'order_board'
     ? { type: 'order_board', progress: { clockwork: 0, starlight: 0, frost: 0 }, finished: [], rushLeft: 0, ordersDone: 0, rushReady: false }
     : { type: 'sleigh_run', active: false, left: 0, readiness: 0, launches: 0 };
@@ -249,6 +276,7 @@ export function duelStake(content: Content, p: PlayerState, location: Location):
   }
   const s = p.objectives?.[location.id];
   if (!s) return 0;
+  if (isPhaseObjective(o) && isPhaseState(s)) return phaseStake(o, s);
   if (o.type === 'order_board' && s.type === 'order_board') {
     if (s.rushLeft > 0 || s.rushReady || s.forced === o.boss) return 1;
     const caught = (s.ordersDone % o.inspectionEvery) * o.slots + coreTypes.reduce((n, t) => n + s.progress[t], 0);
@@ -260,3 +288,6 @@ export function duelStake(content: Content, p: PlayerState, location: Location):
   }
   return 0;
 }
+
+const phaseTypes = ['tidal_cycle', 'pressure_boiler', 'choir_board', 'setlist', 'dive'];
+function isPhaseState(s: ObjectiveState): s is PhaseState { return phaseTypes.includes(s.type); }

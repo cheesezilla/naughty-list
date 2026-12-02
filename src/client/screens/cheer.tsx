@@ -4,6 +4,7 @@ import type { Boon } from '../../content/schema.js';
 import { useGame } from '../game.js';
 import { num } from '../lib/format.js';
 import { Sheet } from '../ui.js';
+import { GuildNotes } from './guilds.js';
 
 const RARITY: Record<Boon['rarity'], string> = { common: 'Common', rare: 'Rare', legendary: 'Legendary' };
 
@@ -29,7 +30,7 @@ function TrustRow() {
       <div class="favour" title="Catches in this area slowly earn Santa's trust. Each level adds a Cheer perk that works only here.">
         <span>Santa's trust · {area} · level {level}/{t.levels.length}</span>
         <span class={`favour-bar ${move}`}><i style={{ width: `${pct}%` }} /></span>
-        <b>{next ? `${points}/${next}` : 'Max'}</b>
+        <b>{next ? `${Math.floor(points)}/${next}` : 'Max'}</b>
       </div>
       <ul class="trust-perks">
         {t.levels.map((l, i) => (
@@ -232,6 +233,7 @@ export function HuntExtras({ e }: { e: JournalEntry }) {
         <div class="event-note cheer">Cheer {e.cheer.gained > 0 ? `+${e.cheer.gained}` : e.cheer.lost > 0 ? `−${e.cheer.lost}` : ''} ({e.cheer.pips}){e.cheer.full ? ' · meter full, cash in!' : ''}</div>
       )}
       {notes.map((n) => <div class={`event-note ${n.type}`}><b>{n.name}</b> {n.text}</div>)}
+      <GuildNotes notes={e.guild} />
     </>
   );
 }

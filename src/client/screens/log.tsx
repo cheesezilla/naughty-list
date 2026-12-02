@@ -58,7 +58,9 @@ function HuntRow({ row }: { row: JournalRow & { kind: 'hunt' } }) {
   const { player } = useGame();
   /** What the key opens and whether the hunter's rank is still short of that area's minimum. */
   const keyNote = (id: string) => {
-    const chain = content.locations.filter((l) => !l.side);
+    const chain = content.locations.filter((l) => !l.side && !l.requires);
+    const opens = content.locations.filter((l) => l.requires?.anyOf.some((set) => set.includes(id)));
+    if (opens.length) return ` It is half of a Seal that opens the ${opens.map((l) => l.name).join(' and ')}.`;
     const next = chain[chain.findIndex((l) => l.key?.id === id) + 1];
     if (!next) return '';
     const rk = content.ranks[next.rank - 1];
@@ -96,6 +98,8 @@ function HuntRow({ row }: { row: JournalRow & { kind: 'hunt' } }) {
             ? <>{e.firstCatch && 'First catch! '}+{num(e.gold)} gold, +{num(e.points)} points{loot.length > 0 && `, ${loot.join(', ')}`}{e.key && <>. The boss dropped a key: <b>{keyName(e.key)}</b>.{keyNote(e.key)}</>}</>
             : e.pillage
               ? <>Escaped and pillaged you: {pillageText(e.pillage, itemName)}. {rateText(e.catchChance ?? 0)} chance</>
+              : e.lureFizzled
+                ? <>Escaped. The {e.baitLeft ? itemName(e.baitLeft.item) : 'lure'} fizzled: its boss can't come in this phase.</>
               : e.wrongBait
                 ? <>Escaped. The {e.baitLeft ? itemName(e.baitLeft.item) : 'bait'} doesn't tempt elves here, so the catch could not happen.</>
                 : <>Escaped. {rateText(e.catchChance ?? 0)} chance</>}
@@ -131,6 +135,7 @@ export function eventText(ev: GameEvent, itemName: (id: string) => string, locNa
     case 'intro': return <>The story so far</>;
     case 'cheer_pick': return <>Cheer boon: <b>{boonName(ev.boon)}</b></>;
     case 'event_answer': return <><b>{ev.name}</b>: {ev.text}</>;
+    case 'guild': return ev.action === 'switch' ? <>Now wearing the <b>{ev.guild}</b> badge</> : ev.action === 'focus' ? <>Tinkers focus: <b>{ev.bench}</b> bench</> : ev.action === 'donate' ? <>Donated <b>{num(ev.gold ?? 0)} gold</b> to the guild</> : ev.action === 'tune' ? <>Tuned <b>{itemName(ev.item ?? '')}</b> at the bench</> : <><b>Master forged:</b> {itemName(ev.item ?? '')}</>;
     case 'achievement': return <>Achievement{ev.ids.length > 1 ? 's' : ''}</>;
     case 'arrival': return <>Arrived in the <b>{locName(ev.location)}</b></>;
     case 'objective': {
@@ -140,6 +145,13 @@ export function eventText(ev: GameEvent, itemName: (id: string) => string, locNa
           ? <><b>The sleigh launches!</b> {ev.boss ? `${ev.boss} attacks it.` : `Launch ${ev.launches} of ${ev.of} before the boss shows up.`}{reward && ` ${reward}.`}</>
           : <><b>The sleigh run failed.</b> Out of time at {ev.readiness} Readiness, so the elves paid you for the work done{reward && `: ${reward}`}.</>;
       }
+      if (ev.action === 'anchor') return <>Dropped the <b>Ice-Anchor</b></>;
+      if (ev.action === 'vent') return <>Vented <b>steam</b></>;
+      if (ev.action.startsWith('dive_')) return <>Started a <b>dive</b> from depth {ev.action.slice(5)}</>;
+      if (ev.action.startsWith('node_')) return <>Picked a <b>node</b> for the next leg</>;
+      if (ev.action === 'surface') return <><b>Surfaced</b> with the salvage</>;
+      if (ev.action === 'perform') return <>Took the stage: a <b>show</b> begins</>;
+      if (ev.action === 'cancel_show') return <>Called off the <b>show</b></>;
       return ev.action === 'start_run' ? <>Started a <b>sleigh run</b></> : ev.action === 'abandon_run' ? <>Abandoned the <b>sleigh run</b></> : <>Took a <b>Rush order</b></>;
     }
     case 'travel': return <>Travelled to the <b>{locName(ev.location)}</b>{ev.unlockCost > 0 && ` and unlocked it for ${num(ev.unlockCost)} gold`}{ev.cheerReset && <> · the Cheer Meter starts fresh{ev.cheerReset.boons > 0 && ` and ${ev.cheerReset.boons === 1 ? 'a boon' : `${ev.cheerReset.boons} boons`} ended`}</>}</>;
@@ -150,7 +162,7 @@ export function eventText(ev: GameEvent, itemName: (id: string) => string, locNa
   }
 }
 
-const BADGE: Record<GameEvent['type'], string> = { buy: 'Buy', sell: 'Sell', craft: 'Craft', travel: 'Travel', equip: 'Gear', intro: 'Story', arrival: 'Arrived', objective: 'Goal', achievement: 'Badge', cheer_pick: 'Cheer', event_answer: 'Event' };
+const BADGE: Record<GameEvent['type'], string> = { buy: 'Buy', sell: 'Sell', craft: 'Craft', travel: 'Travel', equip: 'Gear', intro: 'Story', arrival: 'Arrived', objective: 'Goal', achievement: 'Badge', cheer_pick: 'Cheer', event_answer: 'Event', guild: 'Guild' };
 
 function EventRow({ row }: { row: JournalRow & { kind: 'event' } }) {
   const { data, content } = useGame();

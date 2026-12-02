@@ -8,6 +8,12 @@
  *   npm run simulate -- --players 1000 --seeds 5   # pool seeds 1..5 (the numbers that go into docs/BALANCE.md (Simulation history))
  *   npm run simulate -- --trace out.jsonl          # one JSON line per hunt for the first player (--trace-players N for more)
  *
+ * Playstyle archetypes (all on the loop bot, which never pushes on free bait or farms on push bait):
+ *   --archetype walkthrough|economist|speedrunner|collector|optimiser|casual   one profile with the full report (default walkthrough)
+ *   --archetype all                         every profile side by side: P10/P50/P90 hunts to rank 5 and to every elf, per rank and area, economy, builds
+ *   --archetype matrix                      every profile x every guild badge (none, Provisioners, Lantern Watch, Tinkers, Curio, Merrymakers)
+ *   --guild-profile none|auto|<guild id>    guild the bot joins once the guilds open (auto = the profile's own pick); --strict fails on a bait-rule break
+ *
  * Cheer Meter and events run inside hunt(); the simulated player answers them:
  *   --no-bank                               cash in a full Cheer meter at once (default: bank it for a push)
  *   --no-cheer / --no-events                switch a system off (baselines)
@@ -19,10 +25,11 @@ import { writeFileSync } from 'node:fs';
 import { loadContent } from '../src/content/load.js';
 import type { Content } from '../src/content/schema.js';
 import { baitGoldValue, gameData, itemOfKind, priceOf } from '../src/engine/data.js';
-import { hunt } from '../src/engine/hunt.js';
-import { cheerAction, eventAction, isPushing } from '../src/engine/index.js';
+import { hunt, lureReady } from '../src/engine/hunt.js';
+import { cheerAction, donationPrice, eventAction, forgeMaster, guildDonate, guildSwitch, guildTune, isPushing, tuneCost } from '../src/engine/index.js';
 import { checkAchievements } from '../src/engine/achievements.js';
 import { objectiveAction } from '../src/engine/objectives.js';
+import { attunementOf, depthCap, type DiveObjective } from '../src/engine/dive.js';
 import { baitWorksHere, catchChance, huntOdds, luckFactor, setupStats } from '../src/engine/odds.js';
 import { buy, count, craft, equip, newPlayer, travel, type PlayerState, type Setup } from '../src/engine/player.js';
 import { seededRng, type Rng } from '../src/engine/rng.js';
@@ -47,13 +54,71 @@ const NO_CHEER = args.includes('--no-cheer');
 /** The bot banks a full Cheer meter while farming and cashes it in once push bait is armed (`--no-bank` cashes in at once). */
 const BANK = !args.includes('--no-bank');
 const NO_EVENTS = args.includes('--no-events');
-const BOON_POLICY = strOpt('boon-policy', 'greedy');
-const EVENT_POLICY = strOpt('event-policy', 'safe');
+const BOON_FLAG = strOpt('boon-policy');
+const EVENT_FLAG = strOpt('event-policy');
+let BOON_POLICY = BOON_FLAG || 'greedy';
+let EVENT_POLICY = EVENT_FLAG || 'safe';
 /** `--bot loop` (default): farm for gold, then push (push bait, boss keys, rares) when the savings allow. `--bot legacy`: the old bot that picks bait by best net gold and never plans a push. */
 const BOT = strOpt('bot', 'loop');
 const LOOP = BOT !== 'legacy';
 /** Hunts of push bait a player wants in hand before starting a push, and the cheapest they will continue on. */
-const PUSH_HUNTS = opt('push-hunts', 30);
+const PUSH_HUNTS_FLAG = opt('push-hunts', 0);
+
+/**
+ * Playstyle archetypes (`--archetype walkthrough|economist|speedrunner|collector|optimiser|casual|all`). They share the loop bot and
+ * its safety rules (farm with floor/farm bait, push only with push bait, never spend the bait reserve on gear) and differ in priorities.
+ * `--guild-profile none|auto|<guild id>` has the bot join a guild when they open (auto = the archetype's own pick).
+ */
+interface Archetype {
+  name: string; desc: string;
+  /** Hunts of push bait stocked for a push. */
+  pushHunts: number;
+  /** Multiplier on the farm-bait reserve a push leaves behind, and on the gear savings goal counted into a push. */
+  reserveMul: number; goalMul: number;
+  /** Hunts of bait kept in hand after buying gear. */
+  gearHunts: number;
+  /** Hunts between replans when pushing / farming. */
+  replanPush: number; replanFarm: number;
+  /** Treats every uncaught elf as wanted from the start. */
+  collectEarly: boolean;
+  /** Uses charms on push hunts. */
+  charms: boolean;
+  /** Ranks push plans and gear by value per gold instead of raw reach/gain. */
+  frugalScore: boolean;
+  /** Chance a plan skips a gear purchase, and a push it could afford (imperfect play; never touches bait rules). */
+  skipBuy: number; skipPush: number;
+  boon: string; event: string;
+  /** Minimum expected Readiness over a sleigh run before starting one (walkthrough 50). */
+  runMin: number;
+  guild: string;
+  /** Which Rank 5 branch the profile commits to first (`both` works the other branch too once it has the Seal). */
+  branch: 'tide' | 'carol' | 'both';
+  /** Donates gold for guild XP when rich. */
+  donate: boolean;
+}
+const ARCHETYPES: Archetype[] = [
+  { name: 'walkthrough', desc: 'Follows the Wiki walkthrough: farm, save, push.', pushHunts: 30, reserveMul: 1, goalMul: 1, gearHunts: 60, replanPush: 10, replanFarm: 20, collectEarly: false, charms: true, frugalScore: false, skipBuy: 0, skipPush: 0, boon: 'greedy', event: 'safe', runMin: 50, guild: 'none', branch: 'tide', donate: false },
+  { name: 'economist', desc: 'Hoards gold: big reserves, short pushes, gear only with a fat purse, no charms.', pushHunts: 20, reserveMul: 3, goalMul: 2, gearHunts: 150, replanPush: 10, replanFarm: 20, collectEarly: false, charms: false, frugalScore: true, skipBuy: 0, skipPush: 0, boon: 'hold', event: 'safe', runMin: 70, guild: 'provisioners', branch: 'carol', donate: false },
+  { name: 'speedrunner', desc: 'Spends at once: tiny reserves, long pushes, charms, big event picks, buys gear the moment it helps.', pushHunts: 40, reserveMul: 0.2, goalMul: 0, gearHunts: 15, replanPush: 10, replanFarm: 10, collectEarly: false, charms: true, frugalScore: false, skipBuy: 0, skipPush: 0, boon: 'greedy', event: 'big', runMin: 20, guild: 'tinkers', branch: 'tide', donate: true },
+  { name: 'collector', desc: 'Chases every portrait from the start, crafts all optional gear and runs the side goals.', pushHunts: 30, reserveMul: 1, goalMul: 0.5, gearHunts: 60, replanPush: 10, replanFarm: 20, collectEarly: true, charms: true, frugalScore: false, skipBuy: 0, skipPush: 0, boon: 'greedy', event: 'safe', runMin: 30, guild: 'lantern', branch: 'both', donate: false },
+  { name: 'optimiser', desc: 'Picks the best value per gold for pushes and gear, replans every few hunts.', pushHunts: 30, reserveMul: 1, goalMul: 1, gearHunts: 40, replanPush: 5, replanFarm: 5, collectEarly: false, charms: true, frugalScore: true, skipBuy: 0, skipPush: 0, boon: 'greedy', event: 'safe', runMin: 50, guild: 'curio', branch: 'carol', donate: true },
+  { name: 'casual', desc: 'Reasonable but lazy: replans rarely, skips about half the purchases and a third of the pushes, no charms, random boon picks.', pushHunts: 25, reserveMul: 1.5, goalMul: 1, gearHunts: 80, replanPush: 40, replanFarm: 40, collectEarly: false, charms: false, frugalScore: false, skipBuy: 0.5, skipPush: 0.35, boon: 'random', event: 'safe', runMin: 80, guild: 'merrymakers', branch: 'tide', donate: false },
+];
+const ARCH_FLAG = strOpt('archetype', 'walkthrough');
+const GUILD_PROFILE = strOpt('guild-profile', 'none');
+let GUILD_PROFILE_NOW = GUILD_PROFILE;
+let A: Archetype = ARCHETYPES[0]!;
+const PUSH_HUNTS_OF = () => PUSH_HUNTS_FLAG || A.pushHunts;
+function setArchetype(a: Archetype) {
+  A = a;
+  if (!BOON_FLAG) BOON_POLICY = a.boon;
+  if (!EVENT_FLAG) EVENT_POLICY = a.event;
+}
+/** `--guild <id> --guild-level N [--bench frost] [--trust N]`: start with that badge worn at that level, and Santa's trust level N in every area (to measure a maxed build). */
+const GUILD = strOpt('guild');
+const GUILD_LEVEL = opt('guild-level', 0);
+const BENCH = strOpt('bench', 'frost');
+const START_TRUST = opt('trust', 0);
 const HAS_CHEER = true;
 const HAS_EVENTS = true;
 const traceLines: string[] = [];
@@ -115,6 +180,8 @@ function bestSetup(p: PlayerState, location: string, allowBuyBait: boolean, mode
   const bases = content.items.bases.filter((b) => count(p, b.id) > 0);
   const baits = content.items.baits.filter((b) => {
     if (mode === 'farm' && b.role === 'push') return false;
+    // Boss lures draw only their boss, so they are a push choice (pushPlan), never an everyday setup.
+    if (b.lure) return false;
     if (LOOP && !baitWorksHere(loc, b.id)) return false;
     if (LOOP && b.role === 'floor') return true;
     return count(p, b.id) > 0 || (allowBuyBait && b.price !== null && b.rank <= p.rank && p.gold >= b.price * 10);
@@ -141,7 +208,7 @@ interface Log {
   byLocation: Record<string, { hunts: number; attracted: number; caught: number; gold: number; baitCost: number; pillages: number; pillageCost: number }>;
   bossCatches: number;
   bosses: Record<string, number>;
-  objectives: { runs: number; launches: number; orders: number };
+  objectives: { runs: number; launches: number; orders: number; dives: number; surfaced: number; blackouts: number; finds: number };
   finished: boolean;
   hunts: number;
   /** Achievement id → hunt number it was earned at. */
@@ -177,8 +244,15 @@ interface Log {
   baitSpent: number;
   pillageLost: number;
   lootHunts: number;
+  guild?: { xp: Record<string, number>; contracts: number; trials: number };
   cheer: { fills: number[]; pipsGained: number; pipsLost: number; draws: number; held: number; heldPips: number[]; boonHunts: number; fullWait: number; picks: Record<string, number>; offered: Record<string, number>; rareDraws: number; legDraws: number; pityForced: number; drawsAt: Record<string, number>; goldUnder: number; goldOutside: number; huntsOutside: number; caughtUnder: number; caughtOutside: number; pointsUnder: number; pointsOutside: number };
   events: { n: number; byType: Record<string, number>; hunts: number[]; boonGold: number; boonsA: number; boonsB: number; declined: number };
+  /** Gold spent in planning (bait, gear, travel), gold spent on guilds, sum of gold in hand per hunt, hunts where the purse was empty-ish (on the free fallback bait). */
+  planSpend: number; guildSpend: number; reserveSum: number;
+  /** Hunt number each area was opened. */
+  unlockAt: Record<string, number>;
+  /** Rule breaks: pushing on a non-push bait, farming on a push bait (outside a sleigh run). Always 0 for a sane bot. */
+  bad: { pushCheap: number; farmPremium: number };
 }
 
 let collecting = false;
@@ -260,7 +334,7 @@ function planLegacy(p: PlayerState, log: Log, huntNo: number): PlayerState {
     const gain = bestSetup(trial, p.location, true).value - current.value;
     if (gain > 0 && (!pick || gain > pick.gain)) pick = { id: item.id, gain };
   }
-  if (pick) {
+  if (pick && !(A.skipBuy > 0 && planRand() < A.skipBuy)) {
     const r = buy(content, p, pick.id);
     if (r.ok) { p = r.player; log.purchases.push({ hunt: huntNo, item: pick.id }); }
   }
@@ -302,7 +376,7 @@ function wantedElves(p: PlayerState): Map<string, number> {
   for (const locId of p.unlocked) {
     for (const imp of data.locations.get(locId)!.imps) {
       if ((p.catches[imp.id] ?? 0) > 0) continue;
-      if (collecting) add(imp.id, imp.tier === 'boss' ? 3 : imp.tier === 'miniboss' ? 2 : 1);
+      if (collecting || A.collectEarly) add(imp.id, imp.tier === 'boss' ? 3 : imp.tier === 'miniboss' ? 2 : 1);
       else if (imp.tier === 'boss') add(imp.id, 3);
       else if (imp.tier === 'miniboss') add(imp.id, 2);
       else if (imp.tier === 'rare') add(imp.id, 1);
@@ -326,8 +400,30 @@ function wantedElves(p: PlayerState): Map<string, number> {
   for (let depth = 0; depth < 3; depth++) {
     for (const id of [...out.keys()]) {
       const imp = data.imps.get(id)!;
+      // An area whose baits are all crafted (the Thermal Vents) needs their materials once the player has none left.
+      const home = content.locations.find((l) => l.imps.some((m) => m.id === id));
+      const everyday = (home?.baits ?? []).filter((b) => !itemOfKind(data, b, 'bait')?.lure);
+      if (everyday.length && everyday.every((b) => count(p, b) === 0 && itemOfKind(data, b, 'bait')?.price === null)) {
+        for (const b of everyday) {
+          const r = content.recipes.find((x) => x.output.item === b && x.rank <= p.rank);
+          for (const [ing, need] of Object.entries(r?.ingredients ?? {})) {
+            if (count(p, ing) >= need || data.items.get(ing)?.kind !== 'material') continue;
+            for (const locId of p.unlocked) for (const m of data.locations.get(locId)!.imps) if (m.loot?.some((l) => l.item === ing)) add(m.id, 0.5);
+          }
+        }
+      }
       for (const baitId of Object.keys(imp.baitWeights ?? {})) {
         if ((imp.baitWeights![baitId] ?? 0) <= 0) continue;
+        // A boss lure is earned, not crafted: want the elves that drop it, or every common of an area whose loop pays it out.
+        // Wanted even with a lure in hand, so the player goes back to the area (and rides its loop into the lure's phase).
+        if (itemOfKind(data, baitId, 'bait')?.lure) {
+          for (const locId of p.unlocked) {
+            const L = data.locations.get(locId)!;
+            const paid = JSON.stringify(L.objective ?? {}).includes(`"${baitId}"`);
+            for (const m of L.imps) if (m.loot?.some((l) => l.item === baitId) || (paid && m.tier === 'common')) add(m.id, m.tier === 'common' ? 0.5 : 1);
+          }
+          continue;
+        }
         const r = content.recipes.find((x) => x.output.item === baitId && x.rank <= p.rank);
         if (!r || count(p, baitId) > 0) continue;
         for (const [ing, need] of Object.entries(r.ingredients)) {
@@ -368,6 +464,8 @@ function pushPlan(p: PlayerState, want: Map<string, number>, goal: number, conti
   const baitOk = (id: string, loc: string) => {
     const b = data.items.get(id);
     if (!b || b.kind !== 'bait' || b.role === 'floor' || !baitWorksHere(data.locations.get(loc)!, id)) return false;
+    // A boss lure is only worth arming when its boss can come right now (Slagfrost: Critical Boil).
+    if (b.lure) return count(p, id) > 0 && lureReady(content, p, loc, id) !== false;
     if (count(p, id) > 0) return true;
     if (b.price !== null) return b.rank <= p.rank;
     const r = content.recipes.find((x) => x.output.item === id && x.rank <= p.rank);
@@ -377,7 +475,7 @@ function pushPlan(p: PlayerState, want: Map<string, number>, goal: number, conti
     const loc = data.locations.get(locId)!;
     if (!loc.imps.some((i) => want.has(i.id))) continue;
     for (const t of content.items.traps.filter((x) => count(p, x.id) > 0)) for (const b of content.items.bases.filter((x) => count(p, x.id) > 0)) {
-      for (const bait of content.items.baits) for (const charm of charmChoices(p)) {
+      for (const bait of content.items.baits) for (const charm of (A.charms ? charmChoices(p) : [null])) {
         if (!baitOk(bait.id, locId)) continue;
         const setup: Setup = { trap: t.id, base: b.id, bait: bait.id, charm };
         const o = huntOdds(content, setup, locId);
@@ -385,11 +483,11 @@ function pushPlan(p: PlayerState, want: Map<string, number>, goal: number, conti
         for (const x of o.imps) rate += x.encounter * x.catchChance * (want.get(x.imp.id) ?? 0);
         if (rate <= 0) continue;
         const perHunt = baitPrice(bait.id) + charmPrice(charm);
-        const need = (continuing ? 5 : PUSH_HUNTS) * perHunt + farmReserve + (continuing ? 0 : Math.min(goal, 2 * PUSH_HUNTS * perHunt));
+        const need = (continuing ? 5 : PUSH_HUNTS_OF()) * perHunt + farmReserve + (continuing ? 0 : Math.min(goal * A.goalMul, 2 * PUSH_HUNTS_OF() * perHunt));
         const have = p.gold + count(p, bait.id) * baitPrice(bait.id);
         if (have < need) continue;
         // Prefer the push that reaches the wanted elves fastest per gold spent.
-        const sc = rate / (1 + perHunt / 100);
+        const sc = A.frugalScore ? rate / (1 + perHunt / 30) : rate / (1 + perHunt / 100);
         if (!best || sc > best.score) best = { loc: locId, setup, perHunt, rate, score: sc };
       }
     }
@@ -420,7 +518,14 @@ function runSetup(p: PlayerState, loc: string): { setup: Setup; ready: number } 
 function worthRun(p: PlayerState): boolean {
   const ob = data.locations.get(p.location)?.objective;
   if (ob?.type !== 'sleigh_run') return false;
-  return runSetup(p, p.location).ready * ob.hunts >= RUN_MIN;
+  return runSetup(p, p.location).ready * ob.hunts >= (opt('run-min', 0) || A.runMin);
+}
+
+/** A profile works its own Rank 5 branch first; `both` also takes the other once it holds a Seal (or has opened the Vault). */
+function branchOk(p: PlayerState, loc: { branch?: string }): boolean {
+  if (!loc.branch || loc.branch === 'vault' || A.branch === 'both' || loc.branch === A.branch) return true;
+  const mine = content.locations.filter((l) => l.branch === A.branch);
+  return mine.every((l) => p.catches[l.imps.find((i) => i.tier === 'boss')!.id]) && p.unlocked.some((id) => data.locations.get(id)?.branch === 'vault');
 }
 
 function planLoop(p: PlayerState, log: Log, huntNo: number): PlayerState {
@@ -428,6 +533,7 @@ function planLoop(p: PlayerState, log: Log, huntNo: number): PlayerState {
   // 1. Open the deepest area the rank and the gold allow (a failed try does not stop the next one).
   for (const loc of [...content.locations].reverse()) {
     if (p.unlocked.includes(loc.id) || loc.rank > p.rank || p.gold < loc.unlockCost * 1.5 || (loc.after && !p.unlocked.includes(loc.after))) continue;
+    if (!branchOk(p, loc)) continue;
     const r = travel(content, p, loc.id);
     if (r.ok) { p = r.player; break; }
   }
@@ -469,12 +575,13 @@ function planLoop(p: PlayerState, log: Log, huntNo: number): PlayerState {
   const want = wantedElves(p);
   const goal = savingGoal(p, farmLoc);
   const farmBait = bestSetup(p, farmLoc, true, 'farm').setup.bait;
-  const push = inRun ? null : pushPlan(p, want, goal, brain.mode === 'push', FARM_RESERVE * baitPrice(farmBait ?? ''));
+  const lazyPush = A.skipPush > 0 && brain.mode !== 'push' && planRand() < A.skipPush;
+  const push = inRun || lazyPush ? null : pushPlan(p, want, goal, brain.mode === 'push', FARM_RESERVE * A.reserveMul * baitPrice(farmBait ?? ''));
   if (push) {
     if (push.loc !== p.location) p = apply(p, travel(content, p, push.loc));
     const bait = push.setup.bait!;
     const item = data.items.get(bait)!;
-    const target = Math.min(PUSH_HUNTS, 40);
+    const target = Math.min(PUSH_HUNTS_OF(), 40);
     if (count(p, bait) < target) {
       if (item.kind === 'bait' && item.price !== null) {
         const n = Math.min(target - count(p, bait), Math.floor(p.gold / item.price));
@@ -484,11 +591,11 @@ function planLoop(p: PlayerState, log: Log, huntNo: number): PlayerState {
         for (let i = 0; r && i < 10 && count(p, bait) < target; i++) { const c = craft(content, p, r.id); if (!c.ok) break; p = c.player; }
       }
     }
-    if (count(p, bait) > 0) {
+    if (count(p, bait) >= 1) {
       if (brain.mode !== 'push') log.pushRuns++;
       brain.mode = 'push';
       for (const slot of ['trap', 'base', 'bait'] as const) { const id = push.setup[slot]; if (id && count(p, id) > 0) p = apply(p, equip(content, p, slot, id)); }
-      p = stockCharm(p, push.setup.charm, Math.min(PUSH_HUNTS, 40));
+      p = stockCharm(p, push.setup.charm, Math.min(PUSH_HUNTS_OF(), 40));
       return p;
     }
   }
@@ -506,12 +613,16 @@ function planLoop(p: PlayerState, log: Log, huntNo: number): PlayerState {
     const id = chosen[slot];
     if (id && count(p, id) > 0) p = apply(p, equip(content, p, slot, id));
   }
+  // Leftover push bait never stays armed while farming: swap to the farm choice, or to none (the engine arms the free floor bait).
+  if (p.setup.bait && (data.items.get(p.setup.bait) as { role?: string } | undefined)?.role === 'push') {
+    p = apply(p, chosen.bait && count(p, chosen.bait) > 0 && (data.items.get(chosen.bait) as { role?: string }).role !== 'push' ? equip(content, p, 'bait', chosen.bait) : equip(content, p, 'bait', null));
+  }
   // Farming runs charm-free: a charm is a per-hunt cost that only pays on push hunts with premium bait.
   p = stockCharm(p, null, 0);
   // The free floor bait is armed by the engine when the bait runs out; any other empty or wrong bait is swapped for one that works here.
   const here = data.locations.get(p.location)!;
   if (p.setup.bait && (count(p, p.setup.bait) === 0 || !baitWorksHere(here, p.setup.bait))) {
-    const any = content.items.baits.find((b) => count(p, b.id) > 0 && baitWorksHere(here, b.id));
+    const any = content.items.baits.find((b) => b.role !== 'push' && count(p, b.id) > 0 && baitWorksHere(here, b.id));
     if (any) p = apply(p, equip(content, p, 'bait', any.id));
   }
   return p;
@@ -519,6 +630,13 @@ function planLoop(p: PlayerState, log: Log, huntNo: number): PlayerState {
 
 /** Crafting gear, one trap per type for the order board, and the best affordable upgrade for the farm area. */
 function craftAndBuy(p: PlayerState, log: Log, huntNo: number, loc: string): PlayerState {
+  // Boss lures that are crafted (the Admiral's Signal Flare from the three charts) are made as soon as the bot can.
+  for (const r of content.recipes) {
+    const out = data.items.get(r.output.item);
+    if (!out || out.kind !== 'bait' || !out.lure || count(p, out.id) > 0) continue;
+    const c = craft(content, p, r.id);
+    if (c.ok) p = c.player;
+  }
   for (const r of content.recipes) {
     const out = data.items.get(r.output.item)!;
     if (WITHOUT.has(out.id) || (out.kind !== 'trap' && out.kind !== 'base') || count(p, out.id) > 0) continue;
@@ -542,12 +660,13 @@ function craftAndBuy(p: PlayerState, log: Log, huntNo: number, loc: string): Pla
     }
   }
   const current = bestSetup(p, loc, true, 'farm');
-  const reserve = 60 * Math.max(8, baitPrice(current.setup.bait ?? ''));
+  const reserve = A.gearHunts * Math.max(8, baitPrice(current.setup.bait ?? ''));
   let pick: { id: string; gain: number } | null = null;
   for (const item of RANK_ITEMS()) {
     if (WITHOUT.has(item.id) || item.price === null || item.rank > p.rank || count(p, item.id) > 0 || p.gold < item.price + reserve) continue;
-    const gain = gainOf(p, item.id, loc);
-    if (gain > 0 && (!pick || gain > pick.gain)) pick = { id: item.id, gain };
+    const g0 = gainOf(p, item.id, loc);
+    const gain = A.frugalScore ? g0 / item.price : g0;
+    if (g0 > 0 && (!pick || gain > pick.gain)) pick = { id: item.id, gain };
   }
   if (pick) {
     const r = buy(content, p, pick.id);
@@ -556,8 +675,58 @@ function craftAndBuy(p: PlayerState, log: Log, huntNo: number, loc: string): Pla
   return p;
 }
 
+/** Deterministic dice for the imperfect archetypes, reseeded per player. */
+let planRand: Rng = seededRng(1);
+
+/** Guild play: wear the profile's badge once the guilds open, forge and tune as a Tinkers, donate when rich and the profile says so. Never touches bait. */
+function guildPlan(p: PlayerState): PlayerState {
+  const g = content.guilds;
+  const want = GUILD_PROFILE_NOW === 'auto' ? A.guild : GUILD_PROFILE_NOW;
+  if (!g || want === 'none' || !p.guilds?.open) return p;
+  if (p.guilds.active !== want) {
+    let focus: string | undefined;
+    if (want === 'tinkers') {
+      const owned = content.items.traps.filter((t) => count(p, t.id) > 0).sort((a, b) => b.power - a.power);
+      focus = owned.map((t) => t.type).find((ty) => g.benches.some((b) => b.type === ty && !b.locked));
+    }
+    const r = guildSwitch(content, p, want, focus as never);
+    if (r.ok) p = r.player;
+    if (p.guilds?.active !== want) return p;
+  }
+  const reserve = 60 * Math.max(8, baitPrice(p.setup.bait ?? ''));
+  if (want === 'tinkers') {
+    for (const m of g.masters) {
+      if (count(p, m.id) > 0 || count(p, m.of) < 1 || p.gold < m.gold + reserve) continue;
+      const r = forgeMaster(content, p, m.id);
+      if (r.ok) p = r.player;
+    }
+    for (const t of content.items.traps) {
+      const c = tuneCost(content, t.id);
+      if (!c || p.gold < c.gold + reserve || count(p, t.id) < 1) continue;
+      const r = guildTune(content, p, t.id);
+      if (r.ok) p = r.player;
+    }
+  }
+  if (A.donate) {
+    const key = want === 'tinkers' ? `tinkers:${p.guilds?.focus}` : want;
+    const price = donationPrice(content, p) * g.donate.chunk;
+    for (let i = 0; i < 4 && price > 0 && p.gold > price * 3 + reserve; i++) {
+      const r = guildDonate(content, p, key);
+      if (!r.ok) break;
+      p = r.player;
+    }
+  }
+  return p;
+}
+
 function plan(p: PlayerState, log: Log, huntNo: number): PlayerState {
-  return LOOP ? planLoop(p, log, huntNo) : planLegacy(p, log, huntNo);
+  const before = p.gold;
+  p = LOOP ? planLoop(p, log, huntNo) : planLegacy(p, log, huntNo);
+  const mid = p.gold;
+  if (LOOP) p = guildPlan(p);
+  log.planSpend += Math.max(0, before - mid);
+  log.guildSpend += Math.max(0, mid - p.gold);
+  return p;
 }
 
 /** Location goals: start sleigh runs, take Rush orders, and bring the best trap for an inspecting mini boss or boss. Orders are parallel, so the bot never swaps for the board itself. */
@@ -590,6 +759,78 @@ function playObjective(p: PlayerState, rng: Rng, log: Log): PlayerState {
     } else if (s?.type === 'sleigh_run' && s.active && p.gold < 3 * perHunt) {
       const r = objectiveAction(content, p, 'abandon_run', rng);
       if (r.ok) p = r.player;
+    }
+  }
+  // An armed boss lure that would fizzle now (the boiler dropped out of Critical Boil) is swapped for the best ordinary bait.
+  if (lureReady(content, p, p.location, p.setup.bait) === false) {
+    const alt = bestSetup(p, p.location, true, 'any').setup.bait;
+    if (alt && alt !== p.setup.bait) {
+      if (count(p, alt) === 0) p = apply(p, buy(content, p, alt, 10));
+      if (count(p, alt) > 0) p = apply(p, equip(content, p, 'bait', alt));
+    }
+  }
+  // Act II loops: the bot vents steam to stay in a band, opens the pipe a wanted elf needs (else rotates), and drops the anchor
+  // on a phase a wanted elf is waiting for.
+  if (s && (s.type === 'pressure_boiler' || s.type === 'tidal_cycle')) {
+    const wantNow = wantedElves(p);
+    const wanted = loc.imps.filter((i) => wantNow.has(i.id) && (p.catches[i.id] ?? 0) === 0 && i.phases);
+    if (s.type === 'pressure_boiler') {
+      const pushing = isPushing(content, p);
+      // A wanted boss that only comes at Critical Boil means the player rides the steam up there instead of venting early.
+      const ridesCritical = wanted.some((i) => i.tier === 'boss' && i.phases!.includes('critical'));
+      const limit = ridesCritical ? 94 : pushing ? 90 : 72;
+      const want = wanted.find((i) => i.phases!.includes('simmering'));
+      const toSimmer = want && !pushing ? 34 : limit;
+      if (s.pressure >= toSimmer && s.ventWait === 0) { const r = objectiveAction(content, p, 'vent', rng); if (r.ok) p = r.player; }
+    } else if (s.type === 'tidal_cycle') {
+      const o = loc.objective as Extract<NonNullable<typeof loc.objective>, { type: 'tidal_cycle' }>;
+      const phaseNow = [...o.phases].reverse().find((ph) => s.step >= ph.from)!.id;
+      const target = wanted.find((i) => i.phases!.includes(phaseNow));
+      if (target && s.anchor === 0 && count(p, o.anchorItem) > 0 && !(p.catches[target.id])) { const r = objectiveAction(content, p, 'anchor', rng); if (r.ok) p = r.player; }
+    }
+  }
+  // Snowlight Playhouse: when the hand fills the setlist, perform it (calming verses first, an Encore last). Otherwise keep hunting for cards.
+  if (s?.type === 'setlist' && !s.show) {
+    const o = loc.objective as Extract<NonNullable<typeof loc.objective>, { type: 'setlist' }>;
+    const slots = [...o.billings].reverse().find((b) => s.applause >= b.from)!.slots;
+    const order = ['verse_overture', 'verse_lullaby', 'verse_round', 'verse_hymn', 'verse_crescendo', 'verse_ballad', 'verse_jig', 'verse_encore'];
+    const have = order.flatMap((id) => Array<string>(Math.max(0, Math.floor(count(p, id)))).fill(id));
+    if (have.length >= slots) {
+      let q = p;
+      for (const id of have.slice(0, slots)) { const r = objectiveAction(content, q, `slot:${id}` as never, rng); if (r.ok) q = r.player; }
+      const r = objectiveAction(content, q, 'perform', rng);
+      if (r.ok) p = r.player;
+    }
+  }
+  if (s?.type === 'dive') {
+    const o = loc.objective as DiveObjective;
+    if (attunementOf(o, p)) {
+      if (!s.run) {
+        if (s.rest === 0) { const r = objectiveAction(content, p, `dive_${Math.min(s.deepest, depthCap(o, p))}` as never, rng); if (r.ok) { p = r.player; log.objectives.dives++; } }
+      } else if (s.run.hunts === 0 && !s.run.node) {
+        const run = s.run;
+        // Surface before a leg would run the air dry (a blackout loses part of the bag).
+        if (run.air <= o.legHunts) { const r = objectiveAction(content, p, 'surface', rng); if (r.ok) { p = r.player; log.objectives.surfaced++; } }
+        else {
+          const held = (item: string) => count(p, item) + (run.salvage[item] ?? 0);
+          const bossLeft = (id: string) => (p.catches[id] ?? 0) === 0;
+          const wantFind = (item: string) => held(item) === 0 && (item === 'brass_ships_whistle' ? bossLeft(o.miniboss) : bossLeft(o.boss) || held('admirals_signal_flare') === 0);
+          const rareLeft = loc.imps.some((i) => i.tier === 'rare' && bossLeft(i.id));
+          const score = (n: { id: string; charted?: boolean }): number => {
+            if (n.charted && o.charts.some((c) => c.depth <= run.depth && wantFind(c.item))) return 100;
+            // A node that an uncaught elf of this area is gated on (Kelpie at the Reef, Carillonneur at a Wreck) is worth taking while it is still missing.
+            if (loc.imps.some((i) => i.phases?.includes(n.id) && bossLeft(i.id) && i.tier === 'rare')) return 70;
+            if (n.id === 'chamber') return 60;
+            if (n.id === 'pocket') return run.air <= 2 * o.legHunts ? 50 : 18;
+            if (n.id === 'grotto') return rareLeft ? 40 : 12;
+            if (n.id === 'current') return 30;
+            if (n.id === 'wreck') return 28;
+            return 25;
+          };
+          const best = run.offer.map((n, i) => ({ i, sc: score(n) })).sort((a, b) => b.sc - a.sc)[0];
+          if (best) { const r = objectiveAction(content, p, `node_${best.i}` as never, rng); if (r.ok) p = r.player; }
+        }
+      }
     }
   }
   if (s?.type === 'order_board') {
@@ -682,9 +923,22 @@ function answer(p: PlayerState, rng: Rng, log: Log, n: number): PlayerState {
 }
 const lastFillOf = (log: Log) => log.cheer.fills.reduce((a, b) => a + b, 0);
 
+/** True when push bait is armed outside a sleigh run (a farm hunt would waste it). */
+function armedPush(p: PlayerState): boolean {
+  const role = p.setup.bait ? (data.items.get(p.setup.bait) as { role?: string } | undefined)?.role : undefined;
+  const ob = p.objectives?.[p.location] as { type?: string; active?: boolean } | undefined;
+  return role === 'push' && !(ob?.type === 'sleigh_run' && ob.active);
+}
+
 function play(rng: Rng, playerNo: number): Log {
   let p = newPlayer(content);
-  const log: Log = { rankAt: { 1: 0 }, goldAtRank: {}, purchases: [], byLocation: {}, bossCatches: 0, finished: false, hunts: 0, objectives: { runs: 0, launches: 0, orders: 0 }, bosses: {}, badges: {}, tiers: {}, tiersAt: {}, worstEscapes: 0, firstCatch: {}, portraitDone: {}, goodAny: [], goodMilestone: [], goldIn: 0, stage: { farm: { hunts: 0, caught: 0, gold: 0, bait: 0, upkeep: 0, points: 0, jackpotGold: 0, firstCatches: 0, draws: 0, events: 0, eventHunts: 0 }, push: { hunts: 0, caught: 0, gold: 0, bait: 0, upkeep: 0, points: 0, jackpotGold: 0, firstCatches: 0, draws: 0, events: 0, eventHunts: 0 } }, pushRuns: 0, upkeepSpent: 0, stale: { hunts: 0, stretches: 0, longest: 0, jackpots: 0, events: 0, draws: 0, goldJackpot: 0, endedBy: {} }, floorHunts: 0, jackpotCatches: 0, jackpotGold: 0, baitSpent: 0, pillageLost: 0, lootHunts: 0, cheer: { fills: [], pipsGained: 0, pipsLost: 0, draws: 0, held: 0, heldPips: [], boonHunts: 0, fullWait: 0, picks: {}, offered: {}, rareDraws: 0, legDraws: 0, pityForced: 0, drawsAt: {}, goldUnder: 0, goldOutside: 0, huntsOutside: 0, caughtUnder: 0, caughtOutside: 0, pointsUnder: 0, pointsOutside: 0 }, events: { n: 0, byType: {}, hunts: [], boonGold: 0, boonsA: 0, boonsB: 0, declined: 0 } };
+  if (START_TRUST > 0) p.trust = Object.fromEntries(content.locations.map((l) => [l.id, content.constants.trust.levels[START_TRUST - 1]!.at]));
+  if (GUILD && content.guilds) {
+    const xp = content.guilds.xpTable.slice(0, GUILD_LEVEL).reduce((a, b) => a + b, 0);
+    p.guilds = { open: true, active: GUILD, xp: GUILD === 'tinkers' ? { [`tinkers:${BENCH}`]: xp } : { [GUILD]: xp }, donated: {}, contracts: {}, cbase: {}, done: [], trials: [], tuned: [], ...(GUILD === 'tinkers' ? { focus: BENCH as never } : {}) };
+  }
+  const log: Log = { rankAt: { 1: 0 }, goldAtRank: {}, purchases: [], byLocation: {}, bossCatches: 0, finished: false, hunts: 0, objectives: { runs: 0, launches: 0, orders: 0, dives: 0, surfaced: 0, blackouts: 0, finds: 0 }, bosses: {}, badges: {}, tiers: {}, tiersAt: {}, worstEscapes: 0, firstCatch: {}, portraitDone: {}, goodAny: [], goodMilestone: [], goldIn: 0, stage: { farm: { hunts: 0, caught: 0, gold: 0, bait: 0, upkeep: 0, points: 0, jackpotGold: 0, firstCatches: 0, draws: 0, events: 0, eventHunts: 0 }, push: { hunts: 0, caught: 0, gold: 0, bait: 0, upkeep: 0, points: 0, jackpotGold: 0, firstCatches: 0, draws: 0, events: 0, eventHunts: 0 } }, pushRuns: 0, upkeepSpent: 0, stale: { hunts: 0, stretches: 0, longest: 0, jackpots: 0, events: 0, draws: 0, goldJackpot: 0, endedBy: {} }, floorHunts: 0, jackpotCatches: 0, jackpotGold: 0, baitSpent: 0, pillageLost: 0, lootHunts: 0, cheer: { fills: [], pipsGained: 0, pipsLost: 0, draws: 0, held: 0, heldPips: [], boonHunts: 0, fullWait: 0, picks: {}, offered: {}, rareDraws: 0, legDraws: 0, pityForced: 0, drawsAt: {}, goldUnder: 0, goldOutside: 0, huntsOutside: 0, caughtUnder: 0, caughtOutside: 0, pointsUnder: 0, pointsOutside: 0 }, events: { n: 0, byType: {}, hunts: [], boonGold: 0, boonsA: 0, boonsB: 0, declined: 0 }, planSpend: 0, guildSpend: 0, reserveSum: 0, unlockAt: {}, bad: { pushCheap: 0, farmPremium: 0 } };
+  planRand = seededRng(playerNo * 7919 + 13);
   let lastFill = 0;
   const traceMe = !!TRACE && playerNo < TRACE_PLAYERS;
   let escRun = 0;
@@ -694,8 +948,11 @@ function play(rng: Rng, playerNo: number): Log {
   let staleBoosts = { jackpots: 0, events: 0, draws: 0, goldJackpot: 0 };
   for (let n = 1; n <= MAX_HUNTS; n++) {
     if (n === 1) brain = { mode: 'farm', replan: false };
-    if (n === 1 || n % (LOOP && brain.mode === 'push' ? 10 : 20) === 0 || brain.replan || !p.setup.bait || count(p, p.setup.bait) === 0) p = plan(p, log, n);
+    if (LOOP && brain.mode === 'farm' && armedPush(p)) brain.replan = true;
+    if (n === 1 || n % (LOOP ? (brain.mode === 'push' ? A.replanPush : A.replanFarm) : 20) === 0 || brain.replan || !p.setup.bait || count(p, p.setup.bait) < 1) p = plan(p, log, n);
     p = playObjective(p, rng, log);
+    // A run that just ended (won, failed or abandoned) leaves its push bait armed: re-plan before hunting on it.
+    if (LOOP && brain.mode === 'farm' && armedPush(p)) p = plan(p, log, n);
     const drawsBefore = log.cheer.draws;
     p = answer(p, rng, log, n);
     const drewNow = log.cheer.draws > drawsBefore;
@@ -703,8 +960,18 @@ function play(rng: Rng, playerNo: number): Log {
     const baitBefore = p.setup.bait;
     const underBoon = (p.cheer?.active.length ?? 0) > 0;
     const stageNow = (baitBefore && data.items.get(baitBefore)?.kind === 'bait' && (data.items.get(baitBefore) as { role?: string }).role === 'push') ? 'push' : 'farm';
+    {
+      const role = baitBefore ? (data.items.get(baitBefore) as { role?: string } | undefined)?.role : undefined;
+      const ob = p.objectives?.[p.location] as { type?: string; active?: boolean } | undefined;
+      const inRun = ob?.type === 'sleigh_run' && !!ob.active;
+      if (process.env.DBG && LOOP && ((brain.mode === 'push' && role === 'floor') || (brain.mode === 'farm' && role === 'push')) && !inRun) console.log('BAD', n, brain.mode, p.location, baitBefore, role, count(p, baitBefore ?? ''), Math.round(p.gold), p.rank);
+      if (LOOP && brain.mode === 'push' && role === 'floor' && !inRun) log.bad.pushCheap++;
+      if (LOOP && brain.mode === 'farm' && role === 'push' && !inRun) log.bad.farmPremium++;
+      log.reserveSum += p.gold;
+      for (const id of p.unlocked) if (log.unlockAt[id] === undefined) log.unlockAt[id] = n;
+    }
     const r = hunt(content, p, rng);
-    if (!r.ok) { p = plan(p, log, n); continue; }
+    if (!r.ok) { if (process.env.DBG && n > 19990) console.log('FAIL', brain.mode, JSON.stringify(bestSetup(p, p.location, true, 'farm').setup), JSON.stringify(Object.entries(p.inventory).filter(([k]) => data.items.get(k)?.kind === 'bait')), JSON.stringify(r), JSON.stringify(p.setup), p.location, Math.round(p.gold)); p = plan(p, log, n); continue; }
     p = r.player;
     const L = (log.byLocation[loc] ??= { hunts: 0, attracted: 0, caught: 0, gold: 0, baitCost: 0, pillages: 0, pillageCost: 0 });
     L.hunts++;
@@ -716,6 +983,8 @@ function play(rng: Rng, playerNo: number): Log {
     for (const note of r.entry.objective?.notes ?? []) {
       if (note.startsWith('The sleigh launches')) log.objectives.launches++;
       if (/order done: a Toy Crate/.test(note)) log.objectives.orders++;
+      if (/^Out of air/.test(note)) log.objectives.blackouts++;
+      if (/charted wreck gives up/.test(note)) log.objectives.finds++;
     }
     L.baitCost += r.entry.baitUsed * baitPrice(baitBefore ?? '');
     {
@@ -804,6 +1073,7 @@ function play(rng: Rng, playerNo: number): Log {
     }
     if (p.rank >= finalRank) { log.finished = true; break; }
   }
+  log.guild = { xp: { ...(p.guilds?.xp ?? {}) }, contracts: p.guilds?.done.length ?? 0, trials: p.guilds?.trials.length ?? 0 };
   log.final = { location: p.location, gold: p.gold, rank: p.rank, points: p.points, bait: p.setup.bait, trap: p.setup.trap, unlocked: [...p.unlocked] };
   log.badges = { ...p.achievements };
   // Second benchmark: keep hunting after the last rank until every elf is caught (or the cap). Stats above are frozen.
@@ -814,7 +1084,7 @@ function play(rng: Rng, playerNo: number): Log {
     if (uncaught(p).length === 0) log.collectedAt = n;
     while (log.collectedAt === undefined && n < MAX_COLLECT) {
       n++;
-      if (n % 20 === 0 || !p.setup.bait || count(p, p.setup.bait) === 0) p = plan(p, frozen, n);
+      if (n % 20 === 0 || !p.setup.bait || count(p, p.setup.bait) < 1) p = plan(p, frozen, n);
       p = playObjective(p, rng, frozen);
       p = answer(p, rng, frozen, n);
       const r = hunt(content, p, rng);
@@ -838,12 +1108,94 @@ const quant = (xs: number[], q: number) => {
 const fmt = (n: number) => (Number.isFinite(n) ? Math.round(n).toLocaleString('en-US') : '-');
 const pct = (n: number) => (Number.isFinite(n) ? `${Math.round(n * 100)}%` : '-');
 
-const logs: Log[] = [];
+function runPlayers(players: number, seeds: number[]): Log[] {
+  const out: Log[] = [];
+  for (const sd of seeds) for (let i = 0; i < players; i++) out.push(play(seededRng(sd * 100003 + i), i + (sd === seeds[0] ? 0 : 1e9)));
+  return out;
+}
 const seedList = SEEDS > 0 ? Array.from({ length: SEEDS }, (_, k) => k + 1) : [SEED];
+
+// ---------- Archetype comparison (--archetype all, optionally --matrix) ----------
+const pctl = (xs: number[]) => `${fmt(quant(xs, 0.1))} / ${fmt(quant(xs, 0.5))} / ${fmt(quant(xs, 0.9))}`;
+const gearSpend = (l: Log) => l.purchases.reduce((a, x) => a + (priceOf(data.items.get(x.item)!) ?? 0), 0);
+function summarise(label: string, ls: Log[]) {
+  const n = ls.length, done = ls.filter((l) => l.finished), hunts = ls.reduce((a, l) => a + l.hunts, 0);
+  const sum = (f: (l: Log) => number) => ls.reduce((a, l) => a + f(l), 0);
+  const col = ls.filter((l) => l.collectedAt !== undefined).map((l) => l.collectedAt!);
+  const stage = (k: 'farm' | 'push') => ({ h: sum((l) => l.stage[k].hunts), c: sum((l) => l.stage[k].caught), g: sum((l) => l.stage[k].gold), b: sum((l) => l.stage[k].bait + l.stage[k].upkeep) });
+  const f = stage('farm'), p = stage('push');
+  const builds = new Map<string, number>();
+  for (const l of ls) { const k = l.final?.trap ?? '?'; builds.set(k, (builds.get(k) ?? 0) + 1); }
+  const topBuild = [...builds].sort((a, b) => b[1] - a[1])[0];
+  return {
+    label, n, finished: done.length / n, rank5: done.map((l) => l.hunts), all: col, collected: col.length / n,
+    ranks: content.ranks.slice(1).map((r) => ({ rank: r.rank, spent: ls.filter((l) => l.rankAt[r.rank] !== undefined).map((l) => l.rankAt[r.rank]! - (l.rankAt[r.rank - 1] ?? 0)) })),
+    unlock: content.locations.filter((l) => !l.side && l.rank > 1).map((l) => ({ id: l.id, at: ls.map((x) => x.unlockAt[l.id]).filter((x): x is number => x !== undefined) })),
+    earned: sum((l) => l.goldIn) / hunts, bait: sum((l) => l.baitSpent) / hunts, gear: sum(gearSpend) / hunts, guild: sum((l) => l.guildSpend) / hunts,
+    reserve: sum((l) => l.reserveSum) / hunts, floor: sum((l) => l.floorHunts) / hunts, pushShare: p.h / Math.max(1, hunts),
+    farmCatch: f.c / Math.max(1, f.h), pushCatch: p.c / Math.max(1, p.h), farmNet: (f.g - f.b) / Math.max(1, f.h), pushNet: (p.g - p.b) / Math.max(1, p.h),
+    bosses: sum((l) => l.bossCatches) / n, orders: sum((l) => l.objectives.orders) / n, runs: sum((l) => l.objectives.runs) / n,
+    badges: sum((l) => Object.keys(l.badges).length) / n, pushRuns: sum((l) => l.pushRuns) / n,
+    badPush: sum((l) => l.bad.pushCheap), badFarm: sum((l) => l.bad.farmPremium), topBuild: topBuild ? `${topBuild[0]} ${pct(topBuild[1] / n)}` : '-',
+  };
+}
+type Summary = ReturnType<typeof summarise>;
+function printSummaries(rows: Summary[], title: string) {
+  console.log(`\n### ${title}\n`);
+  console.log(`Hunts to rank ${finalRank} and to catch every elf (P10 / P50 / P90, lower is faster):\n`);
+  console.log('| Profile | Reached rank 5 | Hunts to rank 5 | Every elf caught | Hunts to every elf |');
+  console.log('| --- | --- | --- | --- | --- |');
+  for (const r of rows) console.log(`| ${r.label} | ${pct(r.finished)} | ${pctl(r.rank5)} | ${pct(r.collected)} | ${pctl(r.all)} |`);
+  console.log('\nHunts spent in each rank, P50 (P10-P90):\n');
+  console.log(`| Profile | ${content.ranks.slice(1, -1).map((r) => `Rank ${r.rank - 1}`).join(' | ')} | ${content.locations.filter((l) => !l.side && l.rank > 1).map((l) => `Opens ${l.name}`).join(' | ')} |`);
+  console.log(`| --- |${' --- |'.repeat(content.ranks.length - 2 + content.locations.filter((l) => !l.side && l.rank > 1).length)}`);
+  for (const r of rows) console.log(`| ${r.label} | ${r.ranks.slice(0, -1).map((x) => `${fmt(quant(x.spent, 0.5))} (${fmt(quant(x.spent, 0.1))}-${fmt(quant(x.spent, 0.9))})`).join(' | ')} | ${r.unlock.map((u) => fmt(quant(u.at, 0.5))).join(' | ')} |`);
+  console.log('\nEconomy per hunt (gold):\n');
+  console.log('| Profile | Earned | Bait used | Gear bought | Guild spend | Avg purse | Hunts on free bait | Push share | Farm catch / net | Push catch / net |');
+  console.log('| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |');
+  for (const r of rows) console.log(`| ${r.label} | ${fmt(r.earned)} | ${fmt(r.bait)} | ${fmt(r.gear)} | ${fmt(r.guild)} | ${fmt(r.reserve)} | ${pct(r.floor)} | ${pct(r.pushShare)} | ${pct(r.farmCatch)} / ${fmt(r.farmNet)} | ${pct(r.pushCatch)} / ${fmt(r.pushNet)} |`);
+  console.log('\nPlay and builds (per player):\n');
+  console.log('| Profile | Boss catches | Orders | Sleigh runs | Pushes started | Badges | Most common final trap | Bait-rule breaks (push on cheap / farm on premium) |');
+  console.log('| --- | --- | --- | --- | --- | --- | --- | --- |');
+  for (const r of rows) console.log(`| ${r.label} | ${r.bosses.toFixed(1)} | ${r.orders.toFixed(1)} | ${r.runs.toFixed(1)} | ${r.pushRuns.toFixed(1)} | ${r.badges.toFixed(0)} | ${r.topBuild} | ${r.badPush} / ${r.badFarm} |`);
+}
+if (ARCH_FLAG === 'all' || ARCH_FLAG === 'matrix') {
+  const MATRIX = ARCH_FLAG === 'matrix';
+  const guilds = MATRIX ? ['none', ...(content.guilds?.guilds.map((g) => g.id) ?? [])] : [GUILD_PROFILE === 'none' ? 'none' : GUILD_PROFILE];
+  console.log(`The Naughty List archetype run: ${PLAYERS} players per profile, ${SEEDS > 0 ? `seeds 1 to ${SEEDS}` : `seed ${SEED}`}, cap ${fmt(MAX_COLLECT)} hunts.`);
+  for (const a of ARCHETYPES) console.log(`- ${a.name}: ${a.desc}`);
+  const rows: Summary[] = [];
+  const grid: Record<string, Record<string, Summary>> = {};
+  for (const a of ARCHETYPES) {
+    for (const g of guilds) {
+      setArchetype(a);
+      GUILD_PROFILE_NOW = g === 'auto' ? 'auto' : g;
+      const s = summarise(MATRIX ? `${a.name} + ${g}` : GUILD_PROFILE === 'none' ? a.name : `${a.name} + ${GUILD_PROFILE}`, runPlayers(PLAYERS, seedList));
+      rows.push(s);
+      (grid[a.name] ??= {})[g] = s;
+    }
+  }
+  if (!MATRIX) printSummaries(rows, 'Archetypes');
+  else {
+    printSummaries(rows.filter((r) => r.label.endsWith('+ none')).map((r) => ({ ...r, label: r.label.replace(' + none', '') })), 'Archetypes with no guild badge');
+    console.log(`\n### Guild builds: median hunts to rank 5 (P10-P90), and to every elf (median)\n`);
+    console.log(`| Archetype | ${guilds.join(' | ')} |`);
+    console.log(`| --- |${' --- |'.repeat(guilds.length)}`);
+    for (const a of ARCHETYPES) console.log(`| ${a.name} | ${guilds.map((g) => { const s = grid[a.name]![g]!; return `${fmt(quant(s.rank5, 0.5))} (${fmt(quant(s.rank5, 0.1))}-${fmt(quant(s.rank5, 0.9))}); ${fmt(quant(s.all, 0.5))}`; }).join(' | ')} |`);
+    console.log(`\nGold per hunt earned / guild spend, and bait-rule breaks, per guild build:\n`);
+    console.log(`| Archetype | ${guilds.join(' | ')} |`);
+    console.log(`| --- |${' --- |'.repeat(guilds.length)}`);
+    for (const a of ARCHETYPES) console.log(`| ${a.name} | ${guilds.map((g) => { const s = grid[a.name]![g]!; return `${fmt(s.earned)} / ${fmt(s.guild)}; ${s.badPush + s.badFarm}`; }).join(' | ')} |`);
+  }
+  const breaks = rows.reduce((a, r) => a + r.badPush + r.badFarm, 0);
+  console.log(`\nBait-rule breaks across every profile: ${breaks}${breaks ? ' (FAIL)' : ' (none)'}`);
+  process.exit(STRICT && breaks ? 1 : 0);
+}
+setArchetype(ARCHETYPES.find((a) => a.name === ARCH_FLAG) ?? (console.error(`Unknown archetype ${ARCH_FLAG}`), process.exit(2)));
 const perSeedMedian: number[] = [];
+const logs: Log[] = [];
 for (const sd of seedList) {
-  const mine: Log[] = [];
-  for (let i = 0; i < PLAYERS; i++) mine.push(play(seededRng(sd * 100003 + i), i + (sd === seedList[0] ? 0 : 1e9)));
+  const mine = runPlayers(PLAYERS, [sd]);
   perSeedMedian.push(quant(mine.filter((l) => l.finished).map((l) => l.hunts), 0.5));
   logs.push(...mine);
 }
@@ -896,6 +1248,7 @@ for (const [item, hunts] of [...items].sort((a, b) => quant(a[1], 0.5) - quant(b
 console.log(`\nBoss catches per player: ${(logs.reduce((s, l) => s + l.bossCatches, 0) / TOTAL).toFixed(1)}`);
 const per = (f: (l: Log) => number) => (logs.reduce((s, l) => s + f(l), 0) / TOTAL).toFixed(1);
 console.log('Mini boss and boss catches per player: ' + content.locations.flatMap((l) => l.imps).filter((i) => i.tier === 'boss' || i.tier === 'miniboss').map((i) => `${i.name} ${per((l) => l.bosses[i.id] ?? 0)}`).join(', '));
+console.log(`Dives per player: ${per((l) => l.objectives.dives)}, surfaced ${per((l) => l.objectives.surfaced)}, blackouts ${per((l) => l.objectives.blackouts)}, charted finds ${per((l) => l.objectives.finds)}`);
 console.log(`Toy orders finished: ${per((l) => l.objectives.orders)}. Sleigh runs: ${per((l) => l.objectives.runs)}, launched: ${per((l) => l.objectives.launches)}`);
 
 const badgeCounts = logs.map((l) => Object.keys(l.badges).length);
@@ -950,6 +1303,22 @@ console.log('Boss key vs rank gate (key from the local boss, then the next area 
     const early = rows.filter((x) => x.key < x.rank);
     console.log(`  ${boss.name.padEnd(18)} key -> ${nxt.name} (rank ${nxt.rank}): key before rank in ${pct(early.length / Math.max(1, rows.length))} of runs, median wait ${fmt(quant(early.map((x) => x.rank - x.key), 0.5))} hunts`);
   });
+}
+console.log('Act II branches (hunts from reaching rank 5 to the Seal = both boss keys, and to every elf of both areas; eddy: each branch should take at least 1,000)');
+for (const [label, ids] of [['Tide', ['brine_shelf', 'thermal_vents']], ['Carol', ['chime_gallery', 'snowlight_playhouse']]] as const) {
+  const locs = ids.map((id) => content.locations.find((l) => l.id === id)).filter((l): l is NonNullable<typeof l> => !!l);
+  if (locs.length < 2) continue;
+  const bosses = locs.map((l) => l.imps.find((m) => m.tier === 'boss')!.id);
+  const seal: number[] = [], all: number[] = [];
+  for (const l of logs) {
+    const start = l.rankAt[5];
+    if (start === undefined) continue;
+    const keys = bosses.map((b) => l.firstCatch[b]);
+    if (keys.every((k) => k !== undefined)) seal.push(Math.max(...(keys as number[])) - start);
+    const done = locs.map((loc) => l.portraitDone[loc.id]);
+    if (done.every((d) => d !== undefined)) all.push(Math.max(...(done as number[])) - start);
+  }
+  console.log(`  ${label.padEnd(6)} Seal: ${seal.length}/${logs.length} players, p10 ${fmt(quant(seal, 0.1))} / median ${fmt(quant(seal, 0.5))} / p90 ${fmt(quant(seal, 0.9))}; every elf of both areas: ${all.length}/${logs.length}, p10 ${fmt(quant(all, 0.1))} / median ${fmt(quant(all, 0.5))} / p90 ${fmt(quant(all, 0.9))}`);
 }
 console.log('Hunts to first catch (median, share of players who ever caught it): the long tail');
 for (const loc of content.locations) {
@@ -1039,6 +1408,14 @@ if (HAS_CHEER && !NO_CHEER) {
     console.log(`  ${b.name.padEnd(21)}${b.rarity.padEnd(11)}${fmt(off / TOTAL).padStart(7)}${(pk / TOTAL).toFixed(1).padStart(9)}   ${pct(pk / off)}`);
   }
 }
+if (content.guilds) {
+  const g = content.guilds;
+  const lvl = (xp: number) => g.xpTable.reduce((a, need, i, arr) => (xp >= arr.slice(0, i + 1).reduce((x, y) => x + y, 0) ? i + 1 : a), 0);
+  const keys = [...g.guilds.filter((x) => x.id !== 'tinkers').map((x) => x.id), ...g.benches.filter((b) => !b.locked).map((b) => `tinkers:${b.type}`)];
+  console.log(`\nElf Guilds${GUILD ? ` (worn: ${GUILD} level ${GUILD_LEVEL}${GUILD === 'tinkers' ? `, ${BENCH} bench` : ''}${START_TRUST ? `, trust ${START_TRUST} everywhere` : ''})` : ' (no badge worn: contracts only)'}`);
+  console.log(`  At the end of the run (rank ${finalRank}), median XP and level: ` + keys.map((k) => { const xs = logs.map((l) => l.guild?.xp[k] ?? 0); return `${k} ${fmt(quant(xs, 0.5))} (Lv ${lvl(quant(xs, 0.5))})`; }).join(', '));
+  console.log(`  Contracts done per player ${(logs.reduce((a, l) => a + (l.guild?.contracts ?? 0), 0) / TOTAL).toFixed(1)} of ${g.contracts.length}, trials ${(logs.reduce((a, l) => a + (l.guild?.trials ?? 0), 0) / TOTAL).toFixed(1)} of ${g.trials.length}`);
+}
 if (HAS_EVENTS && !NO_EVENTS) {
   const sumE = (f: (e: Log['events']) => number) => logs.reduce((a, l) => a + f(l.events), 0);
   const gapsE = logs.flatMap((l) => gaps(l.events.hunts));
@@ -1054,6 +1431,7 @@ if (TRACE) {
   console.log(`\nTrace: ${traceLines.length} hunts written to ${TRACE}`);
 }
 if (VERBOSE) console.log(JSON.stringify(logs[0], null, 2));
+if (process.env.DBG) for (const l of logs.filter((x) => !x.finished)) console.log('UNFINISHED', l.hunts, JSON.stringify(l.final), JSON.stringify(l.final2 ?? {}).slice(0, 600), JSON.stringify(l.rankAt));
 if (STRICT && misses > 0) {
   console.error(`\n${misses} target(s) missed by more than 25%.`);
   process.exit(1);
