@@ -1811,6 +1811,7 @@ To stay on a version or roll back, set the image line to `ghcr.io/cheesezilla/na
 ## Changelog
 
 | Date | PR | Change |
+| 2026-12-02 | this PR | **Vault resting tidy (eddy).** While resting at the Landing the depth pick buttons and the "Choose a depth" prompt are hidden; the "Rest N more hunts before the next dive." line is now its own bold red line. |
 | --- | --- | --- |
 | 2026-12-02 | this PR | **Sunken dive picks restyled (eddy).** The depth and leg pick buttons in the Sunken Bell-Vault objective box are solid red boxes with a darker edge and a press effect instead of dashed outlines (`.order-slots.dive-picks`); disabled picks fade to pale red. UI only, no rules or numbers changed |
 | 2026-12-02 | this PR | **Tidy objective boxes (eddy).** The Act II objective boxes keep only the tracker; the "Now prowling" and "Also here, in other phases" lists, the Playhouse verse rules and the Vault's Admiral lure line moved into the area's "How does this work?" sheet (`PhaseInfo`). Vault dive boxes show a red "Choose a depth" / "Choose a leg" prompt above the selection buttons. UI only, no balance change. UI canvas updated |

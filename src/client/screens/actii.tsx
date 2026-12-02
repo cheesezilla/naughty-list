@@ -201,7 +201,8 @@ function DivePanel({ o, s, run }: { o: DiveO; s: DiveS; run: (action: string, ms
       {a && att !== 'both' && <p class="panel-line small">Finish the {att === 'tide' ? 'Carol' : 'Tide'} route as well: Tide and Carol together give a 40 air tank, every perk, a secret depth 6, Bell Chamber nodes and a 75% salvage keep.</p>}
       {a && !r && (
         <>
-          <p class="panel-line">At the Landing. Deepest depth reached: <b>{s.deepest}</b> of {cap}. Dives so far: {s.dives}. Blackouts: {s.blackouts}.{s.rest > 0 ? ` Rest ${s.rest} more hunt${s.rest === 1 ? '' : 's'} before the next dive.` : ''}</p>
+          <p class="panel-line">At the Landing. Deepest depth reached: <b>{s.deepest}</b> of {cap}. Dives so far: {s.dives}. Blackouts: {s.blackouts}.</p>
+          {s.rest > 0 && <p class="panel-line rest-warn">Rest {s.rest} more hunt{s.rest === 1 ? '' : 's'} before the next dive.</p>}
           <div class="panel-line">
             <b>Air tank: level {tankLevel(s) + 1} of {o.tank.length}, {Math.round(o.tank[tankLevel(s)]!.share * 100)}% of the {a.air} air ({startAir(o, a, s)} air a dive).</b>
             {nextTankCost(o, s) !== null
@@ -219,15 +220,15 @@ function DivePanel({ o, s, run }: { o: DiveO; s: DiveS; run: (action: string, ms
             </div>
           </div>
           {s.rest === 0 && <p class="choose-warn">Choose a depth to dive from.</p>}
-          <ol class="order-slots voices dive-picks">
+          {s.rest === 0 && <ol class="order-slots voices dive-picks">
             {Array.from({ length: Math.min(s.deepest, cap) }, (_, i) => i + 1).map((d) => (
               <li>
-                <button type="button" class="pipe-btn" disabled={s.rest > 0} onClick={() => run(`dive_${d}`, `Diving from depth ${d}: ${startAir(o, a, s)} air.`)}>
+                <button type="button" class="pipe-btn" onClick={() => run(`dive_${d}`, `Diving from depth ${d}: ${startAir(o, a, s)} air.`)}>
                   <b>Dive from depth {d}</b><span>{startAir(o, a, s)} air (full tank {a.air}), a miss costs {missCost(o, a, d)}, {o.legHunts} hunts a leg</span>
                 </button>
               </li>
             ))}
-          </ol>
+          </ol>}
         </>
       )}
       {r && (
