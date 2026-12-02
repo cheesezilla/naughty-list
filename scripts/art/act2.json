@@ -88,7 +88,7 @@
   {
    "id": "chief_scaldwick",
    "location": "thermal_vents",
-   "look": "Scrinch's Chief Vent Engineer in riveted copper boiler plate. Only walks out when the grotto is at the boil."
+   "look": "A hexed snowman of molten rock with a furnace heart and a scorched top hat. He only waddles out when the grotto is at the boil."
   },
   {
    "id": "flat_note_fiddler",
@@ -374,7 +374,7 @@
    "id": "scalding_cinder_lure",
    "name": "Scalding Cinder-Lure",
    "type": null,
-   "look": "Boss lure. A cinder still glowing from Scaldwick's boiler."
+   "look": "Boss lure. A coal button still glowing from Slagfrost's magma coat."
   },
   {
    "slot": "baits",
@@ -701,14 +701,14 @@
    "id": "boilerheart_geyser",
    "name": "Boilerheart Geyser",
    "type": "tide",
-   "look": "A Tide trap built round Scaldwick's own Boiler Heart. When an elf escapes at the Vents it adds only half the usual Pressure."
+   "look": "A Tide trap built round Slagfrost's own furnace heart. When an elf escapes at the Vents it adds only half the usual Pressure."
   },
   {
    "slot": "materials",
    "id": "boiler_heart",
    "name": "Boiler Heart",
    "type": null,
-   "look": "A fist of glowing brass that was the heart of Chief Scaldwick's boiler."
+   "look": "A fist of glowing magma that was the furnace heart in Baron Slagfrost's belly."
   },
   {
    "slot": "materials",

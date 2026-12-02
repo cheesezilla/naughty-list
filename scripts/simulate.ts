@@ -464,7 +464,7 @@ function pushPlan(p: PlayerState, want: Map<string, number>, goal: number, conti
   const baitOk = (id: string, loc: string) => {
     const b = data.items.get(id);
     if (!b || b.kind !== 'bait' || b.role === 'floor' || !baitWorksHere(data.locations.get(loc)!, id)) return false;
-    // A boss lure is only worth arming when its boss can come right now (Scaldwick: Critical Boil).
+    // A boss lure is only worth arming when its boss can come right now (Slagfrost: Critical Boil).
     if (b.lure) return count(p, id) > 0 && lureReady(content, p, loc, id) !== false;
     if (count(p, id) > 0) return true;
     if (b.price !== null) return b.rank <= p.rank;

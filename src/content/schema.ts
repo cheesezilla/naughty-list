@@ -316,7 +316,7 @@ export const Bait = z.object({
   /** The bait's job in the farm-then-push loop: `floor` is the free fallback, `farm` the cheap bait that earns gold, `push` the pricey bait that raises rare, mini boss and boss odds. */
   role: z.enum(['floor', 'farm', 'push']).optional(),
   /** A boss lure: earned by hunting, never sold. It draws only the elves whose `baitWeights` name it. If none of them can come
-   * right now (Scaldwick outside Critical Boil), the lure is used up and the catch fails, like a wrong bait. */
+   * right now (Slagfrost outside Critical Boil), the lure is used up and the catch fails, like a wrong bait. */
   lure: z.boolean().optional(),
   flavour: Flavour.optional(),
 });
