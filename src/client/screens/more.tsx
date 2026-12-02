@@ -9,7 +9,7 @@ import { go } from '../lib/route.js';
 import { BackRow, Loading, MainScreen, RankProgress, Tabs, Toggle, useAsync } from '../ui.js';
 import { ImpThumb, StoryCard } from './log.js';
 import { ItemThumb } from './gear.js';
-import { GuildBadge } from './guilds.js';
+import { GuildBadge, GuildPill } from './guilds.js';
 import { AchievementsTab, ReleaseNotes } from './achievements.js';
 import { BadgeMedal, TypeMedal } from '../lib/medal.js';
 
@@ -307,6 +307,7 @@ function RankHero() {
         <span class="rank-hero-pts">{num(player.points)} points</span>
       </div>
       <span class="rank-hero-next">{next ? `${num(next.points - player.points)} more points to ${next.name}` : 'Top rank for now'}</span>
+      <GuildPill />
       <RankProgress />
     </section>
   );
