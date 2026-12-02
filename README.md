@@ -7,11 +7,18 @@ A Christmas elf-trapping browser game for eddy and friends. Scrinch, a horned de
 - Every hunt meets an elf (Allure), a Cheer Meter gives pick-1-of-3 boons, and Santa and Mrs. Claus drop in with gifts. Achievements, badges and a hunters' leaderboard keep friends competing.
 - Phone-first web page with original art, accounts with open sign-up, server-side hunts and SQLite saves.
 
-## Current version: 1.1.2
+## Current version: 1.2.0
 
 Release notes for every version are in [CHANGELOG.md](CHANGELOG.md). The version lives in `package.json`.
 
 ### What's new
+
+1.2.0 (2026-12-02), Act II and Elf Guilds:
+
+- Five new areas (Brine Shelf, Thermal Vents, Chime Gallery, Snowlight Playhouse, Sunken Bell-Vault) with 44 elves, ranks 6 and 7, new gear and art.
+- Snowlight Playhouse setlists and Sunken Bell dives with Air Module tank upgrades.
+- Elf Guilds and a Guild Hall in the Workshop (now HQ).
+- Commodore Gleamtusk's portrait is a placeholder until the next minor version.
 
 1.1.2 (2026-11-30), patch:
 
