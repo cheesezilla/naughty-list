@@ -128,7 +128,7 @@
   {
    "id": "cantor_frostnote",
    "location": "chime_gallery",
-   "look": "Conducts a blinding blizzard of discordant chimes. He appears after three Full Carols and holds the Chime-Master's Key."
+   "look": "A grand old music-box nutcracker with a candy-cane baton and a clacking jaw, conducting a blizzard of discordant chimes. He appears after three Full Carols and holds the Chime-Master's Key."
   },
   {
    "id": "curtain_climber",
@@ -367,7 +367,7 @@
    "id": "silver_tongue_lozenge",
    "name": "Silver-Tongue Lozenge",
    "type": null,
-   "look": "Boss lure. A silvered lozenge that coaxes the Cantor down. Won from Grand Performances."
+   "look": "Boss lure. A silvered lozenge that coaxes the Maestro down. Won from Grand Performances."
   },
   {
    "slot": "baits",

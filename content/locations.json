@@ -174,11 +174,11 @@
     "baits": ["peppermint_lozenge", "mulled_clove_candy", "spiced_throat_drop", "silver_tongue_lozenge"],
     "homeTypes": ["carol"],
     "name": "The Chime Gallery",
-    "description": "Frozen rafters above the Carol Loft, hung with icicle chimes. Light the four Choir Voices for Full Carols, and enough of them win the bait that draws the Cantor.",
+    "description": "Frozen rafters above the Carol Loft, hung with icicle chimes. Light the four Choir Voices for Full Carols, and enough of them win the bait that draws the Maestro.",
     "rank": 5,
     "unlockCost": 15000,
     "requires": { "anyOf": [["glacier_crest"]] },
-    "key": { "id": "chime_masters_key", "name": "Chime-Master's Key", "description": "A tuning-fork key, dropped by Cantor Frostnote. It is a trophy of the Carol route." },
+    "key": { "id": "chime_masters_key", "name": "Chime-Master's Key", "description": "A tuning-fork key, dropped by Maestro Hornsby. It is a trophy of the Carol route." },
     "objective": { "type": "choir_board", "finaleAt": 3, "fx": { "strings": { "gold": 1.15 }, "bell": { "trust": 2 }, "brass": { "loot": 1.2 }, "vocal": { "allure": 0.25 } }, "gift": { "gold": 12000, "trust": 5, "item": "spiced_throat_drop", "amount": 1 }, "grandAfter": 20, "grand": { "item": "silver_tongue_lozenge", "amount": 4 }, "miniboss": "bell_ringer_bellows", "boss": "cantor_frostnote" },
     "imps": [
       { "id": "flat_note_fiddler", "name": "Flat-Note Fiddler", "tier": "common", "power": 11900, "gold": 4160, "points": 1577, "weight": 36, "lights": "strings", "effectiveness": { "carol": 1.5, "clockwork": 1.5, "frost": 0.5 }, "loot": [{ "item": "silver_resin", "chance": 0.25 }] },
@@ -188,7 +188,7 @@
       { "id": "glass_harmonica_imp", "name": "Glass-Harmonica Imp", "tier": "rare", "power": 15500, "gold": 9360, "points": 3420, "weight": 6, "phases": ["opening"], "lights": "any", "bonus": { "trust": 6 }, "effectiveness": { "carol": 1.5, "starlight": 1.5, "frost": 0.5 }, "loot": [{ "item": "spiced_throat_drop", "chance": 1 }, { "item": "crystal_bowl", "chance": 1 }] },
       { "id": "grand_finale_prima", "name": "Grand Finale Prima", "tier": "rare", "power": 18600, "gold": 11440, "points": 4180, "weight": 6, "phases": ["finale"], "bonus": { "progress": 1 }, "effectiveness": { "carol": 1.5, "frost": 0.5, "clockwork": 0.5 }, "loot": [{ "item": "primas_sheet_music", "chance": 1 }, { "item": "spiced_throat_drop", "chance": 1 }, { "item": "golden_tuning_fork", "chance": 0.5 }] },
       { "id": "bell_ringer_bellows", "name": "Bell-Ringer Bellows", "tier": "miniboss", "power": 18000, "gold": 10920, "points": 5510, "weight": 0, "effectiveness": { "carol": 1.5, "frost": 0.5, "clockwork": 0.5 }, "loot": [{ "item": "brass_clapper", "chance": 1 }], "baitWeights": { "spiced_throat_drop": 1 } },
-      { "id": "cantor_frostnote", "name": "Cantor Frostnote", "tier": "boss", "power": 64000, "gold": 20800, "points": 14060, "weight": 0, "effectiveness": { "carol": 1.5, "frost": 0.5, "starlight": 0.5 }, "loot": [{ "item": "resonant_crystal", "chance": 1 }], "baitWeights": { "silver_tongue_lozenge": 1 } }
+      { "id": "cantor_frostnote", "name": "Maestro Hornsby", "tier": "boss", "power": 64000, "gold": 20800, "points": 14060, "weight": 0, "effectiveness": { "carol": 1.5, "frost": 0.5, "starlight": 0.5 }, "loot": [{ "item": "resonant_crystal", "chance": 1 }], "baitWeights": { "silver_tongue_lozenge": 1 } }
     ]
   },
   {
