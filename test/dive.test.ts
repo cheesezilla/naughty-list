@@ -174,6 +174,18 @@ describe('Dive runs', () => {
     diveAction(content, p, o, s, 'surface', rng);
     expect(count(p, 'tideline_chart')).toBe(1);
   });
+  it('charts Bell Chambers more often than Wrecks, and only from the depth of the first find', () => {
+    const both = diver(['tide', 'carol']).p;
+    const rate = (id: string) => {
+      let n = 0, hit = 0;
+      for (let i = 0; i < 4000; i++) for (const x of rollOffers(o, both, 4, seededRng(i))) if (x.id === id) { n++; if (x.charted) hit++; }
+      return hit / n;
+    };
+    expect(rate('chamber')).toBeGreaterThan(0.12);
+    expect(rate('chamber')).toBeLessThan(0.2);
+    expect(rate('chamber')).toBeGreaterThan(rate('wreck') * 1.5);
+    expect(rollOffers(o, both, 4, seededRng(1)).some((x) => x.id !== 'wreck' && x.id !== 'chamber' && x.charted)).toBe(false);
+  });
   it('holds loot as salvage on a dive and in the inventory at the Landing', () => {
     const { p, s } = diver();
     expect(stowLoot(content, p, vault, 'sunken_bronze', 2)).toBe(false);
@@ -210,7 +222,7 @@ describe('Dive runs', () => {
     expect(w()[at('abyssal_crown_crab')]).toBe(0);
     expect(vault.imps.find((i) => i.id === 'admiral_brimwake')!.weight).toBe(0);
   });
-  it('draws Gleamtusk only with his flare armed in the Admiral\'s Lair, offered at depth 5 and nowhere else', () => {
+  it('draws Gleamtusk only with his flare armed in the Sunken Vault, offered at depth 5 and nowhere else', () => {
     for (const depth of [1, 2, 3, 4, 6]) {
       for (let i = 0; i < 40; i++) expect(rollOffers(o, diver(['tide', 'carol']).p, depth, seededRng(i)).some((n) => n.id === 'lair')).toBe(false);
     }

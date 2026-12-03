@@ -254,6 +254,8 @@ export const Objective = z.discriminatedUnion('type', [
     /** Finds a Charted Wreck pays at the end of its leg: the one the diver holds least of among those at its depth or shallower. A wreck offer is charted with probability `chartChance` once a find is available. */
     charts: z.array(z.object({ depth: z.number().int().positive(), item: id, amount: z.number().int().positive() })),
     chartChance: chance,
+    /** Chance a Bell Chamber offer is charted too (a higher-risk node, so a better rate than Wreck's `chartChance`). */
+    chamberChartChance: chance,
     /** Boss ids that finish each route; the first catch of any of them sets the attunement. Ids missing from the content are ignored. */
     routes: z.object({ tide: z.array(id).min(1), carol: z.array(id).min(1) }),
     attune: z.object({ tide: Attunement, carol: Attunement, both: Attunement }),

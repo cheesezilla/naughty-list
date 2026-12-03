@@ -722,7 +722,7 @@
 },
     "admirals_signal_flare": {
       "tagline": "Boss lure: draws only Commodore Gleamtusk.",
-      "description": "Made from three wreck charts. Armed on an Admiral's Lair leg at depth 5, it draws Commodore Gleamtusk and nobody else. Each flare is one try.",
+      "description": "Made from three wreck charts. Armed on an Sunken Vault leg at depth 5, it draws Commodore Gleamtusk and nobody else. Each flare is one try.",
       "backstory": "The three charts, laid together, show where the Admiral hid his own signal. He cannot resist the flare that answers it."
 },
     "boiler_heart": {
@@ -742,17 +742,17 @@
 },
     "tideline_chart": {
       "tagline": "A chart from a depth 3 wreck.",
-      "description": "One of the three charts. Charted wrecks at depth 3 hold it. Three charts make two Admiral's Signal Flares.",
+      "description": "One of the three charts. Charted wrecks at depth 3 hold it. Three charts make two Commodore's Flares.",
       "backstory": "Inked on oilcloth and waterproofed with candle wax. It marks where the tide line falls."
 },
     "trench_chart": {
       "tagline": "A chart from a depth 4 wreck.",
-      "description": "One of the three charts. Charted wrecks at depth 4 hold it. Three charts make two Admiral's Signal Flares.",
+      "description": "One of the three charts. Charted wrecks at depth 4 hold it. Three charts make two Commodore's Flares.",
       "backstory": "Folded small enough to hide in a boot. The trench on it is deeper than the paper."
 },
     "abyss_chart": {
       "tagline": "A chart from a depth 5 wreck.",
-      "description": "One of the three charts. Charted wrecks at depth 5 hold it. Three charts make two Admiral's Signal Flares.",
+      "description": "One of the three charts. Charted wrecks at depth 5 hold it. Three charts make two Commodore's Flares.",
       "backstory": "The ink on this one glows faintly. Nobody wants to ask why."
 }
   },
