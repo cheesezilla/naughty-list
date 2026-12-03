@@ -191,18 +191,28 @@ Rank depends on points only (earned from catches). Points needed grow about 4× 
 
 The main source of power and the only slot with a power type. Never consumed.
 
-| Trap                     | Type                                        | Power | Luck | Allure bonus | Rank | Price                                                                                         |
-|--------------------------|---------------------------------------------|-------|------|--------------|------|-----------------------------------------------------------------------------------------------|
-| **Starlit Stocking**     | Starlight | 60    | 0    | —            | 1    | Crafted / reward                                                                              |
-| **Jack-in-the-Box**      | Clockwork | 150   | 1    | —            | 1    | 300 gold                                                                                      |
-| **Star Lantern**         | Starlight | 300   | 2    | —            | 2    | 1,200 gold                                                                                    |
-| **Carol Horn**           | Carol         | 600   | 10   | —            | 2    | Crafted / reward (5× Hymn Reed, 1× Carol Songsheet + 600 gold)                                |
-| **Icicle Jar**           | Frost         | 500   | 2    | +5%          | 2    | 3,000 gold                                                                                    |
-| **Nutcracker Jaws**      | Clockwork | 900   | 3    | —            | 3    | 9,000 gold                                                                                    |
-| **Constellation Wreath** | Starlight | 1400  | 5    | +5%          | 3    | Crafted / reward (3× Enchanted Wrapping, 2× Brass Spring + 6,000 gold)                        |
-| **Snow Globe Prison**    | Frost         | 1800  | 4    | —            | 4    | 25,000 gold                                                                                   |
-| **Sleigh-Bell Snapper**  | Clockwork | 2600  | 6    | +5%          | 4    | Crafted / reward (3× Silver Sleighbell, 1× Clockwork Heart, 1× Nutcracker Jaws + 15,000 gold) |
-| **Tidepool Pail**     | Tide          | ???   | ???  | —            | 4    | Crafted (3× Steam Pearl, 2× Silver Sleighbell, 1× Snow Globe Prison + 20,000 gold). Saved for a future area: it can't be equipped yet |
+| Picture | Trap | Type | Power | Luck | Allure bonus | Rank | Price |
+|---|---|---|---|---|---|---|---|
+| <img src="../src/client/public/art/traps/starlit_stocking.webp" alt="Starlit Stocking" width="72"> | **Starlit Stocking** | Starlight | 60 | 0 | — | 1 | Crafted / reward |
+| <img src="../src/client/public/art/traps/jack_in_the_box.webp" alt="Jack-in-the-Box" width="72"> | **Jack-in-the-Box** | Clockwork | 150 | 1 | — | 1 | 300 gold |
+| <img src="../src/client/public/art/traps/star_lantern.webp" alt="Star Lantern" width="72"> | **Star Lantern** | Starlight | 300 | 2 | — | 2 | 1,200 gold |
+| <img src="../src/client/public/art/traps/carol_horn.webp" alt="Carol Horn" width="72"> | **Carol Horn** | Carol | 600 | 1 | — | 2 | Crafted / reward (5× Hymn Reed, 1× Carol Songsheet + 600 gold) |
+| <img src="../src/client/public/art/traps/icicle_jar.webp" alt="Icicle Jar" width="72"> | **Icicle Jar** | Frost | 500 | 2 | +5% | 2 | 3,000 gold |
+| <img src="../src/client/public/art/traps/nutcracker_jaws.webp" alt="Nutcracker Jaws" width="72"> | **Nutcracker Jaws** | Clockwork | 900 | 3 | — | 3 | 9,000 gold |
+| <img src="../src/client/public/art/traps/constellation_wreath.webp" alt="Constellation Wreath" width="72"> | **Constellation Wreath** | Starlight | 1400 | 5 | +5% | 3 | Crafted / reward (3× Enchanted Wrapping, 2× Brass Spring + 6,000 gold) |
+| <img src="../src/client/public/art/traps/snow_globe_prison.webp" alt="Snow Globe Prison" width="72"> | **Snow Globe Prison** | Frost | 1800 | 4 | — | 4 | 25,000 gold |
+| <img src="../src/client/public/art/traps/sleigh_bell_snapper.webp" alt="Sleigh-Bell Snapper" width="72"> | **Sleigh-Bell Snapper** | Clockwork | 2600 | 6 | +5% | 4 | Crafted / reward (3× Silver Sleighbell, 1× Clockwork Heart, 1× Nutcracker Jaws + 15,000 gold) |
+| <img src="../src/client/public/art/traps/tidepool_pail.webp" alt="Tidepool Pail" width="72"> | **Tidepool Pail** | Tide | ??? | ??? | — | 4 | Crafted / reward (3× Steam Pearl, 1× Snow Globe Prison, 2× Silver Sleighbell + 20,000 gold). Saved for a future area: it can't be equipped yet |
+| <img src="../src/client/public/art/traps/whirlpool_bell.webp" alt="Whirlpool Bell" width="72"> | **Whirlpool Bell** | Tide | 6600 | 10 | +5% | 5 | 55,000 gold |
+| <img src="../src/client/public/art/traps/tinsel_trumpet.webp" alt="Tinsel Trumpet" width="72"> | **Tinsel Trumpet** | Carol | 4500 | 12 | — | 5 | 50,000 gold |
+| <img src="../src/client/public/art/traps/bathysphere_crusher.webp" alt="Bathysphere Crusher" width="72"> | **Bathysphere Crusher** | Tide | 16800 | 8 | — | 5 | Crafted / reward (1× Abyssal Ice-Core, 2× Frozen Conch, 4× Tideglass Shard + 120,000 gold) |
+| <img src="../src/client/public/art/traps/frost_chime_cornet.webp" alt="Frost-Chime Cornet" width="72"> | **Frost-Chime Cornet** | Carol | 8700 | 16 | +5% | 5 | Crafted / reward (1× Carol Horn, 3× Golden Tuning-Fork, 12× Silver Resin, 1× Brass Clapper + 100,000 gold) |
+| <img src="../src/client/public/art/traps/boilerheart_geyser.webp" alt="Boilerheart Geyser" width="72"> | **Boilerheart Geyser** | Tide | 42500 | 7 | — | 5 | Crafted / reward (1× Boiler Heart, 1× Brass Diving-Seal, 30× Copper Scale + 200,000 gold) |
+| <img src="../src/client/public/art/traps/sleigh_bell_carillon.webp" alt="Sleigh-Bell Carillon" width="72"> | **Sleigh-Bell Carillon** | Carol | 15400 | 20 | +5% | 5 | Crafted / reward (1× Gilded Baton, 2× Counterweight Sandbag, 1× Footlight Ruby, 1× Understudy's Script, 10× Stage Tinsel + 200,000 gold) |
+| <img src="../src/client/public/art/traps/lighthouse_lantern.webp" alt="Lighthouse Lantern" width="72"> | **Lighthouse Lantern** | Starlight | 11200 | 12 | +5% | 5 | Crafted / reward (1× Star Lantern, 12× Abyssal Pearl-Dust, 8× Sunken Bronze, 4× Echoing Conch + 150,000 gold) |
+| <img src="../src/client/public/art/traps/pressure_lamp.webp" alt="Pressure-Lamp" width="72"> | **Pressure-Lamp** | Starlight | 21500 | 10 | — | 5 | Crafted / reward (1× Lighthouse Lantern, 1× Boiler Heart, 8× Drowned Lamp-Glass, 2× Steam Pearl + 400,000 gold) |
+| <img src="../src/client/public/art/traps/choir_lamp.webp" alt="Choir-Lamp" width="72"> | **Choir-Lamp** | Starlight | 19500 | 22 | +5% | 5 | Crafted / reward (1× Lighthouse Lantern, 1× Gilded Baton, 8× Drowned Lamp-Glass, 3× Resonant Bronze Shard + 400,000 gold) |
+| <img src="../src/client/public/art/traps/twin_seal_star_lamp.webp" alt="Twin-Seal Star-Lamp" width="72"> | **Twin-Seal Star-Lamp** | Starlight | 34000 | 20 | +10% | 5 | Crafted / reward (1× Pressure-Lamp, 1× Choir-Lamp, 16× Drowned Lamp-Glass, 1× Maelstrom Core + 900,000 gold) |
 
 ## Bases
 
@@ -483,6 +493,31 @@ When you catch **Madame Shredwell**, the elves you freed go home to their trade 
 **The Tinkers' benches.** Wear the Tinkers and pick a **focus** bench: Clockwork, Starlight, Frost or Carol (Tide waits for a later area). The bench levels from catches with traps of its type. Every level adds power with that type; level 3 unlocks **Tuning** (+8% power on a trap, permanent); level 6 eases boss resistance to the type; level 8 adds power against bosses; level 10 wakes the bench's signature effect on master traps.
 
 **Master traps.** Every trap has a master version with its own name and about 35% more power and 2 more luck. At the bench you spend the trap itself, gold and parts. Rank 1 traps need bench level 4, rank 2 level 6, rank 3 level 8, and later traps level 10. Masters work under any badge and are shown on the Master Collection shelf.
+
+Every master trap, with the picture of the trap it is forged from (masters share that trap's art for now):
+
+| Picture | Master trap | Forged from | Type | Power | Luck | Bench level | Cost |
+|---|---|---|---|---|---|---|---|
+| <img src="../src/client/public/art/traps/starlit_stocking.webp" alt="Starlit Stocking" width="56"> | **Comet-Tail Stocking** | Starlit Stocking | Starlight | 81 | 2 | 4 | the Starlit Stocking, 2,500 gold, 3× Sugar Glass, 1× Golden Ribbon |
+| <img src="../src/client/public/art/traps/jack_in_the_box.webp" alt="Jack-in-the-Box" width="56"> | **Grand Jack Automaton** | Jack-in-the-Box | Clockwork | 203 | 3 | 4 | the Jack-in-the-Box, 3,000 gold, 2× Brass Spring, 2× Sugar Glass |
+| <img src="../src/client/public/art/traps/star_lantern.webp" alt="Star Lantern" width="56"> | **Lodestar Lantern** | Star Lantern | Starlight | 405 | 4 | 6 | the Star Lantern, 8,000 gold, 3× Golden Ribbon, 2× Enchanted Wrapping |
+| <img src="../src/client/public/art/traps/carol_horn.webp" alt="Carol Horn" width="56"> | **Cathedral Bellows** | Carol Horn | Carol | 810 | 3 | 6 | the Carol Horn, 8,000 gold, 5× Hymn Reed, 2× Carol Songsheet |
+| <img src="../src/client/public/art/traps/icicle_jar.webp" alt="Icicle Jar" width="56"> | **Hoarfrost Reliquary** | Icicle Jar | Frost | 675 | 4 | 6 | the Icicle Jar, 8,000 gold, 3× Enchanted Wrapping, 3× Sugar Glass |
+| <img src="../src/client/public/art/traps/nutcracker_jaws.webp" alt="Nutcracker Jaws" width="56"> | **Ironjaw Colossus** | Nutcracker Jaws | Clockwork | 1,215 | 5 | 8 | the Nutcracker Jaws, 20,000 gold, 4× Toymaker's Gear, 1× Clockwork Heart |
+| <img src="../src/client/public/art/traps/constellation_wreath.webp" alt="Constellation Wreath" width="56"> | **Polaris Crown** | Constellation Wreath | Starlight | 1,890 | 7 | 8 | the Constellation Wreath, 24,000 gold, 4× Enchanted Wrapping, 3× Toymaker's Gear |
+| <img src="../src/client/public/art/traps/snow_globe_prison.webp" alt="Snow Globe Prison" width="56"> | **Glacier Heart** | Snow Globe Prison | Frost | 2,430 | 6 | 10 | the Snow Globe Prison, 60,000 gold, 3× Silver Sleighbell, 1× Steam Pearl |
+| <img src="../src/client/public/art/traps/sleigh_bell_snapper.webp" alt="Sleigh-Bell Snapper" width="56"> | **Grand Escapement** | Sleigh-Bell Snapper | Clockwork | 3,510 | 8 | 10 | the Sleigh-Bell Snapper, 70,000 gold, 4× Silver Sleighbell, 2× Clockwork Heart |
+| <img src="../src/client/public/art/traps/tidepool_pail.webp" alt="Tidepool Pail" width="56"> | **Abyssal Pail** | Tidepool Pail | Tide | 11,880 | 11 | 10 | the Tidepool Pail, 60,000 gold, 3× Tideglass Shard, 1× Steam Pearl |
+| <img src="../src/client/public/art/traps/whirlpool_bell.webp" alt="Whirlpool Bell" width="56"> | **Maelstrom Bell** | Whirlpool Bell | Tide | 8,910 | 12 | 10 | the Whirlpool Bell, 70,000 gold, 1× Abyssal Rivet, 2× Nacre Relic |
+| <img src="../src/client/public/art/traps/bathysphere_crusher.webp" alt="Bathysphere Crusher" width="56"> | **Leviathan Bathysphere** | Bathysphere Crusher | Tide | 22,680 | 10 | 10 | the Bathysphere Crusher, 120,000 gold, 2× Abyssal Rivet, 1× Pressurized Core, 2× Steam Pearl |
+| <img src="../src/client/public/art/traps/tinsel_trumpet.webp" alt="Tinsel Trumpet" width="56"> | **Gilded Fanfare** | Tinsel Trumpet | Carol | 6,075 | 14 | 10 | the Tinsel Trumpet, 65,000 gold, 1× Brass Clapper, 2× Golden Tuning-Fork |
+| <img src="../src/client/public/art/traps/frost_chime_cornet.webp" alt="Frost-Chime Cornet" width="56"> | **Glacial Cornet** | Frost-Chime Cornet | Carol | 11,745 | 18 | 10 | the Frost-Chime Cornet, 100,000 gold, 1× Resonant Crystal, 3× Stained-Glass Shard |
+| <img src="../src/client/public/art/traps/boilerheart_geyser.webp" alt="Boilerheart Geyser" width="56"> | **Furnace-Heart Geyser** | Boilerheart Geyser | Tide | 57,375 | 9 | 10 | the Boilerheart Geyser, 160,000 gold, 1× Boiler Heart, 1× Pressurized Core, 2× Steam Pearl |
+| <img src="../src/client/public/art/traps/sleigh_bell_carillon.webp" alt="Sleigh-Bell Carillon" width="56"> | **Grand Playhouse Carillon** | Sleigh-Bell Carillon | Carol | 20,790 | 22 | 10 | the Sleigh-Bell Carillon, 140,000 gold, 2× Footlight Ruby, 1× Understudy's Script, 1× Steam Pearl |
+| <img src="../src/client/public/art/traps/lighthouse_lantern.webp" alt="Lighthouse Lantern" width="56"> | **Beacon Lantern** | Lighthouse Lantern | Starlight | 15,120 | 14 | 10 | the Lighthouse Lantern, 160,000 gold, 2× Steam Pearl, 4× Drowned Lamp-Glass |
+| <img src="../src/client/public/art/traps/pressure_lamp.webp" alt="Pressure-Lamp" width="56"> | **Boilerlight Lamp** | Pressure-Lamp | Starlight | 29,025 | 12 | 10 | the Pressure-Lamp, 260,000 gold, 2× Steam Pearl, 1× Boiler Heart |
+| <img src="../src/client/public/art/traps/choir_lamp.webp" alt="Choir-Lamp" width="56"> | **Cantata Lamp** | Choir-Lamp | Starlight | 26,325 | 24 | 10 | the Choir-Lamp, 260,000 gold, 2× Steam Pearl, 1× Gilded Baton |
+| <img src="../src/client/public/art/traps/twin_seal_star_lamp.webp" alt="Twin-Seal Star-Lamp" width="56"> | **Dual-Beacon Star-Lamp** | Twin-Seal Star-Lamp | Starlight | 45,900 | 22 | 10 | the Twin-Seal Star-Lamp, 400,000 gold, 3× Steam Pearl, 1× Maelstrom Core |
 
 ## Hunters and profiles
 
