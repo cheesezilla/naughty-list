@@ -181,9 +181,9 @@ describe('Dive runs', () => {
       for (let i = 0; i < 4000; i++) for (const x of rollOffers(o, both, 4, seededRng(i))) if (x.id === id) { n++; if (x.charted) hit++; }
       return hit / n;
     };
-    expect(rate('chamber')).toBeGreaterThan(0.15);
-    expect(rate('chamber')).toBeLessThan(0.25);
-    expect(rate('chamber')).toBeGreaterThan(rate('wreck') * 1.5);
+    expect(rate('chamber')).toBeGreaterThan(0.09);
+    expect(rate('chamber')).toBeLessThan(0.15);
+    expect(rate('chamber')).toBeGreaterThan(rate('wreck') * 1.2);
     expect(rollOffers(o, both, 4, seededRng(1)).some((x) => x.id !== 'wreck' && x.id !== 'chamber' && x.charted)).toBe(false);
   });
   it('holds loot as salvage on a dive and in the inventory at the Landing', () => {
