@@ -108,7 +108,7 @@ Beating Cinderhoof drops the **Glacier Crest**, which opens a fork at Rank 5. Pi
 
 | Branch | Area | Rank · fee | Loop | Boss and key |
 |---|---|---|---|---|
-| Tide | The Brine Shelf | 5 · 15,000 | Tidal Cycle | Lady Rime-Tide, Glacier Rudder Key |
+| Tide | The Brine Shelf | 5 · 15,000 | Tidal Cycle | Lady Rime-Tide, Glacier Rudder Key (unlocks nothing yet) |
 | Tide | The Thermal Vents | 5 · 20,000 (after the Brine Shelf) | Pressure Boiler | Baron Slagfrost, Sunken Bell Key |
 | Carol | The Chime Gallery | 5 · 15,000 | Choir Board | Dame Featherfrost, Chime-Master's Key |
 | Carol | The Snowlight Playhouse | 5 · 20,000 (after the Chime Gallery) | Setlist | Diva Glacianne, Sunken Bell Key |
