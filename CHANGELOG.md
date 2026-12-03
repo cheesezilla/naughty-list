@@ -6,9 +6,9 @@ Each version's section is also the text of its GitHub Release, so write it for p
 
 ## [Unreleased]
 
-## [1.3.0] - 2026-12-03
+## [1.2.1] - 2026-12-03
 
-Commodore Gleamtusk gets his portrait, Bell Chambers become worth the risk, and the wiki shows every trap.
+Patch: Commodore Gleamtusk gets his portrait, Bell Chambers become worth the risk, and the wiki shows every trap.
 
 - **Commodore Gleamtusk has his real portrait.** The placeholder is gone.
 - **Sunken Vault.** The Admiral's Lair is now the Sunken Vault, and the Admiral's Signal Flare is the Commodore's Flare.
@@ -172,7 +172,7 @@ The first full release. The big change since the earlier builds: **there are no 
 [Unreleased]: https://github.com/cheesezilla/naughty-list/compare/v1.1.2...HEAD
 [1.1.2]: https://github.com/cheesezilla/naughty-list/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/cheesezilla/naughty-list/compare/v1.1.0...v1.1.1
-[1.3.0]: https://github.com/cheesezilla/naughty-list/compare/v1.2.0...v1.3.0
+[1.2.1]: https://github.com/cheesezilla/naughty-list/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/cheesezilla/naughty-list/compare/v1.1.2...v1.2.0
 [1.1.0]: https://github.com/cheesezilla/naughty-list/compare/v1.0.3...v1.1.0
 [1.0.3]: https://github.com/cheesezilla/naughty-list/compare/v1.0.2...v1.0.3
