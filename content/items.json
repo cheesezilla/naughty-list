@@ -72,7 +72,7 @@
     { "id": "pearl_barnacle_bun", "name": "Pearl Barnacle Bun", "allure": 1.2, "rareMultiplier": 1.8, "rank": 5, "price": 18000, "role": "push" },
     { "id": "silk_ribbon_sweetbread", "name": "Silk-Ribbon Sweetbread", "allure": 1.8, "rareMultiplier": 3.0, "rank": 5, "price": null, "role": "push" },
     {"id": "brass_ships_whistle", "name": "Brass Ship's Whistle", "allure": 1, "rank": 5, "price": null, "role": "push", "lure": true},
-    {"id": "admirals_signal_flare", "name": "Admiral's Signal Flare", "allure": 1, "rank": 5, "price": null, "role": "push", "lure": true}
+    {"id": "admirals_signal_flare", "name": "Commodore's Flare", "allure": 1, "rank": 5, "price": null, "role": "push", "lure": true}
   ],
   "charms": [
     { "id": "mistletoe_charm", "name": "Mistletoe Charm", "luck": 4, "rank": 1, "price": 30 },

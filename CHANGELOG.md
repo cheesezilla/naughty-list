@@ -6,6 +6,16 @@ Each version's section is also the text of its GitHub Release, so write it for p
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-03
+
+Patch: Commodore Gleamtusk gets his portrait, Bell Chambers become worth the risk, and the wiki shows every trap.
+
+- **Commodore Gleamtusk has his real portrait.** The placeholder is gone.
+- **Sunken Vault.** The Admiral's Lair is now the Sunken Vault, and the Admiral's Signal Flare is the Commodore's Flare.
+- **Bell Chambers can be charted.** A Bell Chamber on a dive can turn up a chart with a 16% chance, so the riskier node has the better chance of a find. The Vault hints now say so.
+- **Clearer boss key messages.** A key that doesn't unlock anything yet says so in the hunt log, and the Brine Shelf and Thermal Vents hints name the Sunken Bell Key correctly.
+- **Wiki trap pictures.** The wiki lists all 20 traps and every master trap with pictures.
+
 ## [1.2.0] - 2026-12-02
 
 Act II opens, and the Elf Guilds arrive.
@@ -15,7 +25,7 @@ Act II opens, and the Elf Guilds arrive.
 - **Tide, Carol and Starlight trap lines** with clearer upgrades: every step up is a real gain, and elves get tougher as the tide, pressure, billing or depth rises.
 - **Earned boss lures.** Boss baits such as the Scalding Cinder-Lure are earned, only draw their boss, and fizzle if the boss can't come in the current phase.
 - **Snowlight Playhouse.** Collect verse cards, build a setlist of 4, 5 or 6 slots for a billing (Opening Act, Supporting Act, Headliner) and put on a performance. Tap verse cards to pick them.
-- **Sunken Bell dives.** The Vault is opened by the Sunken Bell Key and played as dives: air, legs of 5 hunts, depth and node picks, escapes that cost more air, Air Modules that upgrade your tank at the Landing, and the Admiral's Lair for Commodore Gleamtusk.
+- **Sunken Bell dives.** The Vault is opened by the Sunken Bell Key and played as dives: air, legs of 5 hunts, depth and node picks, escapes that cost more air, Air Modules that upgrade your tank at the Landing, and the Sunken Vault for Commodore Gleamtusk.
 - New bosses: Baron Slagfrost (a magma snowman), Dame Featherfrost (a snowy owl diva), Lady Rime-Tide and Commodore Gleamtusk (a narwhal). Commodore Gleamtusk still has a placeholder portrait.
 - Rank 6 and 7 now need 30 million and 100 million points.
 
@@ -162,6 +172,7 @@ The first full release. The big change since the earlier builds: **there are no 
 [Unreleased]: https://github.com/cheesezilla/naughty-list/compare/v1.1.2...HEAD
 [1.1.2]: https://github.com/cheesezilla/naughty-list/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/cheesezilla/naughty-list/compare/v1.1.0...v1.1.1
+[1.2.1]: https://github.com/cheesezilla/naughty-list/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/cheesezilla/naughty-list/compare/v1.1.2...v1.2.0
 [1.1.0]: https://github.com/cheesezilla/naughty-list/compare/v1.0.3...v1.1.0
 [1.0.3]: https://github.com/cheesezilla/naughty-list/compare/v1.0.2...v1.0.3

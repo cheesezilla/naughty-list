@@ -285,7 +285,7 @@ The loop (eddy, 28 Nov): **farm** a stage with its cheap bait to earn gold, **pu
 | The Thermal Vents | sink | 0 | -Infinity (no charm -1) | -2017 (Spiced Kelp Chowder 6000) | 1370 (Reindeer Stables) | -0.0x | 88 | - | -Infinityx |
 | The Chime Gallery | farm | 2803 | 1703 (Peppermint Lozenge 1100) | -1955 (Mulled Clove Candy 5000) | 1370 (Reindeer Stables) | 0.8x | 37 | 240 (gross 1340) | 0.3x |
 | The Snowlight Playhouse | sink | 5540 | 3240 (Hymn Gumdrop 2300) | -3348 (Brass Cough-Drop 9500) | 1370 (Reindeer Stables) | 1.7x | 73 | -457 (gross 1843) | -0.5x |
-| The Sunken Bell-Vault | sink | 6118 | 1618 (Bell-Rope Biscuit 4500) | -23538 (Admiral's Signal Flare 30000) | 1370 (Reindeer Stables) | 3.3x | 88 | -3683 (gross 817) | -4.0x |
+| The Sunken Bell-Vault | sink | 6118 | 1618 (Bell-Rope Biscuit 4500) | -23538 (Commodore's Flare 30000) | 1370 (Reindeer Stables) | 3.3x | 88 | -3683 (gross 817) | -4.0x |
 
 **Jackpot elves** (`jackpot: true`): rare elves with a low encounter weight (more with push bait) that pay far more gold than the area's usual catch, enough to feel like a leap forward or to buy part of the next area's gear. Recommended gear, best set per bait. **Share of income** = jackpot gold per hunt over the area's gross gold per hunt.
 
@@ -309,7 +309,7 @@ The loop (eddy, 28 Nov): **farm** a stage with its cheap bait to earn gold, **pu
 | The Snowlight Playhouse | Gilt-Mask Mime | 22800 | farm: Hymn Gumdrop | 3.9% | 43 | 9.6% | - |
 | The Snowlight Playhouse | Gilt-Mask Mime | 22800 | push: Brass Cough-Drop | 6.0% | 28 | 13.4% | - |
 | The Sunken Bell-Vault | Trench-Hoarder | 39000 | farm: Bell-Rope Biscuit | 3.7% | 68 | 9.5% | - |
-| The Sunken Bell-Vault | Trench-Hoarder | 39000 | push: Admiral's Signal Flare | 0.0% | - | 0.0% | - |
+| The Sunken Bell-Vault | Trench-Hoarder | 39000 | push: Commodore's Flare | 0.0% | - | 0.0% | - |
 
 ### 2. Rare, mini boss and boss catch rates: fresh player vs endgame gear
 
@@ -534,7 +534,7 @@ Guild perks are permanent, so they count in a Boss Duel and belong in the gear b
 | The Sunken Bell-Vault | Pearl Barnacle Bun | 18000 | 7088 | -10912 | -8205 | ok |
 | The Sunken Bell-Vault | Silk-Ribbon Sweetbread | 8400 | 8474 | 74 | 1347 | already positive |
 | The Sunken Bell-Vault | Brass Ship's Whistle | 0 | 7780 | 7780 | 7780 | already positive |
-| The Sunken Bell-Vault | Admiral's Signal Flare | 30000 | 9719 | -20281 | -14183 | ok |
+| The Sunken Bell-Vault | Commodore's Flare | 30000 | 9719 | -20281 | -14183 | ok |
 
 ### 9. Act II trap ladders: commons catch rate by phase
 
@@ -621,7 +621,7 @@ The Great Organ Spire is replaced by the Snowlight Playhouse (Setlist loop). Car
 
 ### Report 31: Sunken Bell dives (4 players per profile, seed 1, Cheer and events on; collector rerun with 3 players for the Vault detail)
 
-eddy's Act II rework PR 3. The Vault is now a rank 5 area opened by the Sunken Bell Key, played as dives (air, legs, nodes, a salvage bag, route attunement), with Admiral Undertow and Commodore Gleamtusk only coming to earned lures (the Brass Ship's Whistle and the Admiral's Signal Flare) and the Starlight lamp line as the area's traps. The bot dives from its deepest depth, picks nodes by what it still needs (charted wrecks for the whistle and charts, the Reef and Wreck for their gated rares), surfaces before a leg would run the air dry and crafts the flare from the charts.
+eddy's Act II rework PR 3. The Vault is now a rank 5 area opened by the Sunken Bell Key, played as dives (air, legs, nodes, a salvage bag, route attunement), with Admiral Undertow and Commodore Gleamtusk only coming to earned lures (the Brass Ship's Whistle and the Commodore's Flare) and the Starlight lamp line as the area's traps. The bot dives from its deepest depth, picks nodes by what it still needs (charted wrecks for the whistle and charts, the Reef and Wreck for their gated rares), surfaces before a leg would run the air dry and crafts the flare from the charts.
 
 | Profile | Hunts to rank 7 (p10 / p50 / p90) | Every elf (p50) |
 | --- | --- | --- |
@@ -632,7 +632,7 @@ eddy's Act II rework PR 3. The Vault is now a rank 5 area opened by the Sunken B
 | Optimiser | 10,117 / 10,618 / 10,720 | not reached |
 | Casual | 5,597 / 7,318 / 10,322 | 5,972 |
 
-Rank 7 now comes sooner than in Report 30 (walkthrough 13,392, speedrunner 13,158, collector 10,767) because the Vault, with the biggest points per catch, opens at rank 5 instead of rank 6. The rank 6 and 7 point gates (8,400,000 and 19,500,000) are unchanged and may want retuning. Vault detail (collector, 3 players): Vault elves first caught around hunt 3,300, Admiral Undertow 3,330, Commodore Gleamtusk median 5,581 (2 of 3 players), so the Vault takes about 2,000 hunts or more; 28 dives and 10 charted finds per player, no blackouts (the bot surfaces in time). Chart rate is the main lever: `chartChance` 0.08 (a first try at 0.4 gave 130 finds per player, far too fast), the flare recipe (3 charts, 2 flares), and the Gleamtusk power. Gleamtusk with the Pressure-Lamp is 22.8% in the balance check (static, without dive depth or the Vault's x1.25 Starlight bonus).
+Rank 7 now comes sooner than in Report 30 (walkthrough 13,392, speedrunner 13,158, collector 10,767) because the Vault, with the biggest points per catch, opens at rank 5 instead of rank 6. The rank 6 and 7 point gates (8,400,000 and 19,500,000) are unchanged and may want retuning. Vault detail (collector, 3 players): Vault elves first caught around hunt 3,300, Admiral Undertow 3,330, Commodore Gleamtusk median 5,581 (2 of 3 players), so the Vault takes about 2,000 hunts or more; 28 dives and 10 charted finds per player, no blackouts (the bot surfaces in time). Chart rate is the main lever: `chartChance` 0.08 (Bell Chambers, which the bot rarely picks, are charted at `chamberChartChance` 0.16; balance check unchanged) (a first try at 0.4 gave 130 finds per player, far too fast), the flare recipe (3 charts, 2 flares), and the Gleamtusk power. Gleamtusk with the Pressure-Lamp is 22.8% in the balance check (static, without dive depth or the Vault's x1.25 Starlight bonus).
 
 Balance check (`npm run balance -- --write`): 57 flags (50 before). New: 2 obsolete-trap (Lighthouse Lantern and Pressure-Lamp are stepping stones, consumed by later crafts) and 4 low-value-gear (the lamps are made from salvage and only matter in the Vault). Gleamtusk's recommended-gap flag stays (+7.1 points, was +0.0). The Vault arrival economy flag stays.
 

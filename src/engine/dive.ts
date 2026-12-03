@@ -96,7 +96,7 @@ export function diveFxList(o: DiveObjective, s: DiveState, p: PlayerState): Fx[]
   return list;
 }
 
-/** Rolls the nodes on offer for a leg at `depth`: distinct, weighted, a wreck sometimes charted. */
+/** Rolls the nodes on offer for a leg at `depth`: distinct, weighted, a Wreck or Bell Chamber sometimes charted. */
 export function rollOffers(o: DiveObjective, p: PlayerState, depth: number, rng: Rng): DiveOffer[] {
   const att = attunementOf(o, p);
   const cap = depthCap(o, p);
@@ -109,7 +109,8 @@ export function rollOffers(o: DiveObjective, p: PlayerState, depth: number, rng:
     let i = 0;
     for (; i < left.length - 1; i++) { r -= left[i]!.weight; if (r < 0) break; }
     const n = left.splice(i, 1)[0]!;
-    const charted = n.id === 'wreck' && o.charts.some((c) => c.depth <= depth) && rng() < o.chartChance;
+    const chance = n.id === 'wreck' ? o.chartChance : n.id === 'chamber' ? o.chamberChartChance : 0;
+    const charted = chance > 0 && o.charts.some((c) => c.depth <= depth) && rng() < chance;
     out.push(charted ? { id: n.id, charted: true } : { id: n.id });
   }
   return out;

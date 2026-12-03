@@ -853,8 +853,8 @@
       "height": 512,
       "transparent": true,
       "source": "custom",
-      "description": "Admiral's Signal Flare: Boss lure. A flare in brass and red, stamped with three charts.",
-      "prompt": "Admiral's Signal Flare: Boss lure. A flare in brass and red, stamped with three charts.. Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
+      "description": "Commodore's Flare: Boss lure. A flare in brass and red, stamped with three charts.",
+      "prompt": "Commodore's Flare: Boss lure. A flare in brass and red, stamped with three charts.. Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow. Original storybook Christmas game art for \"The Naughty List\". Flat cel-shaded shapes with a thick dark-brown outline (#2b1d14), warm palette of pine green (#0f3d2e), berry red (#b3261e), gold (#e9c46a) and cream (#fdf8ef), small white highlights, friendly-mischievous mood, no text, no logos."
     },
     {
       "id": "mistletoe_charm",
@@ -2880,7 +2880,7 @@
     {
       "id": "admiral_brimwake",
       "slot": "imps",
-      "file": "imps/admiral_brimwake.svg",
+      "file": "imps/admiral_brimwake.webp",
       "width": 512,
       "height": 512,
       "transparent": false,
