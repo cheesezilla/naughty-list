@@ -630,7 +630,7 @@ function planLoop(p: PlayerState, log: Log, huntNo: number): PlayerState {
 
 /** Crafting gear, one trap per type for the order board, and the best affordable upgrade for the farm area. */
 function craftAndBuy(p: PlayerState, log: Log, huntNo: number, loc: string): PlayerState {
-  // Boss lures that are crafted (the Admiral's Signal Flare from the three charts) are made as soon as the bot can.
+  // Boss lures that are crafted (the Commodore's Flare from the three charts) are made as soon as the bot can.
   for (const r of content.recipes) {
     const out = data.items.get(r.output.item);
     if (!out || out.kind !== 'bait' || !out.lure || count(p, out.id) > 0) continue;

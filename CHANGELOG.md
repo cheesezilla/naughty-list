@@ -15,7 +15,7 @@ Act II opens, and the Elf Guilds arrive.
 - **Tide, Carol and Starlight trap lines** with clearer upgrades: every step up is a real gain, and elves get tougher as the tide, pressure, billing or depth rises.
 - **Earned boss lures.** Boss baits such as the Scalding Cinder-Lure are earned, only draw their boss, and fizzle if the boss can't come in the current phase.
 - **Snowlight Playhouse.** Collect verse cards, build a setlist of 4, 5 or 6 slots for a billing (Opening Act, Supporting Act, Headliner) and put on a performance. Tap verse cards to pick them.
-- **Sunken Bell dives.** The Vault is opened by the Sunken Bell Key and played as dives: air, legs of 5 hunts, depth and node picks, escapes that cost more air, Air Modules that upgrade your tank at the Landing, and the Admiral's Lair for Commodore Gleamtusk.
+- **Sunken Bell dives.** The Vault is opened by the Sunken Bell Key and played as dives: air, legs of 5 hunts, depth and node picks, escapes that cost more air, Air Modules that upgrade your tank at the Landing, and the Sunken Vault for Commodore Gleamtusk.
 - New bosses: Baron Slagfrost (a magma snowman), Dame Featherfrost (a snowy owl diva), Lady Rime-Tide and Commodore Gleamtusk (a narwhal). Commodore Gleamtusk still has a placeholder portrait.
 - Rank 6 and 7 now need 30 million and 100 million points.
 

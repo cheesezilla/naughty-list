@@ -222,7 +222,7 @@ describe('Dive runs', () => {
     expect(w()[at('abyssal_crown_crab')]).toBe(0);
     expect(vault.imps.find((i) => i.id === 'admiral_brimwake')!.weight).toBe(0);
   });
-  it('draws Gleamtusk only with his flare armed in the Admiral\'s Lair, offered at depth 5 and nowhere else', () => {
+  it('draws Gleamtusk only with his flare armed in the Sunken Vault, offered at depth 5 and nowhere else', () => {
     for (const depth of [1, 2, 3, 4, 6]) {
       for (let i = 0; i < 40; i++) expect(rollOffers(o, diver(['tide', 'carol']).p, depth, seededRng(i)).some((n) => n.id === 'lair')).toBe(false);
     }
