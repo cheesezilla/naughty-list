@@ -25,6 +25,8 @@ export const PillageRule = z.object({
   goldCap: z.number().nonnegative().optional(),
   /** Armed bait taken, a random whole number from min to max. */
   bait: z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()]).optional(),
+  /** When the armed bait is a boss lure and this is set: the chance it takes 1 lure (never more); replaces the amount and bait-save rolls. Other bait is unaffected. */
+  lureChance: chance.optional(),
   /** Points taken: pointsPct of the player's points, capped at pointsCap x the imp's points reward. */
   pointsPct: chance.optional(),
   pointsCap: z.number().nonnegative().optional(),

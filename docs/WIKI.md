@@ -351,7 +351,7 @@ Example: a 150 power trap on a 20 power base with luck 2 against a 90 power comm
 
 ## Pillage
 
-When an elf escapes, it may steal something. Chance by tier: common 3%, uncommon 5%, rare 8%, mini boss 35%, boss 60%. Elves take gold and bait; mini bosses and bosses also take a few rank points. A few elves (Jarbelly, Bow Burglar, Bell Thief) always steal a little bait. Safety rails: gold never drops below 100, you never lose a rank, only the bait you have armed can be taken, and gear, keys and cards are never touched.
+When an elf escapes, it may steal something. Chance by tier: common 3%, uncommon 5%, rare 8%, mini boss 35%, boss 60%. Elves take gold and bait (but a boss that escapes takes at most 1 boss lure, and only 15% of the time); mini bosses and bosses also take a few rank points. A few elves (Jarbelly, Bow Burglar, Bell Thief) always steal a little bait. Safety rails: gold never drops below 100, you never lose a rank, only the bait you have armed can be taken, and gear, keys and cards are never touched.
 
 ## Area objectives
 
