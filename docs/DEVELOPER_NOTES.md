@@ -1811,6 +1811,7 @@ To stay on a version or roll back, set the image line to `ghcr.io/cheesezilla/na
 ## Changelog
 
 | Date | PR | Change |
+| 2026-12-03 | this PR | **Wiki trap pictures (eddy).** The wiki Traps table now shows every trap's picture and covers all 20 traps (Act II traps added; Carol Horn luck corrected to 1), and a master trap table with pictures follows the Master traps text. Masters reuse their base trap's art. Docs only, no game numbers changed |
 | 2026-12-03 | this PR | **Commodore Gleamtusk portrait swapped in (eddy).** The hand-made SVG narwhal placeholder (`imps/admiral_brimwake.svg`) is replaced by eddy's ChatGPT portrait (`imps/admiral_brimwake.webp`, square 512 WebP); manifest path updated. Art only, no numbers changed. |
 | 2026-12-02 | this PR | **Release 1.2.0.** `package.json` and lockfile bumped; `CHANGELOG.md`, `content/releases.json` and the README What's new carry the 1.2.0 notes (everything on `integration` since 1.1.2: Act II areas, Playhouse setlists, Sunken Bell dives and Air Modules, Elf Guilds, new bosses). Commodore Gleamtusk keeps an SVG placeholder portrait until the next minor version. No game numbers changed in this PR |
 | 2026-12-02 | this PR | **Vault resting tidy (eddy).** While resting at the Landing the depth pick buttons and the "Choose a depth" prompt are hidden; the "Rest N more hunts before the next dive." line is now its own bold red line. |
