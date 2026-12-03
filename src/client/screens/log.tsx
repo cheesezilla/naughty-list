@@ -61,7 +61,9 @@ function HuntRow({ row }: { row: JournalRow & { kind: 'hunt' } }) {
     const chain = content.locations.filter((l) => !l.side && !l.requires);
     const opens = content.locations.filter((l) => l.requires?.anyOf.some((set) => set.includes(id)));
     if (opens.length) return ` It is half of a Seal that opens the ${opens.map((l) => l.name).join(' and ')}.`;
-    const next = chain[chain.findIndex((l) => l.key?.id === id) + 1];
+    const at = chain.findIndex((l) => l.key?.id === id);
+    if (at < 0) return " It doesn't unlock anything new yet.";
+    const next = chain[at + 1];
     if (!next) return '';
     const rk = content.ranks[next.rank - 1];
     return player.rank >= next.rank ? ` It opens the ${next.name}.` : ` It opens the ${next.name} once you reach ${rk?.name ?? `rank ${next.rank}`}: keep hunting.`;
