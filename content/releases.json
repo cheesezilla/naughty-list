@@ -1,5 +1,19 @@
 [
   {
+    "version": "1.2.2",
+    "date": "2026-12-04",
+    "title": "Fewer lures pillaged",
+    "summary": "Bosses that escape take at most 1 boss lure, and only sometimes.",
+    "sections": [
+      {
+        "heading": "Boss lures",
+        "items": [
+          "When a boss escapes while a boss lure is armed, it takes at most 1 lure, and only 15% of the time."
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.2.1",
     "date": "2026-12-03",
     "title": "Commodore Gleamtusk and chartable Bell Chambers",

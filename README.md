@@ -7,11 +7,15 @@ A Christmas elf-trapping browser game for eddy and friends. Scrinch, a horned de
 - Every hunt meets an elf (Allure), a Cheer Meter gives pick-1-of-3 boons, and Santa and Mrs. Claus drop in with gifts. Achievements, badges and a hunters' leaderboard keep friends competing.
 - Phone-first web page with original art, accounts with open sign-up, server-side hunts and SQLite saves.
 
-## Current version: 1.2.1
+## Current version: 1.2.2
 
 Release notes for every version are in [CHANGELOG.md](CHANGELOG.md). The version lives in `package.json`.
 
 ### What's new
+
+1.2.2 (2026-12-04), patch:
+
+- Bosses that escape take at most 1 boss lure, and only 15% of the time.
 
 1.2.1 (2026-12-03), patch:
 

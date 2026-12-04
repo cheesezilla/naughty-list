@@ -65,7 +65,7 @@
       { "id": "stuffing_ripper", "name": "Stuffing Ripper", "tier": "common", "power": 1850, "gold": 561, "points": 230, "weight": 25, "effectiveness": { "clockwork": 1.5, "frost": 0.5 } },
       { "id": "windup_elf", "jackpot": true, "name": "Wind-up Elf", "tier": "rare", "power": 900, "gold": 1500, "points": 320, "weight": 4, "effectiveness": { "clockwork": 1.5, "frost": 0 }, "loot": [{ "item": "sugar_glass", "chance": 0.5 }] },
       { "id": "hammerhand", "name": "Hammerhand", "tier": "miniboss", "power": 1600, "gold": 1020, "points": 650, "weight": 0, "pillage": { "chance": 0.35, "takes": ["gold", "bait", "points"], "kinds": 2, "goldPct": 0.05, "goldCap": 2, "bait": [2, 3], "pointsPct": 0.01, "pointsCap": 2 }, "effectiveness": { "frost": 1.5 }, "loot": [{ "item": "toymakers_gear", "chance": 1 }] },
-      { "id": "general_grimbolt", "name": "General Grimbolt", "tier": "boss", "power": 5900, "gold": 1785, "points": 1300, "weight": 0, "pillage": { "chance": 0.6, "takes": ["gold", "bait", "points"], "kinds": 3, "goldPct": 0.08, "goldCap": 2, "bait": [3, 5], "pointsPct": 0.02, "pointsCap": 3 }, "effectiveness": { "clockwork": 1.5, "frost": 0.5 }, "loot": [{ "item": "clockwork_heart", "chance": 1 }] }
+      { "id": "general_grimbolt", "name": "General Grimbolt", "tier": "boss", "power": 5900, "gold": 1785, "points": 1300, "weight": 0, "pillage": { "chance": 0.6, "takes": ["gold", "bait", "points"], "kinds": 3, "goldPct": 0.08, "goldCap": 2, "bait": [3, 5], "lureChance": 0.15, "pointsPct": 0.02, "pointsCap": 3 }, "effectiveness": { "clockwork": 1.5, "frost": 0.5 }, "loot": [{ "item": "clockwork_heart", "chance": 1 }] }
     ]
   },
   {

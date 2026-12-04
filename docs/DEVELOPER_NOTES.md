@@ -690,7 +690,7 @@ Each step re-runs `npm run simulate` and updates the balance numbers in this fil
 | Uncommon | 5% | One of: 1 to 2 of the armed bait, or gold equal to 1.5 x the elf's gold reward (added with the uncommon tier) |
 | Rare | 8% | One of: 1 to 2 of the armed bait, or gold equal to 2 x the elf's gold reward |
 | Mini boss | 35% | Two of: 5% of your gold (at most 10 x its gold reward), 2 to 3 of the armed bait, 1% of your points (at most 2 x its points reward) |
-| Boss | 60% | All three: 8% of your gold (at most 15 x its gold reward), 3 to 5 of the armed bait, 2% of your points (at most 3 x its points reward) |
+| Boss | 60% | All three: 8% of your gold (at most 15 x its gold reward), 3 to 5 of the armed bait (a boss lure: at most 1, with a 15% chance, `lureChance`), 2% of your points (at most 3 x its points reward) |
 
 Example: Madame Shredwell (gold 300, points 550) escapes from a player with 6,000 gold, 20 Golden Bow Bonbons and 9,000 points. If she pillages: −480 gold (8%, under the 4,500 cap), −4 Bonbons, −180 points (2%, under the 1,650 cap).
 
@@ -705,7 +705,7 @@ Example: Madame Shredwell (gold 300, points 550) escapes from a player with 6,00
 - Mrs. Claus's free Stale Cookies (no bait and under 50 gold) are unchanged and still catch anyone who runs dry.
 - With the gold floor at 100, a player can always buy bait again (Stale Cookie is 8 gold).
 
-**Content.** `content/constants.json` > `pillage` has `goldFloor` (100) and one rule per tier: `chance`, `takes` (the kinds it picks from), `kinds` (how many it takes), `goldPct` and `goldCap` (gold = goldPct of the player's gold, at most goldCap x the elf's gold; without goldPct, goldCap x the elf's gold), `bait` ([min, max]), `pointsPct` and `pointsCap`. An elf's own `pillage` field replaces its tier rule; `stealsBait` is gone. The player's `stats.pillaged` counts pillages. The simulator reports pillages and the gold and bait they cost per location (see Economy).
+**Content.** `content/constants.json` > `pillage` has `goldFloor` (100) and one rule per tier: `chance`, `takes` (the kinds it picks from), `kinds` (how many it takes), `goldPct` and `goldCap` (gold = goldPct of the player's gold, at most goldCap x the elf's gold; without goldPct, goldCap x the elf's gold), `bait` ([min, max]), `lureChance` (optional: when the armed bait is a boss lure, the chance it takes 1 lure, never more; replaces the amount and bait-save rolls; ordinary bait is unchanged), `pointsPct` and `pointsCap`. An elf's own `pillage` field replaces its tier rule; `stealsBait` is gone. The player's `stats.pillaged` counts pillages. The simulator reports pillages and the gold and bait they cost per location (see Economy).
 
 **Hunt log.** An escape that pillages gets a red border, a "Pillaged" pill and the losses on one line:
 - Common: "Bow Burglar escaped and pillaged you: −1 Sugar Cookie."
@@ -1811,8 +1811,10 @@ To stay on a version or roll back, set the image line to `ghcr.io/cheesezilla/na
 ## Changelog
 
 | Date | PR | Change |
+| 2026-12-03 | this PR | **Boss lures are safe from pillage (eddy).** Bait pillage is unchanged (boss 3 to 5, 50% saved for bought or earned bait), but when the armed bait is a boss lure an escaping boss takes at most 1, with a 15% chance (new optional pillage field `lureChance` on the boss tier and General Grimbolt). Before, a 5-lure stack gave about 2.1 attempts at a 25% catch rate (3.0 with no bait theft); now about 2.9. Mini bosses, gold and points pillage unchanged |
 | 2026-12-03 | this PR | **Wiki trap pictures (eddy).** The wiki Traps table now shows every trap's picture and covers all 20 traps (Act II traps added; Carol Horn luck corrected to 1), and a master trap table with pictures follows the Master traps text. Masters reuse their base trap's art. Docs only, no game numbers changed |
 | 2026-12-03 | this PR | **Commodore Gleamtusk portrait swapped in (eddy).** The hand-made SVG narwhal placeholder (`imps/admiral_brimwake.svg`) is replaced by eddy's ChatGPT portrait (`imps/admiral_brimwake.webp`, square 512 WebP); manifest path updated. Art only, no numbers changed. |
+| 2026-12-04 | this PR | **Release 1.2.2.** `package.json` and lockfile bumped; `CHANGELOG.md`, `content/releases.json` and the README What's new carry the 1.2.2 notes (everything on `integration` since 1.2.1: boss lure pillage cap, PR 163). No game numbers changed in this PR |
 | 2026-12-03 | this PR | **Release 1.2.1.** `package.json` and lockfile bumped; `CHANGELOG.md`, `content/releases.json` and the README What's new carry the 1.2.1 notes (everything on `integration` since 1.2.0: Commodore Gleamtusk portrait, Sunken Vault renames, chartable Bell Chambers, boss key wording, wiki trap pictures). No game numbers changed in this PR |
 | 2026-12-02 | this PR | **Release 1.2.0.** `package.json` and lockfile bumped; `CHANGELOG.md`, `content/releases.json` and the README What's new carry the 1.2.0 notes (everything on `integration` since 1.1.2: Act II areas, Playhouse setlists, Sunken Bell dives and Air Modules, Elf Guilds, new bosses). Commodore Gleamtusk keeps an SVG placeholder portrait until the next minor version. No game numbers changed in this PR |
 | 2026-12-02 | this PR | **Vault resting tidy (eddy).** While resting at the Landing the depth pick buttons and the "Choose a depth" prompt are hidden; the "Rest N more hunts before the next dive." line is now its own bold red line. |
