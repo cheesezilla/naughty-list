@@ -230,6 +230,18 @@ describe('pillage on escape', () => {
     expect(p.inventory.stale_cookie).toBe(15);
   });
 
+  it('a boss takes at most 1 lure, and only 15% of the time; other bait is unchanged', () => {
+    const lure = 'scalding_cinder_lure';
+    const miss = { ...rich(), inventory: { [lure]: 5 } };
+    const out = rollPillage(content, miss, imp('madame_shredwell'), lure, scripted(0, 0, 0, 0, 0.99, 0.5));
+    expect(out?.bait).toBeUndefined();
+    expect(miss.inventory[lure]).toBe(5);
+    const hit = { ...rich(), inventory: { [lure]: 5 } };
+    const out2 = rollPillage(content, hit, imp('madame_shredwell'), lure, scripted(0, 0, 0, 0, 0.99, 0.1));
+    expect(out2?.bait).toEqual({ item: lure, amount: 1 });
+    expect(hit.inventory[lure]).toBe(4);
+  });
+
   it('misses the roll most of the time for common imps', () => {
     const p = rich();
     expect(rollPillage(content, p, imp('crumb_elf'), 'stale_cookie', scripted(0.5))).toBeUndefined();

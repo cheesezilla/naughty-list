@@ -413,8 +413,9 @@ export function rollPillage(content: Content, p: PlayerState, imp: Imp, bait: st
       const want = Math.max(1, Math.round((min + Math.floor(rng() * (max - min + 1))) * cut.take));
       // Bait the player crafted is hardest to steal; thieves often come away empty-handed.
       const crafted = content.recipes.some((r) => r.output.item === bait);
-      const saved = rng() < (crafted ? cfg.baitSave.crafted : cfg.baitSave.bought);
-      const take = saved ? 0 : Math.min(want, count(p, bait));
+      const isLure = rule.lureChance !== undefined && !!itemOfKind(gameData(content), bait, 'bait')?.lure;
+      const saved = isLure ? rng() >= rule.lureChance! : rng() < (crafted ? cfg.baitSave.crafted : cfg.baitSave.bought);
+      const take = saved ? 0 : Math.min(isLure ? 1 : want, count(p, bait));
       if (take > 0) {
         addItem(p, bait, -take);
         out.bait = { item: bait, amount: take };
