@@ -1,5 +1,28 @@
 [
   {
+    "version": "1.2.1",
+    "date": "2026-12-03",
+    "title": "Commodore Gleamtusk and chartable Bell Chambers",
+    "summary": "Commodore Gleamtusk gets his portrait, Bell Chambers can be charted, and the Vault is renamed.",
+    "sections": [
+      {
+        "heading": "Sunken Bell",
+        "items": [
+          "Commodore Gleamtusk has his real portrait.",
+          "The Admiral's Lair is now the Sunken Vault, and the Admiral's Signal Flare is the Commodore's Flare.",
+          "Bell Chambers can be charted with a 16% chance, so the riskier node has the better chance of a find."
+        ]
+      },
+      {
+        "heading": "Polish",
+        "items": [
+          "A key that doesn't unlock anything yet says so in the hunt log, and the Brine Shelf and Thermal Vents hints name the Sunken Bell Key.",
+          "The wiki shows pictures for all 20 traps and every master trap."
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.2.0",
     "date": "2026-12-02",
     "title": "Act II and Elf Guilds",
