@@ -1585,11 +1585,11 @@ Every new item, area banner, elf portrait and rank badge has a generated SVG pla
 | Spice Snatcher | common | Hearthfire, Frost (the one Frost exception: his spices clump in the cold) | Winter Spice, Honeycomb, Hearth Brick (5%) |
 | Pot Scraper | uncommon | Hearthfire | Plums, Snowberries, Cocoa Nibs, recipe page (3%) |
 | Truffle Sniffer | rare | Hearthfire | Golden Saffron, Starfruit Glaze, recipe page (25%) |
-| Tilda Sugarsnap, the Pastry Hand | mini boss | Hearthfire | Her signature pudding recipe (first catch), Prime pastry ingredients |
+| Tilda Sugarsnap, the Pastry Hand | mini boss | Hearthfire | Her signature pudding recipe (first catch), Cocoa Nibs and Butter, **opens slot 2** |
 | Grubb Spitturn, the Roastmaster | mini boss | Hearthfire | His signature main recipe, Hearth Brick x5 |
 | Ladleby Brothwell, the Saucier | mini boss | Hearthfire | His signature starter recipe, Golden Saffron |
-| Pepperina Snuffwick, the Spice Keeper | mini boss | Hearthfire, resists Frost | Her signature recipe, Winter Spice x10 |
-| Old Frostfin, the Cold-Store Keeper | mini boss | Hearthfire x2 (a fish-faced elf who has never been warm) | His signature recipe, a Cold-Store Key (opens slot 4) |
+| Pepperina Snuffwick, the Spice Keeper | mini boss | Hearthfire, resists Frost | Her signature recipe, Winter Spice x10, **opens slot 3** |
+| Old Frostfin, the Cold-Store Keeper | mini boss | Hearthfire x2 (a fish-faced elf who has never been warm) | His signature recipe, a Cold-Store Key (**opens slot 4**) |
 | Head Chef Sootsimmer | boss | Hearthfire | The Golden Ladle (crafts the Hearthfire Range), the 5-star signature Ember Feast recipe |
 
 ### Hearthfire, the new power type
@@ -1606,40 +1606,46 @@ Example (draft numbers): Ember Pan on the Yule Log Base is (1,700 + 800) x 1.5 =
 
 - **Ingredients** are materials with a carry cap (draft 30 each). Commons drop the basics (flour, butter, parsnips, chestnuts, winter spice, honeycomb), the uncommon the fruit (plums, snowberries, cocoa nibs) and the rare the specials (Golden Saffron, Starfruit Glaze). A few recipes also use materials from older areas (Candied Peel from the Cookie Pantry, Sugar Glass from the Wrapping Room), so older areas stay useful.
 - **Recipes drop as recipe pages.** A page you don't own teaches that recipe straight away (log line plus a small popup). A duplicate turns into cooking XP. The uncommon drops 1-star and 2-star pages, the rare up to 4-star, ticket rewards sometimes add one, and each mini boss teaches its signature recipe on its first catch. Two 1-star recipes are known on arrival.
-- **Hearth Bricks** (commons 5%, Roastmaster x5) pay for slot upgrades.
+- **Hearth Bricks** (commons 5%, Roastmaster x5) go into the Hearthfire Range (slots are earned from chefs, not bought).
 - Allure pulls the rare and the uncommon, so Allure builds find recipes faster. This is one of the rare-elf goals eddy wanted.
 
 ### Cooking slots
 
-- **Start with 1 slot.** Slot 2: 3,000 gold and 5 Hearth Brick. Slot 3: 12,000 gold, 10 Hearth Brick and cooking level 4. Slot 4: 30,000 gold and the Cold-Store Key from Old Frostfin.
-- To cook: pick an empty slot, pick a recipe you know, and the ingredients are taken at once. One cook makes a **batch of portions** (1 portion is used per hunt as bait, per ticket or per cook-off course). The batch is fixed when the cook starts.
-- More slots mean more batches at once, and more to watch: see [Running several slots](#running-several-slots-pressure-reward-and-penalty-eddy-5-dec-proposal).
+- **Start with 1 slot**; slots 2, 3 and 4 are earned from the Pastry Hand, the Spice Keeper and Old Frostfin, never bought (eddy, 5 Dec; table below).
+- To cook: pick an empty slot, pick a recipe you know, and the ingredients are taken at once. One cook makes a **batch of portions** (1 portion is used per hunt as bait or per ticket; cook-off courses and banquets need dishes plated fresh, see below). The batch is fixed when the cook starts.
+- More slots mean more batches at once, and more to watch: see [Running several slots](#running-several-slots-pressure-penalty-and-forced-upgrades-eddy-5-dec).
 
-### Running several slots: pressure, reward and penalty (eddy, 5 Dec, proposal)
+### Running several slots: pressure, penalty and forced upgrades (eddy, 5 Dec)
 
-eddy asked how to make several slots harder to manage, reward running them well and punish failing. On its own, a second slot only adds output: every slot gains the same ticks, so the player just plates more often. The ideas below add **pressure** that grows with the number of busy slots, a **reward** that only a multi-slot cook can reach, and **penalties** that cascade if the kitchen gets out of hand. **Recommended package: 1, 2, 3, 4 and 5 together**; 6 is an optional extra.
+eddy (5 Dec): more slots must be **needed** and **harder to run**, not a bonus. Higher chefs and higher cooking levels ask for several dishes **plated in succession**, which one slot can't do, so the player has to earn more slots and then plan the cook around them. There are no extra rewards for running several slots (the Kitchen Rhythm streak and the banquet bonus rewards from the first proposal are dropped).
 
-**Pressure**
+**Slots are earned in the stage, never bought (eddy, 5 Dec).** Each slot comes from the chef whose tier it opens, so beating a chef gives the kitchen just enough capacity for the next, harder one:
 
-1. **One pair of hands.** You can plate **one dish per hunt**. If two dishes come ready together, one waits at least a hunt, and a catch adds 3 ticks while it waits. Staggering the starts (a 1-star next to a 3-star, starting the second slot a few hunts later) becomes the real skill. The Hunt screen shows "Next to plate" and a clash warning when two slots will be ready within a catch of each other. A cooking level 8 perk, **Second Pair of Hands**, raises it to 2 plates per hunt.
-2. **Flare-ups.** With **3 or more busy slots**, the hearth is crowded: each escape has a **25% chance** to flare one random busy slot by **+3 ticks** instead of taking 1 away. So escapes, normally a small brake, can push a dish toward Overcooked. A strong trap (fewer escapes) keeps a big kitchen calm; this ties trap strength to cooking again.
+| Slot | Earned by | Needed for |
+| --- | --- | --- |
+| 1 | known on arrival | Saucier and Pastry Hand (1 dish a course), 1-dish tickets |
+| 2 | first catch of Tilda Sugarsnap, the Pastry Hand (her Spare Oven) | Roastmaster and Spice Keeper (2 a course), 2-dish banquets |
+| 3 | first catch of Pepperina Snuffwick, the Spice Keeper (her Spice Hob) | Old Frostfin (3 a course), 3-dish banquets |
+| 4 | first catch of Old Frostfin (his Cold-Store Key) | Head Chef Sootsimmer (4 a course), 4-dish banquets |
 
-**Reward**
+**Served in succession.** A course or banquet of n dishes needs n dishes plated **fresh from the slots, one after another, each within 2 hunts of the one before** (the pass). Dishes in stock don't count, and a gap of 3 hunts lets the food go cold and fails it. With one plate per hunt and cook times of 8 to 28 ticks, a single slot can never refill in time, so n dishes in succession need n slots, all timed to come ready one hunt apart.
 
-3. **Kitchen Rhythm (a streak).** Every **Perfect** plate in a row adds 1 to Rhythm; ticket gold and XP get **+10% per Rhythm, up to +100% at 10**. More slots mean more plates, so the streak grows faster and pays more, but every plate is a chance to break it. Rhythm 5 also adds +1 toward the next Challenge Spoon, and Rhythm 10 gives a Cheer pip (once per 10 hunts). Rhythm is shown as a flame next to the ticket rail.
-4. **Banquet tickets.** Once you own **3 slots**, a fourth, gold ticket can appear on the rail (about one per 25 hunts, never more than one): **a starter, a main and a pudding, all Perfect, plated within 3 hunts of each other**. This can only be done by cooking three dishes at once and timing them to land together. Reward: a **Challenge Spoon**, a recipe page roll (rare table), 3 times normal ticket gold and double XP. A banquet stays 20 hunts; if it runs out nothing is lost, but the next banquet takes 25 hunts more to appear.
+**Pressure (kept from the proposal)**
 
-**Penalty**
+1. **One pair of hands.** You can plate **one dish per hunt**, always (the Second Pair of Hands perk is dropped). Two dishes ready together clash: one waits at least a hunt while a catch adds 3 ticks. The skill is to stagger the starts so the dishes come ready one hunt apart, right when a course needs them. The Hunt screen shows "Next to plate" and a clash warning when two slots will come ready within a catch of each other.
+2. **Flare-ups.** With **3 or more busy slots**, each escape has a **25% chance** to flare one random busy slot by **+3 ticks** instead of taking 1 away. A big kitchen is only calm with a trap that rarely misses, so a 4-slot cook-off against the Head Chef needs both the cooking and the trap.
 
-5. **Smoke.** A **Burnt** dish fills the kitchen with smoke for **5 hunts**: every other busy slot gains **+1 extra tick per hunt** (the kitchen runs hot), and the Kitchens' rare and uncommon weights are halved (elves keep away from the smoke, so fewer recipe pages). One burnt dish can cascade into more overcooking if several slots are running, which is the punishment for taking on more than you can watch. Burning also resets Rhythm, and an Overcooked or Undercooked plate halves Rhythm (rounded down) rather than resetting it, so near misses hurt less than burning.
+**Penalty (kept)**
 
-**Optional extra**
+3. **Smoke.** A **Burnt** dish fills the kitchen with smoke for **5 hunts**: every other busy slot gains **+1 extra tick per hunt**, and the Kitchens' rare and uncommon weights are halved (fewer recipe pages). One burnt dish can push the others into Overcooked, which can break a succession and lose a course.
 
-6. **Hearth load** (not recommended at first). Each busy slot beyond the first takes 1 tick off every Perfect window. It is the strongest pressure, but with a catch jumping 3 ticks a window under 4 can be skipped by a single lucky catch, which feels like bad luck rather than bad play. Items 1, 2 and 5 add the same pressure in ways the player can see coming.
+**Banquet tickets (eddy, 5 Dec: no bonus reward).** From cooking level 5, one of the three tickets on the rail can be a **banquet**: n dishes plated in succession as above, 2 dishes from level 5, 3 from level 7, 4 from level 9. A banquet pays only the normal ticket XP and gold for each of its dishes, no extra. It can be binned like any ticket (10-hunt wait before the next bin).
 
-**Why this package:** one plate per hunt and flare-ups make a big kitchen harder in ways the player can plan around (stagger starts, bring a strong trap); Rhythm and banquets pay only for doing it well; smoke makes a mistake spread, but never wipes stock or progress already plated. A one-slot player is never worse off than today: they meet no flare-ups and no clashes, but can't reach banquets and build Rhythm slowly.
+- **Banquet milestones (Claude's suggestion, for eddy to confirm).** To make the rail force the upgrades too, the level-ups to cooking level **6, 8 and 10** each need one banquet served at the current size (2, 3, then 4 dishes). The XP bar fills and waits at "Serve a banquet to level up". Without this, a one-slot player could bin every banquet and still reach level 10.
 
-**Simulator:** the bot needs a staggering rule (start a new dish only if it won't come ready within one catch of another slot), and the report adds Perfect share, longest Rhythm, banquets served, burns and smoke hunts per 100 hunts, by number of slots, so the payoff of slots 3 and 4 can be checked.
+**Why:** the slot count becomes the gate for each tier of chef, every new slot makes the kitchen harder to run (more clashes, flare-ups and smoke at the worst moment), and a mistake costs a course rather than a bonus. A one-slot player meets no flare-ups and can still beat the first two chefs.
+
+**Simulator:** the bot needs a succession planner (start each dish so the batch comes ready one hunt apart when a course or banquet is due), and the report adds Perfect share, failed successions, burns and smoke hunts per 100 hunts by slot count, plus cook-off win rate per chef.
 
 ### Cooking time: heat ticks (decided by eddy, 5 Dec)
 
@@ -1703,30 +1709,30 @@ Each recipe has a course (starter, main or pudding), stars, cook time, portions 
 | 4 | 1.30 | x0.88 |
 | 5 | 1.45 | x0.85 |
 
-4 and 5-star dishes go above the 1.2 Allure cap like other crafted baits. Under and overcooked dishes give 60% of the bonus. This makes every portion a three-way choice: bait it, serve it for XP, or save it for a cook-off.
+4 and 5-star dishes go above the 1.2 Allure cap like other crafted baits. Under and overcooked dishes give 60% of the bonus. This makes every portion a choice: bait it or serve it for XP. Cook-offs and banquets take fresh dishes straight from the slots, so a slot cooking for a cook-off is a slot not cooking bait.
 
 ### Cook-offs (the only way to meet a mini boss or the boss)
 
 The mini bosses and the boss have natural weight 0 and never come to bait. Each of the six chefs has a **Challenge** button on the Kitchen screen once the player's cooking level is high enough and a Challenge Spoon is in hand.
 
-| Chef | Challenge from cooking level | Strongest course (+10 to his score) |
-| --- | --- | --- |
-| Ladleby Brothwell, the Saucier | 2 | starter |
-| Tilda Sugarsnap, the Pastry Hand | 3 | pudding |
-| Grubb Spitturn, the Roastmaster | 4 | main |
-| Pepperina Snuffwick, the Spice Keeper | 5 | any spicy dish |
-| Old Frostfin, the Cold-Store Keeper | 6 | starter |
-| Head Chef Sootsimmer | 7 | all three |
+| Chef | Challenge from cooking level | Dishes per course (in succession) | Slots needed | Strongest course (+10 to his score) |
+| --- | --- | --- | --- | --- |
+| Ladleby Brothwell, the Saucier | 2 | 1 | 1 | starter |
+| Tilda Sugarsnap, the Pastry Hand | 3 | 1 | 1 | pudding |
+| Grubb Spitturn, the Roastmaster | 4 | 2 | 2 | main |
+| Pepperina Snuffwick, the Spice Keeper | 5 | 2 | 2 | any spicy dish |
+| Old Frostfin, the Cold-Store Keeper | 6 | 3 | 3 | starter |
+| Head Chef Sootsimmer | 7 | 4 | 4 | all three |
 
 **How it plays:**
 
 1. Pick a chef and press Challenge. Three judges (Mrs. Claus, Santa and Taster Tibbs, a loyal elf) each announce a **wished tag** for their course.
-2. Pick one portion for each course: starter, main, pudding. The cook-off itself is not a hunt.
-3. Each course is scored: **your score = stars x 20, +15 if Perfect, +10 if the dish has the wished tag, + cooking level x 2, + a roll of 0 to 10.** The chef scores a band that climbs from chef to chef (draft: Saucier 45 to 60, up to Sootsimmer 85 to 100), plus 10 on his strongest course.
+2. **The cook-off is served live, while you hunt** (eddy, 5 Dec). Courses go in order: starter, main, pudding. Each course needs the chef's number of dishes of that course, plated fresh one after another, each within 2 hunts of the one before (see [Running several slots](#running-several-slots-pressure-penalty-and-forced-upgrades-eddy-5-dec)). The first dish of a course must be plated within 20 hunts of the previous course's last dish (and the starter within 20 hunts of the challenge; dishes already cooking when you challenge count once plated). Twenty hunts is about one 4-star cook, so a cook can refill the slots between courses, but every hunt of waiting is another chance of flare-ups and smoke; a cook with spare slots (for example 4 slots against the Roastmaster's 2) can have the next course cooking already and finish sooner. A broken succession loses that course; the cook-off carries on with the next. Dishes in stock don't count.
+3. Each dish is scored: **stars x 20, +15 if Perfect, +10 if it has the judge's wished tag, + cooking level x 2, + a roll of 0 to 10**, and a course scores the average of its dishes. The chef scores a band that climbs from chef to chef (draft: Saucier 45 to 60, up to Sootsimmer 85 to 100), plus 10 on his strongest course.
 4. **Win 2 of 3 courses** and the chef steps out from his stove: your **next 2 hunts** meet only that chef, a normal catch roll each (eddy, 5 Dec: always 2, whatever the margin; a clean sweep still counts toward its achievement). Any Kitchen bait works for those hunts, and dish bait still helps. A catch pays his loot. If every attempt escapes, he goes back to his stove and needs a new cook-off (normal pillage rules on each escape).
-5. **Lose** and the portions are spent, and that chef can't be challenged again for 15 hunts.
+5. **Lose** and the plated dishes are spent, and that chef can't be challenged again for 15 hunts.
 
-**Challenge Spoons (eddy, 5 Dec).** A challenge also needs a **Challenge Spoon**, spent win or lose. Spoons come only from tickets: 1 for every 4th ticket served (draft), carry cap 3, never sold. The boss challenge takes 2 spoons. So a cook-off needs three things: the cooking level, no 15-hunt wait running for that chef, and a spoon. Tickets stay the heart of the loop, since they pay XP, gold and the spoons.
+**Challenge Spoons (eddy, 5 Dec).** A challenge also needs a **Challenge Spoon**, spent win or lose (it is spent when the challenge starts, before any dish is plated). Spoons come only from tickets: 1 for every 4th ticket served (draft), carry cap 3, never sold. The boss challenge takes 2 spoons. So a cook-off needs three things: the cooking level, no 15-hunt wait running for that chef, and a spoon. Tickets stay the heart of the loop, since they pay XP, gold and the spoons.
 
 ### Mini bosses weaken the boss (decided by eddy, 5 Dec)
 
@@ -1769,7 +1775,7 @@ With the Hearthfire Range at the cap it is about 59%, never near the 98% ceiling
 
 ### Pacing target
 
-A side detour at rank 4 that pays off: about 150 hunts to the first mini boss, about 800 to 1,200 to the boss with all five chefs, so the Kitchens roughly double the time spent in rank 4 for players who take them. The simulator bot needs a kitchen policy (fill slots with the best recipe for open tickets, plate on the first Perfect tick, keep 3 portions per course for cook-offs, challenge as soon as the level and a spoon allow, hardest unlocked chef first) and reports for hunts to each chef, hunts to the boss, cooking level at rank 5, and how often it burns or overcooks with one tap per hunt.
+A side detour at rank 4 that pays off: about 150 hunts to the first mini boss, about 800 to 1,200 to the boss with all five chefs, so the Kitchens roughly double the time spent in rank 4 for players who take them. The simulator bot needs a kitchen policy (fill slots with the best recipe for open tickets, plate on the first Perfect tick, plan cook-off and banquet successions with staggered starts, challenge as soon as the level, slots and a spoon allow, hardest unlocked chef first) and reports for hunts to each chef, hunts to the boss, cooking level at rank 5, and how often it burns or overcooks with one tap per hunt.
 
 ### Decided by eddy (5 Dec 2026)
 
@@ -1778,9 +1784,10 @@ A side detour at rank 4 that pays off: about 150 hunts to the first mini boss, a
 3. **Mini boss cut:** a cut per different mini boss; harder chefs cut more (8, 12, 16, 20, 24%, total 80%) and are harder to beat.
 4. **Hunts after a cook-off win:** 2.
 5. **Cook-off gate:** cooking level, a 15-hunt wait after a loss, and a Challenge Spoon from tickets.
+7. **Several slots:** one plate per hunt, flare-ups and smoke are in; no extra rewards (no Kitchen Rhythm, no banquet bonus). Higher chefs and banquets need several dishes plated in succession (chefs 1, 1, 2, 2, 3, 4 per course; banquets 2, 3, 4 dishes from levels 5, 7, 9). Slots 2 to 4 are earned from the Pastry Hand, the Spice Keeper and Old Frostfin, not bought.
 6. **Hearthfire later:** a Kitchens-only type for now.
 
-Still open, with draft numbers in this section: every price, power, cook time, XP step and score band; the 1-in-4 spoon rate; and whether the boss challenge should take 2 spoons.
+Still open: the banquet milestones at levels 6, 8 and 10 (Claude's suggestion), and the draft numbers in this section: every price, power, cook time, XP step and score band; the 1-in-4 spoon rate; and whether the boss challenge should take 2 spoons.
 
 ### Build plan (when eddy says go)
 
@@ -2045,6 +2052,7 @@ To stay on a version or roll back, set the image line to `ghcr.io/cheesezilla/na
 ## Changelog
 
 | Date | PR | Change |
+| 2026-12-05 | this PR | **Cooking area: forced slot upgrades (eddy).** Kitchen Rhythm and the banquet bonus rewards dropped. Slots 2 to 4 earned from the Pastry Hand, Spice Keeper and Old Frostfin, never bought. Cook-offs are served live: each course needs 1, 1, 2, 2, 3 or 4 fresh dishes (by chef) plated in succession, each within 2 hunts, so higher chefs need more slots. Banquet tickets from cooking level 5 (2, 3, 4 dishes) pay normal ticket rewards only; banquet milestones for levels 6, 8, 10 suggested. One plate per hunt (no level 8 perk), flare-ups and smoke kept. Plan only |
 | 2026-12-05 | this PR | **Cooking area: running several slots (proposal).** One plate per hunt (two at cooking level 8), flare-ups on escapes with 3+ busy slots, a Kitchen Rhythm streak for Perfect plates (+10% ticket gold and XP each, up to +100%), Banquet tickets with 3 slots (three Perfect courses plated within 3 hunts: a Challenge Spoon and big rewards), and Smoke after a burnt dish (other slots run hot, fewer rares for 5 hunts). Hearth load (shorter windows per slot) listed as optional. Plan only |
 | 2026-12-05 | this PR | **Cooking area: eddy's picks.** Heat ticks: a catch adds 3, an escape takes 1 away (cook times retuned to 8, 10, 15, 20, 28 ticks); plating window decides doneness (Perfect window 4 ticks at level 1, so one catch can't skip it); each different mini boss cuts the boss's power by 8, 12, 16, 20 or 24% (harder chefs cut more and have more power), 80% in all; 2 chef-only hunts after a cook-off win; cook-offs also need a Challenge Spoon (1 per 4 tickets, boss takes 2); Hearthfire stays Kitchens-only. Plan only |
 | 2026-12-05 | this PR | **Cooking area plan, second draft (eddy).** The Hearthfire Kitchens become an optional side area at rank 4 with no other requirement, with a new power type, Hearthfire (Cast-Iron Ember Pan in the shop, Hearthfire Range earned from the boss, a Hearthfire Tinkers bench). Ingredients and recipe pages drop from hunts; cooking slots (1, upgradable to 4); cook times in heat ticks; a plating window decides undercooked, perfect, overcooked or burnt; 3 open tickets level up cooking (star tiers unlock at levels 1, 3, 5, 7, 9); dishes are the push bait; three-course cook-offs are the only way to meet the 5 mini bosses and the boss, and each mini boss caught cuts the boss's power by 16%, up to 80%. Six picks for eddy. Replaces the first draft (rank 6, Frost home, Dinner Service Renown). Plan only, no game code or numbers changed |
