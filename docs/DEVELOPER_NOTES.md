@@ -1639,9 +1639,27 @@ eddy (5 Dec): more slots must be **needed** and **harder to run**, not a bonus. 
 
 3. **Smoke.** A **Burnt** dish fills the kitchen with smoke for **5 hunts**: every other busy slot gains **+1 extra tick per hunt**, and the Kitchens' rare and uncommon weights are halved (fewer recipe pages). One burnt dish can push the others into Overcooked, which can break a succession and lose a course.
 
-**Banquet tickets (eddy, 5 Dec: no bonus reward).** From cooking level 5, one of the three tickets on the rail can be a **banquet**: n dishes plated in succession as above, 2 dishes from level 5, 3 from level 7, 4 from level 9. A banquet pays only the normal ticket XP and gold for each of its dishes, no extra. It can be binned like any ticket (10-hunt wait before the next bin).
+**Banquets: mandatory and frequent (eddy, 5 Dec).** A banquet is n dishes plated fresh in succession, as above, and pays only the normal ticket XP and gold for each dish (no bonus). From **cooking level 3** one of the three tickets on the rail is **always a banquet**; it can't be binned, and a new one is posted as soon as one is served. **Every level-up from level 3 on needs a banquet**: the XP bar fills and waits at "Serve a banquet to reach level N". So banquets are the regular progression loop, not a side task.
 
-- **Banquet milestones (Claude's suggestion, for eddy to confirm).** To make the rail force the upgrades too, the level-ups to cooking level **6, 8 and 10** each need one banquet served at the current size (2, 3, then 4 dishes). The XP bar fills and waits at "Serve a banquet to level up". Without this, a one-slot player could bin every banquet and still reach level 10.
+- **A failed banquet** (a gap of 3 hunts, a Burnt dish or a dish below its quality rule) spends the dishes plated so far and locks the banquet for 10 hunts, then a fresh one is posted.
+- **The chain this makes:** a 2-dish banquet needs slot 2 (the Pastry Hand), a 3-dish one slot 3 (the Spice Keeper) and a 4-dish one slot 4 (Old Frostfin). So cooking level can't run ahead of the chefs: to reach level 4 you must have caught the Pastry Hand, level 6 the Spice Keeper, level 8 Old Frostfin.
+
+**The kitchen gets harder as you climb toward the boss (eddy, 5 Dec).** Every knob tightens with cooking level, so the last levels before and after the Head Chef are the hardest:
+
+| Cooking level | Banquet size | Pass gap (hunts between plates) | Banquet quality rule | Kitchen Rush (elf power) | Flare-up chance per escape (3+ busy slots) |
+| --- | --- | --- | --- | --- | --- |
+| 1 to 2 | none | | | x1.00 | 25% |
+| 3 (to reach 4) | 2 | 2 | none | x1.00 | 25% |
+| 4 to 5 | 2 | 2 | no Undercooked | x1.10 | 25% |
+| 6 to 7 | 3 | 2 | every dish 2 stars or more, no Undercooked | x1.20 | 30% |
+| 8 to 9 | 4 | 1 (one dish every hunt) | every dish 3 stars or more, at least half Perfect | x1.30 | 35% |
+| 10 (endgame) | 4 | 1 | all Perfect | x1.30 | 40% |
+
+- **Kitchen Rush:** as word of a rival cook spreads, the Kitchens' commons, uncommon and rare get stronger (power multiplier above, from the player's cooking level; mini bosses and the boss keep their own numbers). More escapes mean slower cooking (escape -1 tick) and more flare-ups, so a better trap or the Hearthfire Range becomes necessary late in the stage.
+- **The Perfect window no longer grows with level** (it was +1 at levels 3, 6 and 9): it stays at 4 ticks, the smallest that one catch can't skip.
+- **Regular tickets** also tighten: from level 6 about one ticket in three wishes for Perfect, and from level 8 tickets ask for 3-star dishes or better.
+- Draft numbers; the simulator must show that a walkthrough player still levels about once every 80 to 150 hunts late in the stage.
+
 
 **Why:** the slot count becomes the gate for each tier of chef, every new slot makes the kitchen harder to run (more clashes, flare-ups and smoke at the worst moment), and a mistake costs a course rather than a bonus. A one-slot player meets no flare-ups and can still beat the first two chefs.
 
@@ -1659,7 +1677,7 @@ Every busy slot counts **heat ticks**. **A catch adds 3 ticks; an escape takes 1
 
 A dish is **ready** at its cook time and stays **Perfect** for a window of W ticks. The player plates it with a tap. Plated early (allowed from 75% of the time) it is **Undercooked**; left past the window it is **Overcooked**; left a long time it is **Burnt**. The window gets wider with cooking level. This makes juggling slots against hunting a real skill in a game with no cooldown, where fast tapping can overcook food; the Hunt screen and log warn before it happens.
 
-Draft numbers: the Perfect window W is **4 ticks** at cooking level 1 and grows by 1 at levels 3, 6 and 9 (up to 7). It has to be at least 4, because one catch jumps 3 ticks: with a 4-tick window a catch can never skip straight from "almost ready" to Overcooked, but the next catch after the window opens usually ends it, so the player plates within about one catch. Overcooked lasts 2 windows after that, then the dish is Burnt.
+Draft numbers: the Perfect window W is **4 ticks** at every cooking level (eddy, 5 Dec: the game gets harder toward the boss, so it no longer widens). It has to be at least 4, because one catch jumps 3 ticks: with a 4-tick window a catch can never skip straight from "almost ready" to Overcooked, but the next catch after the window opens usually ends it, so the player plates within about one catch. Overcooked lasts 2 windows after that, then the dish is Burnt.
 
 | Result | As bait | Ticket XP | Cook-off course |
 | --- | --- | --- | --- |
@@ -1675,7 +1693,7 @@ UI: each slot on the Hunt screen shows its dish, a tick bar with the Perfect zon
 - **Rewards:** cooking XP (stars x 10, Perfect +50%), gold (enough to make the kitchen worth the detour), and sometimes an ingredient or a recipe page. Every ticket adds 2 Santa's trust in the Kitchens.
 - **Cooking level 1 to 10** (draft XP to reach each level: 40, 100, 180, 300, 450, 650, 900, 1,200, 1,600). It is stored on the player (`cooking`), not per area, so a later kitchen area could reuse it.
 - **Star tiers:** 1-star recipes from level 1, 2-star from level 3, 3-star from level 5, 4-star from level 7, 5-star from level 9. A recipe page above your tier is kept but can't be cooked yet ("unlocks at Cooking level 7").
-- **Other perks:** wider Perfect windows (levels 3, 6, 9), slot 3 allowed from level 4, and the cook-off gates below.
+- **Level-ups from level 3 need a banquet**, and the kitchen gets harder as the level rises: see [Banquets](#running-several-slots-pressure-penalty-and-forced-upgrades-eddy-5-dec). Levels also open the cook-off gates below.
 
 ### Dishes and recipes
 
@@ -1784,10 +1802,12 @@ A side detour at rank 4 that pays off: about 150 hunts to the first mini boss, a
 3. **Mini boss cut:** a cut per different mini boss; harder chefs cut more (8, 12, 16, 20, 24%, total 80%) and are harder to beat.
 4. **Hunts after a cook-off win:** 2.
 5. **Cook-off gate:** cooking level, a 15-hunt wait after a loss, and a Challenge Spoon from tickets.
-7. **Several slots:** one plate per hunt, flare-ups and smoke are in; no extra rewards (no Kitchen Rhythm, no banquet bonus). Higher chefs and banquets need several dishes plated in succession (chefs 1, 1, 2, 2, 3, 4 per course; banquets 2, 3, 4 dishes from levels 5, 7, 9). Slots 2 to 4 are earned from the Pastry Hand, the Spice Keeper and Old Frostfin, not bought.
+7. **Several slots:** one plate per hunt, flare-ups and smoke are in; no extra rewards (no Kitchen Rhythm, no banquet bonus). Higher chefs and banquets need several dishes plated in succession (chefs 1, 1, 2, 2, 3, 4 per course; banquets of 2 to 4 dishes, see the ramp table). Slots 2 to 4 are earned from the Pastry Hand, the Spice Keeper and Old Frostfin, not bought.
 6. **Hearthfire later:** a Kitchens-only type for now.
 
-Still open: the banquet milestones at levels 6, 8 and 10 (Claude's suggestion), and the draft numbers in this section: every price, power, cook time, XP step and score band; the 1-in-4 spoon rate; and whether the boss challenge should take 2 spoons.
+8. **Banquets:** mandatory and frequent: one is always on the rail from cooking level 3 and every level-up from 3 needs one. The kitchen gets harder toward the boss (bigger banquets, tighter gaps, quality rules, Kitchen Rush, more flare-ups; the Perfect window no longer widens).
+
+Still open: the draft numbers in this section: every price, power, cook time, XP step and score band; the 1-in-4 spoon rate; and whether the boss challenge should take 2 spoons.
 
 ### Build plan (when eddy says go)
 
@@ -2052,6 +2072,7 @@ To stay on a version or roll back, set the image line to `ghcr.io/cheesezilla/na
 ## Changelog
 
 | Date | PR | Change |
+| 2026-12-05 | this PR | **Cooking area: mandatory banquets and a difficulty ramp (eddy).** From cooking level 3 a banquet is always on the rail (no binning) and every level-up needs one, so levels 4, 6 and 8 need the Pastry Hand, Spice Keeper and Old Frostfin caught. A failed banquet spends its dishes and locks for 10 hunts. The kitchen tightens with cooking level: banquet size 2 to 4, pass gap 2 to 1 hunt, quality rules, Kitchen Rush (commons x1.1 to x1.3), flare-ups 25% to 40%; the Perfect window stays at 4 ticks. Plan only |
 | 2026-12-05 | this PR | **Cooking area: forced slot upgrades (eddy).** Kitchen Rhythm and the banquet bonus rewards dropped. Slots 2 to 4 earned from the Pastry Hand, Spice Keeper and Old Frostfin, never bought. Cook-offs are served live: each course needs 1, 1, 2, 2, 3 or 4 fresh dishes (by chef) plated in succession, each within 2 hunts, so higher chefs need more slots. Banquet tickets from cooking level 5 (2, 3, 4 dishes) pay normal ticket rewards only; banquet milestones for levels 6, 8, 10 suggested. One plate per hunt (no level 8 perk), flare-ups and smoke kept. Plan only |
 | 2026-12-05 | this PR | **Cooking area: running several slots (proposal).** One plate per hunt (two at cooking level 8), flare-ups on escapes with 3+ busy slots, a Kitchen Rhythm streak for Perfect plates (+10% ticket gold and XP each, up to +100%), Banquet tickets with 3 slots (three Perfect courses plated within 3 hunts: a Challenge Spoon and big rewards), and Smoke after a burnt dish (other slots run hot, fewer rares for 5 hunts). Hearth load (shorter windows per slot) listed as optional. Plan only |
 | 2026-12-05 | this PR | **Cooking area: eddy's picks.** Heat ticks: a catch adds 3, an escape takes 1 away (cook times retuned to 8, 10, 15, 20, 28 ticks); plating window decides doneness (Perfect window 4 ticks at level 1, so one catch can't skip it); each different mini boss cuts the boss's power by 8, 12, 16, 20 or 24% (harder chefs cut more and have more power), 80% in all; 2 chef-only hunts after a cook-off win; cook-offs also need a Challenge Spoon (1 per 4 tickets, boss takes 2); Hearthfire stays Kitchens-only. Plan only |
