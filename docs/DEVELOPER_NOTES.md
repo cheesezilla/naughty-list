@@ -64,7 +64,7 @@ Original review copy: https://claude.ai/artifact/VRKBh16CBkcZuN8FiqeWn9 (this fi
 | Earned boss lures (eddy, 1 Dec): Slagfrost only comes to the Scalding Cinder-Lure (dropped at Critical Boil) armed at Critical Boil; Bellows and Featherfrost only to the Throat-Drop and Lozenge (Full Carols and Grand Performances, not sold or crafted); Ice-Anchors drop from Pip and commons (carry 5); lures fizzle out of phase; Boss Duel can't bypass a lure; see [Loops](#loops-srcenginephasests) | Built on `integration` | this PR |
 | Sunken Bell dives (eddy, 1 Dec, Act II rework PR 3): the Vault becomes a rank 5 area opened by the Sunken Bell Key (Baron Slagfrost or Diva Glacianne), with diving runs (air, legs, nodes, salvage bag, depths 1 to 5 plus a secret 6), a Dive Attunement set by the route finished (Tide, Carol or both), Undertow and Gleamtusk only to earned lures (Brass Ship's Whistle, Commodore's Flare from three charts), and the Starlight lamp line (Lighthouse Lantern, Pressure-Lamp, Choir-Lamp, Twin-Seal Star-Lamp); replaces the Resonator and the Seals | Built on `integration` | this PR |
 | Harsher dives (eddy, 2 Dec): an escape costs 3 air (Tide) or 2 air (Carol, both), a catch 1; Carol tank 24 to 28 to offset | Built on `integration` | this PR |
-| Cooking area plan (eddy, 5 Dec): the Hearthfire Kitchens, ingredients with grades, cooking skill and dish stars, Dinner Service Renown and a three-course cook-off boss, with picks for eddy (plan only); see [Cooking area](#cooking-area-the-hearthfire-kitchens-eddy-5-dec-2026-plan-only) | Planned | this PR |
+| Cooking area plan (eddy, 5 Dec, second draft): the Hearthfire Kitchens, an optional rank 4 side area with the new Hearthfire type, cooking slots, dishes that cook over hunts with undercooked, perfect and overcooked results, tickets and cooking level, dishes as push bait, and three-course cook-offs against 5 mini bosses and a boss whose power drops with each mini boss (plan only); see [Cooking area](#cooking-area-the-hearthfire-kitchens-eddy-5-dec-2026-plan-only) | Planned | this PR |
 
 The server runs every hunt and saves each player in SQLite. To play locally, follow "Run it locally" below.
 
@@ -1558,125 +1558,206 @@ Every new item, area banner, elf portrait and rank badge has a generated SVG pla
 
 ## Cooking area: the Hearthfire Kitchens (eddy, 5 Dec 2026, plan only)
 
-eddy's brief: a new cooking-themed area. Hunts drop ingredients, players cook them into dishes, a cooking skill levels up and slowly raises dish quality, and the local boss is beaten in a cook-off. Nothing here is built. Every name and number is a first draft, and every **Pick** below is a choice for eddy with a recommendation. The design is original: no recipes, names or tables from other games.
+*Second draft, rewritten from eddy's brief of 5 Dec (evening). The first draft, a rank 6 main-path area with Frost elves and one boss, is replaced.* Nothing here is built. Names and numbers are first drafts for tuning, and every **Pick** is a choice for eddy with a recommendation. The design is original: no recipes, names or tables from other games.
 
-**Story.** Before the hex, Santa's great kitchen under the lair fed every elf on the long night. Scrinch's soot reached the ovens too: the cooks now burn everything on purpose, hoard the pantry, and serve Scrinch's soot-black feasts. Their head chef swore no hunter would ever out-cook him. You trap the kitchen hands for their stolen ingredients, learn to cook from Mrs. Claus's old recipe cards, and challenge the head chef at his own stove.
+**eddy's brief:** an optional side area that opens at rank 4 with no other requirement. A new trap type, **Hearthfire**: one starter Hearthfire trap in the shop, and a stronger one earned by finishing the area. Hunts drop ingredients and recipes. The player starts with one cooking slot (it can be upgraded), puts a dish from an unlocked recipe into a slot, and the dish cooks over a number of hunts or catches. It can come out undercooked, perfect or overcooked. There are always open tickets, and serving dishes levels up the player's cooking. Higher cooking tiers unlock higher-star dishes. Dishes are the push bait. A cook-off is three courses, and the mini bosses and the boss can only be caught after winning one. There are 5 mini bosses and 1 boss. Each mini boss caught lowers the boss's power, up to an 80% cut, so the boss is never a sure catch.
 
-### Pick 1: where the area sits
+**Story.** Before the hex, Santa's great kitchen fed every elf on the long night. Scrinch's soot snuffed its hearth, and the cooks went sour and cold: they burn food on purpose, raid the pantry and serve soot-black feasts. They still crave the warmth of a proper hearth fire, which is why a Hearthfire trap works on them. Mrs. Claus keeps the old recipe cards, and the five station chefs and their head chef will only step away from the stove for a hunter who beats them at cooking.
 
-| Option | How it unlocks | Good | Less good |
+### The area
+
+| | |
+| --- | --- |
+| Where | The Hearthfire Kitchens, under the Reindeer Stables (`side: true`, no `after`, no key) |
+| Opens at | Rank 4 and 4,000 gold. Nothing else is needed, and nothing later needs it, so skipping it is always allowed (like the Carol Loft) |
+| Home type | **Hearthfire** (weak, x1.5): the hexed cooks can't resist a warm hearth. **Rival Frost** (x0.5): cold-store hands are used to the chill. Each common is also weak to one core type, so a player can arrive with any rank 4 trap and still catch (the Carol Loft rule) |
+| Elves | 3 commons, 1 uncommon, 1 rare, 5 mini bosses, 1 boss (below). Commons at about Stables strength (power 2,500 to 4,000) |
+| Baits | Shop farm bait **Burnt Crust** (draft 300 gold, allure 0.95). The push bait is your own cooking (see Dishes). Every other bait fails, as in every area |
+| Rewards | Gold per catch about 70% of the Stables (a detour, not a farm). Most gold comes from tickets |
+| Loop | The kitchen itself: slots, tickets, cooking level and cook-offs. No other meter |
+
+**Elves (all names draft):**
+
+| Elf | Tier | Weak to | Drops |
 | --- | --- | --- | --- |
-| **A. Rank 6 main path (recommended)** | The Soot-Iron Key (Commodore Gleamtusk) opens the Kitchens; the head chef's key then opens the Brimstone Flues, so the Kitchens slot between the Vault and Scrinch's area | Fills the gap after the Vault with a full new loop; cooking skill has a whole rank to grow; rank 6 gold scale already exists | The Flues key moves from Gleamtusk to the chef |
-| B. Optional side area off the Vault Landing (like the Carol Loft) | Soot-Iron Key, but the Flues do not need the chef | Players who dislike cooking can skip it | A skippable area can't carry a big new system; dishes would need a reason to matter elsewhere |
-| C. A third Act II branch at rank 5 (Hearth route) | Glacier Crest, beside Tide and Carol | Gives the fork three choices | Needs a whole second area and a Vault attunement; doubles the work |
+| Dough Pincher | common | Hearthfire, Clockwork | Flour, Butter, Hearth Brick (5%) |
+| Gravy Slurper | common | Hearthfire, Starlight | Parsnips, Chestnuts, Hearth Brick (5%) |
+| Spice Snatcher | common | Hearthfire, Frost (the one Frost exception: his spices clump in the cold) | Winter Spice, Honeycomb, Hearth Brick (5%) |
+| Pot Scraper | uncommon | Hearthfire | Plums, Snowberries, Cocoa Nibs, recipe page (3%) |
+| Truffle Sniffer | rare | Hearthfire | Golden Saffron, Starfruit Glaze, recipe page (25%) |
+| Tilda Sugarsnap, the Pastry Hand | mini boss | Hearthfire | Her signature pudding recipe (first catch), Prime pastry ingredients |
+| Grubb Spitturn, the Roastmaster | mini boss | Hearthfire | His signature main recipe, Hearth Brick x5 |
+| Ladleby Brothwell, the Saucier | mini boss | Hearthfire | His signature starter recipe, Golden Saffron |
+| Pepperina Snuffwick, the Spice Keeper | mini boss | Hearthfire, resists Frost | Her signature recipe, Winter Spice x10 |
+| Old Frostfin, the Cold-Store Keeper | mini boss | Hearthfire x2 (a fish-faced elf who has never been warm) | His signature recipe, a Cold-Store Key (opens slot 4) |
+| Head Chef Sootsimmer | boss | Hearthfire | The Golden Ladle (crafts the Hearthfire Range), the 5-star signature Ember Feast recipe |
 
-### Pick 2: power types
+### Hearthfire, the new power type
 
-Kitchen elves are hot-handed cooks working over open flames, so the natural read is: **home type Frost** (weak, they hate the cold store), **rival type Clockwork** (cast iron and spit-roasts shrug off springs). Exceptions keep players reading elf text: the Pastry elf is weak to Starlight (sugar work glitters), the soup elf to Tide.
+- **Look:** an ember-orange flame in a soot-black hearth arch, the sixth medal next to Clockwork, Starlight, Frost, Carol and Tide.
+- **Starter trap (shop):** **Cast-Iron Ember Pan**, Hearthfire, 1,700 power, luck 2, 20,000 gold, rank 4 (about the Snow Globe Prison's tier). A whole new type is a big buy at rank 4, so it is a little cheaper than the Snow Globe Prison (25,000).
+- **Earned trap:** **Hearthfire Range**, Hearthfire, 3,400 power, luck 5. Crafted from the boss's Golden Ladle, 10 Hearth Brick, 1 Cold-Store Key and 40,000 gold. It beats the Sleigh-Bell Snapper (2,600), the strongest rank 4 trap today, but only on elves that are weak to Hearthfire.
+- **Guilds:** the content rule says every trap ships with a master variant, so the Tinkers get a **sixth bench, Hearthfire**: Ember Pan master at bench 10 (rank 4 trap), Range master at bench 10. Draft level 10 signature effect, **Banked Coals**: after an escape, the next hunt with a Hearthfire master has +25% power.
+- **Other areas:** the Toy Workshop order board treats Hearthfire as a joker, like Carol. **Pick 6** covers whether later areas should have elves weak to Hearthfire.
 
-| Option | Good | Less good |
+Example (draft numbers): Ember Pan on the Yule Log Base is (1,700 + 800) x 1.5 = 3,750 against a weak elf, so about 55% on a 3,000 power common. The Range on the same base is 6,300, about 68%.
+
+### Ingredients and recipes (hunting side)
+
+- **Ingredients** are materials with a carry cap (draft 30 each). Commons drop the basics (flour, butter, parsnips, chestnuts, winter spice, honeycomb), the uncommon the fruit (plums, snowberries, cocoa nibs) and the rare the specials (Golden Saffron, Starfruit Glaze). A few recipes also use materials from older areas (Candied Peel from the Cookie Pantry, Sugar Glass from the Wrapping Room), so older areas stay useful.
+- **Recipes drop as recipe pages.** A page you don't own teaches that recipe straight away (log line plus a small popup). A duplicate turns into cooking XP. The uncommon drops 1-star and 2-star pages, the rare up to 4-star, ticket rewards sometimes add one, and each mini boss teaches its signature recipe on its first catch. Two 1-star recipes are known on arrival.
+- **Hearth Bricks** (commons 5%, Roastmaster x5) pay for slot upgrades.
+- Allure pulls the rare and the uncommon, so Allure builds find recipes faster. This is one of the rare-elf goals eddy wanted.
+
+### Cooking slots
+
+- **Start with 1 slot.** Slot 2: 3,000 gold and 5 Hearth Brick. Slot 3: 12,000 gold, 10 Hearth Brick and cooking level 4. Slot 4: 30,000 gold and the Cold-Store Key from Old Frostfin.
+- To cook: pick an empty slot, pick a recipe you know, and the ingredients are taken at once. One cook makes a **batch of portions** (1 portion is used per hunt as bait, per ticket or per cook-off course). The batch is fixed when the cook starts.
+- More slots mean more batches at once, and more to watch (see doneness).
+
+### Cooking time: Pick 1
+
+| Option | How a dish cooks | Good | Less good |
+| --- | --- | --- | --- |
+| **A. Heat ticks (recommended)** | Every hunt adds 1 tick to every busy slot, a catch adds 1 more (the fire is stoked). Each recipe needs a set number of ticks | Never stalls on bad luck, but good trappers cook faster. Counts hunts, never minutes, so it works with stamina on or off | Two numbers to explain ("1 per hunt, 2 per catch") |
+| B. Hunts only | N hunts | Easiest to read and to plan the plating | A catch and an escape feel the same to the kitchen |
+| C. Catches only | N catches | Rewards a strong trap | A weak trap makes the kitchen stall, which hurts most the players who need dishes most |
+
+Draft cook times (option A, in ticks): 1-star 6, 2-star 8, 3-star 12, 4-star 16, 5-star 20 (signature dishes +4). At about a 55% catch rate that is roughly 4, 5, 8, 10 and 13 hunts.
+
+### Undercooked, perfect, overcooked: Pick 2
+
+| Option | How it works | Good | Less good |
+| --- | --- | --- | --- |
+| **A. Plating window (recommended)** | A dish is **ready** at its cook time and stays **Perfect** for a window of W ticks. The player plates it with a tap. Plated early (allowed from 75% of the time) it is **Undercooked**; left past the window it is **Overcooked**; left a long time (3 windows past ready) it is **Burnt**. The window gets wider with cooking level | A real skill: juggling slots against hunting. Fits a game with no cooldown, where fast tapping can overcook food | Players who hunt on autopilot will burn things (the Hunt screen and log warn them) |
+| B. Doneness roll | When the time is up, a roll decides: chance of Perfect from cooking level and recipe difficulty, the rest Undercooked or Overcooked | Nothing to watch | Passive: the player only waits |
+| C. Heat dial | Each slot has Low, Medium or High heat: High cooks 50% faster but has a narrower Perfect window, Low is slower with a wider one | A choice every cook | More controls per slot on a phone |
+
+Draft numbers for option A: the Perfect window W is 3 ticks at cooking level 1 and grows by 1 at levels 3, 6 and 9 (up to 6). Overcooked lasts 2 windows after that, then the dish is Burnt.
+
+| Result | As bait | Ticket XP | Cook-off course |
+| --- | --- | --- | --- |
+| Perfect | Full strength, a shine on the portion icon | 100%, +50% bonus | Full score +15 |
+| Undercooked or Overcooked | 60% of the bonus (the allure and the distraction below) | 50% | Full score |
+| Burnt | Ruined: becomes 1 Charcoal Lump (counts as 1 Hearth Brick toward slot upgrades, so a mistake isn't a total loss) | none | not allowed |
+
+UI: each slot on the Hunt screen shows its dish, a tick bar with the Perfect zone marked, and turns gold when ready; a hunt-log line says "Yule Roast is ready: perfect for 3 more ticks". Option for later: a **Kitchen Timer** perk at cooking level 8 that plates a slot automatically at the start of its window.
+
+### Tickets and cooking level
+
+- **Always 3 open tickets** on the kitchen rail, from hungry rescued elves and Santa's table. A ticket asks for a dish, a course ("any pudding") or a star tier ("any 2-star dish"), sometimes with a wish ("Perfect only"). Serving a ticket uses 1 portion and posts a new ticket at once. A ticket you can't fill can be binned, with a 10-hunt wait before the next bin.
+- **Rewards:** cooking XP (stars x 10, Perfect +50%), gold (enough to make the kitchen worth the detour), and sometimes an ingredient or a recipe page. Every ticket adds 2 Santa's trust in the Kitchens.
+- **Cooking level 1 to 10** (draft XP to reach each level: 40, 100, 180, 300, 450, 650, 900, 1,200, 1,600). It is stored on the player (`cooking`), not per area, so a later kitchen area could reuse it.
+- **Star tiers:** 1-star recipes from level 1, 2-star from level 3, 3-star from level 5, 4-star from level 7, 5-star from level 9. A recipe page above your tier is kept but can't be cooked yet ("unlocks at Cooking level 7").
+- **Other perks:** wider Perfect windows (levels 3, 6, 9), slot 3 allowed from level 4, and the cook-off gates below.
+
+### Dishes and recipes
+
+Each recipe has a course (starter, main or pudding), stars, cook time, portions and 1 or 2 **taste tags** (sweet, spicy, hearty, tangy, savoury) that the cook-off judges ask for.
+
+| Dish (draft) | Course | Stars | Ticks | Portions | Ingredients | Source |
+| --- | --- | --- | --- | --- | --- | --- |
+| Toasted Chestnut Soup | starter | 1 | 6 | 6 | 3 Chestnuts, 1 Butter | known |
+| Figgy Snow Pudding | pudding | 1 | 6 | 6 | 2 Flour, 2 Plums | known |
+| Buttered Parsnip Mash | main | 1 | 6 | 6 | 3 Parsnips, 1 Butter | uncommon page |
+| Pickled Snowberry Salad | starter | 2 | 8 | 5 | 3 Snowberries, 1 Winter Spice | uncommon page |
+| Honey-Glazed Yule Roast | main | 2 | 8 | 5 | 2 Parsnips, 2 Honeycomb, 1 Butter | uncommon page |
+| Candied Peel Crumble | pudding | 2 | 8 | 5 | 2 Flour, 1 Candied Peel, 1 Honeycomb | uncommon page |
+| Spiced Parsnip Fritters | starter | 3 | 12 | 5 | 3 Parsnips, 2 Winter Spice, 1 Flour | rare page |
+| Peppered Root Pie | main | 3 | 12 | 5 | 2 Flour, 3 Parsnips, 2 Winter Spice | rare page |
+| Gingered Plum Tart | pudding | 3 | 12 | 5 | 3 Plums, 1 Winter Spice, 2 Flour | rare page |
+| Saffron Chestnut Broth | starter | 4 | 16 | 4 | 4 Chestnuts, 1 Golden Saffron | rare page, Saucier |
+| Glazed Hearth Goose | main | 4 | 16 | 4 | 3 Honeycomb, 2 Butter, 1 Starfruit Glaze | rare page, Roastmaster |
+| Midnight Cocoa Souffle | pudding | 4 | 16 | 4 | 4 Cocoa Nibs, 2 Butter, 1 Sugar Glass | rare page, Pastry Hand |
+| Five-Spice Snowfire Stew | main | 5 | 24 | 4 | 6 Winter Spice, 3 Parsnips, 1 Golden Saffron | Spice Keeper |
+| Frostfin's Thawed Chowder | starter | 5 | 24 | 4 | 4 Chestnuts, 2 Butter, 1 Starfruit Glaze, 1 Golden Saffron | Old Frostfin |
+| Ember Feast | any course | 5 | 24 | 3 | one of every basic, 1 Golden Saffron, 1 Starfruit Glaze | Head Chef (trophy dish) |
+
+**Dishes are the push bait.** Any portion works as Kitchen bait, and the stars set its strength:
+
+| Stars | Allure | Elf power (distracted by the smell) |
 | --- | --- | --- |
-| **A. Reuse the existing types, home Frost (recommended)** | Frost has had no new trap since the Snow Globe Prison, so the area brings a rank 6 Frost trap (draft: **Cold-Store Larder**, crafted from kitchen drops, ships with its Frost bench master as the content rule requires) | No new type to learn |
-| B. A new sixth type, Hearth | Fresh identity | A new Tinkers bench, master variants, art and balance for one area; Tide's bench is still locked |
+| 1 | 1.00 | x0.97 |
+| 2 | 1.05 | x0.94 |
+| 3 | 1.15 | x0.91 |
+| 4 | 1.30 | x0.88 |
+| 5 | 1.45 | x0.85 |
 
-### Ingredients (hunting side)
+4 and 5-star dishes go above the 1.2 Allure cap like other crafted baits. Under and overcooked dishes give 60% of the bonus. This makes every portion a three-way choice: bait it, serve it for XP, or save it for a cook-off.
 
-- **Elves:** 3 commons (draft: Dough Pincher, Gravy Slurper, Spice Snatcher), a rare **Truffle Sniffer** that drops recipe cards, a jackpot rare **Golden Sugarsmith**, mini boss **Sous-Chef Pinchsalt**, boss **Head Chef Sootsimmer** (all names draft).
-- **Drops:** every catch drops 1 to 2 ingredients from that elf's list (flour, butter, chestnuts, snowberries, parsnips, winter spice, honeycomb, plums, cocoa nibs). Ingredients are materials with a `carryCap` (draft 30 each) so nobody stockpiles thousands.
-- **Grades:** each ingredient drops as **Plain, Fine or Prime**. Commons drop mostly Plain, rares mostly Fine, mini boss and jackpot rare Prime. Allure pulls more rares, so Allure builds feed better ingredients (eddy wants Allure to matter). Curio Society's loot perk adds ingredients naturally.
-- **Recipe cards:** dishes are learned from cards (Truffle Sniffer, Pinchsalt, Renown tiers). Starter recipes are known on arrival.
-- **Area baits:** a cheap shop farm bait (draft: Burnt Crust) as usual; the push bait is **your own cooking** (see Dishes).
-- **Spoiling:** no. eddy's rule is no timers and every loop counts hunts, and carry caps already stop hoarding. (Option: Plain ingredients go stale after 100 hunts. Not recommended.)
+### Cook-offs (the only way to meet a mini boss or the boss)
 
-### Cooking and the cooking skill
+The mini bosses and the boss have natural weight 0 and never come to bait. Each of the six chefs has a **Challenge** button on the Kitchen screen once the player's cooking level is high enough.
 
-- **Cook** is an action at the stove (the Kitchen panel), not a hunt: pick a known recipe, spend its ingredients and a little gold for fuel, get one dish with a **star rating, 1 to 5**.
-- **Quality roll (draft):** score = skill level x 5 + ingredient grade (Plain 0, Fine +8, Prime +20, averaged over the recipe) + cookware bonus (Pick 4) - recipe difficulty (0 to 45) + a roll of 0 to 30. Stars: under 20 one, 20 to 39 two, 40 to 59 three, 60 to 79 four, 80+ five. Before cooking, the sheet shows the star spread as tier bars (same style as Effectiveness), never exact odds for normal players.
-- **Cooking skill:** levels 1 to 10, XP from every dish (more for harder recipes, a bonus for the first time you cook a recipe and for 4 and 5 stars). Draft XP table so level 5 comes around the first cook-off attempt and level 10 is a long optional grind, in the spirit of trust level 5.
+| Chef | Challenge from cooking level | Strongest course (+10 to his score) |
+| --- | --- | --- |
+| Ladleby Brothwell, the Saucier | 2 | starter |
+| Tilda Sugarsnap, the Pastry Hand | 3 | pudding |
+| Grubb Spitturn, the Roastmaster | 4 | main |
+| Pepperina Snuffwick, the Spice Keeper | 5 | any spicy dish |
+| Old Frostfin, the Cold-Store Keeper | 6 | starter |
+| Head Chef Sootsimmer | 7 | all three |
 
-| Skill level | Easy recipe (difficulty 5), Plain | Hard recipe (difficulty 35), Fine | Signature (difficulty 45), Prime |
+**How it plays:**
+
+1. Pick a chef and press Challenge. Three judges (Mrs. Claus, Santa and Taster Tibbs, a loyal elf) each announce a **wished tag** for their course.
+2. Pick one portion for each course: starter, main, pudding. The cook-off itself is not a hunt.
+3. Each course is scored: **your score = stars x 20, +15 if Perfect, +10 if the dish has the wished tag, + cooking level x 2, + a roll of 0 to 10.** The chef scores a band that climbs from chef to chef (draft: Saucier 45 to 60, up to Sootsimmer 85 to 100), plus 10 on his strongest course.
+4. **Win 2 of 3 courses** and the chef steps out from his stove: your next hunts meet only that chef, a normal catch roll each, for **2 hunts on a 2 to 1 win and 3 hunts on a clean sweep**. Any Kitchen bait works for those hunts, and dish bait still helps. A catch pays his loot. If every attempt escapes, he goes back to his stove and needs a new cook-off (normal pillage rules on each escape).
+5. **Lose** and the portions are spent, and that chef can't be challenged again for 15 hunts.
+
+### Mini bosses weaken the boss: Pick 3
+
+eddy's rule: each mini boss caught lowers the boss's power, up to an 80% cut, so the boss is never a sure catch.
+
+| Option | Rule | Good | Less good |
 | --- | --- | --- | --- |
-| 1 | mostly 1 to 2 stars | mostly 1 star | 1 to 2 stars |
-| 5 | 2 to 3 stars | 1 to 3 stars | 2 to 3 stars |
-| 10 | 3 to 5 stars | 3 to 4 stars | 3 to 5 stars |
+| **A. One step per different mini boss (recommended)** | Each different mini boss caught at least once takes 16% off the boss's power for good: 5 caught is the full 80%. The Kitchen screen shows five chef portraits under the boss, greyed until caught | A clear collection goal; every new chef is real progress; nothing to lose | After all five, repeat boss hunts are always at 80% off |
+| B. Stacks, reset by the boss | Every mini boss catch (repeats too) adds 10%, capped at 80%; a boss attempt, win or lose, resets it to 0 | Repeat boss farming needs fresh mini boss catches | A failed boss run wipes 8 mini boss catches of progress, which feels bad |
+| C. A, plus a repeat stack | A for the first boss catch; after that, B | Both: progress first, then a farm loop | Two rules to explain |
 
-- **Pick 3: is the skill per area or global?** **Recommended: global and permanent** (one skill on the profile, shown with rank), used only in the Kitchens for now; a later area (a camp kitchen, a gingerbread bakery) can reuse it. Per-area would match trust's area guard, but a skill that starts from zero again feels bad.
-- **Pick 4: cookware.** **Recommended: no new gear slot.** Instead, two kitchen bases double as cookware (draft: Copper Stockpot base +8 quality, Iron Range base +15 quality), so players choose between a power base and a cooking base when they cook. Cooking uses the base you have armed at that moment. Alternative: a fifth "cookware" slot (more UI, more art).
+**Draft boss numbers** (option A): Head Chef Sootsimmer at 22,000 power. With the Ember Pan on the Yule Log Base (3,750 against him):
 
-### Dishes: what they are for
+| Mini bosses caught | Boss power | Catch chance (draft) |
+| --- | --- | --- |
+| 0 | 22,000 | about 15% |
+| 3 | 11,440 | about 25% |
+| 5 (the 80% cap) | 4,400 | about 46% |
 
-Draft menu (3 courses, each dish has 1 or 2 **taste tags**: sweet, spicy, hearty, tangy, savoury):
-
-| Course | Dish (draft) | Tags | Difficulty |
-| --- | --- | --- | --- |
-| Starter | Toasted Chestnut Soup | hearty | 5 |
-| Starter | Pickled Snowberry Salad | tangy | 15 |
-| Starter | Spiced Parsnip Fritters | spicy, savoury | 25 |
-| Main | Honey-Glazed Yule Roast | hearty, sweet | 20 |
-| Main | Peppered Root Pie | spicy, hearty | 30 |
-| Main | Sea-Salt Kelp Pot (uses Brine Shelf salt and kelp) | savoury | 35 |
-| Pudding | Figgy Snow Pudding | sweet | 10 |
-| Pudding | Gingered Plum Tart | spicy, sweet | 30 |
-| Pudding | Midnight Cocoa Souffle | sweet, tangy | 40 |
-| Signature | Ember-Proof Hearth Cake (from Pinchsalt's card) | all | 45 |
-
-A dish can be used three ways:
-
-1. **As bait (the area's push bait).** Any dish works as Kitchen bait. Stars set its strength: allure 1.00 / 1.10 / 1.20 / 1.35 / 1.50 (4 and 5 stars go above the 1.2 cap, like crafted baits) and the smell distracts elves, elf power x1.00 / 0.97 / 0.94 / 0.90 / 0.85. This ties the skill straight to catching: better cooks catch more.
-2. **Served at Santa's table** (the local objective, below) for Renown.
-3. **Entered in the cook-off** against the boss.
-
-**Pick 5: packed lunches.** Option: a 5-star dish can be packed as a 25-hunt buff that works in any area (small, like an event boon). eddy's rule is that temporary rewards come out about even, so this stays small. **Recommended: not in the first build**; add later if dishes pile up.
-
-### Local objective: Dinner Service (Renown)
-
-The kitchen's loop is the cooking itself, so there is no second meter to watch.
-
-- Santa's long table posts **a menu of 3 tickets**, one per course, each with a **guest wish** (a taste tag, for example "Mrs. Claus wants something sweet").
-- **Serve** a dish from your stock to a ticket: Renown = stars x 10, +50% if the dish has the wished tag. Serving all three tickets completes a **Service**: a gold purse, 6 trust, and a new menu.
-- **Renown tiers** (draft, cumulative): Kitchen Hand 0, Line Cook 300, Sous Cook 900, Head Cook 2,000, Kitchen Legend 4,000. Tiers unlock recipe cards, lift ingredient grades a little (Head Cook: commons drop Fine 25% of the time) and open the cook-off.
-- **Mini boss:** Sous-Chef Pinchsalt comes only to a **Tasting Spoon** (boss-lure style, earned: 1 per completed Service from Line Cook up, carry 3). Pinchsalt drops the signature recipe card and Prime ingredients.
-- **Boss:** the cook-off needs a **Challenge Ladle** (earned, never sold: 1 per Service once Head Cook, carry 2). This follows eddy's rule that boss bait is earned by hunting and draws only its boss.
-- Every catch, escape and serve counts hunts and actions, never minutes; works the same with stamina on or off.
-
-### The cook-off (boss fight)
-
-**Pick 6: format.**
-
-| Option | How it plays | Good | Less good |
-| --- | --- | --- | --- |
-| **A. Three courses, then the catch (recommended)** | Arm the Challenge Ladle and hunt: the chef accepts. Three rounds (starter, main, pudding); for each you pick a dish from your stock. Each round won **flusters** him: his power x0.75 per win for the final catch (3 wins: x0.42 and a Clean Sweep bonus drop). Then the same hunt rolls a normal catch with your trap against his reduced power. 0 wins: he scoffs and leaves, no catch roll, Ladle spent | Cooking and gear both matter; matches eddy's rule that power beats bosses; a good cook can beat him with mid gear, a strong trapper with mid cooking | Two layers to explain (a short popup on the first challenge) |
-| B. Pure cook-off | Best of three rounds; winning is the catch | Simplest, very on-theme | The trap stops mattering for this boss; breaks the hunting game's identity |
-| C. Cook-off run | Like the sleigh run: a 20-hunt "service" in which catches add judges' points, the boss comes at the end if you are ahead | Fits the run loops | Feels like a second Stables; cooking is sidelined again |
-
-**Round scoring (option A, draft):** your score = stars x 20 + 15 if the dish has the judge's wished tag + cooking skill x 2 + a roll of 0 to 10. The chef scores a band that climbs each round (starter 60 to 75, main 70 to 85, pudding 80 to 95; he is weaker in a round whose wish he hates, shown as a hint). **Judges:** Mrs. Claus, Santa and Taster Tibbs (a loyal elf), each announces a wished tag before you pick, so the choice of which dish to spend is a real decision and a stock of varied dishes pays off. The dishes are used up.
-
-- **Rewards:** the chef's crafting part (for the Cold-Store Larder and the Iron Range base), the Flues key on the first catch, and on a Clean Sweep a Prime ingredient bundle.
-- **Pillage on a lost catch:** the boss tier rule applies, but the Ladle is a lure, so the existing lure cap (at most 1, 15% chance) covers it.
-- **Pacing target:** the first cook-off win around skill 5 to 6 and Head Cook, roughly 1,200 to 1,800 hunts after arriving (eddy's floor: 1,000+ hunts per area at this stage). A first-attempt win should be possible but unlikely (about 1 in 4 with recommended gear and level 5 skill).
+With the Hearthfire Range at the cap it is about 59%, never near the 98% ceiling. A player can rush the boss at level 7 and gamble on 15%, or catch all five chefs first.
 
 ### How it fits the existing systems
 
 | System | Plan |
 | --- | --- |
-| Allure | Dishes of 4 and 5 stars are the area's high-Allure baits; rares give better ingredients and recipe cards, so Allure builds pay here |
-| Boss Duel | Not offered in the Kitchens: the cook-off is the boss route, and `duelStake` stays undefined (0), so the card is never drawn. Option: a Duel skips the cook-off and fights the chef at 2x power with no fluster |
-| Cheer Meter | Rounds are not hunts, so boons do not change round scores; the final catch is a normal hunt and boons count (unlike a Boss Duel). Cooking a 4 or 5 star dish adds 1 Cheer pip, at most once every 5 hunts, so spam-cooking can't fill the meter |
-| Santa's trust | Each completed Service adds 6 trust in the Kitchens; perks unchanged |
-| Elf Guilds | No new guild. Curio Society (more ingredients), Lantern Watch (more rares and cards) and Merrymakers (Service trust) all help without changes. Tinkers' Frost bench gains the Larder's master. Option for later: a Provisioners perk that sometimes keeps a dish on a miss |
-| Area baits and economy | Farm on Burnt Crust (cheap, plain shop bait); push with your own dishes, which cost ingredients and fuel instead of shop gold. Fuel and Service purses are set so arrival and farm net follow the balance check's economy rules (bait cost ≥1.2x and arrival net ≥1.5x the Vault) |
-| Achievements | Draft: First Dish, Five-Star Cook, Full Menu (cook every recipe), Kitchen Legend, Clean Sweep, and a secret one for winning the cook-off with three 1-star dishes |
+| Allure | Dish bait gives the area's high Allure; rares and the uncommon carry the recipe pages |
+| Boss Duel | Not offered in the Kitchens: cook-offs are the only way to meet the chefs. `duelStake` stays undefined (0), so the card is never drawn there |
+| Cheer Meter | The cook-off is not a hunt, so boons don't change course scores. The catch hunts after a win are normal hunts, so boons count. Draft extra: plating a Perfect dish adds 1 Cheer pip, at most once every 5 hunts. Cheer still resets on travel |
+| Santa's trust | Per area, as always. Tickets add 2 trust each; the perks are unchanged |
+| Elf Guilds | Tinkers get a Hearthfire bench with two masters. Curio Society (more ingredient drops) and Lantern Watch (more rares, so more recipe pages) work unchanged. Provisioners' "keep push bait on a miss" keeps dish portions, since they are the push bait. Guild contracts for the Kitchens can come later |
+| Economy | A side area, about 70% of Stables gold per catch, plus ticket gold. Dish bait costs ingredients and time instead of shop gold, so pushing here is cheap in gold but slow; the balance check needs a Kitchen row that values a portion by its ingredients |
+| Pillage | Normal rules. An escaping chef can take dish portions like any push bait |
+| Achievements | Draft: First Plate, Perfect Ten (10 Perfect plates), Full Rail (serve 100 tickets), Clean Sweep (win a cook-off 3 to 0), Kitchen Brigade (all five chefs), Head of the Kitchen (the boss), and a secret one for burning a 5-star dish |
+
+### Pacing target
+
+A side detour at rank 4 that pays off: about 150 hunts to the first mini boss, about 800 to 1,200 to the boss with all five chefs, so the Kitchens roughly double the time spent in rank 4 for players who take them. The simulator bot needs a kitchen policy (fill slots with the best recipe for open tickets, plate on the first Perfect tick, keep 3 portions per course for cook-offs, challenge as soon as the level allows) and reports for hunts to each chef, hunts to the boss, cooking level at rank 5, and how often it burns or overcooks with one tap per hunt.
+
+### Picks for eddy
+
+1. **Cooking time:** heat ticks, 1 per hunt and 1 more per catch (recommended), hunts only, or catches only.
+2. **Doneness:** plating window (recommended), a doneness roll, or a heat dial.
+3. **Mini boss cut:** 16% per different mini boss (recommended), stacks reset by the boss, or both.
+4. **Hunts after a cook-off win:** 2 or 3 (recommended, by margin), or always 1.
+5. **Cook-off gate:** cooking level plus a 15-hunt wait after a loss (recommended), or also an earned Challenge Spoon from tickets.
+6. **Hearthfire later:** keep it a Kitchens-only type for now (recommended), or plan Act II elves weak to Hearthfire (for example the icy Brine Shelf elves) so the Range keeps a use at rank 5.
 
 ### Build plan (when eddy says go)
 
-1. **Content and engine:** ingredients with grades, recipes, the `cook` action and skill (`src/engine/cooking.ts`), dishes as baits with star fx, Dinner Service as a new objective type `dinner_service`, the cook-off as a lure fight with rounds before the catch roll.
-2. **UI:** Kitchen panel on the Hunt screen (menu tickets, Renown bar), Cook sheet (recipes, ingredients, star-spread bars), Cook-off sheet (three rounds revealed one by one), skill on the profile. The UI canvas gets a new version with these screens in the build PR.
-3. **Simulator and balance:** a cook policy for the bot (cook the best-scoring recipe, serve wished tags, enter the cook-off at Head Cook), a star-spread table by skill level in `npm run balance`, and reports for hunts to Head Cook, first cook-off win and skill level at rank 7.
-4. **Art:** 9 to 10 dish pictures, ingredient icons, 6 elf portraits, the banner, the Larder trap and the two cookware bases, through the ChatGPT art flow.
-
-### Open questions for eddy
-
-Picks 1 to 6 above (recommended: rank 6 main path; reuse types with home Frost; global skill; cookware as bases; no packed lunches yet; three courses then the catch). Also: should ingredients from earlier areas (Brine Shelf salt and kelp, Stables hay) appear in a few recipes so old areas stay useful (recommended: yes, one or two dishes), and should the cooking skill have its own small perks at levels 3, 6 and 10 (draft: 3 = cook 2 of an easy recipe at once, 6 = a Prime ingredient sometimes counts double, 10 = a 5-star dish is sometimes cooked for free)?
+1. **Content and engine:** the Hearthfire type and bench, the Kitchens with its 11 elves, ingredients, recipe pages, two traps with masters, the `kitchen` objective (slots, ticks, plating, tickets, cooking level) in `src/engine/kitchen.ts`, dishes as bait with star fx, cook-offs as an action that opens a short run of chef-only hunts, and the boss power cut.
+2. **UI:** a Kitchen panel on the Hunt screen (slots with tick bars and the Perfect zone, the ticket rail), a Cook sheet (slot, recipe, ingredients), a Cook-off sheet (three courses revealed one at a time, with judges' wishes), a recipe book, cooking level on the profile, the Hearthfire medal. The UI canvas gets these screens in the build PR.
+3. **Simulator and balance:** the bot's kitchen policy, the reports above, a Kitchen row in `npm run balance`, and boss checks with 0, 3 and 5 mini bosses.
+4. **Art:** 11 elf portraits, 2 traps, the medal, about 15 dish pictures, ingredient icons and the banner, through the ChatGPT art flow.
 
 ## Parked ideas (eddy, 26 Nov 2026: not now)
 
@@ -1934,6 +2015,7 @@ To stay on a version or roll back, set the image line to `ghcr.io/cheesezilla/na
 ## Changelog
 
 | Date | PR | Change |
+| 2026-12-05 | this PR | **Cooking area plan, second draft (eddy).** The Hearthfire Kitchens become an optional side area at rank 4 with no other requirement, with a new power type, Hearthfire (Cast-Iron Ember Pan in the shop, Hearthfire Range earned from the boss, a Hearthfire Tinkers bench). Ingredients and recipe pages drop from hunts; cooking slots (1, upgradable to 4); cook times in heat ticks; a plating window decides undercooked, perfect, overcooked or burnt; 3 open tickets level up cooking (star tiers unlock at levels 1, 3, 5, 7, 9); dishes are the push bait; three-course cook-offs are the only way to meet the 5 mini bosses and the boss, and each mini boss caught cuts the boss's power by 16%, up to 80%. Six picks for eddy. Replaces the first draft (rank 6, Frost home, Dinner Service Renown). Plan only, no game code or numbers changed |
 | 2026-12-05 | this PR | **Cooking area plan (eddy).** New plan section for the Hearthfire Kitchens: ingredients dropped by hunts in three grades, a global cooking skill (levels 1 to 10) that raises dish stars, dishes as the area's push bait, Dinner Service Renown as the local objective, and a cook-off boss (three judged courses fluster the chef, then a normal catch). Six picks for eddy with recommendations. Plan only, no game code or numbers changed |
 | 2026-12-03 | this PR | **Boss lures are safe from pillage (eddy).** Bait pillage is unchanged (boss 3 to 5, 50% saved for bought or earned bait), but when the armed bait is a boss lure an escaping boss takes at most 1, with a 15% chance (new optional pillage field `lureChance` on the boss tier and General Grimbolt). Before, a 5-lure stack gave about 2.1 attempts at a 25% catch rate (3.0 with no bait theft); now about 2.9. Mini bosses, gold and points pillage unchanged |
 | 2026-12-03 | this PR | **Wiki trap pictures (eddy).** The wiki Traps table now shows every trap's picture and covers all 20 traps (Act II traps added; Carol Horn luck corrected to 1), and a master trap table with pictures follows the Master traps text. Masters reuse their base trap's art. Docs only, no game numbers changed |
