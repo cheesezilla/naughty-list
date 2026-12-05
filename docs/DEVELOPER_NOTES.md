@@ -1613,7 +1613,33 @@ Example (draft numbers): Ember Pan on the Yule Log Base is (1,700 + 800) x 1.5 =
 
 - **Start with 1 slot.** Slot 2: 3,000 gold and 5 Hearth Brick. Slot 3: 12,000 gold, 10 Hearth Brick and cooking level 4. Slot 4: 30,000 gold and the Cold-Store Key from Old Frostfin.
 - To cook: pick an empty slot, pick a recipe you know, and the ingredients are taken at once. One cook makes a **batch of portions** (1 portion is used per hunt as bait, per ticket or per cook-off course). The batch is fixed when the cook starts.
-- More slots mean more batches at once, and more to watch (see doneness).
+- More slots mean more batches at once, and more to watch: see [Running several slots](#running-several-slots-pressure-reward-and-penalty-eddy-5-dec-proposal).
+
+### Running several slots: pressure, reward and penalty (eddy, 5 Dec, proposal)
+
+eddy asked how to make several slots harder to manage, reward running them well and punish failing. On its own, a second slot only adds output: every slot gains the same ticks, so the player just plates more often. The ideas below add **pressure** that grows with the number of busy slots, a **reward** that only a multi-slot cook can reach, and **penalties** that cascade if the kitchen gets out of hand. **Recommended package: 1, 2, 3, 4 and 5 together**; 6 is an optional extra.
+
+**Pressure**
+
+1. **One pair of hands.** You can plate **one dish per hunt**. If two dishes come ready together, one waits at least a hunt, and a catch adds 3 ticks while it waits. Staggering the starts (a 1-star next to a 3-star, starting the second slot a few hunts later) becomes the real skill. The Hunt screen shows "Next to plate" and a clash warning when two slots will be ready within a catch of each other. A cooking level 8 perk, **Second Pair of Hands**, raises it to 2 plates per hunt.
+2. **Flare-ups.** With **3 or more busy slots**, the hearth is crowded: each escape has a **25% chance** to flare one random busy slot by **+3 ticks** instead of taking 1 away. So escapes, normally a small brake, can push a dish toward Overcooked. A strong trap (fewer escapes) keeps a big kitchen calm; this ties trap strength to cooking again.
+
+**Reward**
+
+3. **Kitchen Rhythm (a streak).** Every **Perfect** plate in a row adds 1 to Rhythm; ticket gold and XP get **+10% per Rhythm, up to +100% at 10**. More slots mean more plates, so the streak grows faster and pays more, but every plate is a chance to break it. Rhythm 5 also adds +1 toward the next Challenge Spoon, and Rhythm 10 gives a Cheer pip (once per 10 hunts). Rhythm is shown as a flame next to the ticket rail.
+4. **Banquet tickets.** Once you own **3 slots**, a fourth, gold ticket can appear on the rail (about one per 25 hunts, never more than one): **a starter, a main and a pudding, all Perfect, plated within 3 hunts of each other**. This can only be done by cooking three dishes at once and timing them to land together. Reward: a **Challenge Spoon**, a recipe page roll (rare table), 3 times normal ticket gold and double XP. A banquet stays 20 hunts; if it runs out nothing is lost, but the next banquet takes 25 hunts more to appear.
+
+**Penalty**
+
+5. **Smoke.** A **Burnt** dish fills the kitchen with smoke for **5 hunts**: every other busy slot gains **+1 extra tick per hunt** (the kitchen runs hot), and the Kitchens' rare and uncommon weights are halved (elves keep away from the smoke, so fewer recipe pages). One burnt dish can cascade into more overcooking if several slots are running, which is the punishment for taking on more than you can watch. Burning also resets Rhythm, and an Overcooked or Undercooked plate halves Rhythm (rounded down) rather than resetting it, so near misses hurt less than burning.
+
+**Optional extra**
+
+6. **Hearth load** (not recommended at first). Each busy slot beyond the first takes 1 tick off every Perfect window. It is the strongest pressure, but with a catch jumping 3 ticks a window under 4 can be skipped by a single lucky catch, which feels like bad luck rather than bad play. Items 1, 2 and 5 add the same pressure in ways the player can see coming.
+
+**Why this package:** one plate per hunt and flare-ups make a big kitchen harder in ways the player can plan around (stagger starts, bring a strong trap); Rhythm and banquets pay only for doing it well; smoke makes a mistake spread, but never wipes stock or progress already plated. A one-slot player is never worse off than today: they meet no flare-ups and no clashes, but can't reach banquets and build Rhythm slowly.
+
+**Simulator:** the bot needs a staggering rule (start a new dish only if it won't come ready within one catch of another slot), and the report adds Perfect share, longest Rhythm, banquets served, burns and smoke hunts per 100 hunts, by number of slots, so the payoff of slots 3 and 4 can be checked.
 
 ### Cooking time: heat ticks (decided by eddy, 5 Dec)
 
@@ -2019,6 +2045,7 @@ To stay on a version or roll back, set the image line to `ghcr.io/cheesezilla/na
 ## Changelog
 
 | Date | PR | Change |
+| 2026-12-05 | this PR | **Cooking area: running several slots (proposal).** One plate per hunt (two at cooking level 8), flare-ups on escapes with 3+ busy slots, a Kitchen Rhythm streak for Perfect plates (+10% ticket gold and XP each, up to +100%), Banquet tickets with 3 slots (three Perfect courses plated within 3 hunts: a Challenge Spoon and big rewards), and Smoke after a burnt dish (other slots run hot, fewer rares for 5 hunts). Hearth load (shorter windows per slot) listed as optional. Plan only |
 | 2026-12-05 | this PR | **Cooking area: eddy's picks.** Heat ticks: a catch adds 3, an escape takes 1 away (cook times retuned to 8, 10, 15, 20, 28 ticks); plating window decides doneness (Perfect window 4 ticks at level 1, so one catch can't skip it); each different mini boss cuts the boss's power by 8, 12, 16, 20 or 24% (harder chefs cut more and have more power), 80% in all; 2 chef-only hunts after a cook-off win; cook-offs also need a Challenge Spoon (1 per 4 tickets, boss takes 2); Hearthfire stays Kitchens-only. Plan only |
 | 2026-12-05 | this PR | **Cooking area plan, second draft (eddy).** The Hearthfire Kitchens become an optional side area at rank 4 with no other requirement, with a new power type, Hearthfire (Cast-Iron Ember Pan in the shop, Hearthfire Range earned from the boss, a Hearthfire Tinkers bench). Ingredients and recipe pages drop from hunts; cooking slots (1, upgradable to 4); cook times in heat ticks; a plating window decides undercooked, perfect, overcooked or burnt; 3 open tickets level up cooking (star tiers unlock at levels 1, 3, 5, 7, 9); dishes are the push bait; three-course cook-offs are the only way to meet the 5 mini bosses and the boss, and each mini boss caught cuts the boss's power by 16%, up to 80%. Six picks for eddy. Replaces the first draft (rank 6, Frost home, Dinner Service Renown). Plan only, no game code or numbers changed |
 | 2026-12-05 | this PR | **Cooking area plan (eddy).** New plan section for the Hearthfire Kitchens: ingredients dropped by hunts in three grades, a global cooking skill (levels 1 to 10) that raises dish stars, dishes as the area's push bait, Dinner Service Renown as the local objective, and a cook-off boss (three judged courses fluster the chef, then a normal catch). Six picks for eddy with recommendations. Plan only, no game code or numbers changed |
