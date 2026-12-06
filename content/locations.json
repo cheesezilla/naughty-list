@@ -579,7 +579,7 @@
         1200,
         1600
       ],
-      "banquetFrom": 3,
+      "banquetFrom": 4,
       "ramp": [
         {
           "rush": 1.0,
@@ -602,7 +602,7 @@
         {
           "rush": 1.0,
           "flare": 0.25,
-          "banquet": 2,
+          "banquet": 0,
           "gap": 2,
           "rule": "none",
           "perfectWish": 0,
@@ -685,7 +685,7 @@
         5
       ],
       "tickets": {
-        "rail": 3,
+        "rail": 1,
         "goldPerStar": 150,
         "xpPerStar": 10,
         "trust": 2,

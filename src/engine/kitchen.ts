@@ -237,14 +237,12 @@ function newTicket(o: KitchenObjective, s: KitchenState, rng: Rng, banquet: bool
   return { id, kind: 'stars', stars: d.stars, perfect };
 }
 
-/** Keeps the rail full: three tickets, and from the banquet level one of them is always a banquet (unless one just failed). */
+/** Keeps the rail full: one regular ticket (eddy, 6 Dec), and from the banquet level a banquet beside it (unless one just failed). */
 export function refillRail(o: KitchenObjective, s: KitchenState, hunts: number, rng: Rng): void {
   const r = rampAt(o, s.level);
   s.rail = s.rail.filter((t) => t.kind !== 'banquet' || r.banquet > 0);
-  while (s.rail.length < o.tickets.rail) {
-    const want = r.banquet > 0 && !s.rail.some((t) => t.kind === 'banquet') && hunts >= s.lockUntil && !s.banquet;
-    s.rail.push(newTicket(o, s, rng, want));
-  }
+  while (s.rail.filter((t) => t.kind !== 'banquet').length < o.tickets.rail) s.rail.push(newTicket(o, s, rng, false));
+  if (r.banquet > 0 && !s.rail.some((t) => t.kind === 'banquet') && hunts >= s.lockUntil && !s.banquet) s.rail.push(newTicket(o, s, rng, true));
 }
 
 const ticketMatches = (o: KitchenObjective, t: Ticket, d: Dish): boolean => {
