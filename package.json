@@ -16,6 +16,7 @@
     "check-content": "tsx scripts/check-content.ts",
     "simulate": "tsx scripts/simulate.ts",
     "balance": "tsx scripts/balance.ts",
+    "simulate:kitchen": "tsx scripts/simulate-kitchen.ts",
     "play": "npm run build && npm start",
     "art": "tsx scripts/art/index.ts"
   },

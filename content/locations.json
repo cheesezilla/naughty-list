@@ -306,7 +306,7 @@
           ],
           "ingredients": {
             "flour": 2,
-            "plums": 2
+            "honeycomb": 2
           }
         },
         {
@@ -721,8 +721,8 @@
           "level": 2,
           "dishes": 1,
           "band": [
-            45,
-            60
+            40,
+            55
           ],
           "strong": "starter",
           "cut": 0.08
@@ -732,8 +732,8 @@
           "level": 3,
           "dishes": 1,
           "band": [
-            55,
-            70
+            50,
+            65
           ],
           "strong": "pudding",
           "cut": 0.12,
@@ -744,8 +744,8 @@
           "level": 4,
           "dishes": 2,
           "band": [
-            65,
-            80
+            60,
+            75
           ],
           "strong": "main",
           "cut": 0.16
@@ -755,8 +755,8 @@
           "level": 5,
           "dishes": 2,
           "band": [
-            70,
-            85
+            66,
+            81
           ],
           "strong": "spicy",
           "cut": 0.2,
@@ -767,8 +767,8 @@
           "level": 6,
           "dishes": 3,
           "band": [
-            75,
-            90
+            72,
+            87
           ],
           "strong": "starter",
           "cut": 0.24,
@@ -779,8 +779,8 @@
           "level": 7,
           "dishes": 4,
           "band": [
-            85,
-            100
+            82,
+            97
           ],
           "strong": "all"
         }
@@ -794,9 +794,9 @@
       "boss": "head_chef_sootsimmer"
     },
     "imps": [
-      {"id": "dough_pincher", "name": "Dough Pincher", "tier": "common", "power": 2500, "gold": 1150, "points": 380, "weight": 36, "effectiveness": {"hearthfire": 1.5, "clockwork": 1.5, "frost": 0.5}, "loot": [{"item": "flour", "chance": 0.5}, {"item": "butter", "chance": 0.4}, {"item": "hearth_brick", "chance": 0.05}]},
-      {"id": "gravy_slurper", "name": "Gravy Slurper", "tier": "common", "power": 3200, "gold": 1450, "points": 440, "weight": 30, "effectiveness": {"hearthfire": 1.5, "starlight": 1.5, "frost": 0.5}, "loot": [{"item": "parsnips", "chance": 0.5}, {"item": "chestnuts", "chance": 0.4}, {"item": "hearth_brick", "chance": 0.05}]},
-      {"id": "spice_snatcher", "name": "Spice Snatcher", "tier": "common", "power": 4000, "gold": 1700, "points": 480, "weight": 25, "effectiveness": {"hearthfire": 1.5, "frost": 1.5}, "loot": [{"item": "winter_spice", "chance": 0.5}, {"item": "honeycomb", "chance": 0.4}, {"item": "hearth_brick", "chance": 0.05}]},
+      {"id": "dough_pincher", "name": "Dough Pincher", "tier": "common", "power": 2500, "gold": 1150, "points": 380, "weight": 36, "effectiveness": {"hearthfire": 1.5, "clockwork": 1.5, "frost": 0.5}, "loot": [{"item": "flour", "chance": 0.6, "amount": 2}, {"item": "butter", "chance": 0.6, "amount": 2}, {"item": "hearth_brick", "chance": 0.05}]},
+      {"id": "gravy_slurper", "name": "Gravy Slurper", "tier": "common", "power": 3200, "gold": 1450, "points": 440, "weight": 30, "effectiveness": {"hearthfire": 1.5, "starlight": 1.5, "frost": 0.5}, "loot": [{"item": "parsnips", "chance": 0.6, "amount": 2}, {"item": "chestnuts", "chance": 0.6, "amount": 2}, {"item": "hearth_brick", "chance": 0.05}]},
+      {"id": "spice_snatcher", "name": "Spice Snatcher", "tier": "common", "power": 4000, "gold": 1700, "points": 480, "weight": 25, "effectiveness": {"hearthfire": 1.5, "frost": 1.5}, "loot": [{"item": "winter_spice", "chance": 0.6, "amount": 2}, {"item": "honeycomb", "chance": 0.6, "amount": 2}, {"item": "hearth_brick", "chance": 0.05}]},
       {"id": "pot_scraper", "name": "Pot Scraper", "tier": "uncommon", "power": 3500, "gold": 2200, "points": 520, "weight": 8, "effectiveness": {"hearthfire": 1.5, "frost": 0.5}, "loot": [{"item": "plums", "chance": 0.5}, {"item": "snowberries", "chance": 0.5}, {"item": "cocoa_nibs", "chance": 0.4}, {"item": "page_buttered_parsnip_mash", "chance": 0.05}, {"item": "page_pickled_snowberry_salad", "chance": 0.05}, {"item": "page_honey_glazed_yule_roast", "chance": 0.05}, {"item": "page_candied_peel_crumble", "chance": 0.05}]},
       {"id": "truffle_sniffer", "name": "Truffle Sniffer", "tier": "rare", "power": 3000, "gold": 4500, "points": 700, "weight": 4, "effectiveness": {"hearthfire": 1.5, "frost": 0.5}, "loot": [{"item": "golden_saffron", "chance": 0.6}, {"item": "starfruit_glaze", "chance": 0.6}, {"item": "page_spiced_parsnip_fritters", "chance": 0.2}, {"item": "page_peppered_root_pie", "chance": 0.2}, {"item": "page_gingered_plum_tart", "chance": 0.2}], "jackpot": true},
       {"id": "ladleby_brothwell", "name": "Ladleby Brothwell, the Saucier", "tier": "miniboss", "power": 5000, "gold": 3000, "points": 1400, "weight": 0, "effectiveness": {"hearthfire": 1.5, "frost": 0.5}, "loot": [{"item": "page_saffron_chestnut_broth", "chance": 1}, {"item": "golden_saffron", "chance": 1}]},

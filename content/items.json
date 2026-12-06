@@ -75,7 +75,7 @@
     { "id": "silk_ribbon_sweetbread", "name": "Silk-Ribbon Sweetbread", "allure": 1.8, "rareMultiplier": 3.0, "rank": 5, "price": null, "role": "push" },
     {"id": "brass_ships_whistle", "name": "Brass Ship's Whistle", "allure": 1, "rank": 5, "price": null, "role": "push", "lure": true},
     {"id": "admirals_signal_flare", "name": "Commodore's Flare", "allure": 1, "rank": 5, "price": null, "role": "push", "lure": true},
-    {"id": "burnt_crust", "name": "Burnt Crust", "allure": 0.95, "rank": 4, "price": 300, "role": "farm"}
+    {"id": "burnt_crust", "name": "Burnt Crust", "allure": 0.95, "rank": 4, "price": 450, "role": "farm"}
   ],
   "charms": [
     { "id": "mistletoe_charm", "name": "Mistletoe Charm", "luck": 4, "rank": 1, "price": 30 },

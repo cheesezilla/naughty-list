@@ -66,7 +66,7 @@ export interface KitchenState {
   /** The hunt number a chef can be challenged again, by imp id. */
   cool: Record<string, number>;
   /** The last cook-off, for the Kitchen screen. */
-  lastOff?: { chef: string; wins: number; results: CourseResult[]; won: boolean };
+  lastOff?: { hunt: number; chef: string; wins: number; results: CourseResult[]; won: boolean };
   /** Cooking-level-up notes etc. are in the hunt log; this is the last thing that happened in an action. */
   forced?: string;
 }
@@ -562,7 +562,7 @@ function finishCourse(content: Content, p: PlayerState, location: Location, o: K
   if (c.course < COURSES.length) return;
   const wins = c.results.filter((r) => r.won).length;
   const name = chefName(o, location, c.chef);
-  s.lastOff = { chef: c.chef, wins, results: c.results, won: wins >= 2 };
+  s.lastOff = { hunt: hunts, chef: c.chef, wins, results: c.results, won: wins >= 2 };
   if (wins >= 2) {
     s.chef = { imp: c.chef, left: o.cookoff.huntsAfterWin };
     s.forced = c.chef;
