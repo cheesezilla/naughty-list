@@ -75,6 +75,7 @@ const THEME: Record<string, { wall: string; dark: string; floor: string; motif: 
   chime_gallery: { wall: '#e8d2dc', dark: '#d9b3c2', floor: '#c9b8a8', motif: () => [100, 240, 380, 780, 920, 1060].map((x, i) => path(`M${x} 0 L${x} ${120 + (i % 3) * 30}`, line(5, P.ink)) + poly([[x - 16, 120 + (i % 3) * 30], [x + 16, 120 + (i % 3) * 30], [x, 220 + (i % 3) * 30]], ol('#d8f1fa', 7))).join('') },
   snowlight_playhouse: { wall: '#cdbbdd', dark: '#b79fcd', floor: '#7d6a8c', motif: () => path(`M0 0 H300 Q250 180 280 ${FY} H0 Z`, ol('#b3261e', 8)) + path(`M${BW} 0 H870 Q920 180 890 ${FY} H${BW} Z`, ol('#b3261e', 8)) + rect(320, 250, 530, 24, ol('#8a5a3a', 8), 6) + [400, 585, 770].map((x) => circle(x, 120, 26, ol('#e9c46a', 8)) + path(`M${x - 40} 150 L${x - 90} 250 H${x + 90} L${x + 40} 150 Z`, { fill: '#fdf8ef', opacity: 0.45 })).join('') },
   sunken_bell_vault: { wall: '#2f6f8f', dark: '#245a75', floor: '#1d3a52', motif: () => circle(585, 190, 120, ol('#d4a24a', 12)) + path('M585 70 L585 30', line(12)) + [200, 980].map((x) => path(`M${x} 0 Q${x + 30} 150 ${x} ${FY}`, line(8, '#3d92b5'))).join('') },
+  hearthfire_kitchens: { wall: '#d9b48a', dark: '#b88a5e', floor: '#6b4a38', motif: () => rect(440, 90, 300, 260, ol('#3a1405', 10), 20) + rect(480, 150, 220, 200, { fill: '#e8742a' }, 12) + [140, 260, 920, 1040].map((x) => circle(x, 150, 34, ol('#b87333', 8)) + path(`M${x} 0 V116`, line(6, '#5a3d28'))).join('') + rect(80, 300, 280, 22, ol('#8a5a3a', 8)) + rect(820, 300, 280, 22, ol('#8a5a3a', 8)) },
 };
 export const act2Location = (id: string): string => {
   const t = THEME[id]!;
@@ -97,6 +98,7 @@ export const MAP_EXTRA = {
   chime_gallery: { x: 640, y: 160 },
   snowlight_playhouse: { x: 960, y: 150 },
   sunken_bell_vault: { x: 1400, y: 520 },
+  hearthfire_kitchens: { x: 1010, y: 800 },
 };
 export const act2Chambers = (): string => g({},
   ...Object.entries(MAP_EXTRA).map(([id, { x, y }]) => g({}, ellipse(x, y, 120, 70, ol(P.nightMid, 10)), ellipse(x, y + 6, 104, 58, { fill: THEME[id]!.wall }), id === 'sunken_bell_vault' ? circle(x, y, 26, ol(P.goldBright, 6)) : circle(x, y, 20, { fill: THEME[id]!.dark })))

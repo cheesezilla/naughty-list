@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { benchKey, keyNeeded, levelFor, type GameEvent, type JournalEntry, type JournalRow, type PlayerState } from '../../engine/index.js';
+import { baitWorksHere, benchKey, keyNeeded, levelFor, type GameEvent, type JournalEntry, type JournalRow, type PlayerState } from '../../engine/index.js';
 import { api } from '../api.js';
 import { useGame } from '../game.js';
 import { Art, artEntry, Icon } from '../lib/art.js';
@@ -116,7 +116,7 @@ export function TravelScreen() {
                       if (await act('/api/travel', { location: l.id }, `Welcome to the ${l.name}.`)) {
                         const armed = player.setup.bait ? data.items.get(player.setup.bait) : undefined;
                         // Say so at once if the armed bait will fail here, so the first hunt isn't wasted.
-                        if (l.baits && !(player.setup.bait && l.baits.includes(player.setup.bait))) {
+                        if (l.baits && !baitWorksHere(l, player.setup.bait)) {
                           toast(`${armed ? `Your ${armed.name} won't work` : 'You have no bait that works'} in the ${l.name}. Buy ${l.baits.map((id) => data.items.get(id)?.name ?? id).join(' or ')} and arm it before you hunt.`, 'bad');
                         }
                         go('hunt');

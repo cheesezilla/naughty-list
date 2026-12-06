@@ -754,7 +754,162 @@
       "tagline": "A chart from a depth 5 wreck.",
       "description": "One of the three charts. Charted wrecks at depth 5 hold it. Three charts make two Commodore's Flares.",
       "backstory": "The ink on this one glows faintly. Nobody wants to ask why."
-}
+},
+    "cast_iron_ember_pan": {
+      "tagline": "A heavy pan that holds the heat all night.",
+      "description": "Cast iron, black with years of soot. A hearthfire hums in the handle, and elves sniff the warmth and wander in.",
+      "backstory": "Mrs. Claus's second-best frying pan, saved from the cold kitchens. Scrinch's soot never took the heat out of it, and every hexed cook in the Kitchens remembers how it smells."
+    },
+    "hearthfire_range": {
+      "tagline": "A whole hearth, on legs.",
+      "description": "A great iron range with six burners and a roaring firebox. The strongest Hearthfire trap, made from the head chef's own ladle.",
+      "backstory": "The Golden Ladle stirred the long-night feast for a hundred years. Set into a cold-store key and a stack of hearth bricks, it lights a range no hexed cook can walk away from."
+    },
+    "burnt_crust": {
+      "tagline": "Charred, and somehow still tempting.",
+      "description": "A heel of bread burnt black on purpose. The hexed cooks cannot leave it alone.",
+      "backstory": "Hexed cooks burn the bread on purpose, then guard it as if it were a treasure. It is cheap, it keeps the commons coming, and it will not tempt a chef."
+    },
+    "flour": {
+      "tagline": "Soft, white and a little scorched.",
+      "description": "A sack of flour from the Kitchens' cold larder.",
+      "backstory": "Half the Kitchens' flour was ruined by soot. The other half the Dough Pinchers hide in their sleeves."
+    },
+    "butter": {
+      "tagline": "Hard as a brick until it meets a pan.",
+      "description": "A cold block of butter wrapped in waxed paper.",
+      "backstory": "The cold store kept it perfectly, which is the only thing the cold store does perfectly."
+    },
+    "parsnips": {
+      "tagline": "Pale, knobbly and quietly sweet.",
+      "description": "A bundle of cellar parsnips, the backbone of every hearty dish.",
+      "backstory": "Gravy Slurpers will drink anything, but they save the parsnips for later."
+    },
+    "chestnuts": {
+      "tagline": "Roast them, or make soup.",
+      "description": "Plump chestnuts split by the heat of the old ovens.",
+      "backstory": "Santa's kitchen has roasted chestnuts every long night for as long as there has been a long night."
+    },
+    "winter_spice": {
+      "tagline": "A pinch warms a whole feast.",
+      "description": "A jar of cinnamon, clove and dried ginger, ground together.",
+      "backstory": "The Spice Snatcher's pockets always smell of it. So does most of the lair, now."
+    },
+    "honeycomb": {
+      "tagline": "Gold, sticky and humming faintly.",
+      "description": "A wedge of wild honeycomb from the Kitchens' hives.",
+      "backstory": "The bees stayed after the cooks went sour, and they keep making honey out of spite."
+    },
+    "plums": {
+      "tagline": "Dark, soft and a bit too ripe.",
+      "description": "A basket of cellar plums for tarts and puddings.",
+      "backstory": "Pot Scrapers lick the dark juice from the bottom of the basket."
+    },
+    "snowberries": {
+      "tagline": "Tart little berries that crunch.",
+      "description": "White snowberries that pickle beautifully.",
+      "backstory": "Mrs. Claus pickles them every year and nobody ever admits to liking them."
+    },
+    "cocoa_nibs": {
+      "tagline": "Bitter, crunchy and wonderful.",
+      "description": "Roasted cocoa nibs for the richest puddings.",
+      "backstory": "The Pastry Hand counts them every night. She will notice if you take one."
+    },
+    "golden_saffron": {
+      "tagline": "Worth more than its weight in gold.",
+      "description": "Thin threads of golden saffron for the grandest dishes.",
+      "backstory": "Truffle Sniffers follow its smell across the whole Kitchens and rarely find it."
+    },
+    "starfruit_glaze": {
+      "tagline": "A glossy glaze that glitters.",
+      "description": "A jar of starfruit glaze that makes any roast shine.",
+      "backstory": "A glaze that catches every candle in the room. Truffle Sniffers think it looks like treasure."
+    },
+    "hearth_brick": {
+      "tagline": "Warm, even in a cold room.",
+      "description": "A fire brick from the old hearth, still faintly warm.",
+      "backstory": "Hearth Bricks line the firebox of the Hearthfire Range. The hexed cooks keep a few in their aprons for luck."
+    },
+    "charcoal_lump": {
+      "tagline": "What a burnt dish becomes.",
+      "description": "A black lump of what was dinner. Good for nothing, nearly.",
+      "backstory": "Every cook in the Kitchens has a drawer of these. Do not tell the Head Chef."
+    },
+    "golden_ladle": {
+      "tagline": "The Head Chef's pride.",
+      "description": "A gold-plated ladle, still warm from the stove. It crafts the Hearthfire Range.",
+      "backstory": "It stirred the first long-night feast and every one since. Head Chef Sootsimmer will not stir without it."
+    },
+    "cold_store_key": {
+      "tagline": "It opens the coldest door in the lair.",
+      "description": "An iron key, rimed with frost. It opens Old Frostfin's cold store.",
+      "backstory": "Old Frostfin has never once been warm. He gives the key up, grudgingly, to a cook who can cook."
+    },
+    "page_buttered_parsnip_mash": {
+      "tagline": "A recipe card in Mrs. Claus's hand.",
+      "description": "The recipe for Buttered Parsnip Mash. Learn it once and it is yours; a spare turns into cooking XP.",
+      "backstory": "A tattered recipe card for Buttered Parsnip Mash, kept in the cold kitchens since before the hex. The ink is smudged with flour, but the steps are still clear."
+    },
+    "page_pickled_snowberry_salad": {
+      "tagline": "A recipe card in Mrs. Claus's hand.",
+      "description": "The recipe for Pickled Snowberry Salad. Learn it once and it is yours; a spare turns into cooking XP.",
+      "backstory": "A tattered recipe card for Pickled Snowberry Salad, kept in the cold kitchens since before the hex. The ink is smudged with flour, but the steps are still clear."
+    },
+    "page_honey_glazed_yule_roast": {
+      "tagline": "A recipe card in Mrs. Claus's hand.",
+      "description": "The recipe for Honey-Glazed Yule Roast. Learn it once and it is yours; a spare turns into cooking XP.",
+      "backstory": "A tattered recipe card for Honey-Glazed Yule Roast, kept in the cold kitchens since before the hex. The ink is smudged with flour, but the steps are still clear."
+    },
+    "page_candied_peel_crumble": {
+      "tagline": "A recipe card in Mrs. Claus's hand.",
+      "description": "The recipe for Candied Peel Crumble. Learn it once and it is yours; a spare turns into cooking XP.",
+      "backstory": "A tattered recipe card for Candied Peel Crumble, kept in the cold kitchens since before the hex. The ink is smudged with flour, but the steps are still clear."
+    },
+    "page_spiced_parsnip_fritters": {
+      "tagline": "A recipe card in Mrs. Claus's hand.",
+      "description": "The recipe for Spiced Parsnip Fritters. Learn it once and it is yours; a spare turns into cooking XP.",
+      "backstory": "A tattered recipe card for Spiced Parsnip Fritters, kept in the cold kitchens since before the hex. The ink is smudged with flour, but the steps are still clear."
+    },
+    "page_peppered_root_pie": {
+      "tagline": "A recipe card in Mrs. Claus's hand.",
+      "description": "The recipe for Peppered Root Pie. Learn it once and it is yours; a spare turns into cooking XP.",
+      "backstory": "A tattered recipe card for Peppered Root Pie, kept in the cold kitchens since before the hex. The ink is smudged with flour, but the steps are still clear."
+    },
+    "page_gingered_plum_tart": {
+      "tagline": "A recipe card in Mrs. Claus's hand.",
+      "description": "The recipe for Gingered Plum Tart. Learn it once and it is yours; a spare turns into cooking XP.",
+      "backstory": "A tattered recipe card for Gingered Plum Tart, kept in the cold kitchens since before the hex. The ink is smudged with flour, but the steps are still clear."
+    },
+    "page_saffron_chestnut_broth": {
+      "tagline": "A recipe card in Mrs. Claus's hand.",
+      "description": "The recipe for Saffron Chestnut Broth. Learn it once and it is yours; a spare turns into cooking XP.",
+      "backstory": "A tattered recipe card for Saffron Chestnut Broth, kept in the cold kitchens since before the hex. The ink is smudged with flour, but the steps are still clear."
+    },
+    "page_glazed_hearth_goose": {
+      "tagline": "A recipe card in Mrs. Claus's hand.",
+      "description": "The recipe for Glazed Hearth Goose. Learn it once and it is yours; a spare turns into cooking XP.",
+      "backstory": "A tattered recipe card for Glazed Hearth Goose, kept in the cold kitchens since before the hex. The ink is smudged with flour, but the steps are still clear."
+    },
+    "page_midnight_cocoa_souffle": {
+      "tagline": "A recipe card in Mrs. Claus's hand.",
+      "description": "The recipe for Midnight Cocoa Souffle. Learn it once and it is yours; a spare turns into cooking XP.",
+      "backstory": "A tattered recipe card for Midnight Cocoa Souffle, kept in the cold kitchens since before the hex. The ink is smudged with flour, but the steps are still clear."
+    },
+    "page_five_spice_snowfire_stew": {
+      "tagline": "A recipe card in Mrs. Claus's hand.",
+      "description": "The recipe for Five-Spice Snowfire Stew. Learn it once and it is yours; a spare turns into cooking XP.",
+      "backstory": "A tattered recipe card for Five-Spice Snowfire Stew, kept in the cold kitchens since before the hex. The ink is smudged with flour, but the steps are still clear."
+    },
+    "page_frostfins_thawed_chowder": {
+      "tagline": "A recipe card in Mrs. Claus's hand.",
+      "description": "The recipe for Frostfin's Thawed Chowder. Learn it once and it is yours; a spare turns into cooking XP.",
+      "backstory": "A tattered recipe card for Frostfin's Thawed Chowder, kept in the cold kitchens since before the hex. The ink is smudged with flour, but the steps are still clear."
+    },
+    "page_ember_feast": {
+      "tagline": "A recipe card in Mrs. Claus's hand.",
+      "description": "The recipe for Ember Feast. Learn it once and it is yours; a spare turns into cooking XP.",
+      "backstory": "A tattered recipe card for Ember Feast, kept in the cold kitchens since before the hex. The ink is smudged with flour, but the steps are still clear."
+    }
   },
   "imps": {
     "tin_whistler": {
@@ -1188,6 +1343,72 @@
       "description": "A towering narwhal with a gleaming spiral tusk and a frost-crusted captain's cap, circling in a whirlpool round the Great Polar Bell.",
       "backstory": "Commodore Gleamtusk was the proudest narwhal of the cold seas, until Scrinch's soot clouded the water and hexed him. He now sweeps the flooded vault with a spiral tusk that raises whirlpools, and his pod of hexed narwhals sings along behind him. Starlight is swallowed whole in the dark around him. He holds the Soot-Iron Key to the Brimstone Flues.",
       "rumour": "A long tusk scrapes the Great Polar Bell with every pass of something huge in the black water."
+    },
+    "dough_pincher": {
+      "tagline": "Pinches the dough, never the rolling pin.",
+      "description": "A hexed baker's elf who nips a handful of dough from every loaf. Hearthfire and Clockwork catch it, but Frost makes its fingers stiff.",
+      "backstory": "Dough Pinchers kneaded for the whole lair once. Now they steal pieces off the tray and eat the rest of the dough raw.",
+      "rumour": "Someone has been taking small bites out of the dough."
+    },
+    "gravy_slurper": {
+      "tagline": "Slurp, slurp, gone.",
+      "description": "A hexed cook who drinks the gravy straight from the boat. Hearthfire and Starlight suit it, Frost makes it cough.",
+      "backstory": "Gravy Slurpers were the Kitchens' tasters. After the hex there was no more gravy to taste, only more to steal.",
+      "rumour": "The gravy boats are empty, and they were full an hour ago."
+    },
+    "spice_snatcher": {
+      "tagline": "Pockets full of pepper.",
+      "description": "A hexed spice-keeper who pinches from every jar. Hearthfire and Frost trip it up, since its spices clump in the cold.",
+      "backstory": "Spice Snatchers fill their pockets until they rattle. In a cold room the spices clump and slow them down, which is the only reason they ever get caught.",
+      "rumour": "Every spice jar is one pinch lighter than yesterday."
+    },
+    "pot_scraper": {
+      "tagline": "Cleans the pot, then the next pot.",
+      "description": "A hexed scullery elf who scrapes every pan clean with its tongue. Only Hearthfire catches it, and not Frost.",
+      "backstory": "Pot Scrapers wander the stove tops looking for the last burnt scrapings. They keep the recipe cards that stick to the bottom of the pots.",
+      "rumour": "Every pot is licked clean, but nobody saw who did it."
+    },
+    "truffle_sniffer": {
+      "tagline": "Follows its nose to the good stuff.",
+      "description": "A rare hexed truffle-hunter that smells saffron through a wall. Hearthfire catches it, and it pays well.",
+      "backstory": "Truffle Sniffers once found the best ingredients in the lair. The hex turned them greedy, and now they keep every find.",
+      "rumour": "Something expensive just went missing from the larder."
+    },
+    "ladleby_brothwell": {
+      "tagline": "Stirs a sauce nobody asked for.",
+      "description": "The Saucier, a mini boss. He steps away from the stove only for a cook who can win a cook-off. Hearthfire catches him.",
+      "backstory": "Ladleby made the stock for the lair's long-night feast. Now he stirs one burnt sauce all day and will not look away until a hunter proves they can cook.",
+      "rumour": "The sauce has been simmering for three days."
+    },
+    "tilda_sugarsnap": {
+      "tagline": "Her puddings are legendary, and cursed.",
+      "description": "The Pastry Hand, a mini boss. Beat her cook-off and she opens a second oven for you.",
+      "backstory": "Tilda baked the long-night puddings for Santa himself. The hex made her sweet tooth sour and her oven mean.",
+      "rumour": "The pudding smells wonderful and is probably a trap."
+    },
+    "grubb_spitturn": {
+      "tagline": "Roasts everything, sometimes the cook.",
+      "description": "The Roastmaster, a mini boss who guards the great spit. He wants two courses done in a hurry.",
+      "backstory": "Grubb turned the spit for a century. He still does, and he asks every cook to feed him the whole roast in the right order.",
+      "rumour": "The great spit never stops turning."
+    },
+    "pepperina_snuffwick": {
+      "tagline": "A pinch too much, every time.",
+      "description": "The Spice Keeper, a mini boss. Beat her cook-off and she opens a third hob for you. She does not mind Frost.",
+      "backstory": "Pepperina keeps the spice cupboard locked and counts every jar. The hex sharpened her tongue, and her peppers.",
+      "rumour": "Even the smoke in the spice room makes your eyes water."
+    },
+    "old_frostfin": {
+      "tagline": "Has never once been warm.",
+      "description": "The Cold-Store Keeper, a mini boss. A fish-faced elf who loves the cold. Hearthfire hits him twice as hard.",
+      "backstory": "Old Frostfin kept the cold store for so long that the cold became part of him. A hearth fire is the one thing he fears, and the one thing he has never felt.",
+      "rumour": "The cold store is colder than it was yesterday."
+    },
+    "head_chef_sootsimmer": {
+      "tagline": "Head chef of a cold kitchen.",
+      "description": "The boss of the Hearthfire Kitchens. Each chef you catch weakens him, up to 80%. He comes only after a cook-off.",
+      "backstory": "Head Chef Sootsimmer ran Santa's kitchen until Scrinch's soot snuffed the hearth. He has burnt every dish since, on purpose, and he still would not trade the Golden Ladle for his own mother.",
+      "rumour": "Someone is cooking in the great kitchen, and it is not Mrs. Claus."
     }
   }
 }

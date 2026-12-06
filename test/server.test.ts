@@ -45,7 +45,7 @@ describe('server', () => {
     const h = await get('/api/health');
     expect(h.json()).toEqual({ ok: true, version: 'test' });
     expect(h.headers['x-app-version']).toBe('test');
-    expect((await get('/api/content')).json().locations).toHaveLength(10);
+    expect((await get('/api/content')).json().locations).toHaveLength(11);
     expect((await get('/api/setup-status')).json()).toEqual({ needsAdmin: true, signupsOpen: true });
   });
 

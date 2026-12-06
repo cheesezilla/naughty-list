@@ -5,6 +5,7 @@ import { addItem, bump, count, rankFor, type PlayerState } from './player.js';
 import { pickWeighted, type Rng } from './rng.js';
 import { currentPhases, phaseFx } from './phases.js';
 import { moduleLoot, stowLoot } from './dive.js';
+import { kitchenImpMult } from './kitchen.js';
 import { afterHunt, objectiveState, duelStake, objectiveWeights, resetObjective, type ObjectiveResult } from './objectives.js';
 import { isPushing, modsOf } from './mods.js';
 import { cheerAddPips, cheerAfterHunt, tickBoons, type CheerNote } from './cheer.js';
@@ -209,7 +210,7 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
   const wrongBait = !baitWorksHere(location, bait) || lureFizzled;
   // The Tinkers' benches and tuning change the fight; they are permanent, so they count in a Boss Duel too.
   const fm = fightMods(content, p, imp);
-  const fought = { ...(duel ? { ...fm.imp, power: imp.power * mods.bossDuel!.power } : fm.imp), power: (duel ? imp.power * mods.bossDuel!.power : fm.imp.power) * fx.impPower };
+  const fought = { ...(duel ? { ...fm.imp, power: imp.power * mods.bossDuel!.power } : fm.imp), power: (duel ? imp.power * mods.bossDuel!.power : fm.imp.power) * fx.impPower * kitchenImpMult(content, p, location, imp) };
   if (duel) entry.duel = true;
   let chance = boost?.odds ? 1 : wrongBait ? 0 : catchChance({ ...stats, power: stats.power * fm.power }, fought, c.catchCap, luckFactor(c, imp) * fm.luck);
   if (wrongBait) entry.wrongBait = true;
@@ -222,6 +223,8 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
   // Mulligan: an escape is rolled again once.
   if (!won && mods.mulligan) { won = rng() < chance; if (won) entry.mulligan = true; }
   // Second Light (Starlight bench 10): an escape may get a free second roll.
+  // Banked Coals (Hearthfire bench 10): an escape banks heat for the next hunt.
+  if (sig === 'hearthfire') (p.tally ??= {}).bankedCoals = 0;
   if (!won && sig === 'starlight' && rng() < 0.25) { won = rng() < chance; if (won) entry.mulligan = true; }
   if (won) {
     entry.outcome = 'catch';
@@ -299,6 +302,7 @@ export function hunt(content: Content, player: PlayerState, rng: Rng, now = 0, b
   } else {
     entry.outcome = 'escape';
     streak('Escape');
+    if (sig === 'hearthfire') p.tally!.bankedCoals = 1;
     // Cosy Mittens, a hunt shield and a Snow Globe (on a mini boss or boss) each stop the pillage.
     const hunted = mods.noPillage || mods.shield || shielded || fx.noPillage;
     if (!hunted) {

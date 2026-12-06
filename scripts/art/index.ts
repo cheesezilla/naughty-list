@@ -105,6 +105,7 @@ const TRAP_TYPE_LOOKS: Record<string, string> = {
   frost: 'a blue snowflake on an icy disc',
   carol: 'a gold music note on a rose-pink disc',
   tide: 'a white water drop with two small ripples on a teal disc',
+  hearthfire: 'a white flame on an ember-orange disc with a soot-black rim',
 };
 
 const LOCATION_LOOKS: Record<string, string> = {
@@ -121,6 +122,7 @@ const ACT2_LOOK: Record<string, string> = {
   chime_gallery: 'the Chime Gallery: a rose-pink hall with hanging crystal chimes on cords and a stone floor',
   snowlight_playhouse: 'the Snowlight Playhouse: a frozen theatre with red velvet seats, a lit stage and a snow-dusted proscenium',
   sunken_bell_vault: 'the Sunken Bell-Vault: a deep teal flooded vault with a giant gold bell hanging in the centre',
+  hearthfire_kitchens: 'the Hearthfire Kitchens: a vast stone kitchen with a cold hearth, hanging copper pots and long scrubbed tables, a warm orange glow in the firebox',
 };
 
 function main() {

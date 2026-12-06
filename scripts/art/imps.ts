@@ -82,6 +82,7 @@ SCENES.thermal_vents = act2Scene('#d9a98a', '#b5532f', (seed) => { const r = rng
 SCENES.chime_gallery = act2Scene('#ecd5df', '#c0566f', () => [60, 160, 260, 360, 460].map((x) => path(`M${x} 0 L${x} 90`, line(4, '#cdb0bd')) + circle(x, 106, 14, { fill: '#cdb0bd' })).join(''));
 SCENES.snowlight_playhouse = act2Scene('#d4c3e4', '#7d4f9e', () => [50, 130, 210, 290, 370, 450].map((x, i) => rect(x - 18, 40 + (i % 3) * 30, 36, 300, { fill: '#bfa8d4' }, 8)).join(''));
 SCENES.sunken_bell_vault = act2Scene('#5b94b0', '#245a75', (seed) => { const r = rng(seed); return Array.from({ length: 8 }, () => circle(30 + r() * 452, 30 + r() * 330, 6 + r() * 12, { fill: '#8ec0d6', opacity: 0.6 })).join(''); });
+SCENES.hearthfire_kitchens = act2Scene('#d9a066', '#6b4a38', (seed) => { const r = rng(seed); return Array.from({ length: 8 }, () => circle(30 + r() * 452, 30 + r() * 330, 5 + r() * 10, { fill: '#f0b070', opacity: 0.5 })).join(''); });
 
 const EYES_: Eyes[] = ['sly', 'wide', 'angry', 'squint', 'goggles'];
 const MOUTHS_: Mouth[] = ['grin', 'fang', 'smirk', 'open', 'chew', 'lips'];

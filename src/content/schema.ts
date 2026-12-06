@@ -2,8 +2,8 @@ import { z } from 'zod';
 
 /** The three core types: the order board asks for these and "own every type" counts them. */
 export const powerTypes = ['clockwork', 'starlight', 'frost'] as const;
-/** Every type. Carol (the Carol Loft) and Tide (the Cinderhoof reward trap) are kept out of the core three. */
-export const PowerType = z.enum([...powerTypes, 'carol', 'tide']);
+/** Every type. Carol (the Carol Loft), Tide (the Cinderhoof reward trap) and Hearthfire (the Hearthfire Kitchens) are kept out of the core three. */
+export const PowerType = z.enum([...powerTypes, 'carol', 'tide', 'hearthfire']);
 export const ImpTier = z.enum(['common', 'uncommon', 'rare', 'miniboss', 'boss']);
 
 const id = z.string().regex(/^[a-z0-9_]+$/, 'ids are lowercase letters, digits and underscores');
@@ -221,6 +221,91 @@ export const Objective = z.discriminatedUnion('type', [
     cueApplause: z.number().int().nonnegative(),
     /** Flawless verses (played to the end with no escape) a show needs for the Cue Card, and for the Invitation at the top billing. */
     cueFlawless: z.number().int().positive(), inviteFlawless: z.number().int().positive(),
+    ...bossPair,
+  }),
+  /**
+   * Hearthfire Kitchens: a kitchen with cooking slots, heat ticks, tickets, banquets and cook-offs. Dishes cook over hunts (a catch adds
+   * heat, an escape takes it away), are plated for tickets, banquets and cook-offs, or kept as push bait. The five mini bosses and the boss
+   * only come after a cook-off, and each mini boss caught cuts the boss's power.
+   */
+  z.object({
+    type: z.literal('kitchen'),
+    /** Ingredients a hunt here can drop; the ticket rail only asks for dishes made of these. */
+    ingredients: z.array(id).min(1),
+    /** Recipes known on arrival. */
+    start: z.array(id).min(1),
+    dishes: z.array(z.object({
+      id, name: z.string(),
+      course: z.enum(['starter', 'main', 'pudding', 'any']),
+      stars: z.number().int().min(1).max(5),
+      /** Heat ticks to cook, and portions in a batch. */
+      ticks: z.number().int().positive(), portions: z.number().int().positive(),
+      tags: z.array(z.enum(['sweet', 'spicy', 'hearty', 'tangy', 'savoury'])).min(1),
+      ingredients: z.record(id, z.number().int().positive()),
+    })).min(1),
+    /** Allure and elf power multiplier by stars (index 0 = 1 star). An under or overcooked portion gives `offShare` of the bonus. */
+    bait: z.array(z.object({ allure: z.number().positive(), power: z.number().positive() })).length(5),
+    offShare: chance,
+    /** Heat: a catch adds `catchTicks`, an escape takes `missTicks` (never below 0). A dish may be plated from `earlyShare` of its time. */
+    catchTicks: z.number().int().positive(), missTicks: z.number().int().nonnegative(), earlyShare: chance,
+    /** The Perfect window in ticks; overcooked lasts `overWindows` more windows, then the dish is burnt. */
+    window: z.number().int().positive(), overWindows: z.number().int().positive(),
+    /** Hunts of smoke after a dish burns, and the extra ticks it gives every other busy pot per hunt. */
+    smokeHunts: z.number().int().positive(), smokeTicks: z.number().int().nonnegative(),
+    /** Busy pots from which an escape can flare one up by `flareTicks` instead of cooling. */
+    flareFrom: z.number().int().positive(), flareTicks: z.number().int().positive(),
+    /** Cooking XP needed to reach level 2, 3 ... 10, and the first level-up that needs a banquet. */
+    levels: z.array(z.number().int().positive()).length(9), banquetFrom: z.number().int().positive(),
+    /** Kitchen ramp by cooking level (index 0 = level 1). */
+    ramp: z.array(z.object({
+      /** Elf power multiplier for commons, the uncommon and the rare (Kitchen Rush), and the flare-up chance per escape. */
+      rush: z.number().positive(), flare: chance,
+      /** Banquet: dishes, hunts allowed between plates, and what each dish must be (`none`, `fresh` = not Undercooked, `s2`/`s3` = also at least 2 or 3 stars, `half` = s3 and half Perfect, `perfect`). 0 dishes = no banquet at this level. */
+      banquet: z.number().int().nonnegative(), gap: z.number().int().positive(),
+      rule: z.enum(['none', 'fresh', 's2', 's3', 'half', 'perfect']),
+      /** Chance a regular ticket wishes for Perfect, and the least stars a ticket asks for. */
+      perfectWish: chance, minStars: z.number().int().min(1).max(5),
+    })).length(10),
+    /** The star tier a cooking level can cook (index 0 = level 1). */
+    tiers: z.array(z.number().int().min(1).max(5)).length(10),
+    tickets: z.object({
+      rail: z.number().int().positive(),
+      /** Gold per star, ticket XP per star (Perfect pays x1.5, Undercooked or Overcooked x0.5), and Santa's trust per ticket. */
+      goldPerStar: z.number().int().nonnegative(), xpPerStar: z.number().int().positive(), trust: z.number().int().nonnegative(),
+      /** A Challenge Spoon is paid for every this-many tickets served, carry cap `spoonCap`. */
+      spoonEvery: z.number().int().positive(), spoonCap: z.number().int().positive(),
+      /** Chance a ticket also pays an ingredient or a recipe page. */
+      extra: chance, pages: z.array(id),
+      /** Hunts a failed banquet is locked for. */
+      banquetLock: z.number().int().nonnegative(),
+    }),
+    /** The Charcoal Lump a burnt dish becomes. */
+    charcoal: id,
+    /** Cook-off: a course's dishes are plated at most `gap` hunts apart, and its first dish within `courseWait` hunts of the last one (or of the challenge). */
+    cookoff: z.object({
+      courseWait: z.number().int().positive(), gap: z.number().int().positive(), lossWait: z.number().int().nonnegative(), huntsAfterWin: z.number().int().positive(),
+      /** Score of a dish: stars x `perStar`, +`perfect` if Perfect, +`tag` for the judge's wished tag, + cooking level x `perLevel`, + a roll 0 to `roll`. */
+      perStar: z.number().int().positive(), perfect: z.number().int().nonnegative(), tag: z.number().int().nonnegative(), perLevel: z.number().int().nonnegative(), roll: z.number().int().nonnegative(),
+      /** Added to a chef's score on his strongest course. */
+      strong: z.number().int().nonnegative(),
+      bossSpoons: z.number().int().positive(),
+    }),
+    /** The chefs, in challenge order: five mini bosses and the boss (the last). */
+    chefs: z.array(z.object({
+      imp: id, level: z.number().int().positive(),
+      /** Dishes per course, plated in succession. */
+      dishes: z.number().int().positive(),
+      /** The chef's score band, and the course he is strongest in (a tag also works: `spicy`). */
+      band: z.tuple([z.number().int().positive(), z.number().int().positive()]),
+      strong: z.string(),
+      /** Share cut from the boss's power once this chef is caught (all five make the 80% cap). */
+      cut: chance.optional(),
+      /** A cooking slot the first catch opens, and what the catch teaches. */
+      slot: z.number().int().min(2).max(4).optional(),
+    })).length(6),
+    judges: z.array(z.string()).length(3),
+    /** Cooking slots needed (a hint for the UI): the kitchen starts with one, and each slot comes from a chef's `slot`. */
+    slots: z.number().int().min(1).max(4),
     ...bossPair,
   }),
   /**

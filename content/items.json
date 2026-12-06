@@ -19,7 +19,9 @@
     {"id": "lighthouse_lantern", "name": "Lighthouse Lantern", "type": "starlight", "power": 11200, "luck": 12, "allure": 0.05, "rank": 5, "price": null},
     {"id": "pressure_lamp", "name": "Pressure-Lamp", "type": "starlight", "power": 21500, "luck": 10, "rank": 5, "price": null},
     {"id": "choir_lamp", "name": "Choir-Lamp", "type": "starlight", "power": 19500, "luck": 22, "allure": 0.05, "rank": 5, "price": null},
-    {"id": "twin_seal_star_lamp", "name": "Twin-Seal Star-Lamp", "type": "starlight", "power": 34000, "luck": 20, "allure": 0.1, "rank": 5, "price": null}
+    {"id": "twin_seal_star_lamp", "name": "Twin-Seal Star-Lamp", "type": "starlight", "power": 34000, "luck": 20, "allure": 0.1, "rank": 5, "price": null},
+    {"id": "cast_iron_ember_pan", "name": "Cast-Iron Ember Pan", "type": "hearthfire", "power": 1700, "luck": 2, "rank": 4, "price": 20000},
+    {"id": "hearthfire_range", "name": "Hearthfire Range", "type": "hearthfire", "power": 3400, "luck": 5, "rank": 4, "price": null}
   ],
   "bases": [
     { "id": "cardboard_box", "name": "Cardboard Box", "power": 20, "luck": 0, "rank": 1, "price": null },
@@ -72,7 +74,8 @@
     { "id": "pearl_barnacle_bun", "name": "Pearl Barnacle Bun", "allure": 1.2, "rareMultiplier": 1.8, "rank": 5, "price": 18000, "role": "push" },
     { "id": "silk_ribbon_sweetbread", "name": "Silk-Ribbon Sweetbread", "allure": 1.8, "rareMultiplier": 3.0, "rank": 5, "price": null, "role": "push" },
     {"id": "brass_ships_whistle", "name": "Brass Ship's Whistle", "allure": 1, "rank": 5, "price": null, "role": "push", "lure": true},
-    {"id": "admirals_signal_flare", "name": "Commodore's Flare", "allure": 1, "rank": 5, "price": null, "role": "push", "lure": true}
+    {"id": "admirals_signal_flare", "name": "Commodore's Flare", "allure": 1, "rank": 5, "price": null, "role": "push", "lure": true},
+    {"id": "burnt_crust", "name": "Burnt Crust", "allure": 0.95, "rank": 4, "price": 300, "role": "farm"}
   ],
   "charms": [
     { "id": "mistletoe_charm", "name": "Mistletoe Charm", "luck": 4, "rank": 1, "price": 30 },
@@ -156,6 +159,34 @@
     {"id": "air_module", "name": "Air Module", "sellPrice": 150, "carryCap": 100},
     {"id": "tideline_chart", "name": "Tideline Chart", "sellPrice": 900},
     {"id": "trench_chart", "name": "Trench Chart", "sellPrice": 1100},
-    {"id": "abyss_chart", "name": "Abyss Chart", "sellPrice": 1300}
+    {"id": "abyss_chart", "name": "Abyss Chart", "sellPrice": 1300},
+    {"id": "flour", "name": "Flour", "sellPrice": 4, "carryCap": 30},
+    {"id": "butter", "name": "Butter", "sellPrice": 5, "carryCap": 30},
+    {"id": "parsnips", "name": "Parsnips", "sellPrice": 4, "carryCap": 30},
+    {"id": "chestnuts", "name": "Chestnuts", "sellPrice": 5, "carryCap": 30},
+    {"id": "winter_spice", "name": "Winter Spice", "sellPrice": 9, "carryCap": 30},
+    {"id": "honeycomb", "name": "Honeycomb", "sellPrice": 9, "carryCap": 30},
+    {"id": "plums", "name": "Plums", "sellPrice": 8, "carryCap": 30},
+    {"id": "snowberries", "name": "Snowberries", "sellPrice": 8, "carryCap": 30},
+    {"id": "cocoa_nibs", "name": "Cocoa Nibs", "sellPrice": 10, "carryCap": 30},
+    {"id": "golden_saffron", "name": "Golden Saffron", "sellPrice": 30, "carryCap": 30},
+    {"id": "starfruit_glaze", "name": "Starfruit Glaze", "sellPrice": 30, "carryCap": 30},
+    {"id": "hearth_brick", "name": "Hearth Brick", "sellPrice": 120, "carryCap": 30},
+    {"id": "charcoal_lump", "name": "Charcoal Lump", "sellPrice": 2},
+    {"id": "golden_ladle", "name": "Golden Ladle", "sellPrice": 0},
+    {"id": "cold_store_key", "name": "Cold-Store Key", "sellPrice": 0},
+    {"id": "page_buttered_parsnip_mash", "name": "Buttered Parsnip Mash Recipe", "sellPrice": 0},
+    {"id": "page_pickled_snowberry_salad", "name": "Pickled Snowberry Salad Recipe", "sellPrice": 0},
+    {"id": "page_honey_glazed_yule_roast", "name": "Honey-Glazed Yule Roast Recipe", "sellPrice": 0},
+    {"id": "page_candied_peel_crumble", "name": "Candied Peel Crumble Recipe", "sellPrice": 0},
+    {"id": "page_spiced_parsnip_fritters", "name": "Spiced Parsnip Fritters Recipe", "sellPrice": 0},
+    {"id": "page_peppered_root_pie", "name": "Peppered Root Pie Recipe", "sellPrice": 0},
+    {"id": "page_gingered_plum_tart", "name": "Gingered Plum Tart Recipe", "sellPrice": 0},
+    {"id": "page_saffron_chestnut_broth", "name": "Saffron Chestnut Broth Recipe", "sellPrice": 0},
+    {"id": "page_glazed_hearth_goose", "name": "Glazed Hearth Goose Recipe", "sellPrice": 0},
+    {"id": "page_midnight_cocoa_souffle", "name": "Midnight Cocoa Souffle Recipe", "sellPrice": 0},
+    {"id": "page_five_spice_snowfire_stew", "name": "Five-Spice Snowfire Stew Recipe", "sellPrice": 0},
+    {"id": "page_frostfins_thawed_chowder", "name": "Frostfin's Thawed Chowder Recipe", "sellPrice": 0},
+    {"id": "page_ember_feast", "name": "Ember Feast Recipe", "sellPrice": 0}
   ]
 }

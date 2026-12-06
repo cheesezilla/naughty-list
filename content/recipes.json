@@ -35,5 +35,6 @@
   {"id": "pressure_lamp", "output": {"item": "pressure_lamp", "amount": 1}, "ingredients": {"lighthouse_lantern": 1, "boiler_heart": 1, "drowned_lamp_glass": 8, "steam_pearl": 2}, "gold": 400000, "rank": 5},
   {"id": "choir_lamp", "output": {"item": "choir_lamp", "amount": 1}, "ingredients": {"lighthouse_lantern": 1, "gilded_baton": 1, "drowned_lamp_glass": 8, "resonant_bronze_shard": 3}, "gold": 400000, "rank": 5},
   {"id": "twin_seal_star_lamp", "output": {"item": "twin_seal_star_lamp", "amount": 1}, "ingredients": {"pressure_lamp": 1, "choir_lamp": 1, "drowned_lamp_glass": 16, "maelstrom_core": 1}, "gold": 900000, "rank": 5},
-  {"id": "admirals_signal_flare_x2", "output": {"item": "admirals_signal_flare", "amount": 2}, "ingredients": {"tideline_chart": 1, "trench_chart": 1, "abyss_chart": 1}, "gold": 60000, "rank": 5}
+  {"id": "admirals_signal_flare_x2", "output": {"item": "admirals_signal_flare", "amount": 2}, "ingredients": {"tideline_chart": 1, "trench_chart": 1, "abyss_chart": 1}, "gold": 60000, "rank": 5},
+  {"id": "hearthfire_range", "output": {"item": "hearthfire_range", "amount": 1}, "ingredients": {"golden_ladle": 1, "hearth_brick": 10, "cold_store_key": 1}, "gold": 40000, "rank": 4}
 ]

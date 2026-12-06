@@ -106,6 +106,16 @@
         "Both routes done: best dives, 75% salvage kept, a secret depth 6 and Bell Chambers (16% charted).",
         "Charted Wrecks and Bell Chambers hold charts for Gleamtusk's flare. Arm it and pick the Sunken Vault at depth 5."
       ]
+    },
+    "hearthfire_kitchens": {
+      "intro": "Under the Reindeer Stables lies Santa's great kitchen, cold since Scrinch's soot snuffed the hearth. The hexed cooks burn the food on purpose and guard it like treasure. You don't need this place to get on, but a trap with a real hearth fire is the one thing they cannot resist. Cook for tickets, win cook-offs, and the chefs will step away from their stoves.",
+      "hint": [
+        "A side area: no boss key, nothing later needs it. Opens at rank 4.",
+        "Hearthfire traps hit every elf here hardest. Frost mostly fails, bar two.",
+        "Ingredients and recipe pages drop. Cook in a slot: a catch heats it, an escape cools it.",
+        "Plate a dish while Perfect. Burnt dishes are ruined; early or late ones score less.",
+        "Chefs only come after a cook-off. Each chef you catch cuts the Head Chef's power."
+      ]
     }
   },
   "welcome": {
