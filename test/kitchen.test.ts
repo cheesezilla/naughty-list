@@ -174,12 +174,12 @@ describe('Tickets and cooking level', () => {
     }
     expect(s.spoons).toBe(1);
   });
-  it('holds the level-up at a full bar until a banquet is served (level 3 on)', () => {
-    const { p, s } = cook(3);
-    s.xp = o.levels[2]! + 10;
+  it('holds the level-up at a full bar until a banquet is served (level 4 on)', () => {
+    const { p, s } = cook(4);
+    s.xp = o.levels[3]! + 10;
     tick(p, s, true);
     refillRail(o, s, p.stats.hunts, rng);
-    expect(s.level).toBe(3);
+    expect(s.level).toBe(4);
     const bq = s.rail.find((t) => t.kind === 'banquet')!;
     expect(bq).toBeTruthy();
     expect(bq.n).toBe(2);
@@ -189,8 +189,8 @@ describe('Tickets and cooking level', () => {
 
 describe('Banquets', () => {
   it('needs dishes plated in succession within the gap, and levels the cook up', () => {
-    const { p, s } = cook(3);
-    s.xp = o.levels[2]! + 5;
+    const { p, s } = cook(4);
+    s.xp = o.levels[3]! + 5;
     s.known.push('buttered_parsnip_mash');
     p.catches[o.chefs[1]!.imp] = 1; // Pastry Hand: slot 2
     s.pots = [{ dish: 'toasted_chestnut_soup', ticks: 8 }, { dish: 'figgy_snow_pudding', ticks: 8 }];
@@ -198,11 +198,11 @@ describe('Banquets', () => {
     act(p, s, 'plate:0:banquet');
     p.stats.hunts += 1;
     act(p, s, 'plate:1:banquet');
-    expect(s.level).toBe(4);
+    expect(s.level).toBe(5);
     expect(s.cleared).toBe(false);
   });
   it('fails when a dish comes too late and locks banquets for 10 hunts', () => {
-    const { p, s } = cook(3);
+    const { p, s } = cook(4);
     p.catches[o.chefs[1]!.imp] = 1;
     s.pots = [{ dish: 'toasted_chestnut_soup', ticks: 8 }, null];
     refillRail(o, s, p.stats.hunts, rng);
