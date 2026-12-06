@@ -142,10 +142,10 @@ describe('Cooking and plating', () => {
 });
 
 describe('Tickets and cooking level', () => {
-  it('keeps three tickets on the rail and only posts dishes the player can fill', () => {
+  it('keeps one regular ticket on the rail and only posts dishes the player can fill', () => {
     const { p, s } = cook();
     refillRail(o, s, 0, rng);
-    expect(s.rail).toHaveLength(3);
+    expect(s.rail).toHaveLength(1);
     for (const t of s.rail) if (t.dish) expect(s.known).toContain(t.dish);
   });
   it('pays XP, gold and trust for a served ticket, and skipping costs a spoon', () => {
