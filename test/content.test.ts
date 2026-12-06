@@ -27,6 +27,7 @@ describe('content files', () => {
     for (const loc of content.locations) {
       const tiers = loc.imps.map((i) => i.tier).sort();
       if (loc.id === 'cookie_pantry') expect(tiers, loc.id).toEqual(['common', 'common', 'rare', 'uncommon', 'uncommon']);
+      else if (loc.objective?.type === 'kitchen') expect(tiers, loc.id).toEqual(['boss', 'common', 'common', 'common', 'miniboss', 'miniboss', 'miniboss', 'miniboss', 'miniboss', 'rare', 'uncommon']);
       else if (loc.side) expect(tiers, loc.id).toEqual(['common', 'common', 'common', 'miniboss', 'rare']);
       else if (loc.requires) expect(tiers.filter((t) => t !== 'rare'), loc.id).toEqual(['boss', 'common', 'common', 'common', 'miniboss']), expect(tiers.filter((t) => t === 'rare').length, loc.id).toBeGreaterThanOrEqual(3);
       else expect(tiers, loc.id).toEqual(['boss', 'common', 'common', 'common', 'miniboss', 'rare']);

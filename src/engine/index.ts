@@ -13,3 +13,4 @@ export * from './trust.js';
 export * from './guilds.js';
 export * from './phases.js';
 export * from './dive.js';
+export * from './kitchen.js';

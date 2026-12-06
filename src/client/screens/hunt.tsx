@@ -160,7 +160,8 @@ export function HuntScreen() {
             <GuildPill />
           </div>
 
-          {location.baits && !(player.setup.bait && location.baits.includes(player.setup.bait)) && (
+          {location.baits && !baitWorksHere(location, player.setup.bait) && (
+
             <div class="card wrong-bait" role="alert">
               <b>Wrong bait for the {location.name}.</b> {bait ? `${bait.name} won't tempt the elves here: every catch fails.` : 'You have no bait armed.'} Use {location.baits.map((id) => data.items.get(id)?.name ?? id).join(' or ')}.
               <button class="small-btn" onClick={() => setSheet('bait')}>Change bait</button>
@@ -336,14 +337,15 @@ function BaitSheet({ initial, onClose }: { initial: 'bait' | 'charm'; onClose: (
   const current = player.setup[tab];
   const here = data.locations.get(player.location);
   // Bait that can't work in this area is hidden unless asked for; the equipped one always stays listed.
-  const list = (tab === 'bait' ? content.items.baits : content.items.charms)
-    .filter((i) => count(player, i.id) > 0 && (tab !== 'bait' || prefs.showAllBaits || !here?.baits || here.baits.includes(i.id) || i.id === current));
+  const dishes = [...data.items.values()].filter((i) => i.kind === 'bait' && i.id.startsWith('dish_')) as typeof content.items.baits;
+  const list = (tab === 'bait' ? [...content.items.baits, ...dishes] : content.items.charms)
+    .filter((i) => count(player, i.id) > 0 && (tab !== 'bait' || prefs.showAllBaits || !here?.baits || baitWorksHere(here, i.id) || i.id === current));
   const chosen = pick === undefined ? current : pick;
   const item = chosen ? data.items.get(chosen) : undefined;
   const before = huntOdds(content, player.setup, player.location, player);
   const after = huntOdds(content, { ...player.setup, [tab]: chosen }, player.location, player);
   const rare = item?.kind === 'bait' && item.price === null;
-  const wrongHere = (id: string | null) => tab === 'bait' && !!here?.baits && !(id && here.baits.includes(id));
+  const wrongHere = (id: string | null) => tab === 'bait' && !!here?.baits && !baitWorksHere(here, id);
   const goodNames = here?.baits?.map((id) => data.items.get(id)?.name ?? id).join(' or ');
 
   const use = async () => {

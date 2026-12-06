@@ -185,6 +185,7 @@ export function fightMods(content: Content, p: PlayerState, imp: Imp, expected =
   const sig = signature(content, p);
   if (sig === 'clockwork') out.power *= expected ? 1.2 : p.stats.hunts % 5 === 0 ? 2 : 1;
   if (sig === 'frost' && !expected && p.guilds?.chill?.imp === imp.id) out.power *= 1 + 0.2 * p.guilds.chill.n;
+  if (sig === 'hearthfire') out.power *= expected ? 1.1 : p.tally?.bankedCoals ? 1.25 : 1;
   if (sig === 'carol' && (imp.tier === 'common' || imp.tier === 'uncommon')) out.luck = 2;
   return out;
 }
