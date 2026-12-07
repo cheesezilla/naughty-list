@@ -31,6 +31,7 @@ const SLOT_STYLE: Record<string, string> = {
   bases: `Single trap base sprite on a transparent background, ${SPRITE_W}x${SPRITE_H}, three-quarter front view, top surface at y=${FLOOR} with the trap drawn on top of it.`,
   baits: 'Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow.',
   charms: 'Single item thumbnail on a transparent background, 512x512, centred, soft ground shadow.',
+  dishes: 'Single cooked dish thumbnail on a transparent background, 512x512, centred, no shadow.',
   materials: 'Single crafting material thumbnail on a transparent background, 512x512, centred, soft ground shadow.',
   trap_types: 'Round badge icon, 256x256, transparent corners, readable at 24px.',
   locations: 'Wide interior scene banner, 1170x470 (5:2), keep the centre floor area clear because the trap is drawn over it, slight dark vignette at the edges.',
@@ -163,6 +164,15 @@ function main() {
         body: draw(),
         extra: slot === 'traps' ? { layer: 'trap', drawOver: 'bases' } : slot === 'bases' ? { layer: 'base', drawUnder: 'traps' } : undefined,
       });
+    }
+  }
+  // cooked dishes (Hearthfire Kitchens): one picture per recipe, also worn by its bait portions (dish_<id>, dish_<id>_off)
+  for (const loc of content.locations) {
+    const o = loc.objective as { type?: string; dishes?: { id: string; name: string; course: string; stars: number; tags: string[] }[] } | undefined;
+    if (o?.type !== 'kitchen') continue;
+    for (const d of o.dishes ?? []) {
+      const look = `a ${d.stars}-star ${d.course === 'any' ? 'feast' : d.course} dish, ${d.tags.join(', ')}`;
+      add({ id: d.id, slot: 'dishes', width: 512, height: 512, transparent: true, description: `${d.name}: ${look}`, look: `${d.name}: ${look}`, body: act2Item({ slot: 'baits', id: d.id, name: d.name, look }), extra: { location: loc.id } });
     }
   }
   for (const type of Object.keys(TRAP_TYPE_LOOKS)) {

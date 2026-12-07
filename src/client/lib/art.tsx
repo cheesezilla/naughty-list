@@ -25,7 +25,9 @@ export function loadArt(): Promise<void> {
 /** Pictures that stand in for another id (master traps wear their base trap's art until their own is painted). */
 const aliases = new Map<string, string>();
 export const aliasArt = (slot: string, id: string, to: string) => { aliases.set(`${slot}/${id}`, to); };
-export const artEntry = (slot: string, id: string) => manifest?.get(`${slot}/${aliases.get(`${slot}/${id}`) ?? id}`);
+/** A cooked-dish bait (`dish_<dish>` or `dish_<dish>_off`) wears its dish's picture from the dishes slot. */
+const dishArt = (slot: string, id: string) => (slot === 'baits' && id.startsWith('dish_') ? manifest?.get(`dishes/${id.slice(5).replace(/_off$/, '')}`) : undefined);
+export const artEntry = (slot: string, id: string) => manifest?.get(`${slot}/${aliases.get(`${slot}/${id}`) ?? id}`) ?? dishArt(slot, id);
 export function artUrl(slot: string, id: string): string | undefined {
   const a = artEntry(slot, id);
   return a ? base + a.file : undefined;
