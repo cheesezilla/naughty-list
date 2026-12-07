@@ -812,7 +812,7 @@ Commons: Hay Hoarder and Bell Thief (weak Frost), Harness Snipper (weak Clockwor
 
 ### Hearthfire Kitchens (optional side area, rank 4)
 
-**Steps.** Optional. Open it once you have the Reindeer Stables (4,000 gold). Trap: the **Cast-Iron Ember Pan** (20,000 gold) on the **Yule Log Base**, bait **Burnt Crust**. With it the commons are caught about 52% of the time and the chefs 25 to 41%. Cook the 1-star starter and pudding for the first tickets, serve about 4 tickets for a spoon, and take on the Saucier at cooking level 2 (plate a Perfect dish that carries the judges' wished tag). The Pastry Hand (level 3) opens a second slot, which the first banquet needs. Each chef you catch opens the next, and the Head Chef is easiest after all five. Catch him once to craft the **Hearthfire Range**.
+**Steps.** Optional. Open it once you have the Reindeer Stables (4,000 gold). Trap: the **Cast-Iron Ember Pan** (20,000 gold) on the **Yule Log Base**, bait **Burnt Crust**. With it the commons are caught about 53% of the time and the chefs 24 to 39%. Cook the 1-star starter and pudding for the first tickets, serve about 4 tickets for a spoon, and take on the Saucier at cooking level 2 (plate a Perfect dish that carries the judges' wished tag). The Pastry Hand (level 3) opens a second slot, which the first banquet needs. Each chef you catch opens the next, and the Head Chef is easiest after all five. Catch him once to craft the **Hearthfire Range**.
 
 ### Cheer Meter and Overcharge
 
