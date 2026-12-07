@@ -117,7 +117,7 @@ describe('Cooking and plating', () => {
     const { p, s } = cook();
     s.pots = [{ dish: 'toasted_chestnut_soup', ticks: 8 }, null];
     act(p, s, 'plate:0:stock');
-    expect(count(p, dishItem('toasted_chestnut_soup', false))).toBe(6);
+    expect(count(p, dishItem('toasted_chestnut_soup', false))).toBe(3);
     expect(s.pots[0]).toBeNull();
   });
   it('turns a burnt dish into a Charcoal Lump and refuses a raw one', () => {
@@ -157,7 +157,7 @@ describe('Tickets and cooking level', () => {
     act(p, s, 'plate:0:t99');
     expect(p.gold).toBeGreaterThan(gold);
     expect(s.xp).toBe(15);
-    expect(count(p, dishItem('toasted_chestnut_soup', false))).toBe(5);
+    expect(count(p, dishItem('toasted_chestnut_soup', false))).toBe(2);
     expect(fails(p, s, `skip:${s.rail[0]!.id}`)).toMatch(/Spoon/);
     s.spoons = 1;
     act(p, s, `skip:${s.rail[0]!.id}`);
@@ -220,6 +220,24 @@ describe('Cook-offs', () => {
     s.spoons = 3;
     return { p, s };
   };
+  it('blocks ticket and banquet dishes during a cook-off, allows bait, and abandoning refunds nothing', () => {
+    const { p, s } = cook(1);
+    s.level = 2; s.spoons = 1;
+    act(p, s, `challenge:${o.chefs[0]!.imp}`);
+    refillRail(o, s, 0, rng);
+    s.rail[0] = { id: 99, kind: 'dish', dish: 'toasted_chestnut_soup' };
+    s.pots = [{ dish: 'toasted_chestnut_soup', ticks: 8 }];
+    expect(fails(p, s, 'plate:0:t99')).toMatch(/cook-off/);
+    expect(fails(p, s, 'plate:0:banquet')).toMatch(/cook-off/);
+    addItem(p, dishItem('toasted_chestnut_soup', false), 1);
+    expect(fails(p, s, 'serve:99:' + dishItem('toasted_chestnut_soup', false))).toMatch(/cook-off/);
+    act(p, s, 'plate:0:stock');
+    expect(count(p, dishItem('toasted_chestnut_soup', false))).toBe(4);
+    act(p, s, 'abandon');
+    expect(s.cook).toBeNull();
+    expect(s.spoons).toBe(0);
+    expect(fails(p, s, 'abandon')).toMatch(/no cook-off/);
+  });
   it('needs the cooking level, a spoon, and no loss wait', () => {
     const { p, s } = cook(1);
     expect(fails(p, s, `challenge:${o.chefs[0]!.imp}`)).toMatch(/level/);

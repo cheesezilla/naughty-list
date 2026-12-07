@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import type { Location } from '../../content/schema.js';
 import {
-  bossCut, count, dishItem, dishOf, doneness, perfectLeft, rampAt, slotsOf, tierAt, waitingForBanquet,
+  bossCut, count, portionsOf, dishItem, dishOf, doneness, perfectLeft, rampAt, slotsOf, tierAt, waitingForBanquet,
   type Dish, type KitchenObjective, type KitchenState, type Ticket,
 } from '../../engine/index.js';
 import { useGame } from '../game.js';
@@ -75,7 +75,7 @@ export function KitchenPanel({ o, s, location }: { o: KitchenObjective; s?: Kitc
         })}
       </ul>
 
-      <ol class="rail">
+      {(s.cook || s.chef) ? null : <ol class="rail">
         {s.rail.map((t) => (
           <li class={t.kind === 'banquet' ? 'banquet' : ''}>
             <span>{ticketText(o, t)}</span>
@@ -84,7 +84,7 @@ export function KitchenPanel({ o, s, location }: { o: KitchenObjective; s?: Kitc
           </li>
         ))}
         {r.banquet > 0 && !s.rail.some((t) => t.kind === 'banquet') && <li class="banquet locked"><span>Banquets are locked for {Math.max(0, s.lockUntil - hunts)} more hunts.</span></li>}
-      </ol>
+      </ol>}
 
       {s.cook && <CookoffStatus o={o} s={s} location={location} />}
       <p class="panel-line small">Heat: a catch adds {o.catchTicks} ticks, an escape takes {o.missTicks} away. {cut > 0 ? `Head Chef weakened ${cut}%.` : ''}</p>
@@ -110,10 +110,10 @@ function PlateMenu({ o, s, slot, dish, perfect, done }: { o: KitchenObjective; s
   return (
     <div class="plate-options">
       <small>{perfect ? 'Perfect: full marks.' : 'Not perfect: lower pay and score.'} One plate a hunt.</small>
-      {s.rail.filter(fits).map((t) => <button class="small-btn" onClick={() => go(`t${t.id}`)}>Serve: {ticketText(o, t)}</button>)}
-      {bq && <button class="small-btn" onClick={() => go('banquet')}>Banquet ({s.banquet?.plated.length ?? 0} of {bq.n})</button>}
+      {!s.cook && s.rail.filter(fits).map((t) => <button class="small-btn" onClick={() => go(`t${t.id}`)}>Serve: {ticketText(o, t)}</button>)}
+      {!s.cook && bq && <button class="small-btn" onClick={() => go('banquet')}>Banquet ({s.banquet?.plated.length ?? 0} of {bq.n})</button>}
       {s.cook && course && (dish.course === course || dish.course === 'any') && <button class="small-btn" onClick={() => go('cookoff')}>Cook-off: {course}</button>}
-      <button class="small-btn" onClick={() => go('stock')}>Keep {dish.portions} portions as bait</button>
+      <button class="small-btn" onClick={() => go('stock')}>Keep {portionsOf(dish)} portions as bait</button>
     </div>
   );
 }
@@ -143,7 +143,7 @@ function CookSheet({ o, s, slot, onClose }: { o: KitchenObjective; s: KitchenSta
           return (
             <li class={locked ? 'locked' : ''}>
               <div><b>{d.name}</b> <span class="pill">{stars(d.stars)}</span> <span class="pill">{COURSE_NAME[d.course]}</span></div>
-              <small>{d.ticks} ticks · {d.portions} portions · {d.tags.join(', ')}</small>
+              <small>{d.ticks} ticks · {portionsOf(d)} portions · {d.tags.join(', ')}</small>
               <small>{Object.entries(d.ingredients).map(([i, n]) => `${n} ${ing(i)} (${num(count(player, i))})`).join(', ')}</small>
               <button class="primary-btn" disabled={locked || !have} onClick={async () => { if (await act('/api/objective', { action: `cook:${slot}:${d.id}` })) onClose(); }}>
                 {locked ? `Needs a ${d.stars}-star cook` : have ? 'Cook' : 'Missing ingredients'}
@@ -167,7 +167,7 @@ function RecipeSheet({ o, s, onClose }: { o: KitchenObjective; s: KitchenState; 
           return (
             <li class={known ? '' : 'locked'}>
               <div><b>{known ? d.name : '???'}</b> <span class="pill">{stars(d.stars)}</span> {known && <span class="pill">{COURSE_NAME[d.course]}</span>}</div>
-              {known ? <small>{d.ticks} ticks · {d.portions} portions · {d.tags.join(', ')} · {Object.entries(d.ingredients).map(([i, n]) => `${n} ${ing(i)}`).join(', ')}</small> : <small>Not found yet: recipe pages drop from the Pot Scraper, the Truffle Sniffer and the chefs.</small>}
+              {known ? <small>{d.ticks} ticks · {portionsOf(d)} portions · {d.tags.join(', ')} · {Object.entries(d.ingredients).map(([i, n]) => `${n} ${ing(i)}`).join(', ')}</small> : <small>Not found yet: recipe pages drop from the Pot Scraper, the Truffle Sniffer and the chefs.</small>}
             </li>
           );
         })}
@@ -177,7 +177,8 @@ function RecipeSheet({ o, s, onClose }: { o: KitchenObjective; s: KitchenState; 
 }
 
 function CookoffStatus({ o, s, location }: { o: KitchenObjective; s: KitchenState; location: Location }) {
-  const { player } = useGame();
+  const { player, act } = useGame();
+  const [sure, setSure] = useState(false);
   const c = s.cook!;
   const chef = o.chefs.find((x) => x.imp === c.chef)!;
   const course = (['starter', 'main', 'pudding'] as const)[c.course];
@@ -187,7 +188,9 @@ function CookoffStatus({ o, s, location }: { o: KitchenObjective; s: KitchenStat
     <div class="cookoff">
       <b>Cook-off vs {location.imps.find((i) => i.id === c.chef)?.name}</b>
       <span>Course {c.course + 1} of 3: a <b>{course}</b>, judges wish for <b>{c.wished[c.course]}</b>. {c.plated.length} of {chef.dishes} plated; {Math.max(0, wait)} hunt{wait === 1 ? '' : 's'} to {c.plated.length ? 'plate the next' : 'plate the first'}.</span>
+      <span class="strong">Cook a <b>{course}</b> in a free slot, then plate it for the cook-off. Ticket and banquet dishes are off the menu until it ends. A finished dish can also be kept as bait.</span>
       {c.results.map((r) => <small>{r.course}: {r.why ?? `you ${r.you}, chef ${r.chef}`} ({r.won ? 'won' : 'lost'})</small>)}
+      <button class="small-btn" onClick={() => { if (!sure) { setSure(true); return; } setSure(false); void act('/api/objective', { action: 'abandon' }, 'Cook-off abandoned.'); }}>{sure ? 'Tap again: abandon (spoon not refunded)' : 'Abandon cook-off'}</button>
     </div>
   );
 }
