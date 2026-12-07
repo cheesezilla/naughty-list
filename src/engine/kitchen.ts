@@ -348,7 +348,10 @@ function heat(o: KitchenObjective, s: KitchenState, caught: boolean, rng: Rng, o
 // ---- actions
 
 export type KitchenAction = string;
-const ACTION = /^(cook:\d+:[a-z0-9_]+|plate:\d+:(stock|banquet|cookoff|t\d+)|serve:\d+:[a-z0-9_]+|skip:\d+|challenge:[a-z0-9_]+|discard:\d+)$/;
+const ACTION = /^(cook:\d+:[a-z0-9_]+|plate:\d+:(stock|banquet|cookoff|t\d+)|serve:\d+:[a-z0-9_]+|skip:\d+|challenge:[a-z0-9_]+|abandon|discard:\d+)$/;
+/** A cooked dish keeps at most this many portions as bait. */
+export const PORTION_CAP = 3;
+export const portionsOf = (d: Dish): number => Math.min(d.portions, PORTION_CAP);
 export const isKitchenAction = (a: string): boolean => ACTION.test(a);
 
 const fail = (error: string): ActionResult => ({ ok: false, error });
@@ -393,7 +396,14 @@ export function kitchenAction(content: Content, p: PlayerState, location: Locati
     return { ok: true, player: p };
   }
 
+  if (verb === 'abandon') {
+    if (!s.cook) return fail('There is no cook-off going.');
+    s.cook = null;
+    return finish(o, p, s);
+  }
+
   if (verb === 'serve') {
+    if (s.cook) return fail('No ticket dishes during a cook-off: serve the cook-off dish or keep it as bait.');
     const t = s.rail.find((x) => x.id === Number(a));
     const dd = dishOfItem(o, b!);
     if (!t || t.kind === 'banquet') return fail('That ticket cannot take a portion from stock.');
@@ -433,17 +443,19 @@ function plate(content: Content, p: PlayerState, location: Location, o: KitchenO
   const give = (n: number) => { if (n > 0) addItem(p, dishItem(d.id, q !== 'perfect'), n); };
 
   if (dest === 'stock') {
-    s.pots[slot] = null; s.plateHunt = hunts; give(d.portions);
+    s.pots[slot] = null; s.plateHunt = hunts; give(portionsOf(d));
     if (q === 'perfect') bump(p, 'perfectPlates');
     return finish(o, p, s);
   }
+
+  if ((dest.startsWith('t') || dest === 'banquet') && s.cook) return fail('No ticket or banquet dishes during a cook-off.');
 
   if (dest.startsWith('t')) {
     const t = s.rail.find((x) => x.id === Number(dest.slice(1)));
     if (!t || t.kind === 'banquet') return fail('That ticket is gone.');
     if (!ticketMatches(o, t, d)) return fail('That is not what the ticket asks for.');
     if (t.perfect && q !== 'perfect') return fail('This ticket wishes for a Perfect dish.');
-    s.pots[slot] = null; s.plateHunt = hunts; give(d.portions - 1);
+    s.pots[slot] = null; s.plateHunt = hunts; give(portionsOf(d) - 1);
     s.rail = s.rail.filter((x) => x.id !== t.id);
     payServe(content, p, location, o, s, d, q, rng, out);
     refillRail(o, s, hunts, rng);
@@ -457,7 +469,7 @@ function plate(content: Content, p: PlayerState, location: Location, o: KitchenO
     if (bq.plated.length && hunts - bq.last > (t.gap ?? 2)) { failBanquet(o, s, hunts); return finish(o, p, s); }
     const ok = banquetRule(t.rule ?? 'none', d, q, bq.plated, t.n);
     if (ok) return fail(ok);
-    s.pots[slot] = null; s.plateHunt = hunts; give(d.portions - 1);
+    s.pots[slot] = null; s.plateHunt = hunts; give(portionsOf(d) - 1);
     bq.plated.push({ dish: d.id, q, hunt: hunts }); bq.last = hunts;
     if (bq.plated.length >= t.n) {
       for (const pl of bq.plated) payServe(content, p, location, o, s, dishOf(o, pl.dish)!, pl.q, rng, out, false);
@@ -479,7 +491,7 @@ function plate(content: Content, p: PlayerState, location: Location, o: KitchenO
     const want = COURSES[c.course]!;
     if (d.course !== want && d.course !== 'any') return fail(`The judges want a ${want} now.`);
     if (c.plated.length && hunts - c.last > o.cookoff.gap) return fail('The course went cold.');
-    s.pots[slot] = null; s.plateHunt = hunts; give(d.portions - 1);
+    s.pots[slot] = null; s.plateHunt = hunts; give(portionsOf(d) - 1);
     c.plated.push({ dish: d.id, q, hunt: hunts }); c.last = hunts;
     if (c.plated.length >= chef.dishes) finishCourse(content, p, location, o, s, c, chef, hunts, rng, out);
     return finish(o, p, s);
