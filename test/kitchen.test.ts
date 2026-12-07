@@ -178,12 +178,27 @@ describe('Tickets and cooking level', () => {
     const { p, s } = cook(4);
     s.xp = o.levels[3]! + 10;
     tick(p, s, true);
-    refillRail(o, s, p.stats.hunts, rng);
+    refillRail(o, s, p.stats.hunts, rng, slotsOf(o, p));
     expect(s.level).toBe(4);
     const bq = s.rail.find((t) => t.kind === 'banquet')!;
     expect(bq).toBeTruthy();
-    expect(bq.n).toBe(2);
+    expect(bq.n).toBe(1); // one slot owned: a banquet never asks for more dishes than slots
+    s.spoons = 1;
     expect(fails(p, s, `skip:${bq.id}`)).toMatch(/banquet/i);
+  });
+  it('lets a player with no spoons swap a banquet for free, and caps old oversized banquets', () => {
+    const { p, s } = cook(4);
+    s.xp = o.levels[3]! + 10;
+    refillRail(o, s, p.stats.hunts, rng, slotsOf(o, p));
+    s.rail.find((t) => t.kind === 'banquet')!.n = 3; // old save
+    refillRail(o, s, p.stats.hunts, rng, slotsOf(o, p));
+    const bq = s.rail.find((t) => t.kind === 'banquet')!;
+    expect(bq.n).toBe(1);
+    s.spoons = 0;
+    act(p, s, `skip:${bq.id}`);
+    expect(s.rail.filter((t) => t.kind === 'banquet')).toHaveLength(1);
+    expect(s.rail.find((t) => t.kind === 'banquet')!.id).not.toBe(bq.id);
+    expect(s.level).toBe(4);
   });
 });
 
@@ -194,7 +209,7 @@ describe('Banquets', () => {
     s.known.push('buttered_parsnip_mash');
     p.catches[o.chefs[1]!.imp] = 1; // Pastry Hand: slot 2
     s.pots = [{ dish: 'toasted_chestnut_soup', ticks: 8 }, { dish: 'figgy_snow_pudding', ticks: 8 }];
-    refillRail(o, s, p.stats.hunts, rng);
+    refillRail(o, s, p.stats.hunts, rng, slotsOf(o, p));
     act(p, s, 'plate:0:banquet');
     p.stats.hunts += 1;
     act(p, s, 'plate:1:banquet');
@@ -205,7 +220,7 @@ describe('Banquets', () => {
     const { p, s } = cook(4);
     p.catches[o.chefs[1]!.imp] = 1;
     s.pots = [{ dish: 'toasted_chestnut_soup', ticks: 8 }, null];
-    refillRail(o, s, p.stats.hunts, rng);
+    refillRail(o, s, p.stats.hunts, rng, slotsOf(o, p));
     act(p, s, 'plate:0:banquet');
     tick(p, s, false, 4);
     expect(s.banquet).toBeNull();
