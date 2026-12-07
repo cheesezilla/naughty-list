@@ -221,10 +221,10 @@ function payServe(content: Content, p: PlayerState, location: Location, o: Kitch
 
 const fillable = (o: KitchenObjective, d: Dish) => Object.keys(d.ingredients).every((i) => o.ingredients.includes(i));
 
-function newTicket(o: KitchenObjective, s: KitchenState, rng: Rng, banquet: boolean): Ticket {
+function newTicket(o: KitchenObjective, s: KitchenState, rng: Rng, banquet: boolean, slots = 1): Ticket {
   const r = rampAt(o, s.level);
   const id = s.nextTicket++;
-  if (banquet) return { id, kind: 'banquet', n: r.banquet, gap: r.gap, rule: r.rule };
+  if (banquet) return { id, kind: 'banquet', n: Math.max(1, Math.min(r.banquet, slots)), gap: r.gap, rule: r.rule };
   const tier = tierAt(o, s.level);
   const pool = s.known.map((k) => dishOf(o, k)!).filter((d) => d && d.stars <= tier && fillable(o, d));
   const pref = pool.filter((d) => d.stars >= r.minStars);
@@ -238,11 +238,13 @@ function newTicket(o: KitchenObjective, s: KitchenState, rng: Rng, banquet: bool
 }
 
 /** Keeps the rail full: one regular ticket (eddy, 6 Dec), and from the banquet level a banquet beside it (unless one just failed). */
-export function refillRail(o: KitchenObjective, s: KitchenState, hunts: number, rng: Rng): void {
+export function refillRail(o: KitchenObjective, s: KitchenState, hunts: number, rng: Rng, slots = 1): void {
   const r = rampAt(o, s.level);
+  // Never stuck: a banquet never asks for more dishes than cooking slots owned (also fixes saves holding a bigger one).
+  for (const t of s.rail) if (t.kind === 'banquet' && t.n && t.n > slots) t.n = Math.max(1, slots);
   s.rail = s.rail.filter((t) => t.kind !== 'banquet' || r.banquet > 0);
   while (s.rail.filter((t) => t.kind !== 'banquet').length < o.tickets.rail) s.rail.push(newTicket(o, s, rng, false));
-  if (r.banquet > 0 && !s.rail.some((t) => t.kind === 'banquet') && hunts >= s.lockUntil && !s.banquet) s.rail.push(newTicket(o, s, rng, true));
+  if (r.banquet > 0 && !s.rail.some((t) => t.kind === 'banquet') && hunts >= s.lockUntil && !s.banquet) s.rail.push(newTicket(o, s, rng, true, slots));
 }
 
 const ticketMatches = (o: KitchenObjective, t: Ticket, d: Dish): boolean => {
@@ -304,7 +306,7 @@ export function kitchenAfterHunt(content: Content, p: PlayerState, location: Loc
     out.notes.push('The banquet went cold: a dish came too late. The dishes are spent');
     failBanquet(o, s, hunts);
   }
-  refillRail(o, s, hunts, rng);
+  refillRail(o, s, hunts, rng, slotsOf(o, p));
 }
 
 const chefName = (o: KitchenObjective, location: Location, imp: string) => location.imps.find((i) => i.id === imp)?.name ?? imp;
@@ -361,7 +363,7 @@ export function kitchenAction(content: Content, p: PlayerState, location: Locati
   const hunts = p.stats.hunts;
   const out: ObjectiveResult = { notes: [] };
   while (s.pots.length < slotsOf(o, p)) s.pots.push(null);
-  refillRail(o, s, hunts, rng);
+  refillRail(o, s, hunts, rng, slotsOf(o, p));
   const [verb, a, b] = action.split(':');
 
   if (verb === 'cook') {
@@ -388,11 +390,14 @@ export function kitchenAction(content: Content, p: PlayerState, location: Locati
   if (verb === 'skip') {
     const t = s.rail.find((x) => x.id === Number(a));
     if (!t) return fail('That ticket is gone.');
-    if (t.kind === 'banquet') return fail('A banquet cannot be skipped.');
-    if (s.spoons < 1) return fail('Skipping a ticket costs a Challenge Spoon, and you have none.');
-    s.spoons -= 1;
+    // Out of spoons a banquet may be skipped for free (eddy, 7 Dec): a stuck player can swap it, but must still serve one to level up.
+    if (t.kind === 'banquet' && s.spoons > 0) return fail('A banquet can only be skipped when you have no Challenge Spoons.');
+    if (t.kind !== 'banquet') {
+      if (s.spoons < 1) return fail('Skipping a ticket costs a Challenge Spoon, and you have none.');
+      s.spoons -= 1;
+    } else if (s.banquet?.ticket === t.id) s.banquet = null;
     s.rail = s.rail.filter((x) => x.id !== t.id);
-    refillRail(o, s, hunts, rng);
+    refillRail(o, s, hunts, rng, slotsOf(o, p));
     return { ok: true, player: p };
   }
 
@@ -413,7 +418,7 @@ export function kitchenAction(content: Content, p: PlayerState, location: Locati
     addItem(p, b!, -1);
     s.rail = s.rail.filter((x) => x.id !== t.id);
     payServe(content, p, location, o, s, dd.dish, dd.off ? 'over' : 'perfect', rng, out);
-    refillRail(o, s, hunts, rng);
+    refillRail(o, s, hunts, rng, slotsOf(o, p));
     return finish(o, p, s);
   }
 
@@ -458,7 +463,7 @@ function plate(content: Content, p: PlayerState, location: Location, o: KitchenO
     s.pots[slot] = null; s.plateHunt = hunts; give(portionsOf(d) - 1);
     s.rail = s.rail.filter((x) => x.id !== t.id);
     payServe(content, p, location, o, s, d, q, rng, out);
-    refillRail(o, s, hunts, rng);
+    refillRail(o, s, hunts, rng, slotsOf(o, p));
     return finish(o, p, s);
   }
 
@@ -479,7 +484,7 @@ function plate(content: Content, p: PlayerState, location: Location, o: KitchenO
       s.banquet = null;
       s.cleared = true;
       addXp(o, s, 0, out.notes);
-      refillRail(o, s, hunts, rng);
+      refillRail(o, s, hunts, rng, slotsOf(o, p));
     }
     return finish(o, p, s);
   }
