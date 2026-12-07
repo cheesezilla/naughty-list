@@ -1242,6 +1242,8 @@ Simulator (200 players, seed 1, Cheer and events on), before to after: hunts to 
 
 Every picture has a fixed name, `src/client/public/art/<slot>/<id>.<ext>`, where the id is the game-data id (`traps/jack_in_the_box.webp`, `imps/crumb_elf.webp`, `locations/cookie_pantry.webp`). `art/manifest.json` lists each one with its size, a description and a prompt for regenerating it with an image tool. Full rules, sizes and how to swap in a PNG: [docs/ART.md](#art-reference).
 
+**Art prompt rule (eddy, 7 Dec 2026):** all elf, boss and creature prompts are full body (head to toe), not head-and-shoulders. Older portraits stay until redone. The master prompt (project files `art-prompts/all-artwork-prompt.txt`) now carries this rule and the Hearthfire Kitchens prompts (Cast-Iron Ember Pan, Hearthfire Range, 5 elves, 5 chefs, Head Chef Sootsimmer).
+
 | Slot | Count | Size (px) | Notes |
 | --- | --- | --- | --- |
 | `brand` | 2 | icon 1024², key art 1170×1290 | Game icon, login key art |
