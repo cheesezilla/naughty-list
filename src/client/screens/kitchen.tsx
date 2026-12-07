@@ -31,7 +31,7 @@ export function KitchenPanel({ o, s, location }: { o: KitchenObjective; s?: Kitc
   const [cookSlot, setCookSlot] = useState(0);
   const [plating, setPlating] = useState<number | null>(null);
   const run = (action: string, msg?: string) => act('/api/objective', { action }, msg);
-  if (!s) return <><h3><Art slot="baits" id="burnt_crust" class="panel-icon" alt="" />Hearthfire Kitchen</h3><p class="panel-line">Hunt here to light the stoves.</p></>;
+  if (!s) return <><h3><Art slot="trap_types" id="hearthfire" class="panel-icon" alt="" />Hearthfire Kitchen</h3><p class="panel-line">Hunt here to light the stoves.</p></>;
   const slots = slotsOf(o, player);
   const r = rampAt(o, s.level);
   const need = o.levels[s.level - 1];
@@ -42,7 +42,7 @@ export function KitchenPanel({ o, s, location }: { o: KitchenObjective; s?: Kitc
 
   return (
     <>
-      <h3><Art slot="baits" id="burnt_crust" class="panel-icon" alt="" />Hearthfire Kitchen <small>Cooking Lv {s.level} · {s.spoons} spoon{s.spoons === 1 ? '' : 's'}</small></h3>
+      <h3><Art slot="trap_types" id="hearthfire" class="panel-icon" alt="" />Hearthfire Kitchen <small>Cooking Lv {s.level} · {s.spoons} spoon{s.spoons === 1 ? '' : 's'}</small></h3>
       {s.level < 10 && need !== undefined && (
         <div class="readiness" role="img" aria-label={`Cooking XP ${s.xp} of ${need}`}><div class="fill" style={{ width: `${Math.min(100, (s.xp / need) * 100)}%` }} /></div>
       )}
@@ -59,7 +59,7 @@ export function KitchenPanel({ o, s, location }: { o: KitchenObjective; s?: Kitc
           const total = d.ticks + o.window * (1 + o.overWindows);
           return (
             <li class={`pot ${dn}`}>
-              <span><b>{d.name}</b> <small>{stars(d.stars)} · {DONE_TEXT[dn]}{dn === 'perfect' ? ` (${perfectLeft(o, d, pt.ticks)} ticks)` : ''}</small></span>
+              <span><Art slot="dishes" id={d.id} class="dish-thumb" alt="" /><b>{d.name}</b> <small>{stars(d.stars)} · {DONE_TEXT[dn]}{dn === 'perfect' ? ` (${perfectLeft(o, d, pt.ticks)} ticks)` : ''}</small></span>
               <div class="heat" role="img" aria-label={`${pt.ticks} of ${d.ticks} ticks`}>
                 <div class="heat-fill" style={{ width: `${Math.min(100, (pt.ticks / total) * 100)}%` }} />
                 <div class="heat-perfect" style={{ left: `${(d.ticks / total) * 100}%`, width: `${(o.window / total) * 100}%` }} />
@@ -142,7 +142,7 @@ function CookSheet({ o, s, slot, onClose }: { o: KitchenObjective; s: KitchenSta
           const locked = d.stars > tier;
           return (
             <li class={locked ? 'locked' : ''}>
-              <div><b>{d.name}</b> <span class="pill">{stars(d.stars)}</span> <span class="pill">{COURSE_NAME[d.course]}</span></div>
+              <div><Art slot="dishes" id={d.id} class="dish-thumb" alt="" /><b>{d.name}</b> <span class="pill">{stars(d.stars)}</span> <span class="pill">{COURSE_NAME[d.course]}</span></div>
               <small>{d.ticks} ticks · {portionsOf(d)} portions · {d.tags.join(', ')}</small>
               <small>{Object.entries(d.ingredients).map(([i, n]) => `${n} ${ing(i)} (${num(count(player, i))})`).join(', ')}</small>
               <button class="primary-btn" disabled={locked || !have} onClick={async () => { if (await act('/api/objective', { action: `cook:${slot}:${d.id}` })) onClose(); }}>
@@ -166,7 +166,7 @@ function RecipeSheet({ o, s, onClose }: { o: KitchenObjective; s: KitchenState; 
           const known = s.known.includes(d.id);
           return (
             <li class={known ? '' : 'locked'}>
-              <div><b>{known ? d.name : '???'}</b> <span class="pill">{stars(d.stars)}</span> {known && <span class="pill">{COURSE_NAME[d.course]}</span>}</div>
+              <div>{known && <Art slot="dishes" id={d.id} class="dish-thumb" alt="" />}<b>{known ? d.name : '???'}</b> <span class="pill">{stars(d.stars)}</span> {known && <span class="pill">{COURSE_NAME[d.course]}</span>}</div>
               {known ? <small>{d.ticks} ticks · {portionsOf(d)} portions · {d.tags.join(', ')} · {Object.entries(d.ingredients).map(([i, n]) => `${n} ${ing(i)}`).join(', ')}</small> : <small>Not found yet: recipe pages drop from the Pot Scraper, the Truffle Sniffer and the chefs.</small>}
             </li>
           );

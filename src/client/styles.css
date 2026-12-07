@@ -551,6 +551,7 @@ body.pillaged .hunt-btn { animation: pillage-shake 0.45s ease-in-out; }
 .objective-panel h3 { justify-content: flex-start; align-items: center; }
 .objective-panel h3 small { margin-left: auto; }
 .objective-panel .panel-icon { width: 26px; height: 26px; margin-right: 6px; flex: none; }
+.dish-thumb { width: 32px; height: 32px; margin-right: 6px; vertical-align: middle; object-fit: contain; }
 .readiness .sleigh { position: absolute; top: 2px; transform: translateX(-60%); transition: left 0.3s; line-height: 0; }
 .profile-link { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; border: 0; background: none; padding: 0; text-align: left; color: inherit; }
 
