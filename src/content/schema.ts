@@ -289,6 +289,8 @@ export const Objective = z.discriminatedUnion('type', [
       /** Added to a chef's score on his strongest course. */
       strong: z.number().int().nonnegative(),
       bossSpoons: z.number().int().positive(),
+      /** Hidden: in the boss cook-off each repeat of a dish within one course scores this much less. */
+      dupPenalty: z.number().int().nonnegative().default(0),
     }),
     /** The chefs, in challenge order: five mini bosses and the boss (the last). */
     chefs: z.array(z.object({
