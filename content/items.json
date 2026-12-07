@@ -20,7 +20,7 @@
     {"id": "pressure_lamp", "name": "Pressure-Lamp", "type": "starlight", "power": 21500, "luck": 10, "rank": 5, "price": null},
     {"id": "choir_lamp", "name": "Choir-Lamp", "type": "starlight", "power": 19500, "luck": 22, "allure": 0.05, "rank": 5, "price": null},
     {"id": "twin_seal_star_lamp", "name": "Twin-Seal Star-Lamp", "type": "starlight", "power": 34000, "luck": 20, "allure": 0.1, "rank": 5, "price": null},
-    {"id": "cast_iron_ember_pan", "name": "Cast-Iron Ember Pan", "type": "hearthfire", "power": 1700, "luck": 2, "rank": 4, "price": 20000},
+    {"id": "cast_iron_ember_pan", "name": "Cast-Iron Ember Pan", "type": "hearthfire", "power": 1300, "luck": 2, "rank": 4, "price": 20000},
     {"id": "hearthfire_range", "name": "Hearthfire Range", "type": "hearthfire", "power": 3400, "luck": 5, "rank": 4, "price": null}
   ],
   "bases": [
