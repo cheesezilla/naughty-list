@@ -566,7 +566,13 @@ function chefScore(o: KitchenObjective, chef: Chef, course: number, wished: stri
 
 function finishCourse(content: Content, p: PlayerState, location: Location, o: KitchenObjective, s: KitchenState, c: CookOff, chef: Chef, hunts: number, rng: Rng, out: ObjectiveResult, lost?: string): void {
   const wished = c.wished[c.course]!;
-  const you = lost ? 0 : Math.round(mean(c.plated.map((pl) => dishScore(o, s, pl, wished, rng))));
+  // Hidden (eddy, 7 Dec): in the boss cook-off a repeated dish within a course scores less.
+  const seen = new Set<string>();
+  const you = lost ? 0 : Math.round(mean(c.plated.map((pl) => {
+    const dup = c.chef === o.boss && seen.has(pl.dish);
+    seen.add(pl.dish);
+    return dishScore(o, s, pl, wished, rng) - (dup ? o.cookoff.dupPenalty : 0);
+  })));
   const them = chefScore(o, chef, c.course, wished, rng);
   const won = !lost && you >= them;
   c.results.push({ course: COURSES[c.course]!, you, chef: them, won, ...(lost ? { why: lost } : {}) });

@@ -187,9 +187,9 @@ function CookoffStatus({ o, s, location }: { o: KitchenObjective; s: KitchenStat
   return (
     <div class="cookoff">
       <b>Cook-off vs {location.imps.find((i) => i.id === c.chef)?.name}</b>
-      <span>Course {c.course + 1} of 3: a <b>{course}</b>, judges wish for <b>{c.wished[c.course]}</b>. {c.plated.length} of {chef.dishes} plated; {Math.max(0, wait)} hunt{wait === 1 ? '' : 's'} to {c.plated.length ? 'plate the next' : 'plate the first'}.</span>
+      <span>Course {c.course + 1} of 3: a <b>{course}</b>, judges wish for <b>{c.wished[c.course]}</b>. <span class="red-text">{c.plated.length} of {chef.dishes} plated; {Math.max(0, wait)} hunt{wait === 1 ? '' : 's'} to {c.plated.length ? 'plate the next' : 'plate the first'}.</span></span>
       <span class="strong">Cook a <b>{course}</b> in a free slot, then plate it for the cook-off. Ticket and banquet dishes are off the menu until it ends. A finished dish can also be kept as bait.</span>
-      {c.results.map((r) => <small>{r.course}: {r.why ?? `you ${r.you}, chef ${r.chef}`} ({r.won ? 'won' : 'lost'})</small>)}
+      {c.results.map((r) => <small class="red-text">{r.course}: {r.why ?? `you ${r.you}, chef ${r.chef}`} ({r.won ? 'won' : 'lost'})</small>)}
       <button class="small-btn" onClick={() => { if (!sure) { setSure(true); return; } setSure(false); void act('/api/objective', { action: 'abandon' }, 'Cook-off abandoned.'); }}>{sure ? 'Tap again: abandon (spoon not refunded)' : 'Abandon cook-off'}</button>
     </div>
   );
