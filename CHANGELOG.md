@@ -6,6 +6,22 @@ Each version's section is also the text of its GitHub Release, so write it for p
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-04
+
+Patch: bosses pillage fewer boss lures.
+
+- **Bosses take at most 1 boss lure.** When a boss escapes while a boss lure is armed, it takes at most 1 lure and only 15% of the time. Other baits are pillaged as before.
+
+## [1.2.1] - 2026-12-03
+
+Patch: Commodore Gleamtusk gets his portrait, Bell Chambers become worth the risk, and the wiki shows every trap.
+
+- **Commodore Gleamtusk has his real portrait.** The placeholder is gone.
+- **Sunken Vault.** The Admiral's Lair is now the Sunken Vault, and the Admiral's Signal Flare is the Commodore's Flare.
+- **Bell Chambers can be charted.** A Bell Chamber on a dive can turn up a chart with a 16% chance, so the riskier node has the better chance of a find. The Vault hints now say so.
+- **Clearer boss key messages.** A key that doesn't unlock anything yet says so in the hunt log, and the Brine Shelf and Thermal Vents hints name the Sunken Bell Key correctly.
+- **Wiki trap pictures.** The wiki lists all 20 traps and every master trap with pictures.
+
 ## [1.2.0] - 2026-12-02
 
 Act II opens, and the Elf Guilds arrive.
@@ -162,6 +178,8 @@ The first full release. The big change since the earlier builds: **there are no 
 [Unreleased]: https://github.com/cheesezilla/naughty-list/compare/v1.1.2...HEAD
 [1.1.2]: https://github.com/cheesezilla/naughty-list/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/cheesezilla/naughty-list/compare/v1.1.0...v1.1.1
+[1.2.2]: https://github.com/cheesezilla/naughty-list/compare/v1.2.1...v1.2.2
+[1.2.1]: https://github.com/cheesezilla/naughty-list/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/cheesezilla/naughty-list/compare/v1.1.2...v1.2.0
 [1.1.0]: https://github.com/cheesezilla/naughty-list/compare/v1.0.3...v1.1.0
 [1.0.3]: https://github.com/cheesezilla/naughty-list/compare/v1.0.2...v1.0.3
