@@ -115,7 +115,7 @@ export function KitchenPanel({ o, s, location }: { o: KitchenObjective; s?: Kitc
           <div class="how-kitchen">
             <p><b>Cooking slots</b> are your stoves. Put a dish on one and it cooks while you hunt.</p>
             <p><b>Order tickets</b> are requests on the rail. Cook the dish on a stove, then plate it to serve the ticket for XP and gold.</p>
-            <p><b>Heat:</b> a catch adds {o.catchTicks} ticks, an escape takes {o.missTicks} away. Plate inside the Perfect window: too early is undercooked, too late is overcooked.</p>
+            <p><b>Heat:</b> a catch adds {o.catchTicks} ticks, an escape takes {o.missTicks} away. Plate inside the Perfect window: too early is undercooked, too late is overcooked, and a burn fills the kitchen with smoke for {o.smokeHunts} hunts.</p>
           </div>
         </Sheet>
       )}
