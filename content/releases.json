@@ -1,5 +1,75 @@
 [
   {
+    "version": "1.3.1",
+    "date": "2026-12-08",
+    "title": "Kitchens polish",
+    "summary": "A clearer Kitchens objective box, a how-it-works sheet and a free banquet skip.",
+    "sections": [
+      {
+        "heading": "Hearthfire Kitchens",
+        "items": [
+          "Redesigned objective box: cooking slots and order tickets are now separate.",
+          "New \"How does this work?\" sheet explains heat, the green window and the smoke rule.",
+          "With no Challenge Spoons, banquets can be skipped for free."
+        ]
+      }
+    ]
+  },
+  {
+    "version": "1.3.0",
+    "date": "2026-12-08",
+    "title": "Hearthfire Kitchens",
+    "summary": "A new optional cooking area with dishes, cook-offs and all-new art.",
+    "sections": [
+      {
+        "heading": "Hearthfire Kitchens",
+        "items": [
+          "A new optional rank 4 area: cook dishes over your hunts, serve tickets and banquets, and win cook-offs against five chefs and the Head Chef.",
+          "New Hearthfire type with the Cast-Iron Ember Pan and the Hearthfire Range; dishes can be used as bait.",
+          "Easier first chefs, Perfect-only banquets from cooking level 4, and no more stuck banquets.",
+          "All-new art for the traps, 11 elves and chefs, the badge and 15 dishes."
+        ]
+      }
+    ]
+  },
+  {
+    "version": "1.2.2",
+    "date": "2026-12-04",
+    "title": "Fewer lures pillaged",
+    "summary": "Bosses that escape take at most 1 boss lure, and only sometimes.",
+    "sections": [
+      {
+        "heading": "Boss lures",
+        "items": [
+          "When a boss escapes while a boss lure is armed, it takes at most 1 lure, and only 15% of the time."
+        ]
+      }
+    ]
+  },
+  {
+    "version": "1.2.1",
+    "date": "2026-12-03",
+    "title": "Commodore Gleamtusk and chartable Bell Chambers",
+    "summary": "Commodore Gleamtusk gets his portrait, Bell Chambers can be charted, and the Vault is renamed.",
+    "sections": [
+      {
+        "heading": "Sunken Bell",
+        "items": [
+          "Commodore Gleamtusk has his real portrait.",
+          "The Admiral's Lair is now the Sunken Vault, and the Admiral's Signal Flare is the Commodore's Flare.",
+          "Bell Chambers can be charted with a 16% chance, so the riskier node has the better chance of a find."
+        ]
+      },
+      {
+        "heading": "Polish",
+        "items": [
+          "A key that doesn't unlock anything yet says so in the hunt log, and the Brine Shelf and Thermal Vents hints name the Sunken Bell Key.",
+          "The wiki shows pictures for all 20 traps and every master trap."
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.2.0",
     "date": "2026-12-02",
     "title": "Act II and Elf Guilds",
