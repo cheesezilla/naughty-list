@@ -871,6 +871,14 @@ export const trapTypes: Record<string, () => string> = {
       path('M92 196 Q128 214 164 196', line(8, P.white)),
       sparkle(196, 66, 10, P.white),
     ),
+  hearthfire: () =>
+    g(
+      {},
+      circle(128, 128, 116, ol('#3a1405', 8)),
+      circle(128, 130, 84, { fill: '#e8742a' }),
+      path('M128 48 C140 92 188 112 188 158 A60 60 0 0 1 68 158 C68 128 86 112 100 98 C102 116 110 124 118 126 C112 100 118 74 128 48 Z', ol(P.white, 8)),
+      sparkle(196, 66, 10, P.white),
+    ),
   carol: () =>
     g(
       {},

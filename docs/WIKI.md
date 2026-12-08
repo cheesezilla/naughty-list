@@ -12,6 +12,7 @@ Everything about the game for players: every area, elf, item and rule, with a fu
   - [Toy Workshop](#toy-workshop)
   - [Reindeer Stables](#reindeer-stables)
   - [Carol Loft](#carol-loft)
+  - [Hearthfire Kitchens](#hearthfire-kitchens)
   - [Act II: the Under-Ice and the Frost-Chime Gallery](#act-ii-the-under-ice-and-the-frost-chime-gallery)
 - [Elves and bosses](#elves-and-bosses)
 - [Ranks](#ranks)
@@ -43,6 +44,7 @@ Everything about the game for players: every area, elf, item and rule, with a fu
   - [3. Toy Workshop (rank 3)](#3-toy-workshop-rank-3)
   - [4. Reindeer Stables (rank 4, to 217,000 points; 5,000 g + Cog Key)](#4-reindeer-stables-rank-4-to-217000-points-5000-g--cog-key)
   - [Carol Loft (optional side area)](#carol-loft-optional-side-area)
+  - [Hearthfire Kitchens (optional side area, rank 4)](#hearthfire-kitchens-optional-side-area-rank-4)
   - [Cheer Meter and Overcharge](#cheer-meter-and-overcharge)
   - [The last elves](#the-last-elves)
 
@@ -94,6 +96,16 @@ Warm stalls, jingling harnesses and a sleigh that must be ready by Christmas Eve
 
 Elves: Hay Hoarder, Bell Thief, Harness Snipper, Carrot Crook, Antler Ripper, Cinderhoof
 
+### Hearthfire Kitchens: cooking
+
+An optional side area with its own loop, all counted in hunts. Hunt for ingredients (flour, butter, parsnips, chestnuts, winter spice, honeycomb from the commons, fruit and recipe pages from the Pot Scraper, saffron and glaze from the Truffle Sniffer). Put a recipe in a **cooking slot** (you start with one; each chef you first catch can open another) and it cooks as you hunt: **a catch adds 3 heat ticks, an escape takes 1 away**. A dish is ready at its cook time and **Perfect for 4 ticks**; plate it with a tap (one plate a hunt). Plated early it is Undercooked, left too long it is Overcooked and then Burnt, which becomes a Charcoal Lump and fills the kitchen with smoke for 5 hunts. A flare-up can jump a pot when 3 or more are busy.
+
+- **Tickets.** One regular ticket is always on the rail, so you cook what you are asked (skip it for 1 Challenge Spoon). Serving one pays cooking XP, gold, Santa's trust and, for every 4th ticket, a **Challenge Spoon**. Skipping a ticket costs a spoon. Perfect dishes earn more than Undercooked or Overcooked ones.
+- **Cooking level 1 to 10.** Higher levels cook higher-star dishes. From level 4 a **banquet** (never bigger than your slots; with no Challenge Spoons you may skip it for a new one, but you still need to serve one to level up) (2 to 4 dishes plated one after another within 2 hunts, then 1) is always on the rail, and every level-up from 4 needs one. The kitchen gets harder as you climb: elves get stronger (Kitchen Rush), flare-ups more likely and every banquet needs Perfect dishes only.
+- **Dishes are bait.** Each cooked dish keeps up to 3 portions as bait, which work in the Kitchens: more stars give more Allure and make the elves a bit weaker.
+- **Cook-offs.** Challenge a chef (cooking level, a spoon, no wait after a loss) and the three judges ask for a starter, a main and a pudding, each with a wished taste. Serve the courses live while you hunt, each needing the chef's number of fresh dishes plated within 2 hunts of each other. Win 2 of 3 and the chef steps out for 2 hunts. During a cook-off you can't serve tickets or banquets: cook the course dish and plate it for the judges (or keep it as bait). You can abandon a cook-off, but the spoon is not refunded. **Chefs only come after a cook-off.** The Saucier needs level 2, the Pastry Hand 3 (opens slot 2), the Roastmaster 4, the Spice Keeper 5 (slot 3), Old Frostfin 6 (slot 4) and the Head Chef 7 (2 spoons).
+- **The Head Chef** gets weaker for every different chef you catch: 8, 12, 16, 20 and 24%, 80% in all. He is never a sure catch.
+
 ### Carol Loft
 
 Rank 2 · unlock 600 gold · side area · Weak to: Clockwork Frost Starlight
@@ -101,6 +113,14 @@ Rank 2 · unlock 600 gold · side area · Weak to: Clockwork Frost Starlight
 The draughty attic above the Wrapping Room, where hexed carollers sing flat on purpose. A side trip: nothing here is needed to move on, but it is where Carol traps are made.
 
 Elves: Tin Whistler, Hoarse Caroller, Mistletoe Mumbler, Silver Piper, Choirmaster Hollowvoice
+
+### Hearthfire Kitchens
+
+Rank 4 · unlock 4,000 gold · side area (opens once the Reindeer Stables are unlocked) · Weak to: Hearthfire (and one core type for each common)
+
+Santa's great kitchen under the Reindeer Stables, cold since Scrinch's soot snuffed the hearth. A side trip: nothing here is needed to move on, but it is where Hearthfire traps are made. Only Burnt Crust works as plain bait here, or a dish you cooked yourself. See [Hearthfire Kitchens: cooking](#hearthfire-kitchens-cooking).
+
+Elves: Dough Pincher, Gravy Slurper, Spice Snatcher, Pot Scraper, Truffle Sniffer, and the chefs Ladleby Brothwell, Tilda Sugarsnap, Grubb Spitturn, Pepperina Snuffwick, Old Frostfin and Head Chef Sootsimmer
 
 ### Act II: the Under-Ice and the Frost-Chime Gallery
 
@@ -281,6 +301,9 @@ Ice magic. Home type of the Reindeer Stables.
 
 Carol  
 A fourth type made only from Carol Loft drops. It is weak-point for Madame Shredwell, the one off-type boss.
+
+Hearthfire  
+A type for the Hearthfire Kitchens only. The Cast-Iron Ember Pan (20,000 gold) is the starter trap and the Hearthfire Range (crafted from the Head Chef's Golden Ladle) is the earned one. Every elf in the Kitchens is weak to it, and nothing outside the Kitchens is.
 
 Tide  
 A water type, for an area that is not open yet. The Tidepool Pail, crafted from Steam Pearls that Cinderhoof sometimes drops, is the only Tide trap. Keep it safe: its power and luck are a secret and it can't be equipped until that area opens.
@@ -786,6 +809,10 @@ Commons: Hay Hoarder and Bell Thief (weak Frost), Harness Snipper (weak Clockwor
 | Mistletoe Mumbler | common | 320 | starlight | 71% | 81% |
 | Silver Piper | rare | 500 | carol | 59% | 74% |
 | Choirmaster Hollowvoice | miniboss | 1,000 | carol | 42% | 56% |
+
+### Hearthfire Kitchens (optional side area, rank 4)
+
+**Steps.** Optional. Open it once you have the Reindeer Stables (4,000 gold). Trap: the **Cast-Iron Ember Pan** (20,000 gold) on the **Yule Log Base**, bait **Burnt Crust**. With it the commons are caught about 53% of the time and the chefs 24 to 39%. Cook the 1-star starter and pudding for the first tickets, serve about 4 tickets for a spoon, and take on the Saucier at cooking level 2 (plate a Perfect dish that carries the judges' wished tag). The Pastry Hand (level 3) opens a second slot, which the first banquet needs. Each chef you catch opens the next, and the Head Chef is easiest after all five. Catch him once to craft the **Hearthfire Range**.
 
 ### Cheer Meter and Overcharge
 

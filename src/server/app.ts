@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs';
 import { randomInt } from 'node:crypto';
 import type { Content, PowerType } from '../content/schema.js';
 import {
-  addItem, adminGuildLevel, buy, checkAchievements, cheerAction, cheerFill, craft, equip, eventAction, eventChoiceText, forceEvent, forgeMaster, gameData, grantKeys, guildDonate, guildLevel, guildFocus, guildsOf, guildSwitch, guildTune, hunt, newPlayer, isObjectiveAction, objectiveAction, rankFor, sell, travel,
+  addItem, adminGuildLevel, buy, checkAchievements, cheerAction, cheerFill, craft, equip, eventAction, eventChoiceText, forceEvent, forgeMaster, gameData, grantKeys, guildDonate, guildLevel, guildFocus, guildsOf, guildSwitch, guildTune, hunt, newPlayer, isKitchenAction, isObjectiveAction, objectiveAction, rankFor, sell, travel,
   type ActionResult, type CheerAction, type ObjectiveAction, type EventAction, type JournalRow, type PlayerState, type Rng, type Setup,
 } from '../engine/index.js';
 import { Store, type GameEvent, type HistoryFilter, type UserRow } from './db.js';
@@ -390,6 +390,7 @@ export async function buildApp(opts: AppOptions): Promise<FastifyInstance> {
     }, (_before, after, b) => {
       const action = str(b.action);
       // Planning a setlist (adding or removing a verse) is not worth a journal row; performing or cancelling a show is.
+      if (isKitchenAction(action)) return null;
       if (action.startsWith('slot:') || action.startsWith('unslot:') || action === 'clear_setlist') return null;
       return { type: 'objective', location: after.location, action: action as 'perform' };
     }));

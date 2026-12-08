@@ -6,6 +6,16 @@ Each version's section is also the text of its GitHub Release, so write it for p
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-08
+
+Hearthfire Kitchens opens: an optional cooking area with its own art.
+
+### Hearthfire Kitchens
+- **A new optional rank 4 area.** Cook dishes over your hunts, serve tickets and banquets, level your cooking and win cook-offs against five chefs and the Head Chef. Dishes can also be used as bait.
+- **New Hearthfire type**, with the Cast-Iron Ember Pan and the Hearthfire Range, and a Hearthfire bench for the Tinkers.
+- **Easier chefs and a clearer flow.** The first chefs are easier, banquets start at cooking level 4 and are Perfect-only, and you can abandon a cook-off. Banquets can no longer get stuck: their size is capped at your slots, and with no Challenge Spoons they can be skipped free.
+- **All-new art:** both traps, the banner, 11 elves and chefs, the Hearthfire badge, Burnt Crust and 15 dish pictures.
+
 ## [1.2.2] - 2026-12-04
 
 Patch: bosses pillage fewer boss lures.
@@ -178,6 +188,7 @@ The first full release. The big change since the earlier builds: **there are no 
 [Unreleased]: https://github.com/cheesezilla/naughty-list/compare/v1.1.2...HEAD
 [1.1.2]: https://github.com/cheesezilla/naughty-list/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/cheesezilla/naughty-list/compare/v1.1.0...v1.1.1
+[1.3.0]: https://github.com/cheesezilla/naughty-list/compare/v1.2.2...v1.3.0
 [1.2.2]: https://github.com/cheesezilla/naughty-list/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/cheesezilla/naughty-list/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/cheesezilla/naughty-list/compare/v1.1.2...v1.2.0

@@ -219,6 +219,61 @@
    "id": "admiral_brimwake",
    "location": "sunken_bell_vault",
    "look": "Scrinch's Abyssal Commander: a towering narwhal with a gleaming spiral tusk and a frost-crusted captain's cap, commanding a whirlpool around the Great Polar Bell."
+  },
+  {
+   "id": "dough_pincher",
+   "location": "hearthfire_kitchens",
+   "look": "A hexed baker's elf who nips a handful of dough from every loaf. Hearthfire and Clockwork catch it, but Frost makes its fingers stiff."
+  },
+  {
+   "id": "gravy_slurper",
+   "location": "hearthfire_kitchens",
+   "look": "A hexed cook who drinks the gravy straight from the boat. Hearthfire and Starlight suit it, Frost makes it cough."
+  },
+  {
+   "id": "spice_snatcher",
+   "location": "hearthfire_kitchens",
+   "look": "A hexed spice-keeper who pinches from every jar. Hearthfire and Frost trip it up, since its spices clump in the cold."
+  },
+  {
+   "id": "pot_scraper",
+   "location": "hearthfire_kitchens",
+   "look": "A hexed scullery elf who scrapes every pan clean with its tongue. Only Hearthfire catches it, and not Frost."
+  },
+  {
+   "id": "truffle_sniffer",
+   "location": "hearthfire_kitchens",
+   "look": "A rare hexed truffle-hunter that smells saffron through a wall. Hearthfire catches it, and it pays well."
+  },
+  {
+   "id": "ladleby_brothwell",
+   "location": "hearthfire_kitchens",
+   "look": "The Saucier, a mini boss. He steps away from the stove only for a cook who can win a cook-off. Hearthfire catches him."
+  },
+  {
+   "id": "tilda_sugarsnap",
+   "location": "hearthfire_kitchens",
+   "look": "The Pastry Hand, a mini boss. Beat her cook-off and she opens a second oven for you."
+  },
+  {
+   "id": "grubb_spitturn",
+   "location": "hearthfire_kitchens",
+   "look": "The Roastmaster, a mini boss who guards the great spit. He wants two courses done in a hurry."
+  },
+  {
+   "id": "pepperina_snuffwick",
+   "location": "hearthfire_kitchens",
+   "look": "The Spice Keeper, a mini boss. Beat her cook-off and she opens a third hob for you. She does not mind Frost."
+  },
+  {
+   "id": "old_frostfin",
+   "location": "hearthfire_kitchens",
+   "look": "The Cold-Store Keeper, a mini boss. A fish-faced elf who loves the cold. Hearthfire hits him twice as hard."
+  },
+  {
+   "id": "head_chef_sootsimmer",
+   "location": "hearthfire_kitchens",
+   "look": "The boss of the Hearthfire Kitchens. Each chef you catch weakens him, up to 80%. He comes only after a cook-off."
   }
  ],
  "items": [
@@ -837,6 +892,223 @@
    "id": "abyss_chart",
    "name": "Abyss Chart",
    "look": "A dark chart with faintly glowing ink."
+  },
+  {
+   "slot": "traps",
+   "id": "cast_iron_ember_pan",
+   "name": "Cast-Iron Ember Pan",
+   "type": "hearthfire",
+   "look": "Cast iron, black with years of soot. A hearthfire hums in the handle, and elves sniff the warmth and wander in."
+  },
+  {
+   "slot": "traps",
+   "id": "hearthfire_range",
+   "name": "Hearthfire Range",
+   "type": "hearthfire",
+   "look": "A great iron range with six burners and a roaring firebox. The strongest Hearthfire trap, made from the head chef's own ladle."
+  },
+  {
+   "slot": "baits",
+   "id": "burnt_crust",
+   "name": "Burnt Crust",
+   "type": null,
+   "look": "A heel of bread burnt black on purpose. The hexed cooks cannot leave it alone."
+  },
+  {
+   "slot": "materials",
+   "id": "flour",
+   "name": "Flour",
+   "type": null,
+   "look": "A sack of flour from the Kitchens' cold larder."
+  },
+  {
+   "slot": "materials",
+   "id": "butter",
+   "name": "Butter",
+   "type": null,
+   "look": "A cold block of butter wrapped in waxed paper."
+  },
+  {
+   "slot": "materials",
+   "id": "parsnips",
+   "name": "Parsnips",
+   "type": null,
+   "look": "A bundle of cellar parsnips, the backbone of every hearty dish."
+  },
+  {
+   "slot": "materials",
+   "id": "chestnuts",
+   "name": "Chestnuts",
+   "type": null,
+   "look": "Plump chestnuts split by the heat of the old ovens."
+  },
+  {
+   "slot": "materials",
+   "id": "winter_spice",
+   "name": "Winter Spice",
+   "type": null,
+   "look": "A jar of cinnamon, clove and dried ginger, ground together."
+  },
+  {
+   "slot": "materials",
+   "id": "honeycomb",
+   "name": "Honeycomb",
+   "type": null,
+   "look": "A wedge of wild honeycomb from the Kitchens' hives."
+  },
+  {
+   "slot": "materials",
+   "id": "plums",
+   "name": "Plums",
+   "type": null,
+   "look": "A basket of cellar plums for tarts and puddings."
+  },
+  {
+   "slot": "materials",
+   "id": "snowberries",
+   "name": "Snowberries",
+   "type": null,
+   "look": "White snowberries that pickle beautifully."
+  },
+  {
+   "slot": "materials",
+   "id": "cocoa_nibs",
+   "name": "Cocoa Nibs",
+   "type": null,
+   "look": "Roasted cocoa nibs for the richest puddings."
+  },
+  {
+   "slot": "materials",
+   "id": "golden_saffron",
+   "name": "Golden Saffron",
+   "type": null,
+   "look": "Thin threads of golden saffron for the grandest dishes."
+  },
+  {
+   "slot": "materials",
+   "id": "starfruit_glaze",
+   "name": "Starfruit Glaze",
+   "type": null,
+   "look": "A jar of starfruit glaze that makes any roast shine."
+  },
+  {
+   "slot": "materials",
+   "id": "hearth_brick",
+   "name": "Hearth Brick",
+   "type": null,
+   "look": "A fire brick from the old hearth, still faintly warm."
+  },
+  {
+   "slot": "materials",
+   "id": "charcoal_lump",
+   "name": "Charcoal Lump",
+   "type": null,
+   "look": "A black lump of what was dinner. Good for nothing, nearly."
+  },
+  {
+   "slot": "materials",
+   "id": "golden_ladle",
+   "name": "Golden Ladle",
+   "type": null,
+   "look": "A gold-plated ladle, still warm from the stove. It crafts the Hearthfire Range."
+  },
+  {
+   "slot": "materials",
+   "id": "cold_store_key",
+   "name": "Cold-Store Key",
+   "type": null,
+   "look": "An iron key, rimed with frost. It opens Old Frostfin's cold store."
+  },
+  {
+   "slot": "materials",
+   "id": "page_buttered_parsnip_mash",
+   "name": "Buttered Parsnip Mash Recipe",
+   "type": null,
+   "look": "The recipe for Buttered Parsnip Mash. Learn it once and it is yours; a spare turns into cooking XP."
+  },
+  {
+   "slot": "materials",
+   "id": "page_pickled_snowberry_salad",
+   "name": "Pickled Snowberry Salad Recipe",
+   "type": null,
+   "look": "The recipe for Pickled Snowberry Salad. Learn it once and it is yours; a spare turns into cooking XP."
+  },
+  {
+   "slot": "materials",
+   "id": "page_honey_glazed_yule_roast",
+   "name": "Honey-Glazed Yule Roast Recipe",
+   "type": null,
+   "look": "The recipe for Honey-Glazed Yule Roast. Learn it once and it is yours; a spare turns into cooking XP."
+  },
+  {
+   "slot": "materials",
+   "id": "page_candied_peel_crumble",
+   "name": "Candied Peel Crumble Recipe",
+   "type": null,
+   "look": "The recipe for Candied Peel Crumble. Learn it once and it is yours; a spare turns into cooking XP."
+  },
+  {
+   "slot": "materials",
+   "id": "page_spiced_parsnip_fritters",
+   "name": "Spiced Parsnip Fritters Recipe",
+   "type": null,
+   "look": "The recipe for Spiced Parsnip Fritters. Learn it once and it is yours; a spare turns into cooking XP."
+  },
+  {
+   "slot": "materials",
+   "id": "page_peppered_root_pie",
+   "name": "Peppered Root Pie Recipe",
+   "type": null,
+   "look": "The recipe for Peppered Root Pie. Learn it once and it is yours; a spare turns into cooking XP."
+  },
+  {
+   "slot": "materials",
+   "id": "page_gingered_plum_tart",
+   "name": "Gingered Plum Tart Recipe",
+   "type": null,
+   "look": "The recipe for Gingered Plum Tart. Learn it once and it is yours; a spare turns into cooking XP."
+  },
+  {
+   "slot": "materials",
+   "id": "page_saffron_chestnut_broth",
+   "name": "Saffron Chestnut Broth Recipe",
+   "type": null,
+   "look": "The recipe for Saffron Chestnut Broth. Learn it once and it is yours; a spare turns into cooking XP."
+  },
+  {
+   "slot": "materials",
+   "id": "page_glazed_hearth_goose",
+   "name": "Glazed Hearth Goose Recipe",
+   "type": null,
+   "look": "The recipe for Glazed Hearth Goose. Learn it once and it is yours; a spare turns into cooking XP."
+  },
+  {
+   "slot": "materials",
+   "id": "page_midnight_cocoa_souffle",
+   "name": "Midnight Cocoa Souffle Recipe",
+   "type": null,
+   "look": "The recipe for Midnight Cocoa Souffle. Learn it once and it is yours; a spare turns into cooking XP."
+  },
+  {
+   "slot": "materials",
+   "id": "page_five_spice_snowfire_stew",
+   "name": "Five-Spice Snowfire Stew Recipe",
+   "type": null,
+   "look": "The recipe for Five-Spice Snowfire Stew. Learn it once and it is yours; a spare turns into cooking XP."
+  },
+  {
+   "slot": "materials",
+   "id": "page_frostfins_thawed_chowder",
+   "name": "Frostfin's Thawed Chowder Recipe",
+   "type": null,
+   "look": "The recipe for Frostfin's Thawed Chowder. Learn it once and it is yours; a spare turns into cooking XP."
+  },
+  {
+   "slot": "materials",
+   "id": "page_ember_feast",
+   "name": "Ember Feast Recipe",
+   "type": null,
+   "look": "The recipe for Ember Feast. Learn it once and it is yours; a spare turns into cooking XP."
   }
  ],
  "colors": {
@@ -845,6 +1117,7 @@
   "chime_gallery": "#c0566f",
   "great_organ_spire": "#8c5bb5",
   "sunken_bell_vault": "#2f6f8f",
-  "snowlight_playhouse": "#8c5bb5"
+  "snowlight_playhouse": "#8c5bb5",
+  "hearthfire_kitchens": "#e8742a"
  }
 }

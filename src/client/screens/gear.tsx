@@ -1,4 +1,4 @@
-import { allureRate, count, huntOdds, priceOf, sellValue, type AnyItem, type Setup } from '../../engine/index.js';
+import { allureRate, baitWorksHere, count, huntOdds, priceOf, sellValue, type AnyItem, type Setup } from '../../engine/index.js';
 import { useGame } from '../game.js';
 import { Art, itemSlot } from '../lib/art.js';
 import { num, pct, TYPE_NAME } from '../lib/format.js';
@@ -120,7 +120,7 @@ export function ArsenalScreen({ slot, previewId }: { slot: Slot; previewId?: str
   const here = data.locations.get(player.location);
   const current = player.setup[slot];
   // Bait only matters if it works in this area; the equipped or previewed one always stays listed.
-  const shown = (i: AnyItem) => slot !== 'bait' || prefs.showAllBaits || !here?.baits || here.baits.includes(i.id) || i.id === current || i.id === previewId;
+  const shown = (i: AnyItem) => slot !== 'bait' || prefs.showAllBaits || !here?.baits || baitWorksHere(here, i.id) || i.id === current || i.id === previewId;
   const list = [...data.items.values()].filter((i) => i.kind === slot && shown(i));
   const owned = list.filter((i) => count(player, i.id) > 0);
   const forSale = list.filter((i) => count(player, i.id) === 0 && priceOf(i) !== null);

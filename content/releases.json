@@ -1,5 +1,22 @@
 [
   {
+    "version": "1.3.0",
+    "date": "2026-12-08",
+    "title": "Hearthfire Kitchens",
+    "summary": "A new optional cooking area with dishes, cook-offs and all-new art.",
+    "sections": [
+      {
+        "heading": "Hearthfire Kitchens",
+        "items": [
+          "A new optional rank 4 area: cook dishes over your hunts, serve tickets and banquets, and win cook-offs against five chefs and the Head Chef.",
+          "New Hearthfire type with the Cast-Iron Ember Pan and the Hearthfire Range; dishes can be used as bait.",
+          "Easier first chefs, Perfect-only banquets from cooking level 4, and no more stuck banquets.",
+          "All-new art for the traps, 11 elves and chefs, the badge and 15 dishes."
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.2.2",
     "date": "2026-12-04",
     "title": "Fewer lures pillaged",

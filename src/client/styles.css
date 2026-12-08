@@ -551,6 +551,7 @@ body.pillaged .hunt-btn { animation: pillage-shake 0.45s ease-in-out; }
 .objective-panel h3 { justify-content: flex-start; align-items: center; }
 .objective-panel h3 small { margin-left: auto; }
 .objective-panel .panel-icon { width: 26px; height: 26px; margin-right: 6px; flex: none; }
+.dish-thumb { width: 32px; height: 32px; margin-right: 6px; vertical-align: middle; object-fit: contain; }
 .readiness .sleigh { position: absolute; top: 2px; transform: translateX(-60%); transition: left 0.3s; line-height: 0; }
 .profile-link { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; border: 0; background: none; padding: 0; text-align: left; color: inherit; }
 
@@ -883,3 +884,29 @@ body.pillaged .hunt-btn { animation: pillage-shake 0.45s ease-in-out; }
 .choose-warn { margin: 6px 0; color: #c0261b; font-weight: 700; font-size: 14px; }
 .rest-warn { color: #c0261b; font-weight: 700; }
 .phase-info { margin-bottom: 10px; }
+
+/* ----- Hearthfire Kitchen ----- */
+.loc-hearthfire_kitchens { --accent: #b8501a; --panel-bg: #fff3e4; }
+.pots, .rail { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.pot { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; align-items: center; background: #fff; border: 2px solid #e6cfae; border-radius: 12px; padding: 8px 10px; }
+.pot.empty { grid-template-columns: 1fr auto; color: var(--muted); }
+.pot.perfect { border-color: var(--gold); background: #fff8dc; }
+.pot.under { border-color: #e6b34a; }
+.pot.over { border-color: #d46a2a; }
+.pot.burnt { border-color: #444; background: #e9e1da; }
+.pot .heat { grid-column: 1 / -1; position: relative; height: 12px; border-radius: 999px; background: #eadbc6; overflow: hidden; }
+.heat-fill { height: 100%; background: linear-gradient(90deg, #f0a040, #e8742a); transition: width 0.3s; }
+.heat-perfect { position: absolute; top: 0; bottom: 0; border: 2px solid var(--gold); border-radius: 999px; box-sizing: border-box; background: rgba(233, 196, 106, 0.35); }
+.plate-menu { grid-column: 1 / -1; }
+.plate-options { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.rail li { background: #fff; border: 2px dashed #e6cfae; border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
+.rail li.banquet { border-style: solid; border-color: var(--accent); background: #fff7ea; }
+.rail li.locked { opacity: 0.7; }
+.ticket-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.cookoff { display: flex; flex-direction: column; gap: 3px; background: #fff; border: 2px solid var(--accent); border-radius: 12px; padding: 8px 10px; }
+.kitchen-buttons { display: flex; gap: 8px; }
+.kitchen-buttons .outline-btn { flex: 1; }
+.recipe-list { list-style: none; margin: 0; padding: 0 12px 12px; display: flex; flex-direction: column; gap: 10px; }
+.recipe-list li { display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid #eadbc6; padding-bottom: 10px; }
+.recipe-list li.locked { opacity: 0.6; }
+.red-text { color: var(--red); }

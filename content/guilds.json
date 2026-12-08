@@ -228,6 +228,12 @@
    "name": "Tide Basin",
    "sig": "Undertow",
    "sigText": "Half the gold lost to pillage is washed back."
+  },
+  {
+   "type": "hearthfire",
+   "name": "Hearthfire Hearth",
+   "sig": "Banked Coals",
+   "sigText": "After an escape, the next hunt has +25% power."
   }
  ],
  "mastery": [
@@ -514,6 +520,33 @@
    "parts": {
     "steam_pearl": 3,
     "maelstrom_core": 1
+   }
+  },
+  {
+   "of": "cast_iron_ember_pan",
+   "id": "forge_black_skillet",
+   "name": "Forge-Black Skillet",
+   "type": "hearthfire",
+   "level": 10,
+   "power": 1755,
+   "gold": 50000,
+   "parts": {
+    "hearth_brick": 6,
+    "golden_saffron": 3
+   }
+  },
+  {
+   "of": "hearthfire_range",
+   "id": "grand_banquet_range",
+   "name": "Grand Banquet Range",
+   "type": "hearthfire",
+   "level": 10,
+   "power": 4590,
+   "gold": 90000,
+   "parts": {
+    "hearth_brick": 10,
+    "starfruit_glaze": 4,
+    "golden_saffron": 3
    }
   }
  ],
@@ -1965,6 +1998,187 @@
     "n": 40,
     "boon": true
    }
+  },
+  {
+   "id": "tk_k1",
+   "guild": "tinkers",
+   "location": "hearthfire_kitchens",
+   "name": "Hearthfire practice",
+   "xp": 6,
+   "rule": {
+    "type": "catch",
+    "n": 30,
+    "trapType": "hearthfire"
+   },
+   "bench": "hearthfire"
+  },
+  {
+   "id": "tk_k2",
+   "guild": "tinkers",
+   "location": "hearthfire_kitchens",
+   "name": "Hearthfire rares",
+   "xp": 8,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "tier": "rare",
+    "trapType": "hearthfire"
+   },
+   "bench": "hearthfire"
+  },
+  {
+   "id": "tk_k3",
+   "guild": "tinkers",
+   "location": "hearthfire_kitchens",
+   "name": "A chef on the hearth",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 2,
+    "tier": "miniboss",
+    "trapType": "hearthfire"
+   },
+   "bench": "hearthfire"
+  },
+  {
+   "id": "pv_k1",
+   "guild": "provisioners",
+   "location": "hearthfire_kitchens",
+   "name": "Feed the cooks",
+   "xp": 8,
+   "rule": {
+    "type": "gold",
+    "n": 40000
+   }
+  },
+  {
+   "id": "pv_k2",
+   "guild": "provisioners",
+   "location": "hearthfire_kitchens",
+   "name": "Push through the smoke",
+   "xp": 10,
+   "rule": {
+    "type": "catch",
+    "n": 30,
+    "push": true
+   }
+  },
+  {
+   "id": "pv_k3",
+   "guild": "provisioners",
+   "location": "hearthfire_kitchens",
+   "name": "The Saucier, twice",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 2,
+    "imp": "ladleby_brothwell"
+   }
+  },
+  {
+   "id": "lw_k1",
+   "guild": "lantern",
+   "location": "hearthfire_kitchens",
+   "name": "The Truffle Sniffer",
+   "xp": 10,
+   "rule": {
+    "type": "catch",
+    "n": 3,
+    "imp": "truffle_sniffer"
+   }
+  },
+  {
+   "id": "lw_k2",
+   "guild": "lantern",
+   "location": "hearthfire_kitchens",
+   "name": "Rare finds in the kitchen",
+   "xp": 10,
+   "rule": {
+    "type": "catch",
+    "n": 6,
+    "tier": "rare"
+   }
+  },
+  {
+   "id": "lw_k3",
+   "guild": "lantern",
+   "location": "hearthfire_kitchens",
+   "name": "The Pastry Hand on the list",
+   "xp": 11,
+   "rule": {
+    "type": "catch",
+    "n": 1,
+    "imp": "tilda_sugarsnap"
+   }
+  },
+  {
+   "id": "cs_k1",
+   "guild": "curio",
+   "location": "hearthfire_kitchens",
+   "name": "Hearth Bricks",
+   "xp": 8,
+   "rule": {
+    "type": "loot",
+    "item": "hearth_brick",
+    "n": 3
+   }
+  },
+  {
+   "id": "cs_k2",
+   "guild": "curio",
+   "location": "hearthfire_kitchens",
+   "name": "Golden Saffron",
+   "xp": 10,
+   "rule": {
+    "type": "loot",
+    "item": "golden_saffron",
+    "n": 2
+   }
+  },
+  {
+   "id": "cs_k3",
+   "guild": "curio",
+   "location": "hearthfire_kitchens",
+   "name": "Starfruit Glaze",
+   "xp": 11,
+   "rule": {
+    "type": "loot",
+    "item": "starfruit_glaze",
+    "n": 2
+   }
+  },
+  {
+   "id": "mm_k1",
+   "guild": "merrymakers",
+   "location": "hearthfire_kitchens",
+   "name": "Raise Santa's trust",
+   "xp": 11,
+   "rule": {
+    "type": "trust_up"
+   }
+  },
+  {
+   "id": "mm_k2",
+   "guild": "merrymakers",
+   "location": "hearthfire_kitchens",
+   "name": "Two boons at once",
+   "xp": 11,
+   "rule": {
+    "type": "boons",
+    "n": 2
+   }
+  },
+  {
+   "id": "mm_k3",
+   "guild": "merrymakers",
+   "location": "hearthfire_kitchens",
+   "name": "Cheerful catches",
+   "xp": 10,
+   "rule": {
+    "type": "catch",
+    "n": 30,
+    "boon": true
+   }
   }
  ],
  "trials": [
@@ -2270,6 +2484,20 @@
     "trapType": "carol",
     "n": 5
    }
+  },
+  {
+   "id": "tr_tk7",
+   "guild": "tinkers",
+   "bench": "hearthfire",
+   "name": "Head Chef Sootsimmer",
+   "title": "Master of the Hearth",
+   "xp": 420,
+   "rule": {
+    "type": "catch_with",
+    "imp": "head_chef_sootsimmer",
+    "trapType": "hearthfire",
+    "n": 1
+   }
   }
  ],
  "shards": {
@@ -2282,6 +2510,7 @@
   "thermal_vents": "copper_scale",
   "chime_gallery": "silver_resin",
   "snowlight_playhouse": "stage_tinsel",
-  "sunken_bell_vault": "abyssal_pearl_dust"
+  "sunken_bell_vault": "abyssal_pearl_dust",
+  "hearthfire_kitchens": "hearth_brick"
  }
 }

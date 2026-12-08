@@ -2,6 +2,7 @@ import { powerTypes, type Content, type Imp, type Location, type PowerType } fro
 import { addItem, bump, type ActionResult, type PlayerState } from './player.js';
 import { gameData, itemOfKind } from './data.js';
 import type { Rng } from './rng.js';
+import { freshKitchenState, isKitchen, kitchenAction, kitchenAfterHunt, kitchenWeights, isKitchenAction, type KitchenState } from './kitchen.js';
 import { freshPhaseState, isPhaseAction, isPhaseObjective, phaseAction, phaseAfterHunt, phaseStake, phaseFx, phaseWeights, type PhaseAction, type PhaseState } from './phases.js';
 
 /** Saved progress on a location's own loop. The bait ladder needs none: it lives in the inventory. */
@@ -28,6 +29,7 @@ export type ObjectiveState =
     launches: number;
     forced?: string;
   }
+  | KitchenState
   | PhaseState;
 
 /** What a hunt did to the location's loop, for the hunt log. */
@@ -61,7 +63,7 @@ export interface SleighEnd {
 export type CoreType = 'clockwork' | 'starlight' | 'frost';
 export const coreTypes: CoreType[] = ['clockwork', 'starlight', 'frost'];
 
-const TYPE_NAME: Record<PowerType, string> = { clockwork: 'Clockwork', starlight: 'Starlight', frost: 'Frost', carol: 'Carol', tide: 'Tide' };
+const TYPE_NAME: Record<PowerType, string> = { clockwork: 'Clockwork', starlight: 'Starlight', frost: 'Frost', carol: 'Carol', tide: 'Tide', hearthfire: 'Hearthfire' };
 
 /** The saved state for a location's loop, created on first use. Bait ladders have none. */
 export function objectiveState(p: PlayerState, location: Location, rng?: Rng): ObjectiveState | undefined {
@@ -76,7 +78,9 @@ export function objectiveState(p: PlayerState, location: Location, rng?: Rng): O
     all[location.id] = s;
   }
   if (!s || s.type !== o.type) {
-    if (isPhaseObjective(o)) {
+    if (isKitchen(o)) {
+      s = freshKitchenState(o);
+    } else if (isPhaseObjective(o)) {
       s = freshPhaseState(o);
     } else if (o.type === 'order_board') {
       s = { type: 'order_board', progress: { clockwork: 0, starlight: 0, frost: 0 }, finished: [], rushLeft: 0, ordersDone: 0, rushReady: false };
@@ -94,6 +98,7 @@ export function objectiveWeights(p: PlayerState, location: Location, weights: nu
   const s = p.objectives?.[location.id];
   if (!o || o.type === 'bait_ladder' || !s) return weights;
   if (isPhaseObjective(o)) weights = phaseWeights(p, location, weights);
+  if (isKitchen(o) && s.type === 'kitchen') return kitchenWeights(location, s, weights);
   if (s.forced) {
     const i = location.imps.findIndex((imp) => imp.id === s.forced);
     if (i >= 0) return weights.map((_, j) => (j === i ? 1 : 0));
@@ -120,6 +125,11 @@ export function afterHunt(
     addItem(p, item, amount);
     (out.items ??= []).push({ item, amount });
   };
+  if (isKitchen(o) && s.type === 'kitchen') {
+    if (!imp) return undefined;
+    kitchenAfterHunt(content, p, location, o, s, imp, caught, out, rng);
+    return out.notes.length || out.gold || out.items ? out : undefined;
+  }
   if (isPhaseObjective(o)) {
     if (!imp) return undefined;
     const fx = phaseFx(p, location, trapType);
@@ -208,10 +218,10 @@ export function afterHunt(
   return undefined;
 }
 
-export type ObjectiveAction = 'start_run' | 'abandon_run' | 'rush_order' | PhaseAction;
+export type ObjectiveAction = 'start_run' | 'abandon_run' | 'rush_order' | PhaseAction | (string & {});
 export const objectiveActions: string[] = ['start_run', 'abandon_run', 'rush_order'];
 /** True for any action the objective endpoint accepts (dive and setlist actions carry an argument). */
-export const isObjectiveAction = (action: string): boolean => objectiveActions.includes(action) || isPhaseAction(action);
+export const isObjectiveAction = (action: string): boolean => objectiveActions.includes(action) || isPhaseAction(action) || isKitchenAction(action);
 
 /** Player actions on a location's loop: start a sleigh run, or take a Rush order. */
 export function objectiveAction(content: Content, player: PlayerState, action: ObjectiveAction, rng: Rng): ActionResult {
@@ -220,6 +230,7 @@ export function objectiveAction(content: Content, player: PlayerState, action: O
   if (!location || !o) return { ok: false, error: 'There is nothing to start here.' };
   const p = structuredClone(player);
   const s = objectiveState(p, location, rng);
+  if (isKitchen(o) && s?.type === 'kitchen') return kitchenAction(content, p, location, o, s, action, rng);
   if (isPhaseObjective(o) && s && isPhaseState(s)) return phaseAction(content, p, o, s, action as PhaseAction, rng);
   if (action === 'start_run' && o.type === 'sleigh_run' && s?.type === 'sleigh_run') {
     if (s.active) return { ok: false, error: 'A sleigh run is already going.' };
@@ -253,6 +264,7 @@ export function resetObjective(p: PlayerState, location: Location): boolean {
     s.run = null;
     return had;
   }
+  if (isKitchen(o)) return false;
   if (isPhaseObjective(o)) { all[location.id] = freshPhaseState(o); return true; }
   all[location.id] = s.type === 'order_board'
     ? { type: 'order_board', progress: { clockwork: 0, starlight: 0, frost: 0 }, finished: [], rushLeft: 0, ordersDone: 0, rushReady: false }

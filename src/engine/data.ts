@@ -1,3 +1,4 @@
+import { dishBaits } from './kitchen.js';
 import type { Bait, Base, Charm, Content, Imp, Location, Material, Recipe, Trap } from '../content/schema.js';
 
 export type ItemKind = 'trap' | 'base' | 'bait' | 'charm' | 'material';
@@ -31,6 +32,8 @@ export function gameData(content: Content): GameData {
   }
   for (const b of content.items.bases) items.set(b.id, { ...b, kind: 'base' });
   for (const b of content.items.baits) items.set(b.id, { ...b, kind: 'bait' });
+  // Cooked dishes are push baits too: one item per dish (and one for an off portion), never sold.
+  for (const d of dishBaits(content)) items.set(d.id, d);
   for (const c of content.items.charms) items.set(c.id, { ...c, kind: 'charm' });
   for (const m of content.items.materials) items.set(m.id, { ...m, kind: 'material' });
   const locations = new Map(content.locations.map((l) => [l.id, l]));

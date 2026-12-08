@@ -241,5 +241,571 @@
       {"id": "admiral_undertow", "name": "Admiral Undertow", "tier": "miniboss", "power": 102000, "gold": 27300, "points": 12180, "weight": 0, "effectiveness": {"starlight": 1.5, "tide": 1.5, "frost": 0.5}, "loot": [{"item": "sunken_compass", "chance": 1}], "baitWeights": {"brass_ships_whistle": 1}},
       {"id": "admiral_brimwake", "name": "Commodore Gleamtusk", "tier": "boss", "power": 176000, "gold": 52000, "points": 31080, "weight": 0, "effectiveness": {"starlight": 1.5, "tide": 1.5, "carol": 1.5, "frost": 0.5, "clockwork": 0.5}, "loot": [{"item": "maelstrom_core", "chance": 1}, {"item": "brimstone_coal", "chance": 1}], "phases": ["lair"], "baitWeights": {"admirals_signal_flare": 1}}
     ]
+  },
+  {
+    "id": "hearthfire_kitchens",
+    "role": "farm",
+    "baits": [
+      "burnt_crust"
+    ],
+    "homeTypes": [
+      "hearthfire"
+    ],
+    "name": "Hearthfire Kitchens",
+    "description": "Santa's great kitchen under the Reindeer Stables, cold since Scrinch's soot snuffed the hearth. A side trip: nothing here is needed to move on, but it is where Hearthfire traps are made and where the cooks will cook-off for their stoves.",
+    "rank": 4,
+    "unlockCost": 4000,
+    "side": true,
+    "after": "reindeer_stables",
+    "objective": {
+      "type": "kitchen",
+      "slots": 4,
+      "ingredients": [
+        "flour",
+        "butter",
+        "parsnips",
+        "chestnuts",
+        "winter_spice",
+        "honeycomb",
+        "plums",
+        "snowberries",
+        "cocoa_nibs",
+        "golden_saffron",
+        "starfruit_glaze"
+      ],
+      "start": [
+        "toasted_chestnut_soup",
+        "figgy_snow_pudding"
+      ],
+      "dishes": [
+        {
+          "id": "toasted_chestnut_soup",
+          "name": "Toasted Chestnut Soup",
+          "course": "starter",
+          "stars": 1,
+          "ticks": 8,
+          "portions": 6,
+          "tags": [
+            "hearty",
+            "savoury"
+          ],
+          "ingredients": {
+            "chestnuts": 3,
+            "butter": 1
+          }
+        },
+        {
+          "id": "figgy_snow_pudding",
+          "name": "Figgy Snow Pudding",
+          "course": "pudding",
+          "stars": 1,
+          "ticks": 8,
+          "portions": 6,
+          "tags": [
+            "sweet"
+          ],
+          "ingredients": {
+            "flour": 2,
+            "honeycomb": 2
+          }
+        },
+        {
+          "id": "buttered_parsnip_mash",
+          "name": "Buttered Parsnip Mash",
+          "course": "main",
+          "stars": 1,
+          "ticks": 8,
+          "portions": 6,
+          "tags": [
+            "hearty",
+            "savoury"
+          ],
+          "ingredients": {
+            "parsnips": 3,
+            "butter": 1
+          }
+        },
+        {
+          "id": "pickled_snowberry_salad",
+          "name": "Pickled Snowberry Salad",
+          "course": "starter",
+          "stars": 2,
+          "ticks": 10,
+          "portions": 5,
+          "tags": [
+            "tangy"
+          ],
+          "ingredients": {
+            "snowberries": 3,
+            "winter_spice": 1
+          }
+        },
+        {
+          "id": "honey_glazed_yule_roast",
+          "name": "Honey-Glazed Yule Roast",
+          "course": "main",
+          "stars": 2,
+          "ticks": 10,
+          "portions": 5,
+          "tags": [
+            "sweet",
+            "savoury"
+          ],
+          "ingredients": {
+            "parsnips": 2,
+            "honeycomb": 2,
+            "butter": 1
+          }
+        },
+        {
+          "id": "candied_peel_crumble",
+          "name": "Candied Peel Crumble",
+          "course": "pudding",
+          "stars": 2,
+          "ticks": 10,
+          "portions": 5,
+          "tags": [
+            "sweet",
+            "tangy"
+          ],
+          "ingredients": {
+            "flour": 2,
+            "candied_peel": 1,
+            "honeycomb": 1
+          }
+        },
+        {
+          "id": "spiced_parsnip_fritters",
+          "name": "Spiced Parsnip Fritters",
+          "course": "starter",
+          "stars": 3,
+          "ticks": 15,
+          "portions": 5,
+          "tags": [
+            "spicy",
+            "savoury"
+          ],
+          "ingredients": {
+            "parsnips": 3,
+            "winter_spice": 2,
+            "flour": 1
+          }
+        },
+        {
+          "id": "peppered_root_pie",
+          "name": "Peppered Root Pie",
+          "course": "main",
+          "stars": 3,
+          "ticks": 15,
+          "portions": 5,
+          "tags": [
+            "spicy",
+            "hearty"
+          ],
+          "ingredients": {
+            "flour": 2,
+            "parsnips": 3,
+            "winter_spice": 2
+          }
+        },
+        {
+          "id": "gingered_plum_tart",
+          "name": "Gingered Plum Tart",
+          "course": "pudding",
+          "stars": 3,
+          "ticks": 15,
+          "portions": 5,
+          "tags": [
+            "sweet",
+            "spicy"
+          ],
+          "ingredients": {
+            "plums": 3,
+            "winter_spice": 1,
+            "flour": 2
+          }
+        },
+        {
+          "id": "saffron_chestnut_broth",
+          "name": "Saffron Chestnut Broth",
+          "course": "starter",
+          "stars": 4,
+          "ticks": 20,
+          "portions": 4,
+          "tags": [
+            "savoury",
+            "tangy"
+          ],
+          "ingredients": {
+            "chestnuts": 4,
+            "golden_saffron": 1
+          }
+        },
+        {
+          "id": "glazed_hearth_goose",
+          "name": "Glazed Hearth Goose",
+          "course": "main",
+          "stars": 4,
+          "ticks": 20,
+          "portions": 4,
+          "tags": [
+            "sweet",
+            "hearty"
+          ],
+          "ingredients": {
+            "honeycomb": 3,
+            "butter": 2,
+            "starfruit_glaze": 1
+          }
+        },
+        {
+          "id": "midnight_cocoa_souffle",
+          "name": "Midnight Cocoa Souffle",
+          "course": "pudding",
+          "stars": 4,
+          "ticks": 20,
+          "portions": 4,
+          "tags": [
+            "sweet",
+            "tangy"
+          ],
+          "ingredients": {
+            "cocoa_nibs": 4,
+            "butter": 2,
+            "sugar_glass": 1
+          }
+        },
+        {
+          "id": "five_spice_snowfire_stew",
+          "name": "Five-Spice Snowfire Stew",
+          "course": "main",
+          "stars": 5,
+          "ticks": 28,
+          "portions": 4,
+          "tags": [
+            "spicy",
+            "hearty"
+          ],
+          "ingredients": {
+            "winter_spice": 6,
+            "parsnips": 3,
+            "golden_saffron": 1
+          }
+        },
+        {
+          "id": "frostfins_thawed_chowder",
+          "name": "Frostfin's Thawed Chowder",
+          "course": "starter",
+          "stars": 5,
+          "ticks": 28,
+          "portions": 4,
+          "tags": [
+            "savoury",
+            "hearty"
+          ],
+          "ingredients": {
+            "chestnuts": 4,
+            "butter": 2,
+            "starfruit_glaze": 1,
+            "golden_saffron": 1
+          }
+        },
+        {
+          "id": "ember_feast",
+          "name": "Ember Feast",
+          "course": "any",
+          "stars": 5,
+          "ticks": 28,
+          "portions": 3,
+          "tags": [
+            "sweet",
+            "spicy",
+            "hearty",
+            "tangy",
+            "savoury"
+          ],
+          "ingredients": {
+            "flour": 1,
+            "butter": 1,
+            "parsnips": 1,
+            "chestnuts": 1,
+            "winter_spice": 1,
+            "honeycomb": 1,
+            "golden_saffron": 1,
+            "starfruit_glaze": 1
+          }
+        }
+      ],
+      "bait": [
+        {
+          "allure": 1.0,
+          "power": 0.97
+        },
+        {
+          "allure": 1.05,
+          "power": 0.94
+        },
+        {
+          "allure": 1.15,
+          "power": 0.91
+        },
+        {
+          "allure": 1.3,
+          "power": 0.88
+        },
+        {
+          "allure": 1.45,
+          "power": 0.85
+        }
+      ],
+      "offShare": 0.6,
+      "catchTicks": 3,
+      "missTicks": 1,
+      "earlyShare": 0.75,
+      "window": 4,
+      "overWindows": 2,
+      "smokeHunts": 5,
+      "smokeTicks": 1,
+      "flareFrom": 3,
+      "flareTicks": 3,
+      "levels": [
+        40,
+        100,
+        180,
+        300,
+        450,
+        650,
+        900,
+        1200,
+        1600
+      ],
+      "banquetFrom": 4,
+      "ramp": [
+        {
+          "rush": 1.0,
+          "flare": 0.25,
+          "banquet": 0,
+          "gap": 2,
+          "rule": "perfect",
+          "perfectWish": 0,
+          "minStars": 1
+        },
+        {
+          "rush": 1.0,
+          "flare": 0.25,
+          "banquet": 0,
+          "gap": 2,
+          "rule": "perfect",
+          "perfectWish": 0,
+          "minStars": 1
+        },
+        {
+          "rush": 1.0,
+          "flare": 0.25,
+          "banquet": 0,
+          "gap": 2,
+          "rule": "perfect",
+          "perfectWish": 0,
+          "minStars": 1
+        },
+        {
+          "rush": 1.1,
+          "flare": 0.25,
+          "banquet": 2,
+          "gap": 2,
+          "rule": "perfect",
+          "perfectWish": 0,
+          "minStars": 1
+        },
+        {
+          "rush": 1.1,
+          "flare": 0.25,
+          "banquet": 2,
+          "gap": 2,
+          "rule": "perfect",
+          "perfectWish": 0,
+          "minStars": 1
+        },
+        {
+          "rush": 1.2,
+          "flare": 0.3,
+          "banquet": 3,
+          "gap": 2,
+          "rule": "perfect",
+          "perfectWish": 0.33,
+          "minStars": 1
+        },
+        {
+          "rush": 1.2,
+          "flare": 0.3,
+          "banquet": 3,
+          "gap": 2,
+          "rule": "perfect",
+          "perfectWish": 0.33,
+          "minStars": 2
+        },
+        {
+          "rush": 1.3,
+          "flare": 0.35,
+          "banquet": 4,
+          "gap": 1,
+          "rule": "perfect",
+          "perfectWish": 0.33,
+          "minStars": 3
+        },
+        {
+          "rush": 1.3,
+          "flare": 0.35,
+          "banquet": 4,
+          "gap": 1,
+          "rule": "perfect",
+          "perfectWish": 0.33,
+          "minStars": 3
+        },
+        {
+          "rush": 1.3,
+          "flare": 0.4,
+          "banquet": 4,
+          "gap": 1,
+          "rule": "perfect",
+          "perfectWish": 0.33,
+          "minStars": 3
+        }
+      ],
+      "tiers": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5
+      ],
+      "tickets": {
+        "rail": 1,
+        "goldPerStar": 150,
+        "xpPerStar": 10,
+        "trust": 2,
+        "spoonEvery": 4,
+        "spoonCap": 3,
+        "extra": 0.25,
+        "pages": [
+          "page_pickled_snowberry_salad",
+          "page_honey_glazed_yule_roast",
+          "page_candied_peel_crumble",
+          "page_spiced_parsnip_fritters",
+          "page_peppered_root_pie",
+          "page_gingered_plum_tart"
+        ],
+        "banquetLock": 10
+      },
+      "charcoal": "charcoal_lump",
+      "cookoff": {
+        "courseWait": 20, "gap": 2,
+        "lossWait": 15,
+        "huntsAfterWin": 2,
+        "perStar": 20,
+        "perfect": 15,
+        "tag": 10,
+        "perLevel": 2,
+        "roll": 10,
+        "strong": 10,
+        "bossSpoons": 2,
+        "dupPenalty": 15
+      },
+      "chefs": [
+        {
+          "imp": "ladleby_brothwell",
+          "level": 2,
+          "dishes": 1,
+          "band": [
+            40,
+            55
+          ],
+          "strong": "starter",
+          "cut": 0.08
+        },
+        {
+          "imp": "tilda_sugarsnap",
+          "level": 3,
+          "dishes": 1,
+          "band": [
+            50,
+            65
+          ],
+          "strong": "pudding",
+          "cut": 0.12,
+          "slot": 2
+        },
+        {
+          "imp": "grubb_spitturn",
+          "level": 4,
+          "dishes": 2,
+          "band": [
+            60,
+            75
+          ],
+          "strong": "main",
+          "cut": 0.16
+        },
+        {
+          "imp": "pepperina_snuffwick",
+          "level": 5,
+          "dishes": 2,
+          "band": [
+            66,
+            81
+          ],
+          "strong": "spicy",
+          "cut": 0.2,
+          "slot": 3
+        },
+        {
+          "imp": "old_frostfin",
+          "level": 6,
+          "dishes": 3,
+          "band": [
+            72,
+            87
+          ],
+          "strong": "starter",
+          "cut": 0.24,
+          "slot": 4
+        },
+        {
+          "imp": "head_chef_sootsimmer",
+          "level": 7,
+          "dishes": 4,
+          "band": [
+            82,
+            97
+          ],
+          "strong": "all"
+        }
+      ],
+      "judges": [
+        "Mrs. Claus",
+        "Santa",
+        "Taster Tibbs"
+      ],
+      "miniboss": "old_frostfin",
+      "boss": "head_chef_sootsimmer"
+    },
+    "imps": [
+      {"id": "dough_pincher", "name": "Dough Pincher", "tier": "common", "power": 2500, "gold": 1150, "points": 380, "weight": 36, "effectiveness": {"hearthfire": 1.5, "clockwork": 1.5, "frost": 0.5}, "loot": [{"item": "flour", "chance": 0.6, "amount": 2}, {"item": "butter", "chance": 0.6, "amount": 2}, {"item": "hearth_brick", "chance": 0.05}]},
+      {"id": "gravy_slurper", "name": "Gravy Slurper", "tier": "common", "power": 3200, "gold": 1450, "points": 440, "weight": 30, "effectiveness": {"hearthfire": 1.5, "starlight": 1.5, "frost": 0.5}, "loot": [{"item": "parsnips", "chance": 0.6, "amount": 2}, {"item": "chestnuts", "chance": 0.6, "amount": 2}, {"item": "hearth_brick", "chance": 0.05}]},
+      {"id": "spice_snatcher", "name": "Spice Snatcher", "tier": "common", "power": 4000, "gold": 1700, "points": 480, "weight": 25, "effectiveness": {"hearthfire": 1.5, "frost": 1.5}, "loot": [{"item": "winter_spice", "chance": 0.6, "amount": 2}, {"item": "honeycomb", "chance": 0.6, "amount": 2}, {"item": "hearth_brick", "chance": 0.05}]},
+      {"id": "pot_scraper", "name": "Pot Scraper", "tier": "uncommon", "power": 3500, "gold": 2200, "points": 520, "weight": 8, "effectiveness": {"hearthfire": 1.5, "frost": 0.5}, "loot": [{"item": "plums", "chance": 0.5}, {"item": "snowberries", "chance": 0.5}, {"item": "cocoa_nibs", "chance": 0.4}, {"item": "page_buttered_parsnip_mash", "chance": 0.05}, {"item": "page_pickled_snowberry_salad", "chance": 0.05}, {"item": "page_honey_glazed_yule_roast", "chance": 0.05}, {"item": "page_candied_peel_crumble", "chance": 0.05}]},
+      {"id": "truffle_sniffer", "name": "Truffle Sniffer", "tier": "rare", "power": 3000, "gold": 4500, "points": 700, "weight": 4, "effectiveness": {"hearthfire": 1.5, "frost": 0.5}, "loot": [{"item": "golden_saffron", "chance": 0.6}, {"item": "starfruit_glaze", "chance": 0.6}, {"item": "page_spiced_parsnip_fritters", "chance": 0.2}, {"item": "page_peppered_root_pie", "chance": 0.2}, {"item": "page_gingered_plum_tart", "chance": 0.2}], "jackpot": true},
+      {"id": "ladleby_brothwell", "name": "Ladleby Brothwell, the Saucier", "tier": "miniboss", "power": 5000, "gold": 3000, "points": 1400, "weight": 0, "effectiveness": {"hearthfire": 1.5, "frost": 0.5}, "loot": [{"item": "page_saffron_chestnut_broth", "chance": 1}, {"item": "golden_saffron", "chance": 1}]},
+      {"id": "tilda_sugarsnap", "name": "Tilda Sugarsnap, the Pastry Hand", "tier": "miniboss", "power": 6500, "gold": 3600, "points": 1700, "weight": 0, "effectiveness": {"hearthfire": 1.5, "frost": 0.5}, "loot": [{"item": "page_midnight_cocoa_souffle", "chance": 1}, {"item": "cocoa_nibs", "chance": 1, "amount": 3}, {"item": "butter", "chance": 1, "amount": 3}]},
+      {"id": "grubb_spitturn", "name": "Grubb Spitturn, the Roastmaster", "tier": "miniboss", "power": 8000, "gold": 4200, "points": 2000, "weight": 0, "effectiveness": {"hearthfire": 1.5, "frost": 0.5}, "loot": [{"item": "page_glazed_hearth_goose", "chance": 1}, {"item": "hearth_brick", "chance": 1, "amount": 5}]},
+      {"id": "pepperina_snuffwick", "name": "Pepperina Snuffwick, the Spice Keeper", "tier": "miniboss", "power": 10000, "gold": 4900, "points": 2400, "weight": 0, "effectiveness": {"hearthfire": 1.5, "frost": 0.5}, "loot": [{"item": "page_five_spice_snowfire_stew", "chance": 1}, {"item": "winter_spice", "chance": 1, "amount": 10}]},
+      {"id": "old_frostfin", "name": "Old Frostfin, the Cold-Store Keeper", "tier": "miniboss", "power": 12500, "gold": 5800, "points": 2800, "weight": 0, "effectiveness": {"hearthfire": 3, "frost": 0.5}, "loot": [{"item": "page_frostfins_thawed_chowder", "chance": 1}, {"item": "cold_store_key", "chance": 1}]},
+      {"id": "head_chef_sootsimmer", "name": "Head Chef Sootsimmer", "tier": "boss", "power": 22000, "gold": 9500, "points": 5200, "weight": 0, "effectiveness": {"hearthfire": 1.5, "frost": 0.5}, "loot": [{"item": "golden_ladle", "chance": 1}, {"item": "page_ember_feast", "chance": 1}]}
+    ]
   }
 ]

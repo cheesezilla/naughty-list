@@ -7,6 +7,7 @@ import { num, TYPE_NAME } from '../lib/format.js';
 import { go } from '../lib/route.js';
 import { TypeMedal } from '../lib/medal.js';
 import { Sheet } from '../ui.js';
+import { KitchenPanel } from './kitchen.js';
 import { isAct2, isAct2State, PhaseInfo, PhasePanel } from './actii.js';
 
 /** "How to clear <location>": the steps from story.json and the area's intro. */
@@ -43,6 +44,7 @@ export function ObjectivePanel({ location, onHint }: { location: Location; onHin
       {o.type === 'bait_ladder' && <LadderPanel o={o} location={location} />}
       {o.type === 'order_board' && <OrderPanel o={o} s={s?.type === 'order_board' ? s : undefined} location={location} />}
       {isAct2(o) && <PhasePanel o={o} s={isAct2State(s) ? s : undefined} location={location} />}
+      {o.type === 'kitchen' && <KitchenPanel o={o} s={s?.type === 'kitchen' ? s : undefined} location={location} />}
       {o.type === 'sleigh_run' && <SleighPanel o={o} s={s?.type === 'sleigh_run' ? s : undefined} location={location} />}
       <button class="text-btn panel-help" onClick={onHint}>How does this work?</button>
     </section>

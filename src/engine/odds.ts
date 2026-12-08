@@ -62,7 +62,8 @@ export function catchChance(stats: SetupStats, imp: Imp, cap: number, luckMult =
 
 /** True when the armed bait works in this location (every bait works where the location lists none). */
 export function baitWorksHere(location: Location, baitId: string | null): boolean {
-  return !location.baits || (baitId !== null && location.baits.includes(baitId));
+  // A cooked dish (its portion) is bait in the kitchen, whatever the area lists.
+  return !location.baits || (baitId !== null && (location.baits.includes(baitId) || (baitId.startsWith('dish_') && location.objective?.type === 'kitchen')));
 }
 
 /** Highest Allure rating the hunt bars scale to (a top non-standard bait plus the Jingle Bell Charm). */
