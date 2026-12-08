@@ -898,9 +898,25 @@ body.pillaged .hunt-btn { animation: pillage-shake 0.45s ease-in-out; }
 .heat-fill { height: 100%; background: linear-gradient(90deg, #f0a040, #e8742a); transition: width 0.3s; }
 .heat-perfect { position: absolute; top: 0; bottom: 0; border: 2px solid var(--gold); border-radius: 999px; box-sizing: border-box; background: rgba(233, 196, 106, 0.35); }
 .plate-menu { grid-column: 1 / -1; }
+.k-legend { display: flex; flex-wrap: wrap; gap: 6px; }
+.k-chip { background: #fff; border: 1px solid #e6cfae; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 800; }
+.k-chip.spoon { background: var(--accent); color: #fff; border-color: var(--accent); }
+.k-goal { margin: 0; font-size: 13px; line-height: 1.4; background: #fff; border-left: 4px solid var(--accent); border-radius: 6px; padding: 6px 8px; }
+.k-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 4px; padding: 3px 8px; border-radius: 8px; font-size: 14px; }
+.k-head small { font-size: 11px; color: var(--muted); text-align: right; }
+.k-head.stoves { background: #3a2a22; color: #ffd9a8; } .k-head.stoves small { color: #e9c9a0; }
+.k-head.tickets { background: #fbe9b8; color: #6b4a00; border: 1px dashed #c9a24a; } .k-head.tickets small { color: #7a5a10; }
+.slot-no { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; margin-right: 6px; border-radius: 6px; background: #3a2a22; color: #ffd9a8; font: 800 12px/1 Nunito, system-ui, sans-serif; font-style: normal; vertical-align: middle; }
+.pot { border-left: 6px solid #3a2a22; }
+.pot.empty { border-style: dashed; border-left-style: solid; }
+.rail li { background: #fffbea; border: 2px dashed #c9a24a; border-radius: 4px 12px 12px 4px; border-left: 6px solid #c9a24a; }
+.rail li .t-kind { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #7a5a10; }
+.rail li .t-text { font-weight: 800; }
+.rail li.banquet .t-kind { color: var(--accent); }
+.t-dots { display: flex; gap: 4px; } .t-dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--accent); box-sizing: border-box; } .t-dots i.on { background: var(--accent); }
 .plate-options { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-.rail li { background: #fff; border: 2px dashed #e6cfae; border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
-.rail li.banquet { border-style: solid; border-color: var(--accent); background: #fff7ea; }
+.rail li { padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
+.rail li.banquet { border-style: solid; border-color: var(--accent); border-left-width: 6px; border-radius: 4px 12px 12px 4px; background: #fff1d6; }
 .rail li.locked { opacity: 0.7; }
 .ticket-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .cookoff { display: flex; flex-direction: column; gap: 3px; background: #fff; border: 2px solid var(--accent); border-radius: 12px; padding: 8px 10px; }
