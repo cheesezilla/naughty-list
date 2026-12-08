@@ -27,7 +27,7 @@ function ticketText(o: KitchenObjective, t: Ticket): string {
 /** The Hearthfire Kitchens: cooking slots, the ticket rail, cooking level and cook-offs. */
 export function KitchenPanel({ o, s, location }: { o: KitchenObjective; s?: KitchenState; location: Location }) {
   const { player, act } = useGame();
-  const [sheet, setSheet] = useState<'cook' | 'chefs' | 'recipes' | null>(null);
+  const [sheet, setSheet] = useState<'cook' | 'chefs' | 'recipes' | 'how' | null>(null);
   const [cookSlot, setCookSlot] = useState(0);
   const [plating, setPlating] = useState<number | null>(null);
   const run = (action: string, msg?: string) => act('/api/objective', { action }, msg);
@@ -101,14 +101,24 @@ export function KitchenPanel({ o, s, location }: { o: KitchenObjective; s?: Kitc
       </ol>}
 
       {s.cook && <CookoffStatus o={o} s={s} location={location} />}
-      <p class="panel-line small">Heat: a catch adds {o.catchTicks} ticks, an escape takes {o.missTicks} away. {cut > 0 ? `Head Chef weakened ${cut}%.` : ''}</p>
+      {cut > 0 && <p class="panel-line small">Head Chef weakened {cut}%.</p>}
       <div class="kitchen-buttons">
         <button class="outline-btn dark" onClick={() => setSheet('chefs')}>Chefs{s.cook ? ' (cook-off on)' : ''}</button>
         <button class="outline-btn dark" onClick={() => setSheet('recipes')}>Recipes</button>
+        <button class="outline-btn dark" onClick={() => setSheet('how')}>How does this work?</button>
       </div>
 
       {sheet === 'cook' && <CookSheet o={o} s={s} slot={cookSlot} onClose={() => setSheet(null)} />}
       {sheet === 'chefs' && <ChefSheet o={o} s={s} location={location} onClose={() => setSheet(null)} />}
+      {sheet === 'how' && (
+        <Sheet title="How does this work?" onClose={() => setSheet(null)}>
+          <div class="how-kitchen">
+            <p><b>Cooking slots</b> are your stoves. Put a dish on one and it cooks while you hunt.</p>
+            <p><b>Order tickets</b> are requests on the rail. Cook the dish on a stove, then plate it to serve the ticket for XP and gold.</p>
+            <p><b>Heat:</b> a catch adds {o.catchTicks} ticks, an escape takes {o.missTicks} away. Plate inside the Perfect window: too early is undercooked, too late is overcooked.</p>
+          </div>
+        </Sheet>
+      )}
       {sheet === 'recipes' && <RecipeSheet o={o} s={s} onClose={() => setSheet(null)} />}
     </>
   );
