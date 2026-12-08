@@ -6,6 +6,15 @@ Each version's section is also the text of its GitHub Release, so write it for p
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-08
+
+Kitchens get clearer.
+
+### Hearthfire Kitchens
+- **Redesigned objective box.** Cooking slots (numbered stoves) and order tickets are now separate, so it is clear what is on the stove and what is waiting to be served.
+- **"How does this work?" sheet.** The heat rules, the green window and the smoke rule moved into their own sheet.
+- **Skip a banquet for free.** With no Challenge Spoons, a banquet can be skipped at no cost.
+
 ## [1.3.0] - 2026-12-08
 
 Hearthfire Kitchens opens: an optional cooking area with its own art.

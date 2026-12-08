@@ -7,11 +7,15 @@ A Christmas elf-trapping browser game for eddy and friends. Scrinch, a horned de
 - Every hunt meets an elf (Allure), a Cheer Meter gives pick-1-of-3 boons, and Santa and Mrs. Claus drop in with gifts. Achievements, badges and a hunters' leaderboard keep friends competing.
 - Phone-first web page with original art, accounts with open sign-up, server-side hunts and SQLite saves.
 
-## Current version: 1.3.0
+## Current version: 1.3.1
 
 Release notes for every version are in [CHANGELOG.md](CHANGELOG.md). The version lives in `package.json`.
 
 ### What's new
+
+1.3.1 (2026-12-08), patch:
+
+- Redesigned Kitchens objective box, a "How does this work?" sheet, and a free Skip button for banquets when you have no spoons.
 
 1.3.0 (2026-12-08), Hearthfire Kitchens:
 
