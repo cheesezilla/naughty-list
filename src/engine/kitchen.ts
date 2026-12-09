@@ -69,6 +69,8 @@ export interface KitchenState {
   lastOff?: { hunt: number; chef: string; wins: number; results: CourseResult[]; won: boolean };
   /** Cooking-level-up notes etc. are in the hunt log; this is the last thing that happened in an action. */
   forced?: string;
+  /** What the last kitchen action did, for the hunt log (replaced by the next action). */
+  logNotes?: string[];
 }
 
 export const freshKitchenState = (o: KitchenObjective): KitchenState => ({
@@ -278,6 +280,7 @@ function learnPages(o: KitchenObjective, p: PlayerState, s: KitchenState, out: O
 /** Moves the kitchen on after a hunt: pages are learned, the pots heat or cool, a broken succession is lost, a chef's visit ends. */
 export function kitchenAfterHunt(content: Content, p: PlayerState, location: Location, o: KitchenObjective, s: KitchenState, imp: Imp, caught: boolean, out: ObjectiveResult, rng: Rng): void {
   const hunts = p.stats.hunts;
+  delete s.logNotes;
   while (s.pots.length < slotsOf(o, p)) s.pots.push(null);
   learnPages(o, p, s, out);
 
@@ -313,13 +316,14 @@ const chefName = (o: KitchenObjective, location: Location, imp: string) => locat
 
 /** One hunt of heat: a catch heats every busy pot, an escape cools them (or flares one), and smoke heats the rest. */
 function heat(o: KitchenObjective, s: KitchenState, caught: boolean, rng: Rng, out: ObjectiveResult): void {
+  const want = s.cook ? COURSES[s.cook.course] : undefined;
   const before = s.pots.map((pt) => (pt ? doneness(o, dishOf(o, pt.dish)!, pt.ticks) : null));
   const busy = s.pots.flatMap((pt, i) => (pt ? [i] : []));
   if (caught) for (const i of busy) s.pots[i]!.ticks += o.catchTicks;
   else if (busy.length >= o.flareFrom && rng() < rampAt(o, s.level).flare) {
     const i = busy[Math.floor(rng() * busy.length)]!;
     s.pots[i]!.ticks += o.flareTicks;
-    out.notes.push(`Flare-up! ${dishOf(o, s.pots[i]!.dish)!.name} jumps ${o.flareTicks} ticks`);
+    out.notes.push(`Flare-up! Slot ${i + 1}: ${dishOf(o, s.pots[i]!.dish)!.name} jumps ${o.flareTicks} ticks`);
   } else {
     for (const i of busy) {
       const pt = s.pots[i]!;
@@ -337,11 +341,14 @@ function heat(o: KitchenObjective, s: KitchenState, caught: boolean, rng: Rng, o
     const d = dishOf(o, pt.dish)!;
     const now = doneness(o, d, pt.ticks);
     if (now === before[i]) return;
-    if (now === 'under') out.notes.push(`${d.name} is nearly ready: plate it soon`);
-    else if (now === 'perfect') out.notes.push(`${d.name} is ready: perfect for ${perfectLeft(o, d, pt.ticks)} more ticks`);
-    else if (now === 'over') out.notes.push(`${d.name} is overcooked!`);
+    const at = `Slot ${i + 1}: ${d.name}`;
+    // In a cook-off a ready dish only goes to the judges if it fits the course they want now.
+    const fit = want && d.course !== want && d.course !== 'any' ? ` (the judges want a ${want}, not a ${d.course})` : '';
+    if (now === 'under') out.notes.push(`${at} is nearly ready: plate it soon${fit}`);
+    else if (now === 'perfect') out.notes.push(`${at} is ready: perfect for ${perfectLeft(o, d, pt.ticks)} more ticks${fit}`);
+    else if (now === 'over') out.notes.push(`${at} is overcooked!`);
     else if (now === 'burnt') {
-      out.notes.push(`${d.name} has burnt! Smoke fills the kitchen`);
+      out.notes.push(`${at} has burnt! Smoke fills the kitchen`);
       s.smoke = o.smokeHunts;
     }
   });
@@ -350,6 +357,39 @@ function heat(o: KitchenObjective, s: KitchenState, caught: boolean, rng: Rng, o
 // ---- actions
 
 export type KitchenAction = string;
+const destText = (dest: string, course: number | undefined): string =>
+  dest === 'stock' ? 'kept as bait' : dest === 'banquet' ? 'plated for the banquet' : dest === 'cookoff' ? `plated for the cook-off ${COURSES[course ?? 0] ?? 'course'}` : 'served to a ticket';
+
+/** Player actions in the kitchen. The hunt log gets one line for what happened (dish, slot, doneness, where it went). */
+export function kitchenAction(content: Content, p: PlayerState, location: Location, o: KitchenObjective, s: KitchenState, action: string, rng: Rng): ActionResult {
+  const [verb, a, b] = action.split(':');
+  const slot = Number(a);
+  const pt = verb === 'plate' || verb === 'discard' ? s.pots[slot] : null;
+  const dish = pt ? dishOf(o, pt.dish) : undefined;
+  const dn = pt && dish ? doneness(o, dish, pt.ticks) : undefined;
+  const courseBefore = s.cook?.course;
+  delete s.logNotes;
+  const r = kitchenActionInner(content, p, location, o, s, action, rng);
+  if (!r.ok) { return r; }
+  let line = '';
+  if (verb === 'cook') line = `Slot ${slot + 1}: started ${dishOf(o, b!)?.name ?? b}`;
+  else if (verb === 'discard' && dish) line = `Slot ${slot + 1}: binned ${dish.name} (${dn === 'raw' ? 'still cooking' : dn})`;
+  else if (verb === 'plate' && dish) {
+    line = dn === 'burnt' ? `Slot ${slot + 1}: scraped the burnt ${dish.name} into a Charcoal Lump`
+      : `Slot ${slot + 1}: ${dish.name} (${dn === 'perfect' ? 'Perfect' : dn === 'under' ? 'Undercooked' : 'Overcooked'}) ${destText(b!, courseBefore)}`;
+  } else if (verb === 'abandon') line = 'Abandoned the cook-off (spoon not refunded)';
+  else if (verb === 'challenge') line = `Challenged ${chefName(o, location, a!)} to a cook-off`;
+  else if (verb === 'skip') line = 'Skipped a ticket';
+  else if (verb === 'serve') line = 'Served a portion from stock to a ticket';
+  const s2 = r.player.objectives?.[location.id];
+  if (s2?.type === 'kitchen') {
+    const rest = s2.logNotes ?? [];
+    s2.logNotes = line ? [line, ...rest] : rest.length ? rest : undefined;
+    if (!s2.logNotes) delete s2.logNotes;
+  }
+  return r;
+}
+
 const ACTION = /^(cook:\d+:[a-z0-9_]+|plate:\d+:(stock|banquet|cookoff|t\d+)|serve:\d+:[a-z0-9_]+|skip:\d+|challenge:[a-z0-9_]+|abandon|discard:\d+)$/;
 /** A cooked dish keeps at most this many portions as bait. */
 export const PORTION_CAP = 3;
@@ -359,7 +399,7 @@ export const isKitchenAction = (a: string): boolean => ACTION.test(a);
 const fail = (error: string): ActionResult => ({ ok: false, error });
 
 /** Player actions in the kitchen: cook a dish, plate a pot, serve a portion, skip a ticket, challenge a chef. */
-export function kitchenAction(content: Content, p: PlayerState, location: Location, o: KitchenObjective, s: KitchenState, action: string, rng: Rng): ActionResult {
+function kitchenActionInner(content: Content, p: PlayerState, location: Location, o: KitchenObjective, s: KitchenState, action: string, rng: Rng): ActionResult {
   const hunts = p.stats.hunts;
   const out: ObjectiveResult = { notes: [] };
   while (s.pots.length < slotsOf(o, p)) s.pots.push(null);
@@ -441,7 +481,7 @@ function plate(content: Content, p: PlayerState, location: Location, o: KitchenO
     s.pots[slot] = null;
     addItem(p, o.charcoal, 1);
     bump(p, 'burnt');
-    return finish(o, p, s);
+    return finish(o, p, s, out);
   }
   if (s.plateHunt === hunts) return fail('You can plate only one dish a hunt.');
   const q: Quality = dn === 'perfect' ? 'perfect' : dn === 'under' ? 'under' : 'over';
@@ -450,7 +490,7 @@ function plate(content: Content, p: PlayerState, location: Location, o: KitchenO
   if (dest === 'stock') {
     s.pots[slot] = null; s.plateHunt = hunts; give(portionsOf(d));
     if (q === 'perfect') bump(p, 'perfectPlates');
-    return finish(o, p, s);
+    return finish(o, p, s, out);
   }
 
   if ((dest.startsWith('t') || dest === 'banquet') && s.cook) return fail('No ticket or banquet dishes during a cook-off.');
@@ -464,14 +504,14 @@ function plate(content: Content, p: PlayerState, location: Location, o: KitchenO
     s.rail = s.rail.filter((x) => x.id !== t.id);
     payServe(content, p, location, o, s, d, q, rng, out);
     refillRail(o, s, hunts, rng, slotsOf(o, p));
-    return finish(o, p, s);
+    return finish(o, p, s, out);
   }
 
   if (dest === 'banquet') {
     const t = s.rail.find((x) => x.kind === 'banquet');
     if (!t || !t.n) return fail('There is no banquet on the rail.');
     const bq = s.banquet ?? (s.banquet = { ticket: t.id, plated: [], last: hunts });
-    if (bq.plated.length && hunts - bq.last > (t.gap ?? 2)) { failBanquet(o, s, hunts); return finish(o, p, s); }
+    if (bq.plated.length && hunts - bq.last > (t.gap ?? 2)) { failBanquet(o, s, hunts); return finish(o, p, s, out); }
     const ok = banquetRule(t.rule ?? 'none', d, q, bq.plated, t.n);
     if (ok) return fail(ok);
     s.pots[slot] = null; s.plateHunt = hunts; give(portionsOf(d) - 1);
@@ -486,7 +526,7 @@ function plate(content: Content, p: PlayerState, location: Location, o: KitchenO
       addXp(o, s, 0, out.notes);
       refillRail(o, s, hunts, rng, slotsOf(o, p));
     }
-    return finish(o, p, s);
+    return finish(o, p, s, out);
   }
 
   if (dest === 'cookoff') {
@@ -499,7 +539,7 @@ function plate(content: Content, p: PlayerState, location: Location, o: KitchenO
     s.pots[slot] = null; s.plateHunt = hunts; give(portionsOf(d) - 1);
     c.plated.push({ dish: d.id, q, hunt: hunts }); c.last = hunts;
     if (c.plated.length >= chef.dishes) finishCourse(content, p, location, o, s, c, chef, hunts, rng, out);
-    return finish(o, p, s);
+    return finish(o, p, s, out);
   }
   return fail('You can\'t do that here.');
 }
@@ -519,8 +559,11 @@ function banquetRule(rule: NonNullable<Ticket['rule']>, d: Dish, q: Quality, pla
 }
 
 /** Ends an action: learns any page a ticket paid. */
-function finish(o: KitchenObjective, p: PlayerState, s: KitchenState): ActionResult {
-  learnPages(o, p, s, { notes: [] });
+function finish(o: KitchenObjective, p: PlayerState, s: KitchenState, out?: ObjectiveResult): ActionResult {
+  const learned: ObjectiveResult = { notes: [] };
+  learnPages(o, p, s, learned);
+  const notes = [...(out?.notes ?? []), ...learned.notes];
+  if (notes.length) s.logNotes = notes;
   return { ok: true, player: p };
 }
 
