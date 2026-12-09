@@ -138,6 +138,7 @@ export function eventText(ev: GameEvent, itemName: (id: string) => string, locNa
     case 'cheer_pick': return <>Cheer boon: <b>{boonName(ev.boon)}</b></>;
     case 'event_answer': return <><b>{ev.name}</b>: {ev.text}</>;
     case 'guild': return ev.action === 'switch' ? <>Now wearing the <b>{ev.guild}</b> badge</> : ev.action === 'focus' ? <>Tinkers focus: <b>{ev.bench}</b> bench</> : ev.action === 'donate' ? <>Donated <b>{num(ev.gold ?? 0)} gold</b> to the guild</> : ev.action === 'tune' ? <>Tuned <b>{itemName(ev.item ?? '')}</b> at the bench</> : <><b>Master forged:</b> {itemName(ev.item ?? '')}</>;
+    case 'kitchen': return <>{ev.lines.map((l, i) => <>{i > 0 && <br />}{i === 0 ? <b>{l}</b> : l}</>)}</>;
     case 'achievement': return <>Achievement{ev.ids.length > 1 ? 's' : ''}</>;
     case 'arrival': return <>Arrived in the <b>{locName(ev.location)}</b></>;
     case 'objective': {
@@ -164,7 +165,7 @@ export function eventText(ev: GameEvent, itemName: (id: string) => string, locNa
   }
 }
 
-const BADGE: Record<GameEvent['type'], string> = { buy: 'Buy', sell: 'Sell', craft: 'Craft', travel: 'Travel', equip: 'Gear', intro: 'Story', arrival: 'Arrived', objective: 'Goal', achievement: 'Badge', cheer_pick: 'Cheer', event_answer: 'Event', guild: 'Guild' };
+const BADGE: Record<GameEvent['type'], string> = { buy: 'Buy', sell: 'Sell', craft: 'Craft', travel: 'Travel', equip: 'Gear', intro: 'Story', arrival: 'Arrived', objective: 'Goal', achievement: 'Badge', cheer_pick: 'Cheer', event_answer: 'Event', guild: 'Guild', kitchen: 'Kitchen' };
 
 function EventRow({ row }: { row: JournalRow & { kind: 'event' } }) {
   const { data, content } = useGame();

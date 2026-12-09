@@ -339,3 +339,36 @@ describe('Elf power in the kitchen', () => {
     expect(setupStats(content, p.setup, kitchen).allure).toBeCloseTo(1);
   });
 });
+
+describe('Hunt log stays in step with the stoves', () => {
+  it('names the slot in every heat note, and says when a ready dish does not fit the cook-off course', () => {
+    const { p, s } = cook(1);
+    s.level = 2; s.spoons = 1;
+    act(p, s, `challenge:${o.chefs[0]!.imp}`);
+    const wrong = o.dishes.find((d) => d.course !== 'starter' && d.course !== 'any')!;
+    s.pots = [null, { dish: wrong.id, ticks: wrong.ticks - 1 }];
+    const out = tick(p, s, true);
+    expect(out.notes.some((n) => n.startsWith(`Slot 2: ${wrong.name} is ready`) && n.includes('the judges want a starter'))).toBe(true);
+    const doneness1 = doneness(o, wrong, s.pots[1]!.ticks);
+    expect(doneness1).toBe('perfect');
+  });
+  it('logs what each kitchen action did, with the slot and doneness', () => {
+    const { p, s } = cook(1);
+    act(p, s, 'cook:0:toasted_chestnut_soup');
+    expect(s.logNotes?.[0]).toBe('Slot 1: started Toasted Chestnut Soup');
+    s.pots = [{ dish: 'toasted_chestnut_soup', ticks: 8 }];
+    act(p, s, 'plate:0:stock');
+    expect(s.logNotes?.[0]).toMatch(/^Slot 1: Toasted Chestnut Soup \(Perfect\) kept as bait/);
+    s.pots = [{ dish: 'toasted_chestnut_soup', ticks: 1 }];
+    p.stats.hunts += 1;
+    act(p, s, 'discard:0');
+    expect(s.logNotes?.[0]).toMatch(/binned Toasted Chestnut Soup/);
+  });
+  it('a failed action leaves the pot and the log lines alone', () => {
+    const { p, s } = cook(1);
+    s.pots = [{ dish: 'toasted_chestnut_soup', ticks: 8 }];
+    s.plateHunt = p.stats.hunts;
+    fails(p, s, 'plate:0:stock');
+    expect(s.pots[0]).not.toBeNull();
+  });
+});

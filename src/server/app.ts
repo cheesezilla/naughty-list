@@ -390,7 +390,11 @@ export async function buildApp(opts: AppOptions): Promise<FastifyInstance> {
     }, (_before, after, b) => {
       const action = str(b.action);
       // Planning a setlist (adding or removing a verse) is not worth a journal row; performing or cancelling a show is.
-      if (isKitchenAction(action)) return null;
+      if (isKitchenAction(action)) {
+        const ks = after.objectives?.[after.location];
+        const lines = ks?.type === 'kitchen' ? ks.logNotes ?? [] : [];
+        return lines.length ? { type: 'kitchen', location: after.location, lines } : null;
+      }
       if (action.startsWith('slot:') || action.startsWith('unslot:') || action === 'clear_setlist') return null;
       return { type: 'objective', location: after.location, action: action as 'perform' };
     }));
