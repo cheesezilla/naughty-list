@@ -12,6 +12,8 @@ export type GameEvent =
   | { type: 'objective'; location: string; action: 'start_run' | 'abandon_run' | 'rush_order' | 'anchor' | 'vent' | 'surface' | 'perform' | 'cancel_show' | `dive_${number}` | `node_${number}` }
   /** A sleigh run ended: it launched (`boss` is set when the boss attacks next) or ran out of time. */
   | { type: 'objective'; location: string; action: 'launch' | 'fail'; readiness: number; launches: number; /** Launches needed before the boss comes. */ of: number; /** The boss's name, set when it attacks next. */ boss?: string; gold: number; items?: { item: string; amount: number }[] }
+  /** A kitchen action: what was cooked, plated, binned or served, and any result it caused (XP, gold, course results). */
+  | { type: 'kitchen'; location: string; lines: string[] }
   /** Achievements earned by the hunt or action just before it. `backfill` marks badges awarded to a save from before achievements. */
   | { type: 'achievement'; ids: string[]; backfill?: boolean; /** Free items the badges gave (item id → amount). */ rewards?: Record<string, number> }
   /** The intro letter (content/story.json), logged when a game starts: sign-up and Start over. */

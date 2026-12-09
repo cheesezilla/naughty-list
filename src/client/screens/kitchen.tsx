@@ -30,6 +30,7 @@ export function KitchenPanel({ o, s, location }: { o: KitchenObjective; s?: Kitc
   const [sheet, setSheet] = useState<'cook' | 'chefs' | 'recipes' | 'how' | null>(null);
   const [cookSlot, setCookSlot] = useState(0);
   const [plating, setPlating] = useState<number | null>(null);
+  const [confirmBin, setConfirmBin] = useState<number | null>(null);
   const run = (action: string, msg?: string) => act('/api/objective', { action }, msg);
   if (!s) return <><h3><Art slot="trap_types" id="hearthfire" class="panel-icon" alt="" />Hearthfire Kitchen</h3><p class="panel-line">Hunt here to light the stoves.</p></>;
   const slots = slotsOf(o, player);
@@ -74,10 +75,10 @@ export function KitchenPanel({ o, s, location }: { o: KitchenObjective; s?: Kitc
                 <div class="heat-fill" style={{ width: `${Math.min(100, (pt.ticks / total) * 100)}%` }} />
                 <div class="heat-perfect" style={{ left: `${(d.ticks / total) * 100}%`, width: `${(o.window / total) * 100}%` }} />
               </div>
-              {dn === 'raw' ? <button class="small-btn" onClick={() => run(`discard:${i}`)}>Bin</button> : <button class="small-btn" onClick={() => setPlating(plating === i ? null : i)}>{dn === 'burnt' ? 'Clear' : 'Plate'}</button>}
+              {dn === 'raw' ? <button class="small-btn" onClick={() => { if (confirmBin !== i) { setConfirmBin(i); return; } setConfirmBin(null); run(`discard:${i}`); }}>{confirmBin === i ? `Tap again: bin ${d.name}` : 'Bin'}</button> : <button class="small-btn" onClick={() => setPlating(plating === i ? null : i)}>{dn === 'burnt' ? 'Clear' : 'Plate'}</button>}
               {plating === i && (
                 <div class="plate-menu">
-                  {dn === 'burnt' ? <button class="outline-btn dark" onClick={() => { setPlating(null); run(`plate:${i}:stock`); }}>Scrape into a Charcoal Lump</button> : <PlateMenu o={o} s={s} slot={i} dish={d} perfect={dn === 'perfect'} done={() => setPlating(null)} />}
+                  {dn === 'burnt' ? <button class="outline-btn dark" onClick={() => { setPlating(null); run(`plate:${i}:stock`); }}>Scrape into a Charcoal Lump</button> : <PlateMenu o={o} s={s} slot={i} dish={d} perfect={dn === 'perfect'} hunts={hunts} done={() => setPlating(null)} />}
                 </div>
               )}
             </li>
@@ -124,20 +125,34 @@ export function KitchenPanel({ o, s, location }: { o: KitchenObjective; s?: Kitc
   );
 }
 
-/** Where a ready pot can go: stock, a ticket it fits, the banquet, or the cook-off course. */
-function PlateMenu({ o, s, slot, dish, perfect, done }: { o: KitchenObjective; s: KitchenState; slot: number; dish: Dish; perfect: boolean; done: () => void }) {
+/** Where a ready pot can go: stock, a ticket it fits, the banquet, or the cook-off course. Every choice asks to confirm, because the dish leaves the stove. */
+function PlateMenu({ o, s, slot, dish, perfect, hunts, done }: { o: KitchenObjective; s: KitchenState; slot: number; dish: Dish; perfect: boolean; hunts: number; done: () => void }) {
   const { act } = useGame();
+  const [pending, setPending] = useState<{ dest: string; label: string } | null>(null);
   const go = (dest: string) => { done(); void act('/api/objective', { action: `plate:${slot}:${dest}` }); };
   const fits = (t: Ticket) => t.kind !== 'banquet' && (t.kind === 'dish' ? t.dish === dish.id : t.kind === 'course' ? t.course === dish.course || dish.course === 'any' : dish.stars >= (t.stars ?? 1)) && (!t.perfect || perfect);
   const bq = s.rail.find((t) => t.kind === 'banquet');
   const course = s.cook ? (['starter', 'main', 'pudding'] as const)[s.cook.course] : undefined;
+  const fitsCourse = !!course && (dish.course === course || dish.course === 'any');
+  const choose = (dest: string, label: string) => <button class="small-btn" onClick={() => setPending({ dest, label })}>{label}</button>;
+  if (s.plateHunt === hunts) return <div class="plate-options"><small>You can plate only one dish a hunt: hunt again first.</small></div>;
+  if (pending) {
+    return (
+      <div class="plate-options">
+        <small><b>{dish.name}</b> leaves the stove and cannot come back. {pending.label}?</small>
+        <button class="small-btn" onClick={() => go(pending.dest)}>Yes: {pending.label}</button>
+        <button class="small-btn" onClick={() => setPending(null)}>Cancel</button>
+      </div>
+    );
+  }
   return (
     <div class="plate-options">
       <small>{perfect ? 'Perfect: full marks.' : 'Not perfect: lower pay and score.'} One plate a hunt.</small>
-      {!s.cook && s.rail.filter(fits).map((t) => <button class="small-btn" onClick={() => go(`t${t.id}`)}>Serve: {ticketText(o, t)}</button>)}
-      {!s.cook && bq && <button class="small-btn" onClick={() => go('banquet')}>Banquet ({s.banquet?.plated.length ?? 0} of {bq.n})</button>}
-      {s.cook && course && (dish.course === course || dish.course === 'any') && <button class="small-btn" onClick={() => go('cookoff')}>Cook-off: {course}</button>}
-      <button class="small-btn" onClick={() => go('stock')}>Keep {portionsOf(dish)} portions as bait</button>
+      {!s.cook && s.rail.filter(fits).map((t) => choose(`t${t.id}`, `Serve: ${ticketText(o, t)}`))}
+      {!s.cook && bq && choose('banquet', `Banquet (${s.banquet?.plated.length ?? 0} of ${bq.n})`)}
+      {s.cook && fitsCourse && choose('cookoff', `Cook-off: ${course}`)}
+      {s.cook && !fitsCourse && <small class="red-text">The judges want a {course} now, and this is a {dish.course === 'any' ? 'any-course dish' : dish.course}: it can only be kept as bait.</small>}
+      {choose('stock', `Keep ${portionsOf(dish)} portions as bait`)}
     </div>
   );
 }
