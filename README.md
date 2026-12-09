@@ -7,11 +7,30 @@ A Christmas elf-trapping browser game for eddy and friends. Scrinch, a horned de
 - Every hunt meets an elf (Allure), a Cheer Meter gives pick-1-of-3 boons, and Santa and Mrs. Claus drop in with gifts. Achievements, badges and a hunters' leaderboard keep friends competing.
 - Phone-first web page with original art, accounts with open sign-up, server-side hunts and SQLite saves.
 
-## Current version: 1.2.0
+## Current version: 1.3.1
 
 Release notes for every version are in [CHANGELOG.md](CHANGELOG.md). The version lives in `package.json`.
 
 ### What's new
+
+1.3.1 (2026-12-08), patch:
+
+- Redesigned Kitchens objective box, a "How does this work?" sheet, and a free Skip button for banquets when you have no spoons.
+
+1.3.0 (2026-12-08), Hearthfire Kitchens:
+
+- A new optional rank 4 cooking area: dishes, tickets, banquets and cook-offs against five chefs and the Head Chef.
+- New Hearthfire type, two traps, all-new art for 11 elves, the badge and 15 dishes.
+
+1.2.2 (2026-12-04), patch:
+
+- Bosses that escape take at most 1 boss lure, and only 15% of the time.
+
+1.2.1 (2026-12-03), patch:
+
+- Commodore Gleamtusk has his real portrait; the Admiral's Lair is now the Sunken Vault and the flare is the Commodore's Flare.
+- Bell Chambers can be charted (16%), and boss key and Vault hints are clearer.
+- The wiki shows pictures for every trap and master trap.
 
 1.2.0 (2026-12-02), Act II and Elf Guilds:
 

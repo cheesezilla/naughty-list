@@ -6,6 +6,41 @@ Each version's section is also the text of its GitHub Release, so write it for p
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-08
+
+Kitchens get clearer.
+
+### Hearthfire Kitchens
+- **Redesigned objective box.** Cooking slots (numbered stoves) and order tickets are now separate, so it is clear what is on the stove and what is waiting to be served.
+- **"How does this work?" sheet.** The heat rules, the green window and the smoke rule moved into their own sheet.
+- **Skip a banquet for free.** With no Challenge Spoons, a banquet can be skipped at no cost.
+
+## [1.3.0] - 2026-12-08
+
+Hearthfire Kitchens opens: an optional cooking area with its own art.
+
+### Hearthfire Kitchens
+- **A new optional rank 4 area.** Cook dishes over your hunts, serve tickets and banquets, level your cooking and win cook-offs against five chefs and the Head Chef. Dishes can also be used as bait.
+- **New Hearthfire type**, with the Cast-Iron Ember Pan and the Hearthfire Range, and a Hearthfire bench for the Tinkers.
+- **Easier chefs and a clearer flow.** The first chefs are easier, banquets start at cooking level 4 and are Perfect-only, and you can abandon a cook-off. Banquets can no longer get stuck: their size is capped at your slots, and with no Challenge Spoons they can be skipped free.
+- **All-new art:** both traps, the banner, 11 elves and chefs, the Hearthfire badge, Burnt Crust and 15 dish pictures.
+
+## [1.2.2] - 2026-12-04
+
+Patch: bosses pillage fewer boss lures.
+
+- **Bosses take at most 1 boss lure.** When a boss escapes while a boss lure is armed, it takes at most 1 lure and only 15% of the time. Other baits are pillaged as before.
+
+## [1.2.1] - 2026-12-03
+
+Patch: Commodore Gleamtusk gets his portrait, Bell Chambers become worth the risk, and the wiki shows every trap.
+
+- **Commodore Gleamtusk has his real portrait.** The placeholder is gone.
+- **Sunken Vault.** The Admiral's Lair is now the Sunken Vault, and the Admiral's Signal Flare is the Commodore's Flare.
+- **Bell Chambers can be charted.** A Bell Chamber on a dive can turn up a chart with a 16% chance, so the riskier node has the better chance of a find. The Vault hints now say so.
+- **Clearer boss key messages.** A key that doesn't unlock anything yet says so in the hunt log, and the Brine Shelf and Thermal Vents hints name the Sunken Bell Key correctly.
+- **Wiki trap pictures.** The wiki lists all 20 traps and every master trap with pictures.
+
 ## [1.2.0] - 2026-12-02
 
 Act II opens, and the Elf Guilds arrive.
@@ -162,6 +197,9 @@ The first full release. The big change since the earlier builds: **there are no 
 [Unreleased]: https://github.com/cheesezilla/naughty-list/compare/v1.1.2...HEAD
 [1.1.2]: https://github.com/cheesezilla/naughty-list/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/cheesezilla/naughty-list/compare/v1.1.0...v1.1.1
+[1.3.0]: https://github.com/cheesezilla/naughty-list/compare/v1.2.2...v1.3.0
+[1.2.2]: https://github.com/cheesezilla/naughty-list/compare/v1.2.1...v1.2.2
+[1.2.1]: https://github.com/cheesezilla/naughty-list/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/cheesezilla/naughty-list/compare/v1.1.2...v1.2.0
 [1.1.0]: https://github.com/cheesezilla/naughty-list/compare/v1.0.3...v1.1.0
 [1.0.3]: https://github.com/cheesezilla/naughty-list/compare/v1.0.2...v1.0.3
