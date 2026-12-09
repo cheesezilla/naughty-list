@@ -6,6 +6,15 @@ Each version's section is also the text of its GitHub Release, so write it for p
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-09
+
+Safer cooking and a clearer kitchen log.
+
+### Hearthfire Kitchens
+- **Confirm before a dish leaves a stove.** Serving or taking a dish off a stove now asks you to confirm first, so you do not lose it by accident.
+- **Kitchen actions in the hunt log.** Cooking, serving and other kitchen actions now show up as rows in the log.
+- **Stoves named in heat notes.** Heat notes now say which stove slot they are about.
+
 ## [1.3.1] - 2026-12-08
 
 Kitchens get clearer.
